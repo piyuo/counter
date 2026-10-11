@@ -1,16 +1,19 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/onboarding/widgets/onboarding_util.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart' show L10nExtension;
+
+import 'carousel_page_indicator.dart';
 
 enum NextButtonAction { next, start, none }
 
 final _primaryColor = Colors.blue.shade700;
+const _onboardingBackgroundColor = Color(0xFFF5F5F7);
 
 // add typedef function builder that will take a BuildContext return list of Widget
 typedef ContentBuilder = List<Widget> Function(BuildContext context);
@@ -21,9 +24,13 @@ class OnboardingScaffold extends ConsumerWidget {
     this.footBuilder,
     this.showSkipIntro = false,
     this.onNextButtonPressed,
+    this.pageIndex,
+    this.pageCount,
+    this.onPageSelected,
     this.isLoading = false,
     this.nextButtonAction = NextButtonAction.next,
     this.automaticallyImplyLeading = true,
+    this.showAppBar = true,
     this.title,
     this.popEnabled = true,
     super.key,
@@ -39,6 +46,12 @@ class OnboardingScaffold extends ConsumerWidget {
 
   final VoidCallback? onNextButtonPressed;
 
+  final int? pageIndex;
+
+  final int? pageCount;
+
+  final ValueChanged<int>? onPageSelected;
+
   final NextButtonAction nextButtonAction;
 
   final String? title;
@@ -50,19 +63,37 @@ class OnboardingScaffold extends ConsumerWidget {
   /// Defaults to true.
   final bool automaticallyImplyLeading;
 
+  final bool showAppBar;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final introTheme = ThemeData(
+    final baseTheme = Theme.of(context);
+    final colorScheme = ColorScheme.fromSeed(
       brightness: Brightness.light,
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(brightness: Brightness.light, seedColor: _primaryColor),
-      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: _primaryColor)),
-      textTheme: const TextTheme(
-        titleLarge: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),
-        bodyMedium: TextStyle(fontSize: 16.0, color: Colors.blueGrey),
-        bodySmall: TextStyle(fontSize: 14.0, color: Colors.blueGrey),
-        labelLarge: TextStyle(fontSize: 18.0, color: Colors.blue),
+      seedColor: _primaryColor,
+    ).copyWith(surface: _onboardingBackgroundColor);
+    final introTheme = baseTheme.copyWith(
+      brightness: Brightness.light,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: _onboardingBackgroundColor,
+      appBarTheme: baseTheme.appBarTheme.copyWith(
+        backgroundColor: _onboardingBackgroundColor,
+        foregroundColor: colorScheme.onSurface,
+        surfaceTintColor: _onboardingBackgroundColor,
       ),
+      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: _primaryColor)),
+      textTheme: baseTheme.textTheme
+          .apply(bodyColor: colorScheme.onSurface, displayColor: colorScheme.onSurface)
+          .copyWith(
+            titleLarge: baseTheme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+              fontSize: 24,
+              color: colorScheme.onSurface,
+            ),
+            bodyMedium: baseTheme.textTheme.bodyMedium?.copyWith(fontSize: 16, color: colorScheme.onSurfaceVariant),
+            bodySmall: baseTheme.textTheme.bodySmall?.copyWith(fontSize: 14, color: colorScheme.onSurfaceVariant),
+            labelLarge: TextStyle(fontSize: 18.0, color: Colors.blue),
+          ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(backgroundColor: _primaryColor, foregroundColor: Colors.white),
       ),
@@ -84,6 +115,7 @@ class OnboardingScaffold extends ConsumerWidget {
       data: introTheme,
       child: feature_pip.PipScaffold(
         appBarBackgroundColor: introTheme.appBarTheme.backgroundColor ?? introTheme.colorScheme.surface,
+        showAppBar: showAppBar,
         automaticallyImplyLeading: automaticallyImplyLeading,
         leading: effectiveLeading,
         action: showSkipIntro
@@ -118,20 +150,42 @@ class OnboardingScaffold extends ConsumerWidget {
                   ],
                 ),
                 child: SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(0, feature_pip.kScrollContentAppbarPadding, 0, 0),
+                  padding: EdgeInsets.fromLTRB(
+                    0,
+                    showAppBar
+                        ? feature_pip.kScrollContentAppbarPadding
+                        : MediaQuery.paddingOf(innerContext).top + 8,
+                    0,
+                    0,
+                  ),
                   controller: scrollController,
                   child: Column(
                     children: [
                       if (title != null)
-                        Text(
-                          title!,
-                          style: Theme.of(innerContext).textTheme.titleLarge!.copyWith(
-                            color: nextButtonAction == NextButtonAction.start ? Colors.green : null,
+                        SizedBox(
+                          width: double.infinity,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              title!,
+                              maxLines: 1,
+                              softWrap: false,
+                              style: Theme.of(innerContext).textTheme.titleLarge!.copyWith(
+                                color: nextButtonAction == NextButtonAction.start ? Colors.green : null,
+                              ),
+                            ),
                           ),
                         ),
-                      const SizedBox(height: 8.0),
+                      SizedBox(height: pageCount == null ? 8.0 : 4.0),
                       ...builder(innerContext),
-                      const SizedBox(height: 15.0),
+                      if (pageIndex != null && pageCount != null && onPageSelected != null)
+                        CarouselPageIndicator(
+                          pageCount: pageCount!,
+                          currentPageIndex: pageIndex!,
+                          onPageSelected: onPageSelected!,
+                        ),
+                      SizedBox(height: pageCount == null ? 15.0 : 6.0),
                       if (nextButtonAction != NextButtonAction.none)
                         IntroNextButton(
                           text: nextButtonAction == NextButtonAction.next
@@ -142,7 +196,7 @@ class OnboardingScaffold extends ConsumerWidget {
                           isLoading: isLoading,
                         ),
                       if (footBuilder != null) ...footBuilder!(innerContext),
-                      onboardingSpacer(),
+                      SizedBox(height: pageCount == null ? 20.0 : 8.0),
                       Wrap(
                         alignment: WrapAlignment.center,
                         children: [
@@ -160,7 +214,7 @@ class OnboardingScaffold extends ConsumerWidget {
                           }),
                         ],
                       ),
-                      const SizedBox(height: 100.0), // bottom padding so next button won't be too close to the edge
+                      SizedBox(height: pageCount == null ? 24.0 : 12.0),
                     ],
                   ),
                 ),
@@ -264,8 +318,13 @@ Widget onboardingSpacer() {
   return const SizedBox(height: 20.0);
 }
 
-Widget onboardingImage(String assetPath) {
-  return SizedBox(height: 240, child: Image.asset(assetPath, fit: BoxFit.cover));
+Widget onboardingImage(BuildContext context, String assetPath) {
+  final imageHeight = (MediaQuery.sizeOf(context).height * 0.24).clamp(140.0, 200.0);
+  return SizedBox(
+    width: double.infinity,
+    height: imageHeight,
+    child: Image.asset(assetPath, fit: BoxFit.contain),
+  );
 }
 
 Widget onboardingPanel(Widget child) {

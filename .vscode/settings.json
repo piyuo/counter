@@ -63,6 +63,7 @@
         "libcli",
         "libsample",
         "libui",
+        "lldb",
         "module",
         "msix",
         "msstore",
@@ -92,6 +93,7 @@
         "Retour",
         "rgba",
         "Riverpod",
+        "Rollup",
         "rtsps",
         "rxdart",
         "Sauvegarder",
@@ -103,6 +105,7 @@
         "slugified",
         "Speichern",
         "src",
+        "stagnanted",
         "Stoor",
         "stretchr",
         "styl",
@@ -123,5 +126,6 @@
         "አስቀምጥ"
     ],
     "cmake.sourceDirectory": "C:/dropbox/counter/linux",
-    "cmake.ignoreCMakeListsMissing": true
+    "cmake.ignoreCMakeListsMissing": true,
+    "python.terminal.useEnvFile": true
 }

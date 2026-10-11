@@ -8,8 +8,8 @@ import 'dart:async';
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/utils/format_compact_duration.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:shared_l10n/shared_l10n.dart';
@@ -171,14 +171,14 @@ class _DetectionParamsScreenState extends ConsumerState<DetectionParamsScreen> {
                           title: context.l.detection_screen_track_memory,
                           description: context.l.detection_screen_track_memory_help,
                           infoContent: context.l.detection_screen_track_memory,
-                          value: params.maxTimeLostSec.toDouble(),
+                          value: params.maxTimeLostSeconds.toDouble(),
                           min: 0.1,
                           max: 30,
                           divisions: 30,
-                          valueLabel: formatCompactDuration(context.l, params.maxTimeLostSec),
+                          valueLabel: formatCompactDuration(context, params.maxTimeLostSeconds.round()),
                           minLabel: context.l.detection_screen_track_memory_min_label,
                           maxLabel: context.l.detection_screen_track_memory_max_label,
-                          onChanged: (value) => _updateDraft((current) => current.copyWith(maxTimeLostSec: value)),
+                          onChanged: (value) => _updateDraft((current) => current.copyWith(maxTimeLostSeconds: value)),
                           onChangeEnd: (_) => _persistDraft(),
                         ),
                         const Divider(height: 1),
@@ -186,31 +186,31 @@ class _DetectionParamsScreenState extends ConsumerState<DetectionParamsScreen> {
                           title: context.l.detection_screen_min_presence,
                           description: context.l.detection_screen_min_presence_help,
                           infoContent: context.l.detection_screen_minimum_visible,
-                          value: params.trackletMinPresenceTimeSec,
+                          value: params.trackletMinPresenceTimeSeconds,
                           min: 0.01,
                           max: 5,
                           divisions: 100,
-                          valueLabel: formatCompactDuration(context.l, params.trackletMinPresenceTimeSec),
+                          valueLabel: formatCompactDuration(context, params.trackletMinPresenceTimeSeconds.round()),
                           minLabel: context.l.detection_screen_min_presence_min_label,
                           maxLabel: context.l.detection_screen_min_presence_max_label,
                           onChanged: (value) =>
-                              _updateDraft((current) => current.copyWith(trackletMinPresenceTimeSec: value)),
+                              _updateDraft((current) => current.copyWith(trackletMinPresenceTimeSeconds: value)),
                           onChangeEnd: (_) => _persistDraft(),
                         ),
                         const Divider(height: 1),
                         _DetectionSliderTile(
-                          title: context.l.detection_screen_stay,
-                          description: context.l.detection_screen_stay_help,
-                          infoContent: context.l.detection_screen_stay_threshold,
-                          value: params.stayThresholdSeconds.toDouble(),
+                          title: context.l.detection_screen_stagnant,
+                          description: context.l.detection_screen_stagnant_help,
+                          infoContent: context.l.detection_screen_stagnant_threshold,
+                          value: params.stagnantThresholdSeconds.toDouble(),
                           min: 1,
-                          max: 1500,
-                          divisions: 60,
-                          valueLabel: formatCompactDuration(context.l, params.stayThresholdSeconds.toDouble()),
-                          minLabel: context.l.detection_screen_stay_min_label,
-                          maxLabel: context.l.detection_screen_stay_max_label,
+                          max: 300,
+                          divisions: 300,
+                          valueLabel: formatCompactDuration(context, params.stagnantThresholdSeconds),
+                          minLabel: context.l.detection_screen_stagnant_min_label,
+                          maxLabel: context.l.detection_screen_stagnant_max_label,
                           onChanged: (value) =>
-                              _updateDraft((current) => current.copyWith(stayThresholdSeconds: value.round())),
+                              _updateDraft((current) => current.copyWith(stagnantThresholdSeconds: value.round())),
                           onChangeEnd: (_) => _persistDraft(),
                         ),
                         const Divider(height: 1),
@@ -222,7 +222,7 @@ class _DetectionParamsScreenState extends ConsumerState<DetectionParamsScreen> {
                           min: 1,
                           max: 30,
                           divisions: 30,
-                          valueLabel: formatCompactDuration(context.l, params.disappearThresholdSeconds.toDouble()),
+                          valueLabel: formatCompactDuration(context, params.disappearThresholdSeconds),
                           minLabel: context.l.detection_screen_disappear_min_label,
                           maxLabel: context.l.detection_screen_disappear_max_label,
                           onChanged: (value) =>

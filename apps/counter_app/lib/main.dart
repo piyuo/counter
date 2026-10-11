@@ -13,16 +13,18 @@ import 'app_shell/app_shell.dart';
 import 'usage_initializer.dart';
 
 void main() async {
-  late core_runtime.TelemetryDatabaseFun dbFactory;
+  late core_runtime.AppDatabaseFun dbFactory;
   appkit.appRun(
     preInitCallback: () async {
       final appSupportDir = await getApplicationSupportDirectory();
       await appSupportDir.create(recursive: true); // ensure the directory exists before trying to open the DB
-      final telemetryDbPath = p.join(appSupportDir.path, 'telemetry.db');
-      dbFactory = await core_runtime.DriftTelemetryDatabase.open(filePath: telemetryDbPath);
+      final appDbPath = p.join(appSupportDir.path, 'app.db');
+      dbFactory = await core_runtime.AppDatabase.open(filePath: appDbPath);
       if (!kDebugMode) {
         await initializeUsage();
       }
+
+      // if your initialization requires ref, goto app_shell/app_shell.dart.
     },
 
     ProviderScope(
@@ -41,11 +43,15 @@ void main() async {
         core_domain.observationServiceProvider.overrideWith(
           (ref) => ref.read(core_runtime.observationProvider.notifier),
         ),
+        core_domain.observationProvider.overrideWith((ref) => ref.watch(core_runtime.observationProvider)),
         core_domain.analyticsServiceProvider.overrideWith((ref) => ref.read(core_runtime.analyticsProvider.notifier)),
+        core_domain.analyticsStateProvider.overrideWith((ref) => ref.watch(core_runtime.analyticsProvider)),
         core_domain.insightServiceProvider.overrideWith((ref) => ref.read(core_runtime.insightProvider.notifier)),
-        core_domain.visionRuntimeServiceProvider.overrideWith(
-          (ref) => ref.read(core_runtime.flutterVisionServiceProvider.notifier),
-        ),
+        core_domain.insightStateProvider.overrideWith((ref) => ref.watch(core_runtime.insightProvider)),
+        core_domain.dashboardServiceProvider.overrideWith((ref) => ref.read(core_runtime.dashboardProvider.notifier)),
+        core_domain.dashboardStateProvider.overrideWith((ref) => ref.watch(core_runtime.dashboardProvider)),
+        core_domain.visionServiceProvider.overrideWith((ref) => ref.read(core_runtime.flutterVisionProvider.notifier)),
+        core_domain.visionStateProvider.overrideWith((ref) => ref.watch(core_runtime.flutterVisionProvider)),
         core_domain.invitationServiceProvider.overrideWith((ref) => core_runtime.PiyuoInvitationService()),
         core_domain.tokenGeneratorServiceProvider.overrideWith((ref) => core_runtime.RandomTokenGeneratorService()),
         core_domain.urlValidatorServiceProvider.overrideWith((ref) => core_runtime.HttpUrlValidatorService()),
@@ -68,7 +74,7 @@ void main() async {
               await ref
                   .read(core_domain.appProvider.notifier)
                   .applyServerConfigOverrides(
-                    detectionType: detectionType,
+                    target: detectionType,
                     detectionParams: detectionParams,
                     deliveryConfig: deliveryConfig,
                   );
@@ -94,16 +100,6 @@ void main() async {
               );
             },
           );
-
-          ref.listen(core_domain.appProvider, (previous, next) {
-            final previousConfig = previous?.asData?.value.uploadConfig;
-            final nextConfig = next.asData?.value.uploadConfig;
-
-            if (nextConfig != null && previousConfig != nextConfig) {
-              service.refreshSchedule();
-            }
-          });
-
           return service;
         }),
       ],

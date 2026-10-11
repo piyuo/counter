@@ -19,25 +19,35 @@ class LocalizationVi extends Localization {
   String get about_screen_platform => 'Nền tảng';
 
   @override
-  String get appeared => 'Xuất hiện';
+  String get appear => 'Xuất hiện';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'Đếm số người hoặc phương tiện có vị trí được phát hiện đầu tiên nằm trong khu vực này.\\n\\nGiúp hiểu nơi việc theo dõi bắt đầu.\\n\\n(Chủ yếu dành cho người dùng nâng cao)';
 
   @override
-  String get average_occupancy => 'Số lượng trung bình';
+  String get business_periods_screen_add => '新增时段';
 
   @override
-  String get average_occupancy_help =>
-      'Hiển thị số người hoặc phương tiện trung bình trong khu vực này trong cửa sổ đếm hiện tại.\\n\\nGiúp đánh giá khu vực này bận rộn như thế nào trong suốt thời gian đếm.';
+  String get business_periods_screen_delete_confirm => '删除此营业时段吗？';
 
   @override
-  String get average_stay => 'Thời gian lưu trung bình';
+  String get business_periods_screen_empty => '目前还没有营业时段';
 
   @override
-  String get average_stay_help =>
-      'Hiển thị thời gian trung bình mà người hoặc phương tiện ở trong khu vực này.\\n\\nThời gian lưu trung bình dài hơn có thể cho thấy khách dành nhiều thời gian hơn trong khu vực này.';
+  String get business_periods_screen_end_time => '结束时间';
+
+  @override
+  String get business_periods_screen_invalid_range => '结束时间必须晚于开始时间';
+
+  @override
+  String get business_periods_screen_name => '名称';
+
+  @override
+  String get business_periods_screen_start_time => '开始时间';
+
+  @override
+  String get business_periods_screen_title => '营业时段';
 
   @override
   String get camera_test_screen_help =>
@@ -70,8 +80,19 @@ class LocalizationVi extends Localization {
   String get cta_screen_custom => 'Dùng máy chủ của bạn';
 
   @override
+  String get cta_screen_custom_destination => 'Máy chủ của bạn';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Gửi dữ liệu đến máy chủ của bạn.';
+
+  @override
   String get cta_screen_custom_help =>
       'Gửi dữ liệu lưu lượng trực tiếp đến backend hoặc cơ sở dữ liệu của bạn.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Chọn nơi lưu dữ liệu lưu lượng truy cập.';
 
   @override
   String get cta_screen_footer =>
@@ -88,6 +109,10 @@ class LocalizationVi extends Localization {
   String get cta_screen_local => 'Chỉ trên thiết bị này';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Lưu tất cả dữ liệu lưu lượng truy cập trên thiết bị này.';
+
+  @override
   String get cta_screen_local_help =>
       'Chỉ lưu dữ liệu lưu lượng trên thiết bị này. Không có dữ liệu nào được tải lên.';
 
@@ -100,6 +125,10 @@ class LocalizationVi extends Localization {
 
   @override
   String get cta_screen_premium => 'Cao cấp';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt.';
 
   @override
   String get cta_screen_title =>
@@ -201,20 +230,20 @@ class LocalizationVi extends Localization {
       'Bật tùy chọn này để hiển thị ID theo dõi duy nhất cho từng đối tượng được theo dõi.';
 
   @override
-  String get detection_screen_stay => 'Thời gian lưu lại';
+  String get detection_screen_stagnant => 'Ngưỡng thời gian lưu lại';
 
   @override
-  String get detection_screen_stay_help =>
-      'Đối tượng phải ở trong khu vực bao lâu trước khi được tính là lưu lại.';
+  String get detection_screen_stagnant_help =>
+      'Thời gian tối thiểu một đối tượng phải ở trong khu vực trước khi được tính là lưu lại.';
 
   @override
-  String get detection_screen_stay_max_label => 'Trì hoãn';
+  String get detection_screen_stagnant_max_label => 'Trì hoãn';
 
   @override
-  String get detection_screen_stay_min_label => 'Ngay lập tức';
+  String get detection_screen_stagnant_min_label => 'Ngay lập tức';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       'Xác định khi nào một đối tượng đóng góp vào số lượng Lưu lại.\\nGiá trị ngắn hơn\\n• Đếm lưu lại ngay lập tức\\n• Tốt hơn cho phân tích nhanh\\nGiá trị dài hơn\\n• Bỏ qua lưu lượng đi ngang qua ngắn\\n• Tốt hơn cho đo lường mức độ chiếm dụng';
 
   @override
@@ -242,6 +271,25 @@ class LocalizationVi extends Localization {
   String get detection_screen_track_memory_min_label => 'Ngắn';
 
   @override
+  String get detection_type_people => 'Người';
+
+  @override
+  String get detection_type_people_help =>
+      'Đếm người bằng tính năng phát hiện người đi bộ';
+
+  @override
+  String get detection_type_screen_subtitle => 'Chọn đối tượng bạn muốn đếm';
+
+  @override
+  String get detection_type_vehicle => 'Phương tiện';
+
+  @override
+  String get detection_type_vehicle_help => 'Đếm ô tô và các phương tiện khác';
+
+  @override
+  String get detection_type_vehicles => 'Các phương tiện';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter sử dụng camera để phát hiện người đi bộ và phương tiện theo thời gian thực. Thiết bị này không có camera khả dụng.';
 
@@ -264,43 +312,193 @@ class LocalizationVi extends Localization {
   String get device_not_supported_screen_title => 'Không tìm thấy camera';
 
   @override
-  String get disappeared => 'Biến mất';
+  String get disappear => 'Biến mất';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'Đếm số người hoặc phương tiện có vị trí được phát hiện cuối cùng nằm trong khu vực này.\\n\\nViệc theo dõi kết thúc sau Thời gian biến mất đã cấu hình nếu người hoặc phương tiện không còn được phát hiện.\\n\\n(Chủ yếu dành cho người dùng nâng cao)';
 
   @override
   String get dpa => 'Thỏa thuận xử lý dữ liệu';
 
   @override
-  String get durationDaysShort => '%sn';
+  String durationDaysShort(Object value) {
+    return '${value}n';
+  }
 
   @override
-  String get durationHoursShort => '%sg';
+  String durationHoursShort(Object value) {
+    return '${value}g';
+  }
 
   @override
-  String get durationMinutesShort => '%sp';
+  String durationMinutesShort(Object value) {
+    return '${value}p';
+  }
 
   @override
-  String get durationSecondsShort => '%ss';
+  String durationSecondsShort(Object value) {
+    return '${value}s';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'Đi vào';
+  String get dwell_time_max => 'Lần lưu lại đã kết thúc dài nhất';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'Hiển thị thời gian dài nhất mà một người hoặc phương tiện ở trong khu vực này trong cửa sổ đếm hiện tại.\\n\\nHữu ích để xác định các lần dừng hoặc lưu lại lâu bất thường.\\n\\nChỉ tính những lần lưu lại đã kết thúc; không tính những lần vẫn đang diễn ra.';
+
+  @override
+  String get dwell_time_mean => 'Thời gian lưu lại trung bình đã kết thúc';
+
+  @override
+  String get dwell_time_mean_help =>
+      'Hiển thị thời gian trung bình mà người hoặc phương tiện ở trong khu vực này.\\n\\nThời gian lưu trung bình dài hơn có thể cho thấy khách dành nhiều thời gian hơn trong khu vực này.\\n\\nChỉ tính những lần lưu lại đã kết thúc; không tính những lần vẫn đang diễn ra.';
+
+  @override
+  String get entry => 'Lượt vào';
+
+  @override
+  String get entry_help =>
       'Đếm số người hoặc phương tiện đi vào khu vực này trong cửa sổ đếm hiện tại.\\n\\nMột lượt vào được tính khi người hoặc phương tiện di chuyển từ ngoài khu vực vào bên trong.';
 
   @override
-  String get exited => 'Đi ra';
+  String get exit => 'Lượt ra';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'Đếm số người hoặc phương tiện rời khỏi khu vực này trong cửa sổ đếm hiện tại.\\n\\nMột lượt ra được tính khi người hoặc phương tiện di chuyển từ trong khu vực ra bên ngoài.';
+
+  @override
+  String get export_observations_action => 'Xuất';
+
+  @override
+  String get export_observations_empty =>
+      'Không có dữ liệu quan sát trong khoảng ngày này.';
+
+  @override
+  String get export_observations_failed =>
+      'Không thể xuất dữ liệu quan sát. Hãy thử lại.';
+
+  @override
+  String get export_observations_format => 'Định dạng';
+
+  @override
+  String get export_observations_from => 'Từ ngày';
+
+  @override
+  String get export_observations_subtitle =>
+      'Xuất dữ liệu lưu lượng thô để phân tích bên ngoài, tạo báo cáo tùy chỉnh hoặc sử dụng với các công cụ AI.';
+
+  @override
+  String get export_observations_title => 'Xuất dữ liệu quan sát';
+
+  @override
+  String get export_observations_to => 'Đến ngày';
+
+  @override
+  String get insight_average_short => 'TB';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return 'Dựa trên $min phút · Có thể thay đổi';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return 'Dựa trên $sec giây · Có thể thay đổi';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => 'TB thời lượng mỗi 5 phút';
+
+  @override
+  String get insight_chart_event_unit => 'Sự kiện mỗi 5 phút';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'Phân tích theo giờ';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'Hiển thị giá trị đã ghi nhận cho từng giờ đã hoàn tất. Giờ hiện tại chưa hoàn tất sẽ không được hiển thị.';
+
+  @override
+  String get insight_chart_info_description =>
+      'Cho biết chỉ số thay đổi trong ngày theo định dạng 24 giờ. Mỗi điểm tóm tắt một giờ trước đó dựa trên dữ liệu có sẵn của chính ngày đó.';
+
+  @override
+  String get insight_chart_info_title => 'Về biểu đồ này';
+
+  @override
+  String get insight_chart_info_units =>
+      'Đối với tốc độ lưu lượng /hr nghĩa là mỗi giờ và k nghĩa là nghìn. Ví dụ 1.5k/hr nghĩa là 1500 mỗi giờ.';
+
+  @override
+  String get insight_chart_live_rate => 'Trực tiếp';
+
+  @override
+  String get insight_chart_occupancy_unit => 'TB đối tượng mỗi 5 phút';
+
+  @override
+  String get insight_compare_with => 'So sánh với';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return 'so với $period';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'Không có dữ liệu so sánh';
+
+  @override
+  String get insight_counting_paused => 'Tạm dừng đếm';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'Đã tạm dừng đếm · Giá trị ghi nhận gần nhất';
+
+  @override
+  String get insight_dashboard_title => 'Phân tích lưu lượng';
+
+  @override
+  String get insight_error => 'Không thể tải dữ liệu';
+
+  @override
+  String get insight_hourly_rate => 'Tỷ lệ theo giờ';
+
+  @override
+  String get insight_objects_unit => 'đối tượng';
+
+  @override
+  String get insight_past_hour_label => 'Trong 1 giờ qua';
+
+  @override
+  String get insight_peak => 'Cao nhất';
+
+  @override
+  String get insight_per_hour => '/giờ';
+
+  @override
+  String get insight_period_breakfast => 'Bữa sáng';
+
+  @override
+  String get insight_period_dinner => 'Bữa tối';
+
+  @override
+  String get insight_period_in_progress => 'Đang diễn ra';
+
+  @override
+  String get insight_period_lunch => 'Bữa trưa';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'Hôm nay: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'Thêm khu vực';
@@ -366,7 +564,10 @@ class LocalizationVi extends Localization {
   String get main_screen_interest_area_empty => 'Thêm';
 
   @override
-  String get main_screen_interest_areas => 'Khu vực Quan tâm';
+  String get main_screen_interest_areas => 'Khu vực';
+
+  @override
+  String get main_screen_latest_upload => 'Lần tải lên gần nhất';
 
   @override
   String get main_screen_server_none =>
@@ -379,24 +580,13 @@ class LocalizationVi extends Localization {
   String get main_screen_settings => 'Cài đặt';
 
   @override
+  String get main_screen_target => 'Đối tượng';
+
+  @override
   String get main_screen_upload_logs => 'Tải nhật ký lên';
 
   @override
   String get main_screen_video_sources => 'Nguồn video';
-
-  @override
-  String get maximum_occupancy => 'Số lượng tối đa';
-
-  @override
-  String get maximum_occupancy_help =>
-      'Hiển thị số người hoặc phương tiện nhiều nhất có mặt cùng lúc trong khu vực này trong cửa sổ đếm hiện tại.\\n\\nHữu ích để xác định thời điểm đông người hoặc lưu lượng giao thông cao nhất.';
-
-  @override
-  String get maximum_stay => 'Thời gian lưu tối đa';
-
-  @override
-  String get maximum_stay_help =>
-      'Hiển thị thời gian dài nhất mà một người hoặc phương tiện ở trong khu vực này trong cửa sổ đếm hiện tại.\\n\\nHữu ích để xác định các lần dừng hoặc lưu lại lâu bất thường.';
 
   @override
   String get metric_events => 'Sự kiện';
@@ -429,7 +619,72 @@ class LocalizationVi extends Localization {
   String get metrics_counting_window => 'Thống kê cho mỗi khoảng 5 phút';
 
   @override
+  String get observation_screen_count => 'Số lượng';
+
+  @override
+  String get observation_screen_no_data => 'Không có dữ liệu';
+
+  @override
+  String get observation_screen_no_observations => 'Không có quan sát';
+
+  @override
+  String get observation_screen_observed => 'Được quan sát';
+
+  @override
+  String get observation_screen_observed_count => 'Số lượng quan sát được';
+
+  @override
+  String get observation_screen_observed_time => 'Thời gian quan sát';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'Số lượng quan sát được ÷ số giây quan sát × số giây mỗi giờ';
+
+  @override
+  String get observation_screen_subtotal => 'Tổng phụ';
+
+  @override
+  String get observation_screen_time => 'Thời gian';
+
+  @override
+  String get observation_screen_total => 'Tổng';
+
+  @override
+  String get observation_status_interrupted => 'Gián đoạn';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'Luồng hình ảnh từ camera bị gián đoạn. Việc đếm có thể tự động tiếp tục.';
+
+  @override
+  String get observation_status_live => 'Đang hoạt động';
+
+  @override
+  String get observation_status_live_description =>
+      'Camera đang hoạt động và quá trình đếm đang diễn ra.';
+
+  @override
+  String get observation_status_stopped => 'Đã dừng';
+
+  @override
+  String get observation_status_stopped_description => 'Việc đếm đã dừng.';
+
+  @override
   String get occupancy => 'Số lượng hiện tại';
+
+  @override
+  String get occupancy_max => 'Số lượng tối đa';
+
+  @override
+  String get occupancy_max_help =>
+      'Hiển thị số người hoặc phương tiện nhiều nhất có mặt cùng lúc trong khu vực này trong cửa sổ đếm hiện tại.\\n\\nHữu ích để xác định thời điểm đông người hoặc lưu lượng giao thông cao nhất.';
+
+  @override
+  String get occupancy_mean => 'Số lượng trung bình';
+
+  @override
+  String get occupancy_mean_help =>
+      'Hiển thị số người hoặc phương tiện trung bình trong khu vực này trong cửa sổ đếm hiện tại.\\n\\nGiúp đánh giá khu vực này bận rộn như thế nào trong suốt thời gian đếm.';
 
   @override
   String get onboarding_back_action => 'Quay lại';
@@ -441,25 +696,37 @@ class LocalizationVi extends Localization {
   String get onboarding_cta_title => 'Dữ liệu của bạn sẽ được gửi đến đâu?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Miễn phí sử dụng. Không cần tài khoản.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter dùng camera thiết bị và AI tích hợp để nhận diện người và xe cộ ngay lập tức.\\nNhờ công nghệ nhận diện và theo dõi, ứng dụng tự động đếm lưu lượng người đi bộ và phương tiện — tất cả xử lý ngay trên thiết bị của bạn.';
+      'Nắm bắt lưu lượng người và xe chỉ trong nháy mắt.\\nXem lưu lượng theo giờ, tìm thời điểm đông đúc và so sánh xu hướng theo thời gian.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Toàn bộ xử lý AI diễn ra ngay trên thiết bị của bạn. Không có video, hình ảnh, khuôn mặt hay danh tính nào được tải lên.\\nChỉ có bản tóm tắt ẩn danh mỗi 5 phút được chia sẻ, bao gồm thống kê số lượng, mức độ chiếm dụng, lượt vào, lượt ra và thời gian lưu lại.';
+      'Đo đồng thời lưu lượng đi qua và lưu lại, số lượt vào ra, số người đang có mặt và thời gian họ ở lại.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Chỉ cần mở ứng dụng và để nó chạy. Piyuo Counter sẽ tự động liên tục thu thập và lưu trữ dữ liệu giao thông.\\nBản tóm tắt dữ liệu được lưu mỗi 5 phút và tải lên Piyuo Cloud hoặc máy chủ riêng của bạn mỗi giờ.';
+      'Chỉ cần hướng camera và bắt đầu đếm.\\nAI tự động nhận diện và theo dõi người cùng phương tiện theo thời gian thực ngay trên thiết bị của bạn.';
 
   @override
-  String get onboarding_intro_title1 => 'Đếm lưu lượng bằng AI';
+  String get onboarding_intro_text4 =>
+      'Sử dụng tính năng Gửi dữ liệu để tự động chia sẻ số liệu lưu lượng với Piyuo Cloud hoặc máy chủ riêng để phân tích chuyên sâu hơn.\\nChỉ số liệu ẩn danh được chia sẻ. Video và hình ảnh không bao giờ rời khỏi thiết bị của bạn.';
 
   @override
-  String get onboarding_intro_title2 => 'Ưu tiên quyền riêng tư';
+  String get onboarding_intro_title1 =>
+      'Thông tin lưu lượng theo thời gian thực';
 
   @override
-  String get onboarding_intro_title3 => 'Tự động hoạt động 24/7';
+  String get onboarding_intro_title2 => 'Không chỉ là đếm';
+
+  @override
+  String get onboarding_intro_title3 => 'Vận hành bằng AI trên thiết bị';
+
+  @override
+  String get onboarding_intro_title4 => 'Vượt ra ngoài thiết bị của bạn';
 
   @override
   String get onboarding_next_action => 'Tiếp theo';
@@ -471,10 +738,10 @@ class LocalizationVi extends Localization {
   String get onboarding_start_action => 'Bắt đầu';
 
   @override
-  String get passed_by => 'Đã đi qua';
+  String get pass_by => 'Lưu lượng đi qua';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'Đếm số người hoặc phương tiện đi qua khu vực này trong cửa sổ đếm hiện tại.\\n\\nMỗi người hoặc phương tiện chỉ được tính một lần cho mỗi lần đi qua khu vực.';
 
   @override
@@ -490,7 +757,14 @@ class LocalizationVi extends Localization {
   String get payloads_screen_delivered => 'Đã gửi';
 
   @override
-  String get payloads_screen_failed_load => 'Không thể tải dữ liệu gần đây';
+  String get payloads_screen_dwell_time_group => 'Thời gian lưu lại';
+
+  @override
+  String get payloads_screen_failed_load =>
+      'Không thể tải các quan sát gần đây';
+
+  @override
+  String get payloads_screen_footer_period => 'Quan sát trong 5 phút';
 
   @override
   String get payloads_screen_frame_processed => 'Khung hình đã xử lý';
@@ -503,37 +777,49 @@ class LocalizationVi extends Localization {
   String get payloads_screen_missing_time => 'Thời gian bị thiếu';
 
   @override
-  String get payloads_screen_no_payloads => 'Chưa có dữ liệu.';
+  String get payloads_screen_no_payloads => 'Chưa có quan sát nào.';
 
   @override
-  String get payloads_screen_partial =>
-      'Khoảng thời gian kết thúc sớm (một phần)';
+  String get payloads_screen_observation_quality => 'Chất lượng quan sát';
 
   @override
-  String get payloads_screen_partially => 'Gửi thành công một phần';
+  String get payloads_screen_occupancy_group => 'Số lượng hiện diện';
 
   @override
   String get payloads_screen_payload_not_exists =>
-      'Payload này không còn tồn tại.';
+      'Quan sát này không còn tồn tại.';
 
   @override
-  String get payloads_screen_pending => 'Đang chờ gửi';
+  String get payloads_screen_pending => 'Đang chờ tải lên';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count đang chờ tải lên';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS xử lý';
+
+  @override
+  String get payloads_screen_report_title => 'Quan sát lưu lượng giao thông';
 
   @override
   String get payloads_screen_resend => 'Gửi lại';
 
   @override
   String get payloads_screen_select_first =>
-      'Hãy chọn ít nhất một ngày hoặc giờ trước.';
+      'Trước tiên, hãy chọn ít nhất một quan sát.';
 
   @override
-  String get payloads_screen_subtitle => 'Chọn theo ngày hoặc giờ để gửi lại';
+  String get payloads_screen_traffic_group => 'Giao thông';
 
   @override
-  String get payloads_screen_title => 'Tải dữ liệu gần đây';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count đã tải lên';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action => 'Tài liệu API';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -544,6 +830,18 @@ class LocalizationVi extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Bắt đầu lại';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Không sao. Piyuo Counter sẽ tiếp tục thử gửi dữ liệu của bạn.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Máy chủ chưa sẵn sàng?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Dữ liệu lưu lượng sẽ được gửi đến URL này.';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -612,7 +910,15 @@ class LocalizationVi extends Localization {
   String get settings_screen_data_server_label => 'Máy chủ dữ liệu';
 
   @override
-  String get settings_screen_detection_target => 'Mục tiêu phát hiện';
+  String get settings_screen_delete_upload_logs => 'Xóa nhật ký tải lên';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Thao tác này chỉ xóa vĩnh viễn lịch sử tải lên. Dữ liệu lưu lượng đang chờ sẽ được giữ lại.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Đã xóa nhật ký tải lên.';
 
   @override
   String get settings_screen_language_title => 'Ngôn ngữ';
@@ -628,7 +934,7 @@ class LocalizationVi extends Localization {
   String get settings_screen_misc_label => 'Khác';
 
   @override
-  String get settings_screen_object_detection => 'Phát hiện đối tượng';
+  String get settings_screen_object_detection => 'Đếm gì';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -652,32 +958,15 @@ class LocalizationVi extends Localization {
   String get settings_screen_subscription_title => 'Gói đăng ký';
 
   @override
-  String get stayed => 'Ở lại';
+  String get stagnant => 'Lưu lại';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'Đếm số người hoặc phương tiện ở trong khu vực này ít nhất bằng Thời gian lưu được thiết lập.\\n\\nThời gian lưu mặc định là 15 giây và có thể thay đổi trong Cài đặt.';
 
   @override
-  String get target_pedestrian => 'Người đi bộ';
-
-  @override
-  String get target_pedestrian_help =>
-      'Đếm người bằng mô hình phát hiện người đi bộ';
-
-  @override
-  String get target_screen_subtitle => 'Chọn mô hình phát hiện sẽ sử dụng';
-
-  @override
-  String get target_vehicle => 'Phương tiện';
-
-  @override
-  String get target_vehicle_help =>
-      'Đếm ô tô và các phương tiện khác bằng mô hình phát hiện phương tiện';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'Không thể kết nối đến máy chủ. Máy chủ có thể đang ngoại tuyến.';
+      'Không thể kết nối với máy chủ. Hãy kiểm tra địa chỉ và đảm bảo máy chủ đang hoạt động, rồi thử lại.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -717,13 +1006,34 @@ class LocalizationVi extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Đã xảy ra sự cố khi gửi dữ liệu. Vui lòng thử lại.';
+      'Không thể gửi dữ liệu. Hãy kiểm tra kết nối mạng và cài đặt máy chủ dữ liệu, rồi thử lại.';
 
   @override
   String get telemetry_error_unknown_error => 'Đã xảy ra lỗi không mong muốn.';
 
   @override
   String get terms => 'Điều khoản dịch vụ';
+
+  @override
+  String get traffic_period_custom_day => 'Ngày tùy chọn';
+
+  @override
+  String get traffic_period_last_month => 'Trung bình tháng trước';
+
+  @override
+  String get traffic_period_last_week => 'Cùng ngày tuần trước';
+
+  @override
+  String get traffic_period_last_year => 'Trung bình năm trước';
+
+  @override
+  String get traffic_period_live_today => 'Hôm nay trực tiếp';
+
+  @override
+  String get traffic_period_today => 'Hôm nay';
+
+  @override
+  String get traffic_period_yesterday => 'Hôm qua';
 
   @override
   String get upload_screen_attempt_time => 'Thời gian thử:';
@@ -752,13 +1062,13 @@ class LocalizationVi extends Localization {
       'Vui lòng thiết lập Máy chủ Dữ liệu trước.';
 
   @override
-  String get upload_screen_no_logs => 'Chưa có nhật ký tải lên.';
+  String get upload_screen_no_logs => 'Chưa có lượt tải lên nào.';
 
   @override
-  String get upload_screen_payload_count => 'Số lượng dữ liệu';
+  String get upload_screen_payload_count => 'Số lượt quan sát';
 
   @override
-  String get upload_screen_payload_count_label => 'Số lượng dữ liệu:';
+  String get upload_screen_payload_count_label => 'Số lượt quan sát:';
 
   @override
   String get upload_screen_payload_size => 'Kích thước dữ liệu:';
@@ -789,6 +1099,13 @@ class LocalizationVi extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Hôm qua';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Bạn có thể tải các quan sát lên hoặc thử lại trong vòng 7 ngày.';
+
+  @override
+  String get uploads_screen_title => 'Tải lên';
 
   @override
   String get url_screen_invalid_rtsp_error => 'URL RTSP phải có tên máy chủ.';

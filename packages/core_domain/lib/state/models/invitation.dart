@@ -10,7 +10,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'data_server.dart';
 import 'detection_params.dart';
-import 'detection_type.dart';
 import 'upload_config.dart';
 
 part 'invitation.freezed.dart';
@@ -23,7 +22,7 @@ abstract class Invitation with _$Invitation {
     required String bearerToken,
     BusinessPiyuoServer? businessPiyuoServer,
     BusinessCustomServer? businessCustomServer,
-    DetectionType? detection,
+    Target? detection,
     DetectionParams? detectionParams,
     UploadConfig? uploadConfig,
   }) = _Invitation;
@@ -56,7 +55,7 @@ Invitation createDummyInvitation({
       'Mount the device in the designated location and aim the camera toward street traffic for pedestrian counting.',
   BusinessPiyuoServer? businessPiyuoServer,
   BusinessCustomServer? businessCustomServer,
-  DetectionType? detection,
+  Target? detection,
   DetectionParams? detectionParams,
   UploadConfig? uploadConfig,
 }) {

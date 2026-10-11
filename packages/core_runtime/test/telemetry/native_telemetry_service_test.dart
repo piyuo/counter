@@ -8,7 +8,6 @@
 import 'dart:async';
 
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:core_domain/telemetry/models/telemetry_payload.dart';
 import 'package:core_runtime/telemetry/native_telemetry_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -17,22 +16,20 @@ import 'package:flutter_test/flutter_test.dart';
 // ---------------------------------------------------------------------------
 
 class _StubQueue implements core_domain.TelemetryQueue {
-  final _rows = <core_domain.QueuedPayload>[];
+  final _rows = <core_domain.QueuedObservation>[];
   int fetchReadyCalls = 0;
 
-  void seed(core_domain.TelemetryPayload payload) {
-    _rows.add(
-      core_domain.QueuedPayload(id: getPayloadId(payload), payload: payload, createdAtUtc: DateTime.utc(2099, 1, 1)),
-    );
+  void seed(core_domain.Observation observation) {
+    _rows.add(core_domain.QueuedObservation(observation: observation, createdAtUtc: DateTime.utc(2099, 1, 1)));
   }
 
   @override
-  Future<void> enqueue(core_domain.TelemetryPayload payload) async {
-    seed(payload);
+  Future<void> add(core_domain.Observation observation) async {
+    seed(observation);
   }
 
   @override
-  Future<List<core_domain.QueuedPayload>> fetchReady({int limit = 10}) async {
+  Future<List<core_domain.QueuedObservation>> fetchReady({int limit = 10}) async {
     fetchReadyCalls += 1;
     return _rows.take(limit).toList(growable: false);
   }
@@ -46,6 +43,9 @@ class _StubQueue implements core_domain.TelemetryQueue {
   }
 
   @override
+  Stream<core_domain.UploadLogList?> watchLatestUploadLog() => Stream.value(null);
+
+  @override
   Future<core_domain.UploadLog?> fetchUploadLogById(int id) async {
     return null;
   }
@@ -54,18 +54,21 @@ class _StubQueue implements core_domain.TelemetryQueue {
   Future<void> pruneUploadLogs(DateTime before) async {}
 
   @override
+  Future<void> deleteAllUploadLogs() async {}
+
+  @override
   Future<void> pruneExpired(DateTime before) async {}
 
   @override
-  Future<void> markUploadedBatch(List<String> ids) async {
-    _rows.removeWhere((row) => ids.contains(row.id));
+  Future<void> markUploadedBatch(List<int> observationIds) async {
+    _rows.removeWhere((row) => observationIds.contains(row.observation.id));
   }
 
   @override
   Future<int> pendingCount() async => _rows.length;
 
   @override
-  Future<List<core_domain.QueuedPayload>> fetchRecent({int daysBack = 7}) async {
+  Future<List<core_domain.QueuedObservation>> fetchRecent({int daysBack = 7}) async {
     return const [];
   }
 
@@ -74,20 +77,6 @@ class _StubQueue implements core_domain.TelemetryQueue {
     _rows.clear();
     fetchReadyCalls = 0;
   }
-}
-
-class _StubSerializer implements core_domain.PayloadSerializer {
-  @override
-  String get contentType => 'application/json';
-
-  @override
-  List<int> serialize(
-    List<core_domain.TelemetryPayload> payloads, {
-    required int schemaVersion,
-    required String deviceId,
-    String? projectId,
-    String? assignId,
-  }) => [1, 2, 3];
 }
 
 class _NeverTransport implements core_domain.TelemetryTransport {
@@ -131,19 +120,17 @@ void main() {
   group('NativeTelemetryService', () {
     _StubQueue makeQueue() => _StubQueue();
 
-    core_domain.TelemetryPayload makePayload(String id) {
-      return core_domain.TelemetryPayload(
-        startUtc: DateTime.utc(2026, 1, 1),
-        startBusiness: DateTime(2026, 1, 1),
-        businessDate: '2026-01-01',
-        session: 'session-1',
-        sequence: 1,
+    core_domain.Observation makePayload() {
+      return core_domain.Observation(
+        target: core_domain.Target.people,
+        granularity: core_domain.ObservationGranularity.minutes5,
+        year: 2026,
+        month: 1,
+        day: 1,
+        hour: 0,
+        minute: 0,
         frameCount: 0,
-        missingSec: 0,
-        confidence: 0.0,
-        isPartial: false,
-        coverage: 1.0,
-        fps: 0.0,
+        coveredSeconds: 0,
         areas: const [],
       );
     }
@@ -167,7 +154,6 @@ void main() {
         uploadConfigResolver: () async => config?.config ?? const core_domain.UploadConfig(),
         sessionResolver: () async => config,
         queue: queue ?? makeQueue(),
-        serializer: _StubSerializer(),
         transport: transport ?? _NeverTransport(),
         nowProvider: nowProvider ?? DateTime.now,
       );
@@ -201,22 +187,7 @@ void main() {
       final queue = makeQueue();
       final svc = makeService(queue: queue);
 
-      await svc.enqueue(
-        core_domain.TelemetryPayload(
-          startUtc: DateTime.utc(2026, 1, 1),
-          startBusiness: DateTime(2026, 1, 1),
-          businessDate: '2026-01-01',
-          session: 'session-1',
-          sequence: 1,
-          frameCount: 0,
-          missingSec: 0,
-          confidence: 0.0,
-          isPartial: false,
-          coverage: 1.0,
-          fps: 0.0,
-          areas: const [],
-        ),
-      );
+      await svc.add(makePayload());
 
       expect(await queue.pendingCount(), 1);
     });
@@ -236,7 +207,7 @@ void main() {
     });
 
     test('flush returns false when delivery fails and leaves payload pending', () async {
-      final queue = makeQueue()..seed(makePayload('p1'));
+      final queue = makeQueue()..seed(makePayload());
       final transport = _StubTransport([
         const core_domain.TelemetryResponse(v: 1, ok: false, error: 'transport_exception', data: null),
       ]);
@@ -305,7 +276,6 @@ void main() {
         uploadConfigResolver: () async => core_domain.UploadConfig(wallClockCadenceMin: cadenceMin),
         sessionResolver: () async => makeRuntimeConfig(wallClockCadenceMin: cadenceMin),
         queue: makeQueue(),
-        serializer: _StubSerializer(),
         transport: _NeverTransport(),
         nowProvider: () => DateTime(2026, 1, 1, 1, 30),
       );
@@ -325,7 +295,6 @@ void main() {
         uploadConfigResolver: () async => core_domain.UploadConfig(wallClockCadenceMin: cadenceMin),
         sessionResolver: () async => makeRuntimeConfig(wallClockCadenceMin: cadenceMin),
         queue: makeQueue(),
-        serializer: _StubSerializer(),
         transport: _NeverTransport(),
         nowProvider: () => DateTime(2026, 1, 1, 1, 30),
       );
@@ -374,7 +343,7 @@ void main() {
 
     test('failed run keeps payload pending', () async {
       DateTime fakeNow = DateTime(2026, 1, 1, 1, 0);
-      final queue = makeQueue()..seed(makePayload('p1'));
+      final queue = makeQueue()..seed(makePayload());
       final transport = _StubTransport([
         const core_domain.TelemetryResponse(v: 1, ok: false, error: 'transport_exception', data: null),
       ]);
@@ -394,7 +363,7 @@ void main() {
 
     test('session unavailable leaves payload pending', () async {
       DateTime fakeNow = DateTime(2026, 1, 1, 1, 0);
-      final queue = makeQueue()..seed(makePayload('p1'));
+      final queue = makeQueue()..seed(makePayload());
       final svc = makeService(config: null, queue: queue, nowProvider: () => fakeNow);
 
       await svc.runScheduledUploadForTest();
@@ -406,7 +375,7 @@ void main() {
 
     test('failed run is retried by next scheduled run', () async {
       DateTime fakeNow = DateTime(2026, 1, 1, 1, 0);
-      final queue = makeQueue()..seed(makePayload('p1'));
+      final queue = makeQueue()..seed(makePayload());
       final transport = _StubTransport([
         const core_domain.TelemetryResponse(v: 1, ok: false, error: 'transport_exception', data: null),
         const core_domain.TelemetryResponse(v: 1, ok: true, data: core_domain.ServerData()),

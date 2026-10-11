@@ -19,25 +19,35 @@ class LocalizationJa extends Localization {
   String get about_screen_platform => 'プラットフォーム';
 
   @override
-  String get appeared => '出現';
+  String get appear => '出現';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       '最初に検出された位置がこのエリア内だった人や車両をカウントします。\\n\\nトラッキングがどこから始まったかを確認するのに役立ちます。\\n\\n（主に上級ユーザー向け）';
 
   @override
-  String get average_occupancy => '平均人数';
+  String get business_periods_screen_add => '기간 추가';
 
   @override
-  String get average_occupancy_help =>
-      '現在の集計時間における、このエリア内の平均人数または車両数を表示します。\\n\\n集計時間全体を通して、このエリアがどれくらい混雑していたかを把握できます。';
+  String get business_periods_screen_delete_confirm => '이 영업 시간을 삭제할까요?';
 
   @override
-  String get average_stay => '平均滞在時間';
+  String get business_periods_screen_empty => '아직 영업 시간이 없습니다';
 
   @override
-  String get average_stay_help =>
-      'このエリア内に人や車両が滞在した平均時間を表示します。\\n\\n平均滞在時間が長いほど、利用者がこのエリアでより長く過ごしていることを示す場合があります。';
+  String get business_periods_screen_end_time => '종료 시간';
+
+  @override
+  String get business_periods_screen_invalid_range => '종료 시간은 시작 시간보다 늦어야 합니다';
+
+  @override
+  String get business_periods_screen_name => '이름';
+
+  @override
+  String get business_periods_screen_start_time => '시작 시간';
+
+  @override
+  String get business_periods_screen_title => '영업 시간';
 
   @override
   String get camera_test_screen_help =>
@@ -70,7 +80,16 @@ class LocalizationJa extends Localization {
   String get cta_screen_custom => '自分のサーバーを使用';
 
   @override
+  String get cta_screen_custom_destination => '自分のサーバー';
+
+  @override
+  String get cta_screen_custom_destination_help => 'データを自分のサーバーに送信します。';
+
+  @override
   String get cta_screen_custom_help => '交通データを自分のバックエンドまたはデータベースへ直接送信します。';
+
+  @override
+  String get cta_screen_destination_intro => 'トラフィックデータの保存先を選択してください。';
 
   @override
   String get cta_screen_footer =>
@@ -86,6 +105,9 @@ class LocalizationJa extends Localization {
   String get cta_screen_local => 'この端末のみ';
 
   @override
+  String get cta_screen_local_destination_help => 'すべてのトラフィックデータをこの端末に保存します。';
+
+  @override
   String get cta_screen_local_help => '交通データはこの端末のみに保存されます。データはアップロードされません。';
 
   @override
@@ -97,6 +119,9 @@ class LocalizationJa extends Localization {
 
   @override
   String get cta_screen_premium => 'プレミアム';
+
+  @override
+  String get cta_screen_settings_reminder => '設定画面からいつでも変更できます。';
 
   @override
   String get cta_screen_title =>
@@ -196,20 +221,20 @@ class LocalizationJa extends Localization {
       'このオプションを有効にして、追跡される各オブジェクトの一意なトラック ID を表示します。';
 
   @override
-  String get detection_screen_stay => '滞在時間';
+  String get detection_screen_stagnant => '滞留判定時間';
 
   @override
-  String get detection_screen_stay_help =>
-      '物体が滞在としてカウントされるまでにエリア内に留まる必要がある時間です。';
+  String get detection_screen_stagnant_help =>
+      '物体がエリア内にとどまり、滞留としてカウントされるまでに必要な最短時間。';
 
   @override
-  String get detection_screen_stay_max_label => '遅延';
+  String get detection_screen_stagnant_max_label => '遅延';
 
   @override
-  String get detection_screen_stay_min_label => '即時';
+  String get detection_screen_stagnant_min_label => '即時';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       '物体が「滞在」カウントに寄与するタイミングを決定します。\\n値を短くすると\\n• 滞在をすぐにカウント\\n• 迅速な分析に有効\\n値を長くすると\\n• 短時間の通過を無視\\n• 滞在人数の測定に有効';
 
   @override
@@ -236,6 +261,24 @@ class LocalizationJa extends Localization {
   String get detection_screen_track_memory_min_label => '短い';
 
   @override
+  String get detection_type_people => '人';
+
+  @override
+  String get detection_type_people_help => '歩行者検出で人数をカウント';
+
+  @override
+  String get detection_type_screen_subtitle => 'カウントする対象を選択';
+
+  @override
+  String get detection_type_vehicle => '車両';
+
+  @override
+  String get detection_type_vehicle_help => '車やその他の車両をカウント';
+
+  @override
+  String get detection_type_vehicles => '車両';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter はカメラを使用して歩行者や車両をリアルタイムで検出します。このデバイスではカメラを利用できません。';
 
@@ -258,43 +301,190 @@ class LocalizationJa extends Localization {
   String get device_not_supported_screen_title => 'カメラが見つかりません';
 
   @override
-  String get disappeared => '消失';
+  String get disappear => '消失';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       '最後に検出された位置がこのエリア内だった人や車両をカウントします。\\n\\n設定された消失時間を過ぎても検出されない場合、トラッキングは終了します。\\n\\n（主に上級ユーザー向け）';
 
   @override
   String get dpa => 'データ処理契約';
 
   @override
-  String get durationDaysShort => '%s日';
+  String durationDaysShort(Object value) {
+    return '$value日';
+  }
 
   @override
-  String get durationHoursShort => '%s時';
+  String durationHoursShort(Object value) {
+    return '$value時';
+  }
 
   @override
-  String get durationMinutesShort => '%s分';
+  String durationMinutesShort(Object value) {
+    return '$value分';
+  }
 
   @override
-  String get durationSecondsShort => '%s秒';
+  String durationSecondsShort(Object value) {
+    return '$value秒';
+  }
 
   @override
-  String get durationTwoUnit => '%first%second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first$second';
+  }
 
   @override
-  String get entered => '入場';
+  String get dwell_time_max => '終了した滞在の最長時間';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      '現在の集計時間内で、このエリア内に人や車両が滞在した最長時間を表示します。\\n\\n通常より長い滞在や停止を把握するのに役立ちます。\\n\\n終了した滞在のみを集計し、継続中の滞在は含みません。';
+
+  @override
+  String get dwell_time_mean => '終了した滞在の平均時間';
+
+  @override
+  String get dwell_time_mean_help =>
+      'このエリア内に人や車両が滞在した平均時間を表示します。\\n\\n平均滞在時間が長いほど、利用者がこのエリアでより長く過ごしていることを示す場合があります。\\n\\n終了した滞在のみを集計し、継続中の滞在は含みません。';
+
+  @override
+  String get entry => '進入数';
+
+  @override
+  String get entry_help =>
       '現在の集計時間内にこのエリアへ入った人や車両をカウントします。\\n\\n人や車両がエリアの外から内へ移動したときに1回カウントされます。';
 
   @override
-  String get exited => '退出';
+  String get exit => '退出数';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       '現在の集計時間内にこのエリアから出た人や車両をカウントします。\\n\\n人や車両がエリア内から外へ移動したときに1回カウントされます。';
+
+  @override
+  String get export_observations_action => 'エクスポート';
+
+  @override
+  String get export_observations_empty => 'この期間の観測データはありません。';
+
+  @override
+  String get export_observations_failed => '観測データをエクスポートできませんでした。もう一度お試しください。';
+
+  @override
+  String get export_observations_format => '形式';
+
+  @override
+  String get export_observations_from => '開始日';
+
+  @override
+  String get export_observations_subtitle =>
+      '外部での分析、カスタムレポートの作成、AI ツールでの利用のために、未加工の通行データをエクスポートできます。';
+
+  @override
+  String get export_observations_title => '観測データをエクスポート';
+
+  @override
+  String get export_observations_to => '終了日';
+
+  @override
+  String get insight_average_short => '平均';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return '観測時間 $min 分 · 変動する場合があります';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return '観測時間 $sec 秒 · 変動する場合があります';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => '5分ごとの平均時間';
+
+  @override
+  String get insight_chart_event_unit => '5分ごとのイベント数';
+
+  @override
+  String get insight_chart_hourly_breakdown => '時間別の内訳';
+
+  @override
+  String get insight_chart_hourly_info =>
+      '各時間帯の記録値を表示します。現在進行中の未完了の時間帯は表示されません。';
+
+  @override
+  String get insight_chart_info_description =>
+      '24時間表記で一日を通した指標の変化を示します。各点はその日の利用可能なデータから直前1時間の値をまとめたものです。';
+
+  @override
+  String get insight_chart_info_title => 'このグラフについて';
+
+  @override
+  String get insight_chart_info_units =>
+      '通行量の割合では /hr は1時間あたりを表し、k は千を表します。例えば 1.5k/hr は1時間あたり1500を意味します。';
+
+  @override
+  String get insight_chart_live_rate => 'ライブ';
+
+  @override
+  String get insight_chart_occupancy_unit => '5分ごとの平均物体数';
+
+  @override
+  String get insight_compare_with => '比較対象';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return '$periodとの比較';
+  }
+
+  @override
+  String get insight_comparison_unavailable => '比較データなし';
+
+  @override
+  String get insight_counting_paused => 'カウント一時停止';
+
+  @override
+  String get insight_counting_paused_last_recorded => 'カウント停止中 · 最後の記録';
+
+  @override
+  String get insight_dashboard_title => '通行分析';
+
+  @override
+  String get insight_error => '分析データを読み込めません';
+
+  @override
+  String get insight_hourly_rate => '1時間あたりの値';
+
+  @override
+  String get insight_objects_unit => '物体';
+
+  @override
+  String get insight_past_hour_label => '過去1時間';
+
+  @override
+  String get insight_peak => '最大';
+
+  @override
+  String get insight_per_hour => '/時';
+
+  @override
+  String get insight_period_breakfast => '朝食';
+
+  @override
+  String get insight_period_dinner => '夕食';
+
+  @override
+  String get insight_period_in_progress => '進行中';
+
+  @override
+  String get insight_period_lunch => '昼食';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return '今日：$metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'エリア追加';
@@ -357,7 +547,10 @@ class LocalizationJa extends Localization {
   String get main_screen_interest_area_empty => '追加';
 
   @override
-  String get main_screen_interest_areas => '関心エリア';
+  String get main_screen_interest_areas => 'エリア';
+
+  @override
+  String get main_screen_latest_upload => '前回のアップロード';
 
   @override
   String get main_screen_server_none => 'データはこの端末にのみ保存されます';
@@ -369,24 +562,13 @@ class LocalizationJa extends Localization {
   String get main_screen_settings => '設定';
 
   @override
+  String get main_screen_target => '対象';
+
+  @override
   String get main_screen_upload_logs => 'ログをアップロード';
 
   @override
   String get main_screen_video_sources => 'ビデオソース';
-
-  @override
-  String get maximum_occupancy => '最大人数';
-
-  @override
-  String get maximum_occupancy_help =>
-      '現在の集計時間内で、このエリア内に同時に存在した人や車両の最大数を表示します。\\n\\n混雑や交通量のピークを把握するのに役立ちます。';
-
-  @override
-  String get maximum_stay => '最大滞在時間';
-
-  @override
-  String get maximum_stay_help =>
-      '現在の集計時間内で、このエリア内に人や車両が滞在した最長時間を表示します。\\n\\n通常より長い滞在や停止を把握するのに役立ちます。';
 
   @override
   String get metric_events => 'イベント';
@@ -419,7 +601,70 @@ class LocalizationJa extends Localization {
   String get metrics_counting_window => '5分ごとの統計データ';
 
   @override
+  String get observation_screen_count => '数';
+
+  @override
+  String get observation_screen_no_data => 'データなし';
+
+  @override
+  String get observation_screen_no_observations => '観測データなし';
+
+  @override
+  String get observation_screen_observed => '観測';
+
+  @override
+  String get observation_screen_observed_count => '観測数';
+
+  @override
+  String get observation_screen_observed_time => '観測時間';
+
+  @override
+  String get observation_screen_rate_calculation => '観測数 ÷ 観測秒数 × 1時間あたりの秒数';
+
+  @override
+  String get observation_screen_subtotal => '小計';
+
+  @override
+  String get observation_screen_time => '時間';
+
+  @override
+  String get observation_screen_total => '合計';
+
+  @override
+  String get observation_status_interrupted => '一時中断';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'カメラ映像が途切れました。計測は自動的に再開する場合があります。';
+
+  @override
+  String get observation_status_live => '計測中';
+
+  @override
+  String get observation_status_live_description => 'カメラは動作中で、計測を行っています。';
+
+  @override
+  String get observation_status_stopped => '停止';
+
+  @override
+  String get observation_status_stopped_description => '計測が停止しました。';
+
+  @override
   String get occupancy => '現在の数';
+
+  @override
+  String get occupancy_max => '最大数';
+
+  @override
+  String get occupancy_max_help =>
+      '現在の集計時間内で、このエリア内に同時に存在した人や車両の最大数を表示します。\\n\\n混雑や交通量のピークを把握するのに役立ちます。';
+
+  @override
+  String get occupancy_mean => '平均数';
+
+  @override
+  String get occupancy_mean_help =>
+      '現在の集計時間における、このエリア内の平均人数または車両数を表示します。\\n\\n集計時間全体を通して、このエリアがどれくらい混雑していたかを把握できます。';
 
   @override
   String get onboarding_back_action => '戻る';
@@ -431,25 +676,34 @@ class LocalizationJa extends Localization {
   String get onboarding_cta_title => 'データの送信先を選んでください';
 
   @override
-  String get onboarding_intro_text1 =>
-      'Piyuo Counterは端末のカメラと内蔵AIで、人や車をその場で見分けます。\\n検出・追跡技術により、歩行者と車両の通行量を自動でカウント — すべてお使いの端末だけで完結します。';
+  String get onboarding_free_no_account => '無料で利用できます。アカウント登録は不要です。';
 
   @override
-  String get onboarding_intro_text2 =>
-      'AIのすべての処理は端末内で完結します。動画、画像、顔、個人情報がアップロードされることはありません。\\n5分ごとの匿名の集計データのみ共有されます。内容はカウント数、滞在人数、入場・退場数、滞在時間の統計です。';
+  String get onboarding_intro_text1 =>
+      '人と車の通行状況をひと目で把握できます。\\n時間ごとの交通量や混雑する時間帯を確認し、時間の経過によるパターンを比較できます.';
+
+  @override
+  String get onboarding_intro_text2 => '通過量や滞留、入場・退出、現在の人数、滞在時間を同時に計測できます。';
 
   @override
   String get onboarding_intro_text3 =>
-      'アプリを起動したままにしておくだけです。Piyuo Counterが交通データを自動で継続的に収集・保存します。\\n5分ごとにデータをまとめて保存し、1時間ごとにPiyuo Cloudまたはご自身のサーバーにアップロードします。';
+      'カメラを向けるだけで、すぐに計測を開始できます。\\nAIが端末上で人や車両をリアルタイムに自動検出して追跡します。';
 
   @override
-  String get onboarding_intro_title1 => 'AI交通カウント';
+  String get onboarding_intro_text4 =>
+      'データ送信を使うと、交通統計をPiyuo Cloudまたは自分のサーバーに自動共有して、より詳しく分析できます。\\n共有されるのは匿名の統計情報のみです。動画や画像が端末の外に送信されることはありません。';
 
   @override
-  String get onboarding_intro_title2 => 'プライバシーを最優先';
+  String get onboarding_intro_title1 => 'リアルタイム交通インサイト';
 
   @override
-  String get onboarding_intro_title3 => '24時間365日自動で動作';
+  String get onboarding_intro_title2 => '数えるだけではありません';
+
+  @override
+  String get onboarding_intro_title3 => '端末内AIで実現';
+
+  @override
+  String get onboarding_intro_title4 => '端末の先へ';
 
   @override
   String get onboarding_next_action => '次へ';
@@ -461,10 +715,10 @@ class LocalizationJa extends Localization {
   String get onboarding_start_action => '開始';
 
   @override
-  String get passed_by => '通過';
+  String get pass_by => '通過量';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       '現在の集計時間内にこのエリアを通過した人や車両をカウントします。\\n\\n人や車両は、このエリアを通過するたびに1回だけカウントされます。';
 
   @override
@@ -480,7 +734,13 @@ class LocalizationJa extends Localization {
   String get payloads_screen_delivered => '配信済み';
 
   @override
-  String get payloads_screen_failed_load => '最近のペイロードを読み込めませんでした';
+  String get payloads_screen_dwell_time_group => '滞在時間';
+
+  @override
+  String get payloads_screen_failed_load => '最近の観測データを読み込めませんでした';
+
+  @override
+  String get payloads_screen_footer_period => '5分間の観測';
 
   @override
   String get payloads_screen_frame_processed => '処理済みフレーム';
@@ -492,34 +752,47 @@ class LocalizationJa extends Localization {
   String get payloads_screen_missing_time => '不足時間';
 
   @override
-  String get payloads_screen_no_payloads => 'まだペイロードはありません。';
+  String get payloads_screen_no_payloads => '観測データはまだありません。';
 
   @override
-  String get payloads_screen_partial => 'ウィンドウが早く終了しました（一部）';
+  String get payloads_screen_observation_quality => '観測品質';
 
   @override
-  String get payloads_screen_partially => '一部配信済み';
+  String get payloads_screen_occupancy_group => '在場状況';
 
   @override
-  String get payloads_screen_payload_not_exists => 'このペイロードは存在しません。';
+  String get payloads_screen_payload_not_exists => 'この観測データはもう存在しません。';
 
   @override
-  String get payloads_screen_pending => '配信待ち';
+  String get payloads_screen_pending => 'アップロード待ち';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count 件がアップロード待ち';
+  }
 
   @override
   String get payloads_screen_process_fps => '処理FPS';
 
   @override
+  String get payloads_screen_report_title => '交通観測';
+
+  @override
   String get payloads_screen_resend => '再送信';
 
   @override
-  String get payloads_screen_select_first => '最初に少なくとも1つの日付または時間を選択してください。';
+  String get payloads_screen_select_first => '先に観測データを1件以上選択してください。';
 
   @override
-  String get payloads_screen_subtitle => '日付または時間を選択して再送信';
+  String get payloads_screen_traffic_group => '交通';
 
   @override
-  String get payloads_screen_title => '最近のペイロード';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count 件をアップロード済み';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action => 'APIドキュメント';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -530,6 +803,17 @@ class LocalizationJa extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => '最初からやり直す';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      '問題ありません。Piyuo Counterはデータの送信を引き続き試みます。';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'サーバーの準備がまだできていませんか？';
+
+  @override
+  String get personal_custom_screen_url_description => '交通データはこのURLに送信されます。';
 
   @override
   String get personal_custom_success_screen_help => '下の Start をタップして計測を開始します。';
@@ -594,7 +878,14 @@ class LocalizationJa extends Localization {
   String get settings_screen_data_server_label => 'データサーバー';
 
   @override
-  String get settings_screen_detection_target => '検出対象';
+  String get settings_screen_delete_upload_logs => 'アップロード履歴を削除';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'アップロード履歴のみを完全に削除します。キュー内の交通データは保持されます。';
+
+  @override
+  String get settings_screen_delete_upload_logs_success => 'アップロード履歴を削除しました。';
 
   @override
   String get settings_screen_language_title => '言語';
@@ -610,7 +901,7 @@ class LocalizationJa extends Localization {
   String get settings_screen_misc_label => 'その他';
 
   @override
-  String get settings_screen_object_detection => '物体検出';
+  String get settings_screen_object_detection => 'カウント対象';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -633,30 +924,15 @@ class LocalizationJa extends Localization {
   String get settings_screen_subscription_title => 'サブスクリプション';
 
   @override
-  String get stayed => '滞在';
+  String get stagnant => '滞留';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       '設定された滞在時間以上、このエリア内にとどまった人や車両をカウントします。\\n\\n初期設定の滞在時間は15秒で、設定から変更できます。';
 
   @override
-  String get target_pedestrian => '歩行者';
-
-  @override
-  String get target_pedestrian_help => '歩行者検出モデルで人数をカウントします';
-
-  @override
-  String get target_screen_subtitle => '使用する検出モデルを選択';
-
-  @override
-  String get target_vehicle => '車両';
-
-  @override
-  String get target_vehicle_help => '車両検出モデルで車やその他の車両をカウントします';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'サーバーに接続できませんでした。現在オフラインの可能性があります。';
+      'サーバーに接続できませんでした。サーバーのアドレスと稼働状況を確認し、もう一度お試しください。';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -693,13 +969,34 @@ class LocalizationJa extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'データの送信中に問題が発生しました。もう一度お試しください。';
+      'データを送信できませんでした。ネットワーク接続とデータサーバーの設定を確認し、もう一度お試しください。';
 
   @override
   String get telemetry_error_unknown_error => '予期しないエラーが発生しました。';
 
   @override
   String get terms => '利用規約';
+
+  @override
+  String get traffic_period_custom_day => '指定した日';
+
+  @override
+  String get traffic_period_last_month => '先月の平均';
+
+  @override
+  String get traffic_period_last_week => '先週の同じ曜日';
+
+  @override
+  String get traffic_period_last_year => '昨年の平均';
+
+  @override
+  String get traffic_period_live_today => '今日のライブ';
+
+  @override
+  String get traffic_period_today => '今日';
+
+  @override
+  String get traffic_period_yesterday => '昨日';
 
   @override
   String get upload_screen_attempt_time => '試行時刻:';
@@ -726,16 +1023,16 @@ class LocalizationJa extends Localization {
   String get upload_screen_no_data_server => '先にデータサーバーを設定してください。';
 
   @override
-  String get upload_screen_no_logs => 'アップロード履歴はありません。';
+  String get upload_screen_no_logs => 'アップロードはまだありません。';
 
   @override
-  String get upload_screen_payload_count => 'ペイロード数';
+  String get upload_screen_payload_count => '観測件数';
 
   @override
-  String get upload_screen_payload_count_label => 'ペイロード数:';
+  String get upload_screen_payload_count_label => '観測件数:';
 
   @override
-  String get upload_screen_payload_size => 'ペイロードサイズ:';
+  String get upload_screen_payload_size => 'データサイズ:';
 
   @override
   String get upload_screen_result => '結果:';
@@ -763,6 +1060,12 @@ class LocalizationJa extends Localization {
 
   @override
   String get upload_screen_yesterday => '昨日';
+
+  @override
+  String get uploads_screen_subtitle => '観測データは7日間、アップロードや再試行ができます。';
+
+  @override
+  String get uploads_screen_title => 'アップロード';
 
   @override
   String get url_screen_invalid_rtsp_error => 'RTSP URLにはホスト名が必要です。';

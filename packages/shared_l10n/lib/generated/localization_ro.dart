@@ -19,25 +19,37 @@ class LocalizationRo extends Localization {
   String get about_screen_platform => 'Platformă';
 
   @override
-  String get appeared => 'Au apărut';
+  String get appear => 'Apariții';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'Numără persoanele sau vehiculele a căror primă poziție detectată a fost în această zonă.\\n\\nUtil pentru a înțelege unde începe urmărirea.\\n\\n(În principal pentru utilizatori avansați)';
 
   @override
-  String get average_occupancy => 'Număr mediu de persoane';
+  String get business_periods_screen_add => 'Добавить период';
 
   @override
-  String get average_occupancy_help =>
-      'Afișează numărul mediu de persoane sau vehicule din această zonă în timpul ferestrei curente de numărare.\\n\\nAjută la evaluarea cât de aglomerată a fost zona pe întreaga perioadă de numărare.';
+  String get business_periods_screen_delete_confirm =>
+      'Удалить этот рабочий период?';
 
   @override
-  String get average_stay => 'Durata medie de staționare';
+  String get business_periods_screen_empty => 'Рабочих периодов пока нет';
 
   @override
-  String get average_stay_help =>
-      'Afișează timpul mediu petrecut de persoane sau vehicule în această zonă.\\n\\nO durată medie mai mare poate indica faptul că vizitatorii petrec mai mult timp în această zonă.';
+  String get business_periods_screen_end_time => 'Время окончания';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Время окончания должно быть позже времени начала';
+
+  @override
+  String get business_periods_screen_name => 'Название';
+
+  @override
+  String get business_periods_screen_start_time => 'Время начала';
+
+  @override
+  String get business_periods_screen_title => 'Рабочие периоды';
 
   @override
   String get camera_test_screen_help =>
@@ -71,8 +83,19 @@ class LocalizationRo extends Localization {
   String get cta_screen_custom => 'Utilizați propriul server';
 
   @override
+  String get cta_screen_custom_destination => 'Serverul propriu';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Trimiteți date către propriul server.';
+
+  @override
   String get cta_screen_custom_help =>
       'Trimiteți datele de trafic direct către backendul sau baza dvs. de date.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Alegeți unde să stocați datele de trafic.';
 
   @override
   String get cta_screen_footer =>
@@ -89,6 +112,10 @@ class LocalizationRo extends Localization {
   String get cta_screen_local => 'Doar pe acest dispozitiv';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Păstrați toate datele de trafic pe acest dispozitiv.';
+
+  @override
   String get cta_screen_local_help =>
       'Stocați datele de trafic doar pe acest dispozitiv. Nimic nu este încărcat.';
 
@@ -101,6 +128,10 @@ class LocalizationRo extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Puteți schimba oricând această opțiune din Setări.';
 
   @override
   String get cta_screen_title =>
@@ -202,20 +233,20 @@ class LocalizationRo extends Localization {
       'Activați această opțiune pentru a afișa ID-uri de urmărire unice pentru fiecare obiect urmărit.';
 
   @override
-  String get detection_screen_stay => 'Timp de staționare';
+  String get detection_screen_stagnant => 'Prag de staționare';
 
   @override
-  String get detection_screen_stay_help =>
-      'Cât timp trebuie să rămână un obiect în zonă înainte de a fi considerat staționare.';
+  String get detection_screen_stagnant_help =>
+      'Timpul minim în care un obiect trebuie să rămână în zonă înainte de a fi numărat ca staționare.';
 
   @override
-  String get detection_screen_stay_max_label => 'Întârziat';
+  String get detection_screen_stagnant_max_label => 'Întârziat';
 
   @override
-  String get detection_screen_stay_min_label => 'Imediat';
+  String get detection_screen_stagnant_min_label => 'Imediat';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       'Determină când un obiect contribuie la numărătoarea de Ședere.\\nValori mai scurte\\n• Numără șederea imediat\\n• Mai bune pentru analiză rapidă\\nValori mai lungi\\n• Ignoră traficul scurt de trecere\\n• Mai bune pentru măsurarea ocupării';
 
   @override
@@ -243,6 +274,26 @@ class LocalizationRo extends Localization {
   String get detection_screen_track_memory_min_label => 'Scurt';
 
   @override
+  String get detection_type_people => 'Persoane';
+
+  @override
+  String get detection_type_people_help =>
+      'Numărați persoanele prin detectarea pietonilor';
+
+  @override
+  String get detection_type_screen_subtitle => 'Alegeți ce doriți să numărați';
+
+  @override
+  String get detection_type_vehicle => 'Vehicul';
+
+  @override
+  String get detection_type_vehicle_help =>
+      'Numărați mașinile și alte vehicule';
+
+  @override
+  String get detection_type_vehicles => 'Vehicule';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter folosește camera pentru a detecta pietoni și vehicule în timp real. Acest dispozitiv nu are o cameră disponibilă.';
 
@@ -266,43 +317,193 @@ class LocalizationRo extends Localization {
   String get device_not_supported_screen_title => 'Camera nu a fost găsită';
 
   @override
-  String get disappeared => 'Dispăruți';
+  String get disappear => 'Dispariții';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'Numără persoanele sau vehiculele a căror ultimă poziție detectată a fost în această zonă.\\n\\nUrmărirea se încheie după timpul de dispariție configurat dacă persoana sau vehiculul nu mai este detectat.\\n\\n(În principal pentru utilizatori avansați)';
 
   @override
   String get dpa => 'Acord privind prelucrarea datelor';
 
   @override
-  String get durationDaysShort => '%sz';
+  String durationDaysShort(Object value) {
+    return '${value}z';
+  }
 
   @override
-  String get durationHoursShort => '%sh';
+  String durationHoursShort(Object value) {
+    return '${value}h';
+  }
 
   @override
-  String get durationMinutesShort => '%smin';
+  String durationMinutesShort(Object value) {
+    return '${value}min';
+  }
 
   @override
-  String get durationSecondsShort => '%ssec';
+  String durationSecondsShort(Object value) {
+    return '${value}sec';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'Au intrat';
+  String get dwell_time_max => 'Cea mai lungă ședere încheiată';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'Afișează cea mai lungă perioadă în care o persoană sau un vehicul a rămas în această zonă în timpul ferestrei curente de numărare.\\n\\nUtil pentru identificarea vizitelor sau opririlor neobișnuit de lungi.\\n\\nSunt incluse doar șederile încheiate; cele în desfășurare sunt excluse.';
+
+  @override
+  String get dwell_time_mean => 'Durata medie a șederilor încheiate';
+
+  @override
+  String get dwell_time_mean_help =>
+      'Afișează timpul mediu petrecut de persoane sau vehicule în această zonă.\\n\\nO durată medie mai mare poate indica faptul că vizitatorii petrec mai mult timp în această zonă.\\n\\nSunt incluse doar șederile încheiate; cele în desfășurare sunt excluse.';
+
+  @override
+  String get entry => 'Intrări';
+
+  @override
+  String get entry_help =>
       'Numără persoanele sau vehiculele care au intrat în această zonă în timpul ferestrei curente de numărare.\\n\\nO intrare este înregistrată atunci când o persoană sau un vehicul se deplasează din exterior în interiorul zonei.';
 
   @override
-  String get exited => 'Au ieșit';
+  String get exit => 'Ieșiri';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'Numără persoanele sau vehiculele care au ieșit din această zonă în timpul ferestrei curente de numărare.\\n\\nO ieșire este înregistrată atunci când o persoană sau un vehicul se deplasează din interiorul zonei spre exterior.';
+
+  @override
+  String get export_observations_action => 'Exportă';
+
+  @override
+  String get export_observations_empty =>
+      'Nu există observații în acest interval.';
+
+  @override
+  String get export_observations_failed =>
+      'Observațiile nu au putut fi exportate. Încearcă din nou.';
+
+  @override
+  String get export_observations_format => 'Format';
+
+  @override
+  String get export_observations_from => 'De la';
+
+  @override
+  String get export_observations_subtitle =>
+      'Exportă datele brute despre trafic pentru analize externe, rapoarte personalizate sau utilizarea cu instrumente de inteligență artificială.';
+
+  @override
+  String get export_observations_title => 'Exportă observațiile';
+
+  @override
+  String get export_observations_to => 'Până la';
+
+  @override
+  String get insight_average_short => 'med.';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return 'Pe baza a $min min · Poate varia';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return 'Pe baza a $sec sec · Poate varia';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => 'Durată medie la 5 min';
+
+  @override
+  String get insight_chart_event_unit => 'Evenimente la 5 min';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'Defalcare orară';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'Afișează valorile înregistrate pentru fiecare oră completă. Ora curentă incompletă nu este afișată.';
+
+  @override
+  String get insight_chart_info_description =>
+      'Arată cum se schimbă această valoare pe parcursul zilei în format de 24 de ore. Fiecare punct rezumă ora anterioară folosind doar datele disponibile din aceeași zi.';
+
+  @override
+  String get insight_chart_info_title => 'Despre acest grafic';
+
+  @override
+  String get insight_chart_info_units =>
+      'Pentru ratele de trafic /hr înseamnă pe oră iar k înseamnă o mie. De exemplu 1.5k/hr înseamnă 1500 pe oră.';
+
+  @override
+  String get insight_chart_live_rate => 'Live';
+
+  @override
+  String get insight_chart_occupancy_unit => 'Medie obiecte la 5 min';
+
+  @override
+  String get insight_compare_with => 'Compară cu';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return 'față de $period';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'Comparație indisponibilă';
+
+  @override
+  String get insight_counting_paused => 'Numărare întreruptă temporar';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'Numărare întreruptă · Ultima valoare';
+
+  @override
+  String get insight_dashboard_title => 'Analiza fluxului';
+
+  @override
+  String get insight_error => 'Nu se pot încărca datele';
+
+  @override
+  String get insight_hourly_rate => 'Rată orară';
+
+  @override
+  String get insight_objects_unit => 'obiecte';
+
+  @override
+  String get insight_past_hour_label => 'Ultima oră';
+
+  @override
+  String get insight_peak => 'Maxim';
+
+  @override
+  String get insight_per_hour => '/oră';
+
+  @override
+  String get insight_period_breakfast => 'Mic dejun';
+
+  @override
+  String get insight_period_dinner => 'Cină';
+
+  @override
+  String get insight_period_in_progress => 'În desfășurare';
+
+  @override
+  String get insight_period_lunch => 'Prânz';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'Astăzi: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'Adaugă zonă';
@@ -369,7 +570,10 @@ class LocalizationRo extends Localization {
   String get main_screen_interest_area_empty => 'Adaugă';
 
   @override
-  String get main_screen_interest_areas => 'Zone de Interes';
+  String get main_screen_interest_areas => 'Zone';
+
+  @override
+  String get main_screen_latest_upload => 'Ultima încărcare';
 
   @override
   String get main_screen_server_none =>
@@ -383,24 +587,13 @@ class LocalizationRo extends Localization {
   String get main_screen_settings => 'Setări';
 
   @override
+  String get main_screen_target => 'Obiect';
+
+  @override
   String get main_screen_upload_logs => 'Încarcă jurnalele';
 
   @override
-  String get main_screen_video_sources => 'Surse video';
-
-  @override
-  String get maximum_occupancy => 'Număr maxim de persoane';
-
-  @override
-  String get maximum_occupancy_help =>
-      'Afișează cel mai mare număr de persoane sau vehicule aflate simultan în această zonă în timpul ferestrei curente de numărare.\\n\\nUtil pentru identificarea perioadelor de vârf ale aglomerației sau traficului.';
-
-  @override
-  String get maximum_stay => 'Durata maximă de staționare';
-
-  @override
-  String get maximum_stay_help =>
-      'Afișează cea mai lungă perioadă în care o persoană sau un vehicul a rămas în această zonă în timpul ferestrei curente de numărare.\\n\\nUtil pentru identificarea vizitelor sau opririlor neobișnuit de lungi.';
+  String get main_screen_video_sources => 'Sursă video';
 
   @override
   String get metric_events => 'Evenimente';
@@ -434,7 +627,72 @@ class LocalizationRo extends Localization {
       'Statistici pentru fiecare perioadă de 5 minute';
 
   @override
+  String get observation_screen_count => 'Număr';
+
+  @override
+  String get observation_screen_no_data => 'Nu există date';
+
+  @override
+  String get observation_screen_no_observations => 'Nicio observație';
+
+  @override
+  String get observation_screen_observed => 'Observat';
+
+  @override
+  String get observation_screen_observed_count => 'Număr observat';
+
+  @override
+  String get observation_screen_observed_time => 'Timp observat';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'Număr observat ÷ secunde observate × secunde pe oră';
+
+  @override
+  String get observation_screen_subtotal => 'Subtotal';
+
+  @override
+  String get observation_screen_time => 'Timp';
+
+  @override
+  String get observation_screen_total => 'Total';
+
+  @override
+  String get observation_status_interrupted => 'Întrerupt';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'Fluxul video al camerei a fost întrerupt. Numărarea se poate relua automat.';
+
+  @override
+  String get observation_status_live => 'Activ';
+
+  @override
+  String get observation_status_live_description =>
+      'Camera este activă și numărarea este în curs.';
+
+  @override
+  String get observation_status_stopped => 'Oprit';
+
+  @override
+  String get observation_status_stopped_description => 'Numărarea s-a oprit.';
+
+  @override
   String get occupancy => 'Număr curent';
+
+  @override
+  String get occupancy_max => 'Număr maxim';
+
+  @override
+  String get occupancy_max_help =>
+      'Afișează cel mai mare număr de persoane sau vehicule aflate simultan în această zonă în timpul ferestrei curente de numărare.\\n\\nUtil pentru identificarea perioadelor de vârf ale aglomerației sau traficului.';
+
+  @override
+  String get occupancy_mean => 'Număr mediu';
+
+  @override
+  String get occupancy_mean_help =>
+      'Afișează numărul mediu de persoane sau vehicule din această zonă în timpul ferestrei curente de numărare.\\n\\nAjută la evaluarea cât de aglomerată a fost zona pe întreaga perioadă de numărare.';
 
   @override
   String get onboarding_back_action => 'Înapoi';
@@ -446,25 +704,37 @@ class LocalizationRo extends Localization {
   String get onboarding_cta_title => 'Unde ar trebui trimise datele dvs.?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Utilizare gratuită. Nu este necesar un cont.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter folosește camera telefonului tău și o IA integrată pentru a recunoaște oameni și vehicule pe loc.\\nCu tehnologie de detectare și urmărire, numără automat fluxul de pietoni și vehicule — totul se procesează chiar pe telefonul tău.';
+      'Înțelege dintr-o privire traficul pietonal și al vehiculelor.\\nVezi valorile orare, descoperă perioadele aglomerate și compară tiparele în timp.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Toată procesarea IA are loc local, pe telefonul tău. Nu se încarcă niciun videoclip, imagine, față sau identitate.\\nSe partajează doar rezumate anonime la fiecare 5 minute, cu statistici despre numărători, ocupare, intrări, ieșiri și timp de ședere.';
+      'Măsoară simultan traficul de trecere și staționarea, intrările și ieșirile, numărul persoanelor prezente și durata șederii.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Este suficient să pornești aplicația și să o lași să ruleze. Piyuo Counter colectează și salvează automat datele de trafic în mod continuu.\\nRezumatele de date sunt salvate la fiecare 5 minute și încărcate în fiecare oră pe Piyuo Cloud sau pe serverul tău propriu.';
+      'Îndreaptă camera și începe numărătoarea.\\nIA detectează și urmărește automat persoane și vehicule în timp real direct pe dispozitivul tău.';
 
   @override
-  String get onboarding_intro_title1 => 'Numărare trafic cu AI';
+  String get onboarding_intro_text4 =>
+      'Folosește trimiterea datelor pentru a partaja automat statisticile de trafic cu Piyuo Cloud sau cu propriul server și pentru a le analiza mai în detaliu.\\nSunt partajate doar statistici anonime. Videoclipurile și imaginile nu părăsesc niciodată dispozitivul.';
 
   @override
-  String get onboarding_intro_title2 => 'Confidențialitate din proiectare';
+  String get onboarding_intro_title1 =>
+      'Perspective în timp real asupra traficului';
 
   @override
-  String get onboarding_intro_title3 => 'Rulează automat 24/7';
+  String get onboarding_intro_title2 => 'Mai mult decât numărare';
+
+  @override
+  String get onboarding_intro_title3 => 'Cu ajutorul IA de pe dispozitiv';
+
+  @override
+  String get onboarding_intro_title4 => 'Dincolo de dispozitivul tău';
 
   @override
   String get onboarding_next_action => 'Următorul';
@@ -476,10 +746,10 @@ class LocalizationRo extends Localization {
   String get onboarding_start_action => 'Pornește';
 
   @override
-  String get passed_by => 'Trecuți';
+  String get pass_by => 'Trafic de trecere';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'Numără persoanele sau vehiculele care au trecut prin această zonă în timpul ferestrei curente de numărare.\\n\\nFiecare persoană sau vehicul este numărat o singură dată pentru fiecare trecere prin zonă.';
 
   @override
@@ -495,8 +765,14 @@ class LocalizationRo extends Localization {
   String get payloads_screen_delivered => 'Livrat';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Durata șederii';
+
+  @override
   String get payloads_screen_failed_load =>
-      'Încărcarea payload-urilor recente a eșuat';
+      'Observațiile recente nu au putut fi încărcate';
+
+  @override
+  String get payloads_screen_footer_period => 'Observație de 5 minute';
 
   @override
   String get payloads_screen_frame_processed => 'Cadre procesate';
@@ -508,38 +784,50 @@ class LocalizationRo extends Localization {
   String get payloads_screen_missing_time => 'Timp lipsă';
 
   @override
-  String get payloads_screen_no_payloads => 'Încă nu există payload-uri.';
+  String get payloads_screen_no_payloads => 'Nu există încă observații.';
 
   @override
-  String get payloads_screen_partial =>
-      'Fereastra s-a încheiat mai devreme (parțial)';
+  String get payloads_screen_observation_quality => 'Calitatea observării';
 
   @override
-  String get payloads_screen_partially => 'Livrat parțial';
+  String get payloads_screen_occupancy_group => 'Ocupare';
 
   @override
   String get payloads_screen_payload_not_exists =>
-      'Acest payload nu mai există.';
+      'Această observație nu mai există.';
 
   @override
-  String get payloads_screen_pending => 'În așteptarea livrării';
+  String get payloads_screen_pending => 'În așteptarea trimiterii';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count în așteptarea trimiterii';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS procesare';
+
+  @override
+  String get payloads_screen_report_title => 'Observarea traficului';
 
   @override
   String get payloads_screen_resend => 'Retrimite';
 
   @override
   String get payloads_screen_select_first =>
-      'Selectați mai întâi cel puțin o dată sau o oră.';
+      'Selectează mai întâi cel puțin o observație.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Selectați după dată sau oră pentru retrimitere';
+  String get payloads_screen_traffic_group => 'Trafic';
 
   @override
-  String get payloads_screen_title => 'Payload-uri recente';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count cu trimitere finalizată';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action =>
+      'Documentație API';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -550,6 +838,18 @@ class LocalizationRo extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Începeți din nou';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Nicio problemă. Piyuo Counter va continua să încerce să trimită datele.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Serverul nu este încă pregătit?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Datele de trafic vor fi trimise la acest URL.';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -619,7 +919,16 @@ class LocalizationRo extends Localization {
   String get settings_screen_data_server_label => 'Server de date';
 
   @override
-  String get settings_screen_detection_target => 'Țintă detectare';
+  String get settings_screen_delete_upload_logs =>
+      'Ștergeți jurnalele de încărcare';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Aceasta șterge definitiv doar istoricul încărcărilor. Datele de trafic din coadă vor fi păstrate.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Jurnalele de încărcare au fost șterse.';
 
   @override
   String get settings_screen_language_title => 'Limbă';
@@ -635,7 +944,7 @@ class LocalizationRo extends Localization {
   String get settings_screen_misc_label => 'Diverse';
 
   @override
-  String get settings_screen_object_detection => 'Detectarea obiectelor';
+  String get settings_screen_object_detection => 'Ce să numărați';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -659,33 +968,15 @@ class LocalizationRo extends Localization {
   String get settings_screen_subscription_title => 'Abonament';
 
   @override
-  String get stayed => 'Rămași';
+  String get stagnant => 'Staționare';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'Numără persoanele sau vehiculele care au rămas în această zonă cel puțin timpul de staționare configurat.\\n\\nTimpul implicit de staționare este de 15 secunde și poate fi modificat din Setări.';
 
   @override
-  String get target_pedestrian => 'Pieton';
-
-  @override
-  String get target_pedestrian_help =>
-      'Numărați persoanele folosind modelul de detectare a pietonilor';
-
-  @override
-  String get target_screen_subtitle =>
-      'Alegeți modelul de detectare pe care doriți să îl utilizați';
-
-  @override
-  String get target_vehicle => 'Vehicul';
-
-  @override
-  String get target_vehicle_help =>
-      'Numărați mașinile și alte vehicule folosind modelul de detectare a vehiculelor';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'Nu s-a putut contacta serverul. Este posibil să fie offline momentan.';
+      'Conectarea la server nu a reușit. Verifică adresa serverului și asigură-te că este online, apoi încearcă din nou.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -725,13 +1016,34 @@ class LocalizationRo extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Ceva nu a funcționat la trimiterea datelor. Încearcă din nou.';
+      'Datele nu au putut fi trimise. Verifică conexiunea și setările serverului de date, apoi încearcă din nou.';
 
   @override
   String get telemetry_error_unknown_error => 'A apărut o eroare neașteptată.';
 
   @override
   String get terms => 'Termeni de utilizare';
+
+  @override
+  String get traffic_period_custom_day => 'Zi personalizată';
+
+  @override
+  String get traffic_period_last_month => 'Media lunii trecute';
+
+  @override
+  String get traffic_period_last_week => 'Aceeași zi săptămâna trecută';
+
+  @override
+  String get traffic_period_last_year => 'Media anului trecut';
+
+  @override
+  String get traffic_period_live_today => 'Astăzi în timp real';
+
+  @override
+  String get traffic_period_today => 'Astăzi';
+
+  @override
+  String get traffic_period_yesterday => 'Ieri';
 
   @override
   String get upload_screen_attempt_time => 'Ora încercării:';
@@ -761,16 +1073,16 @@ class LocalizationRo extends Localization {
       'Setați mai întâi serverul de date.';
 
   @override
-  String get upload_screen_no_logs => 'Nu există încă jurnale de încărcare.';
+  String get upload_screen_no_logs => 'Nu există încă încărcări.';
 
   @override
-  String get upload_screen_payload_count => 'Număr de payload-uri';
+  String get upload_screen_payload_count => 'Număr de observații';
 
   @override
-  String get upload_screen_payload_count_label => 'Număr de payload-uri:';
+  String get upload_screen_payload_count_label => 'Număr de observații:';
 
   @override
-  String get upload_screen_payload_size => 'Dimensiune payload:';
+  String get upload_screen_payload_size => 'Dimensiunea datelor:';
 
   @override
   String get upload_screen_result => 'Rezultat:';
@@ -798,6 +1110,13 @@ class LocalizationRo extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Ieri';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Observațiile pot fi încărcate timp de 7 zile. În acest interval poți reîncerca încărcările nereușite.';
+
+  @override
+  String get uploads_screen_title => 'Încărcări';
 
   @override
   String get url_screen_invalid_rtsp_error =>

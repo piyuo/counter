@@ -3,7 +3,6 @@
 // - VisionSessionState: state exposed to app and UI layers
 
 import 'package:core_domain/state/models/detection_params.dart';
-import 'package:core_domain/state/models/detection_type.dart';
 import 'package:core_domain/state/models/video_source.dart';
 
 enum VisionSessionStatus { idle, initializing, running, error }
@@ -22,7 +21,7 @@ class VisionSessionState {
 
   const VisionSessionState.initializing({
     required VideoSource videoSource,
-    required DetectionType detection,
+    required Target detection,
     required DetectionParams detectionParams,
   }) : this(
          status: VisionSessionStatus.initializing,
@@ -33,7 +32,7 @@ class VisionSessionState {
 
   const VisionSessionState.running({
     required VideoSource videoSource,
-    required DetectionType detection,
+    required Target detection,
     required DetectionParams detectionParams,
   }) : this(
          status: VisionSessionStatus.running,
@@ -44,7 +43,7 @@ class VisionSessionState {
 
   const VisionSessionState.error({
     required VideoSource? videoSource,
-    required DetectionType? detection,
+    required Target? detection,
     required DetectionParams? detectionParams,
     required Object error,
     required StackTrace stackTrace,
@@ -59,7 +58,7 @@ class VisionSessionState {
 
   final VisionSessionStatus status;
   final VideoSource? videoSource;
-  final DetectionType? detection;
+  final Target? detection;
   final DetectionParams? detectionParams;
   final Object? error;
   final StackTrace? stackTrace;

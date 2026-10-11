@@ -36,6 +36,15 @@ void main() {
       expect(failedId, 20261203040);
     });
 
+    test('generateIdFromUtcTime buckets attempts by UTC hour and outcome', () {
+      final firstSuccessId = UploadLog.generateIdFromUtcTime(DateTime.utc(2026, 12, 3, 4, 5), success: true);
+      final laterSuccessId = UploadLog.generateIdFromUtcTime(DateTime.utc(2026, 12, 3, 4, 55), success: true);
+      final failureId = UploadLog.generateIdFromUtcTime(DateTime.utc(2026, 12, 3, 4, 55), success: false);
+
+      expect(firstSuccessId, laterSuccessId);
+      expect(failureId, isNot(firstSuccessId));
+    });
+
     test('generateIdFromUtcTime normalizes non-UTC input before encoding', () {
       final localTime = DateTime.parse('2026-05-18T13:45:12-07:00');
 

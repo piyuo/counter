@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Invitation {
 
- String get instruction; String get bearerToken; BusinessPiyuoServer? get businessPiyuoServer; BusinessCustomServer? get businessCustomServer; DetectionType? get detection; DetectionParams? get detectionParams; UploadConfig? get uploadConfig;
+ String get instruction; String get bearerToken; BusinessPiyuoServer? get businessPiyuoServer; BusinessCustomServer? get businessCustomServer; Target? get detection; DetectionParams? get detectionParams; UploadConfig? get uploadConfig;
 /// Create a copy of Invitation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,11 +54,11 @@ abstract mixin class $InvitationCopyWith<$Res>  {
   factory $InvitationCopyWith(Invitation value, $Res Function(Invitation) _then) = _$InvitationCopyWithImpl;
 @useResult
 $Res call({
- String instruction, String bearerToken, BusinessPiyuoServer? businessPiyuoServer, BusinessCustomServer? businessCustomServer, DetectionType? detection, DetectionParams? detectionParams, UploadConfig? uploadConfig
+ String instruction, String bearerToken, BusinessPiyuoServer? businessPiyuoServer, BusinessCustomServer? businessCustomServer, Target? detection, DetectionParams? detectionParams, UploadConfig? uploadConfig
 });
 
 
-$DetectionTypeCopyWith<$Res>? get detection;$DetectionParamsCopyWith<$Res>? get detectionParams;$UploadConfigCopyWith<$Res>? get uploadConfig;
+$DetectionParamsCopyWith<$Res>? get detectionParams;$UploadConfigCopyWith<$Res>? get uploadConfig;
 
 }
 /// @nodoc
@@ -78,24 +78,12 @@ as String,bearerToken: null == bearerToken ? _self.bearerToken : bearerToken // 
 as String,businessPiyuoServer: freezed == businessPiyuoServer ? _self.businessPiyuoServer : businessPiyuoServer // ignore: cast_nullable_to_non_nullable
 as BusinessPiyuoServer?,businessCustomServer: freezed == businessCustomServer ? _self.businessCustomServer : businessCustomServer // ignore: cast_nullable_to_non_nullable
 as BusinessCustomServer?,detection: freezed == detection ? _self.detection : detection // ignore: cast_nullable_to_non_nullable
-as DetectionType?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
+as Target?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
 as DetectionParams?,uploadConfig: freezed == uploadConfig ? _self.uploadConfig : uploadConfig // ignore: cast_nullable_to_non_nullable
 as UploadConfig?,
   ));
 }
 /// Create a copy of Invitation
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$DetectionTypeCopyWith<$Res>? get detection {
-    if (_self.detection == null) {
-    return null;
-  }
-
-  return $DetectionTypeCopyWith<$Res>(_self.detection!, (value) {
-    return _then(_self.copyWith(detection: value));
-  });
-}/// Create a copy of Invitation
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -201,7 +189,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String instruction,  String bearerToken,  BusinessPiyuoServer? businessPiyuoServer,  BusinessCustomServer? businessCustomServer,  DetectionType? detection,  DetectionParams? detectionParams,  UploadConfig? uploadConfig)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String instruction,  String bearerToken,  BusinessPiyuoServer? businessPiyuoServer,  BusinessCustomServer? businessCustomServer,  Target? detection,  DetectionParams? detectionParams,  UploadConfig? uploadConfig)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Invitation() when $default != null:
 return $default(_that.instruction,_that.bearerToken,_that.businessPiyuoServer,_that.businessCustomServer,_that.detection,_that.detectionParams,_that.uploadConfig);case _:
@@ -222,7 +210,7 @@ return $default(_that.instruction,_that.bearerToken,_that.businessPiyuoServer,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String instruction,  String bearerToken,  BusinessPiyuoServer? businessPiyuoServer,  BusinessCustomServer? businessCustomServer,  DetectionType? detection,  DetectionParams? detectionParams,  UploadConfig? uploadConfig)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String instruction,  String bearerToken,  BusinessPiyuoServer? businessPiyuoServer,  BusinessCustomServer? businessCustomServer,  Target? detection,  DetectionParams? detectionParams,  UploadConfig? uploadConfig)  $default,) {final _that = this;
 switch (_that) {
 case _Invitation():
 return $default(_that.instruction,_that.bearerToken,_that.businessPiyuoServer,_that.businessCustomServer,_that.detection,_that.detectionParams,_that.uploadConfig);case _:
@@ -242,7 +230,7 @@ return $default(_that.instruction,_that.bearerToken,_that.businessPiyuoServer,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String instruction,  String bearerToken,  BusinessPiyuoServer? businessPiyuoServer,  BusinessCustomServer? businessCustomServer,  DetectionType? detection,  DetectionParams? detectionParams,  UploadConfig? uploadConfig)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String instruction,  String bearerToken,  BusinessPiyuoServer? businessPiyuoServer,  BusinessCustomServer? businessCustomServer,  Target? detection,  DetectionParams? detectionParams,  UploadConfig? uploadConfig)?  $default,) {final _that = this;
 switch (_that) {
 case _Invitation() when $default != null:
 return $default(_that.instruction,_that.bearerToken,_that.businessPiyuoServer,_that.businessCustomServer,_that.detection,_that.detectionParams,_that.uploadConfig);case _:
@@ -264,7 +252,7 @@ class _Invitation implements Invitation {
 @override final  String bearerToken;
 @override final  BusinessPiyuoServer? businessPiyuoServer;
 @override final  BusinessCustomServer? businessCustomServer;
-@override final  DetectionType? detection;
+@override final  Target? detection;
 @override final  DetectionParams? detectionParams;
 @override final  UploadConfig? uploadConfig;
 
@@ -303,11 +291,11 @@ abstract mixin class _$InvitationCopyWith<$Res> implements $InvitationCopyWith<$
   factory _$InvitationCopyWith(_Invitation value, $Res Function(_Invitation) _then) = __$InvitationCopyWithImpl;
 @override @useResult
 $Res call({
- String instruction, String bearerToken, BusinessPiyuoServer? businessPiyuoServer, BusinessCustomServer? businessCustomServer, DetectionType? detection, DetectionParams? detectionParams, UploadConfig? uploadConfig
+ String instruction, String bearerToken, BusinessPiyuoServer? businessPiyuoServer, BusinessCustomServer? businessCustomServer, Target? detection, DetectionParams? detectionParams, UploadConfig? uploadConfig
 });
 
 
-@override $DetectionTypeCopyWith<$Res>? get detection;@override $DetectionParamsCopyWith<$Res>? get detectionParams;@override $UploadConfigCopyWith<$Res>? get uploadConfig;
+@override $DetectionParamsCopyWith<$Res>? get detectionParams;@override $UploadConfigCopyWith<$Res>? get uploadConfig;
 
 }
 /// @nodoc
@@ -327,25 +315,13 @@ as String,bearerToken: null == bearerToken ? _self.bearerToken : bearerToken // 
 as String,businessPiyuoServer: freezed == businessPiyuoServer ? _self.businessPiyuoServer : businessPiyuoServer // ignore: cast_nullable_to_non_nullable
 as BusinessPiyuoServer?,businessCustomServer: freezed == businessCustomServer ? _self.businessCustomServer : businessCustomServer // ignore: cast_nullable_to_non_nullable
 as BusinessCustomServer?,detection: freezed == detection ? _self.detection : detection // ignore: cast_nullable_to_non_nullable
-as DetectionType?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
+as Target?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
 as DetectionParams?,uploadConfig: freezed == uploadConfig ? _self.uploadConfig : uploadConfig // ignore: cast_nullable_to_non_nullable
 as UploadConfig?,
   ));
 }
 
 /// Create a copy of Invitation
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$DetectionTypeCopyWith<$Res>? get detection {
-    if (_self.detection == null) {
-    return null;
-  }
-
-  return $DetectionTypeCopyWith<$Res>(_self.detection!, (value) {
-    return _then(_self.copyWith(detection: value));
-  });
-}/// Create a copy of Invitation
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')

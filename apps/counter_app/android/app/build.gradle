@@ -14,12 +14,14 @@ if (keystorePropertiesFile.exists()) {
 }
 println "Keystore path: " + keystorePropertiesFile.absolutePath
 
+def appTargetSdk = 37
+
 android {
-    println "compileSdk = ${flutter.compileSdkVersion}"
-    println "targetSdk = ${flutter.targetSdkVersion}"
+    println "compileSdk = 37"
+    println "targetSdk = ${appTargetSdk}"
 
     namespace = "com.piyuo.counter"
-    compileSdk 36 // Android 16 (API level 36)
+    compileSdk 37 // Android 17 (API level 37)
     ndkVersion flutter.ndkVersion
 
     compileOptions {
@@ -36,7 +38,7 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdkVersion 24 //flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = appTargetSdk // Android 17 (API level 37)
         // versionCode = flutter.versionCode
         // Look for the custom property from Fastlane; fallback to 1 if not provided
         versionCode project.hasProperty('globalVersionCode') ? project.property('globalVersionCode').toInteger() : 1

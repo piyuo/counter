@@ -4,13 +4,12 @@
 // Sections:
 //   - CTAScreen widget
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 import 'widgets/onboarding_scaffold.dart';
 
-// Technical Metadata: To ensure service reliability, Piyuo Cloud processes technical 'heartbeat' signals and error logs. This data is used solely for service monitoring and debugging and is not linked to any natural person's identity."
 class CTAScreen extends ConsumerStatefulWidget {
   const CTAScreen({super.key});
 
@@ -24,109 +23,92 @@ class _CTAScreenState extends ConsumerState<CTAScreen> {
     return OnboardingScaffold(
       title: context.l.onboarding_cta_title,
       nextButtonAction: NextButtonAction.none,
+      showAppBar: false,
       builder: (context) => [
         Text(
-          context.l.cta_screen_title.replaceAll('\\n', '\n'),
+          context.l.cta_screen_destination_intro,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
 
-        const SizedBox(height: 15.0),
-
-        onboardingPanel(
-          Column(
-            children: [
-              if (core_domain.isFlagInvitationEnabled)
-                _DecisionTile(
-                  title: context.l.cta_screen_invitation,
-                  body: context.l.cta_screen_invitation_help,
-                  onTap: () => ref.go(const core_domain.OpenOnboardingInvitation()),
-                ),
-              if (core_domain.isFlagPiyuoCloudEnabled)
-                _DecisionTile(
-                  title: context.l.cta_screen_piyuo,
-                  body: context.l.cta_screen_piyuo_help,
-                  isPremium: true,
-                  onTap: () => core_domain.isFlagSubscriptionEnabled
-                      ? ref.go(const core_domain.OpenOnboardingSubscription()) // pay first
-                      : ref.go(const core_domain.OpenOnboardingPersonalPiyuo()),
-                ),
-              _DecisionTile(
-                title: context.l.cta_screen_custom,
-                body: context.l.cta_screen_custom_help,
-                isPremium: true,
-                onTap: () => core_domain.isFlagSubscriptionEnabled
-                    ? ref.go(const core_domain.OpenOnboardingSubscription()) // pay first
-                    : ref.go(const core_domain.OpenOnboardingPersonalCustom()),
-              ),
-            ],
-          ),
+        const SizedBox(height: 20.0),
+        _DestinationTile(
+          title: context.l.cta_screen_local,
+          body: context.l.cta_screen_local_destination_help,
+          icon: Icons.phone_android,
+          onTap: () => ref.go(const core_domain.OpenOnboardingLocal()),
         ),
-
-        onboardingSpacer(),
-
+        const SizedBox(height: 12.0),
+        _DestinationTile(
+          title: context.l.cta_screen_custom_destination,
+          body: context.l.cta_screen_custom_destination_help,
+          icon: Icons.dns_outlined,
+          onTap: () => core_domain.isFlagSubscriptionEnabled
+              ? ref.go(const core_domain.OpenOnboardingSubscription())
+              : ref.go(const core_domain.OpenOnboardingPersonalCustom()),
+        ),
+        const SizedBox(height: 16.0),
         Text(
-          context.l.onboarding_cta_no_server.replaceAll('\\n', '\n'),
-          textAlign: TextAlign.start,
-          style: Theme.of(context).textTheme.bodyMedium,
+          context.l.cta_screen_settings_reminder,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
         ),
-
-        const SizedBox(height: 10.0),
-
-        onboardingPanel(
-          Column(
-            children: [
-              _DecisionTile(
-                title: context.l.cta_screen_local,
-                body: context.l.cta_screen_local_help,
-                onTap: () => ref.go(const core_domain.OpenOnboardingLocal()),
-              ),
-            ],
-          ),
+        const SizedBox(height: 8.0),
+        Text(
+          context.l.cta_screen_footer,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 12),
         ),
-        onboardingSpacer(),
-        Text(context.l.cta_screen_footer, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
       ],
     );
   }
 }
 
-class _DecisionTile extends StatelessWidget {
-  const _DecisionTile({required this.title, required this.body, required this.onTap, this.isPremium = false});
+class _DestinationTile extends StatelessWidget {
+  const _DestinationTile({required this.title, required this.body, required this.icon, required this.onTap});
 
   final String title;
   final String body;
+  final IconData icon;
   final VoidCallback onTap;
-  final bool isPremium;
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      title: Row(
-        children: [
-          Text(title, style: Theme.of(context).textTheme.labelLarge),
-          if (isPremium && core_domain.isFlagSubscriptionEnabled) ...[
-            const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-              decoration: BoxDecoration(color: const Color(0xFFFAEEDA), borderRadius: BorderRadius.circular(99)),
-              child: Text(
-                context.l.cta_screen_premium,
-                style: Theme.of(
-                  context,
-                ).textTheme.labelSmall?.copyWith(color: const Color(0xFF633806), fontWeight: FontWeight.w500),
+    final theme = Theme.of(context);
+    final cardColor = theme.brightness == Brightness.light
+        ? Colors.white
+        : theme.colorScheme.surface.withValues(alpha: 0.9);
+
+    return Material(
+      color: cardColor,
+      borderRadius: BorderRadius.circular(16),
+      clipBehavior: Clip.antiAlias,
+      elevation: 2,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, color: theme.colorScheme.primary, size: 24),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                    const SizedBox(height: 4),
+                    Text(body, style: theme.textTheme.bodySmall),
+                  ],
+                ),
               ),
-            ),
-          ],
-        ],
+              const SizedBox(width: 12),
+              Icon(Icons.arrow_forward_ios, color: theme.colorScheme.onSurfaceVariant, size: 18),
+            ],
+          ),
+        ),
       ),
-      subtitle: Padding(
-        padding: const EdgeInsets.only(top: 4.0),
-        child: Text(body, style: Theme.of(context).textTheme.bodySmall),
-      ),
-      trailing: const Icon(Icons.arrow_forward_ios),
-      onTap: onTap,
-      splashColor: Colors.blue,
     );
   }
 }

@@ -11,10 +11,10 @@ import 'dart:async';
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/router/control_panel_route_rules_provider.dart';
 import 'package:counter_app/router/control_panel_router_provider.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -58,15 +58,16 @@ GoRouter _buildTestRouter() {
     routes: [
       GoRoute(path: core_domain.ControlPanelRoutes.root, builder: (_, _) => const SizedBox()),
       GoRoute(path: '/settings', builder: (_, _) => const SizedBox()),
+      GoRoute(path: '/settings/business-periods', builder: (_, _) => const SizedBox()),
       GoRoute(path: '/settings/piyuo', builder: (_, _) => const SizedBox()),
       GoRoute(path: '/settings/server', builder: (_, _) => const SizedBox()),
       GoRoute(path: '/about', builder: (_, _) => const SizedBox()),
       GoRoute(path: '/detection', builder: (_, _) => const SizedBox()),
       GoRoute(path: '/delivery-config', builder: (_, _) => const SizedBox()),
       GoRoute(path: '/upload-logs', builder: (_, _) => const SizedBox()),
-      GoRoute(path: '/recent-payloads', builder: (_, _) => const SizedBox()),
-      GoRoute(path: '/recent-payloads/hour/:slotMs', builder: (_, _) => const SizedBox()),
-      GoRoute(path: '/recent-payloads/payload/:payloadId', builder: (_, _) => const SizedBox()),
+      GoRoute(path: '/payloads', builder: (_, _) => const SizedBox()),
+      GoRoute(path: '/metric-detail/:areaId/:metric', builder: (_, _) => const SizedBox()),
+      GoRoute(path: '/payloads/payload/:payloadId', builder: (_, _) => const SizedBox()),
       GoRoute(
         path: core_domain.OnboardingRoutes.onboarding,
         builder: (_, _) => const SizedBox(),
@@ -79,6 +80,7 @@ GoRouter _buildTestRouter() {
                 path: '2',
                 builder: (_, _) => const SizedBox(),
                 routes: [
+                  GoRoute(path: '3', builder: (_, _) => const SizedBox()),
                   GoRoute(
                     path: 'system',
                     builder: (_, _) => const SizedBox(),
@@ -110,20 +112,24 @@ StreamSubscription<core_domain.NavigationAction> _subscribeRouter(core_domain.Na
   return bus.stream.listen((action) {
     final path = switch (action.event) {
       core_domain.OpenSettings() => '/settings',
+      core_domain.OpenExportObservations() => '/settings/export-observations',
+      core_domain.OpenBusinessPeriods() => '/settings/business-periods',
       core_domain.OpenSettingsPiyuo() => '/settings/piyuo',
       core_domain.OpenSettingsServer() => '/settings/server',
       core_domain.OpenSettingsLocal() => '/settings/local',
       core_domain.OpenDetection() => '/detection',
       core_domain.OpenDeliveryConfig() => '/delivery-config',
       core_domain.OpenUploadLogs() => '/upload-logs',
-      core_domain.OpenPayloadsRecent() => '/recent-payloads',
-      core_domain.OpenPayloadsHour(slotMs: final slotMs) => '/recent-payloads/hour/$slotMs',
-      core_domain.OpenPayloadDetail(payloadId: final payloadId) => '/recent-payloads/payload/$payloadId',
+      core_domain.OpenPayloads() => '/payloads',
+      core_domain.OpenMetricDetail(areaId: final areaId, metric: final metric) =>
+        '/metric-detail/$areaId/${metric.name}',
+      core_domain.OpenPayloadDetail(payloadId: final payloadId) => '/payloads/payload/$payloadId',
       core_domain.OpenAbout() => '/about',
       core_domain.OpenBuildInfo() => '/build-info',
       core_domain.OpenOnboarding() => core_domain.OnboardingRoutes.onboarding,
       core_domain.OpenOnboarding1() => core_domain.OnboardingRoutes.onboardingIntroPrivacy,
       core_domain.OpenOnboarding2() => core_domain.OnboardingRoutes.onboardingIntroCollect,
+      core_domain.OpenOnboarding3() => core_domain.OnboardingRoutes.onboardingIntroExplore,
       core_domain.OpenOnboardingCameraTest() => core_domain.OnboardingRoutes.cameraTest,
       core_domain.OpenOnboardingCTA() => core_domain.OnboardingRoutes.cta,
       core_domain.OpenOnboardingSubscription() => '${core_domain.OnboardingRoutes.cta}/cta_subscription',
@@ -245,6 +251,27 @@ void main() {
   // -------------------------------------------------------------------------
 
   group('event-driven routing pattern', () {
+    testWidgets('OpenBusinessPeriods causes navigation to the editor', (tester) async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      final bus = container.read(core_domain.navigationEventBusProvider);
+      final router = _buildTestRouter();
+      final sub = _subscribeRouter(bus, router);
+      addTearDown(() async {
+        await sub.cancel();
+        router.dispose();
+      });
+
+      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+      await tester.pump();
+
+      bus.push(const core_domain.OpenBusinessPeriods());
+      await tester.pumpAndSettle();
+
+      expect(router.state.uri.path, '/settings/business-periods');
+    });
+
     testWidgets('OpenSettings causes navigation to /settings', (tester) async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
@@ -392,7 +419,7 @@ void main() {
       expect(router.state.uri.path, '/upload-logs');
     });
 
-    testWidgets('OpenRecentPayloads causes navigation to /recent-payloads', (tester) async {
+    testWidgets('OpenRecentPayloads causes navigation to /payloads', (tester) async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
 
@@ -407,13 +434,13 @@ void main() {
       await tester.pumpWidget(MaterialApp.router(routerConfig: router));
       await tester.pump();
 
-      bus.push(const core_domain.OpenPayloadsRecent());
+      bus.push(const core_domain.OpenPayloads());
       await tester.pumpAndSettle();
 
-      expect(router.state.uri.path, '/recent-payloads');
+      expect(router.state.uri.path, '/payloads');
     });
 
-    testWidgets('OpenRecentPayloadHour causes navigation to /recent-payloads/hour/:slotMs', (tester) async {
+    testWidgets('OpenObservationDetails carries area and metric into the route', (tester) async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
 
@@ -428,13 +455,13 @@ void main() {
       await tester.pumpWidget(MaterialApp.router(routerConfig: router));
       await tester.pump();
 
-      bus.push(const core_domain.OpenPayloadsHour(slotMs: 123));
+      bus.push(const core_domain.OpenMetricDetail(areaId: 0, metric: core_domain.DashboardMetric.passBy));
       await tester.pumpAndSettle();
 
-      expect(router.state.uri.path, '/recent-payloads/hour/123');
+      expect(router.state.uri.path, '/metric-detail/0/passBy');
     });
 
-    testWidgets('OpenRecentPayloadDetail causes navigation to /recent-payloads/payload/:payloadId', (tester) async {
+    testWidgets('OpenRecentPayloadDetail causes navigation to /payloads/payload/:payloadId', (tester) async {
       final container = ProviderContainer();
       addTearDown(container.dispose);
 
@@ -452,7 +479,7 @@ void main() {
       bus.push(const core_domain.OpenPayloadDetail(payloadId: 'abc-123'));
       await tester.pumpAndSettle();
 
-      expect(router.state.uri.path, '/recent-payloads/payload/abc-123');
+      expect(router.state.uri.path, '/payloads/payload/abc-123');
     });
 
     testWidgets('emitting two events navigates to the last destination', (tester) async {
@@ -553,6 +580,28 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(router.state.uri.path, core_domain.OnboardingRoutes.onboardingIntroCollect);
+    });
+
+    testWidgets('OpenOnboarding3 causes navigation to /onboarding/intro_privacy/intro_collect/intro_explore', (
+      tester,
+    ) async {
+      final container = _makeContainer();
+      addTearDown(container.dispose);
+
+      final bus = container.read(core_domain.navigationEventBusProvider);
+      final router = _buildTestRouter();
+      final sub = _subscribeRouter(bus, router);
+      addTearDown(() async {
+        await sub.cancel();
+        router.dispose();
+      });
+
+      await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+
+      bus.push(const core_domain.OpenOnboarding3());
+      await tester.pumpAndSettle();
+
+      expect(router.state.uri.path, core_domain.OnboardingRoutes.onboardingIntroExplore);
     });
 
     testWidgets('OpenOnboardingCTA causes navigation to /onboarding/intro_privacy/intro_collect/cta', (tester) async {

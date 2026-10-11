@@ -19,25 +19,38 @@ class LocalizationEl extends Localization {
   String get about_screen_platform => 'Πλατφόρμα';
 
   @override
-  String get appeared => 'Εμφανίστηκαν';
+  String get appear => 'Εμφανίσεις';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'Μετρά άτομα ή οχήματα των οποίων η πρώτη ανιχνευμένη θέση ήταν μέσα σε αυτή την περιοχή.\\n\\nΧρήσιμο για την κατανόηση του σημείου όπου ξεκινά η παρακολούθηση.\\n\\n(Κυρίως για προχωρημένους χρήστες)';
 
   @override
-  String get average_occupancy => 'Μέση πληρότητα';
+  String get business_periods_screen_add => 'Προσθήκη περιόδου';
 
   @override
-  String get average_occupancy_help =>
-      'Εμφανίζει τον μέσο αριθμό ατόμων ή οχημάτων σε αυτή την περιοχή κατά τη διάρκεια του τρέχοντος παραθύρου καταμέτρησης.\\n\\nΒοηθά να εκτιμήσετε πόσο πολυσύχναστη ήταν η περιοχή σε όλη τη διάρκεια του παραθύρου καταμέτρησης.';
+  String get business_periods_screen_delete_confirm =>
+      'Να διαγραφεί αυτή η επιχειρηματική περίοδος;';
 
   @override
-  String get average_stay => 'Μέση διάρκεια παραμονής';
+  String get business_periods_screen_empty =>
+      'Δεν υπάρχουν ακόμη επιχειρηματικές περίοδοι';
 
   @override
-  String get average_stay_help =>
-      'Εμφανίζει τον μέσο χρόνο παραμονής ατόμων ή οχημάτων σε αυτή την περιοχή.\\n\\nΜεγαλύτερη μέση διάρκεια παραμονής μπορεί να σημαίνει ότι οι πελάτες περνούν περισσότερο χρόνο σε αυτή την περιοχή.';
+  String get business_periods_screen_end_time => 'Ώρα λήξης';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Η ώρα λήξης πρέπει να είναι μετά την ώρα έναρξης';
+
+  @override
+  String get business_periods_screen_name => 'Όνομα';
+
+  @override
+  String get business_periods_screen_start_time => 'Ώρα έναρξης';
+
+  @override
+  String get business_periods_screen_title => 'Επιχειρηματικές περίοδοι';
 
   @override
   String get camera_test_screen_help =>
@@ -72,8 +85,19 @@ class LocalizationEl extends Localization {
   String get cta_screen_custom => 'Χρήση του δικού σας διακομιστή';
 
   @override
+  String get cta_screen_custom_destination => 'Ο δικός σας διακομιστής';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Στείλτε δεδομένα στον δικό σας διακομιστή.';
+
+  @override
   String get cta_screen_custom_help =>
       'Στείλτε δεδομένα κίνησης απευθείας στο δικό σας backend ή βάση δεδομένων.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Επιλέξτε πού θα αποθηκεύονται τα δεδομένα επισκεψιμότητάς σας.';
 
   @override
   String get cta_screen_footer =>
@@ -90,6 +114,10 @@ class LocalizationEl extends Localization {
   String get cta_screen_local => 'Μόνο σε αυτή τη συσκευή';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Διατηρήστε όλα τα δεδομένα επισκεψιμότητας σε αυτήν τη συσκευή.';
+
+  @override
   String get cta_screen_local_help =>
       'Αποθηκεύστε τα δεδομένα κίνησης μόνο σε αυτή τη συσκευή. Δεν μεταφορτώνεται τίποτα.';
 
@@ -102,6 +130,10 @@ class LocalizationEl extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Μπορείτε να το αλλάξετε ανά πάσα στιγμή στις Ρυθμίσεις.';
 
   @override
   String get cta_screen_title =>
@@ -203,20 +235,20 @@ class LocalizationEl extends Localization {
       'Ενεργοποιήστε αυτήν την επιλογή για να εμfανίσετε μοναδικά ID παρακολούθησης για κάθε παρακολουθούμενο αντικείμενο.';
 
   @override
-  String get detection_screen_stay => 'Χρόνος παραμονής';
+  String get detection_screen_stagnant => 'Όριο παραμονής';
 
   @override
-  String get detection_screen_stay_help =>
-      'Πόσο πρέπει να παραμείνει ένα αντικείμενο στην περιοχή πριν υπολογιστεί ως παραμονή.';
+  String get detection_screen_stagnant_help =>
+      'Ο ελάχιστος χρόνος που πρέπει να παραμείνει ένα αντικείμενο στην περιοχή για να καταμετρηθεί ως παραμονή.';
 
   @override
-  String get detection_screen_stay_max_label => 'Καθυστερημένο';
+  String get detection_screen_stagnant_max_label => 'Καθυστερημένο';
 
   @override
-  String get detection_screen_stay_min_label => 'Άμεσο';
+  String get detection_screen_stagnant_min_label => 'Άμεσο';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       'Καθορίζει πότε ένα αντικείμενο συμβάλλει στην καταμέτρηση παραμονής.\\nΣυντομότερες τιμές\\n• Μετρούν την παραμονή αμέσως\\n• Καλύτερες για γρήγορη ανάλυση\\nΜεγαλύτερες τιμές\\n• Αγνοούν τη σύντομη διερχόμενη κίνηση\\n• Καλύτερες για μέτρηση πληρότητας';
 
   @override
@@ -244,6 +276,26 @@ class LocalizationEl extends Localization {
   String get detection_screen_track_memory_min_label => 'Σύντομο';
 
   @override
+  String get detection_type_people => 'Άτομα';
+
+  @override
+  String get detection_type_people_help => 'Μετρήστε άτομα με ανίχνευση πεζών';
+
+  @override
+  String get detection_type_screen_subtitle =>
+      'Επιλέξτε τι θέλετε να μετρήσετε';
+
+  @override
+  String get detection_type_vehicle => 'Όχημα';
+
+  @override
+  String get detection_type_vehicle_help =>
+      'Μετρήστε αυτοκίνητα και άλλα οχήματα';
+
+  @override
+  String get detection_type_vehicles => 'Οχήματα';
+
+  @override
   String get device_not_supported_screen_body =>
       'Το Piyuo Counter χρησιμοποιεί την κάμερά σας για να εντοπίζει πεζούς και οχήματα σε πραγματικό χρόνο. Δεν υπάρχει διαθέσιμη κάμερα σε αυτήν τη συσκευή.';
 
@@ -266,43 +318,193 @@ class LocalizationEl extends Localization {
   String get device_not_supported_screen_title => 'Δεν βρέθηκε κάμερα';
 
   @override
-  String get disappeared => 'Εξαφανίστηκαν';
+  String get disappear => 'Εξαφανίσεις';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'Μετρά άτομα ή οχήματα των οποίων η τελευταία ανιχνευμένη θέση ήταν μέσα σε αυτή την περιοχή.\\n\\nΗ παρακολούθηση τερματίζεται μετά τον καθορισμένο χρόνο εξαφάνισης, εάν το άτομο ή το όχημα δεν ανιχνεύεται πλέον.\\n\\n(Κυρίως για προχωρημένους χρήστες)';
 
   @override
   String get dpa => 'Συμφωνία Επεξεργασίας Δεδομένων';
 
   @override
-  String get durationDaysShort => '%sημ';
+  String durationDaysShort(Object value) {
+    return '$valueημ';
+  }
 
   @override
-  String get durationHoursShort => '%sώ';
+  String durationHoursShort(Object value) {
+    return '$valueώ';
+  }
 
   @override
-  String get durationMinutesShort => '%sλ';
+  String durationMinutesShort(Object value) {
+    return '$valueλ';
+  }
 
   @override
-  String get durationSecondsShort => '%sδ';
+  String durationSecondsShort(Object value) {
+    return '$valueδ';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'Εισήλθαν';
+  String get dwell_time_max => 'Μεγαλύτερη διάρκεια ολοκληρωμένης παραμονής';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'Εμφανίζει τη μεγαλύτερη διάρκεια παραμονής ατόμου ή οχήματος σε αυτή την περιοχή κατά τη διάρκεια του τρέχοντος παραθύρου καταμέτρησης.\\n\\nΧρήσιμο για τον εντοπισμό ασυνήθιστα μεγάλων επισκέψεων ή στάσεων.\\n\\nΥπολογίζονται μόνο οι ολοκληρωμένες παραμονές· οι συνεχιζόμενες εξαιρούνται.';
+
+  @override
+  String get dwell_time_mean => 'Μέση διάρκεια ολοκληρωμένης παραμονής';
+
+  @override
+  String get dwell_time_mean_help =>
+      'Εμφανίζει τον μέσο χρόνο παραμονής ατόμων ή οχημάτων σε αυτή την περιοχή.\\n\\nΜεγαλύτερη μέση διάρκεια παραμονής μπορεί να σημαίνει ότι οι πελάτες περνούν περισσότερο χρόνο σε αυτή την περιοχή.\\n\\nΥπολογίζονται μόνο οι ολοκληρωμένες παραμονές· οι συνεχιζόμενες εξαιρούνται.';
+
+  @override
+  String get entry => 'Είσοδοι';
+
+  @override
+  String get entry_help =>
       'Μετρά τα άτομα ή τα οχήματα που εισήλθαν σε αυτή την περιοχή κατά τη διάρκεια του τρέχοντος παραθύρου καταμέτρησης.\\n\\nΜια είσοδος καταγράφεται όταν ένα άτομο ή όχημα μετακινείται από έξω προς το εσωτερικό της περιοχής.';
 
   @override
-  String get exited => 'Εξήλθαν';
+  String get exit => 'Έξοδοι';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'Μετρά τα άτομα ή τα οχήματα που εξήλθαν από αυτή την περιοχή κατά τη διάρκεια του τρέχοντος παραθύρου καταμέτρησης.\\n\\nΜια έξοδος καταγράφεται όταν ένα άτομο ή όχημα μετακινείται από το εσωτερικό προς το εξωτερικό της περιοχής.';
+
+  @override
+  String get export_observations_action => 'Εξαγωγή';
+
+  @override
+  String get export_observations_empty =>
+      'Δεν βρέθηκαν παρατηρήσεις για αυτό το διάστημα.';
+
+  @override
+  String get export_observations_failed =>
+      'Η εξαγωγή των παρατηρήσεων απέτυχε. Δοκιμάστε ξανά.';
+
+  @override
+  String get export_observations_format => 'Μορφή';
+
+  @override
+  String get export_observations_from => 'Από';
+
+  @override
+  String get export_observations_subtitle =>
+      'Εξαγάγετε ακατέργαστα δεδομένα κίνησης για εξωτερική ανάλυση, προσαρμοσμένες αναφορές ή χρήση με εργαλεία τεχνητής νοημοσύνης.';
+
+  @override
+  String get export_observations_title => 'Εξαγωγή παρατηρήσεων';
+
+  @override
+  String get export_observations_to => 'Έως';
+
+  @override
+  String get insight_average_short => 'μ.ό.';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return 'Βάσει $min λεπτών · Μπορεί να μεταβληθεί';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return 'Βάσει $sec δευτ. · Μπορεί να μεταβληθεί';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => 'Μ.ό. διάρκειας ανά 5 λεπτά';
+
+  @override
+  String get insight_chart_event_unit => 'Συμβάντα ανά 5 λεπτά';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'Ωριαία ανάλυση';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'Εμφανίζει τις καταγεγραμμένες τιμές για κάθε ολοκληρωμένη ώρα. Η τρέχουσα μη ολοκληρωμένη ώρα δεν εμφανίζεται.';
+
+  @override
+  String get insight_chart_info_description =>
+      'Δείχνει πώς αλλάζει αυτή η μέτρηση μέσα στην ημέρα σε 24ωρη μορφή. Κάθε σημείο συνοψίζει την προηγούμενη ώρα με βάση τα διαθέσιμα δεδομένα της ίδιας ημέρας.';
+
+  @override
+  String get insight_chart_info_title => 'Σχετικά με το γράφημα';
+
+  @override
+  String get insight_chart_info_units =>
+      'Στους ρυθμούς κυκλοφορίας το /hr σημαίνει ανά ώρα και το k σημαίνει χίλια. Για παράδειγμα 1.5k/hr σημαίνει 1500 ανά ώρα.';
+
+  @override
+  String get insight_chart_live_rate => 'Ζωντανά';
+
+  @override
+  String get insight_chart_occupancy_unit => 'Μ.ό. αντικειμένων ανά 5 λεπτά';
+
+  @override
+  String get insight_compare_with => 'Σύγκριση με';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return 'σε σύγκριση με $period';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'Μη διαθέσιμη σύγκριση';
+
+  @override
+  String get insight_counting_paused => 'Η καταμέτρηση έχει διακοπεί προσωρινά';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'Η καταμέτρηση διακόπηκε · Τελευταία καταγραφή';
+
+  @override
+  String get insight_dashboard_title => 'Ανάλυση κίνησης';
+
+  @override
+  String get insight_error => 'Δεν ήταν δυνατή η φόρτωση';
+
+  @override
+  String get insight_hourly_rate => 'Ωριαίος ρυθμός';
+
+  @override
+  String get insight_objects_unit => 'αντικείμενα';
+
+  @override
+  String get insight_past_hour_label => 'Τελευταία ώρα';
+
+  @override
+  String get insight_peak => 'Μέγιστο';
+
+  @override
+  String get insight_per_hour => '/ώρα';
+
+  @override
+  String get insight_period_breakfast => 'Πρωινό';
+
+  @override
+  String get insight_period_dinner => 'Βραδινό';
+
+  @override
+  String get insight_period_in_progress => 'Σε εξέλιξη';
+
+  @override
+  String get insight_period_lunch => 'Μεσημεριανό';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'Σήμερα: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'Προσθήκη περιοχής';
@@ -370,7 +572,10 @@ class LocalizationEl extends Localization {
   String get main_screen_interest_area_empty => 'Προσθήκη';
 
   @override
-  String get main_screen_interest_areas => 'Περιοχές Ενδιαφέροντος';
+  String get main_screen_interest_areas => 'Περιοχές';
+
+  @override
+  String get main_screen_latest_upload => 'Τελευταία μεταφόρτωση';
 
   @override
   String get main_screen_server_none =>
@@ -384,24 +589,13 @@ class LocalizationEl extends Localization {
   String get main_screen_settings => 'Ρυθμίσεις';
 
   @override
+  String get main_screen_target => 'Αντικείμενο';
+
+  @override
   String get main_screen_upload_logs => 'Μεταφόρτωση αρχείων καταγραφής';
 
   @override
-  String get main_screen_video_sources => 'Πηγές βίντεο';
-
-  @override
-  String get maximum_occupancy => 'Μέγιστη πληρότητα';
-
-  @override
-  String get maximum_occupancy_help =>
-      'Εμφανίζει τον μεγαλύτερο αριθμό ατόμων ή οχημάτων που βρέθηκαν ταυτόχρονα σε αυτή την περιοχή κατά τη διάρκεια του τρέχοντος παραθύρου καταμέτρησης.\\n\\nΧρήσιμο για τον εντοπισμό των περιόδων με τη μεγαλύτερη κίνηση ή συμφόρηση.';
-
-  @override
-  String get maximum_stay => 'Μέγιστη διάρκεια παραμονής';
-
-  @override
-  String get maximum_stay_help =>
-      'Εμφανίζει τη μεγαλύτερη διάρκεια παραμονής ατόμου ή οχήματος σε αυτή την περιοχή κατά τη διάρκεια του τρέχοντος παραθύρου καταμέτρησης.\\n\\nΧρήσιμο για τον εντοπισμό ασυνήθιστα μεγάλων επισκέψεων ή στάσεων.';
+  String get main_screen_video_sources => 'Πηγή βίντεο';
 
   @override
   String get metric_events => 'Συμβάντα';
@@ -434,7 +628,73 @@ class LocalizationEl extends Localization {
   String get metrics_counting_window => 'Στατιστικά για κάθε περίοδο 5 λεπτών';
 
   @override
+  String get observation_screen_count => 'Αριθμός';
+
+  @override
+  String get observation_screen_no_data => 'Δεν υπάρχουν δεδομένα';
+
+  @override
+  String get observation_screen_no_observations => 'Δεν υπάρχουν παρατηρήσεις';
+
+  @override
+  String get observation_screen_observed => 'Παρατηρούμενο';
+
+  @override
+  String get observation_screen_observed_count => 'Καταγεγραμμένος αριθμός';
+
+  @override
+  String get observation_screen_observed_time => 'Χρόνος παρατήρησης';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'Καταγεγραμμένος αριθμός ÷ δευτερόλεπτα παρατήρησης × δευτερόλεπτα ανά ώρα';
+
+  @override
+  String get observation_screen_subtotal => 'Μερικό σύνολο';
+
+  @override
+  String get observation_screen_time => 'Ώρα';
+
+  @override
+  String get observation_screen_total => 'Σύνολο';
+
+  @override
+  String get observation_status_interrupted => 'Προσωρινή διακοπή';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'Η ροή της κάμερας διακόπηκε. Η καταμέτρηση μπορεί να συνεχιστεί αυτόματα.';
+
+  @override
+  String get observation_status_live => 'Ενεργό';
+
+  @override
+  String get observation_status_live_description =>
+      'Η κάμερα λειτουργεί και η καταμέτρηση είναι σε εξέλιξη.';
+
+  @override
+  String get observation_status_stopped => 'Σταμάτησε';
+
+  @override
+  String get observation_status_stopped_description =>
+      'Η καταμέτρηση σταμάτησε.';
+
+  @override
   String get occupancy => 'Τρέχων αριθμός';
+
+  @override
+  String get occupancy_max => 'Μέγιστος αριθμός';
+
+  @override
+  String get occupancy_max_help =>
+      'Εμφανίζει τον μεγαλύτερο αριθμό ατόμων ή οχημάτων που βρέθηκαν ταυτόχρονα σε αυτή την περιοχή κατά τη διάρκεια του τρέχοντος παραθύρου καταμέτρησης.\\n\\nΧρήσιμο για τον εντοπισμό των περιόδων με τη μεγαλύτερη κίνηση ή συμφόρηση.';
+
+  @override
+  String get occupancy_mean => 'Μέσος αριθμός';
+
+  @override
+  String get occupancy_mean_help =>
+      'Εμφανίζει τον μέσο αριθμό ατόμων ή οχημάτων σε αυτή την περιοχή κατά τη διάρκεια του τρέχοντος παραθύρου καταμέτρησης.\\n\\nΒοηθά να εκτιμήσετε πόσο πολυσύχναστη ήταν η περιοχή σε όλη τη διάρκεια του παραθύρου καταμέτρησης.';
 
   @override
   String get onboarding_back_action => 'Πίσω';
@@ -446,25 +706,37 @@ class LocalizationEl extends Localization {
   String get onboarding_cta_title => 'Πού θα αποστέλλονται τα δεδομένα σας;';
 
   @override
+  String get onboarding_free_no_account =>
+      'Δωρεάν χρήση. Δεν απαιτείται λογαριασμός.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Το Piyuo Counter χρησιμοποιεί την κάμερα και την AI της συσκευής σου για να εντοπίζει ανθρώπους και οχήματα σε πραγματικό χρόνο.\\nΜε τεχνολογία αναγνώρισης και παρακολούθησης, μετράει αυτόματα την κίνηση πεζών και οχημάτων — όλα γίνονται απευθείας στη συσκευή σου.';
+      'Κατανόησε με μια ματιά την κίνηση πεζών και οχημάτων.\\nΔες την κίνηση ανά ώρα, εντόπισε ώρες αιχμής και σύγκρινε μοτίβα με την πάροδο του χρόνου.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Όλη η επεξεργασία AI γίνεται τοπικά στη συσκευή σου. Δεν ανεβαίνει κανένα βίντεο, εικόνα, πρόσωπο ή ταυτότητα.\\nΜοιράζονται μόνο ανώνυμες συνόψεις κάθε 5 λεπτά, με στατιστικά καταμέτρησης, πληρότητας, εισόδων, εξόδων και χρόνου παραμονής.';
+      'Μέτρησε ταυτόχρονα τη διερχόμενη κίνηση και την παραμονή, τις εισόδους και εξόδους, τον αριθμό των παρόντων και τη διάρκεια παραμονής τους.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Απλώς ξεκίνησε την εφαρμογή και άφησέ την να τρέχει. Το Piyuo Counter συλλέγει και αποθηκεύει συνεχώς δεδομένα κίνησης αυτόματα.\\nΟι συνόψεις δεδομένων αποθηκεύονται κάθε 5 λεπτά και ανεβαίνουν κάθε ώρα στο Piyuo Cloud ή στον δικό σου διακομιστή.';
+      'Απλώς στρέψε την κάμερά σου και ξεκίνα την καταμέτρηση.\\nΗ AI εντοπίζει και παρακολουθεί αυτόματα ανθρώπους και οχήματα σε πραγματικό χρόνο απευθείας στη συσκευή σου.';
 
   @override
-  String get onboarding_intro_title1 => 'Καταμέτρηση κίνησης με AI';
+  String get onboarding_intro_text4 =>
+      'Χρησιμοποίησε την Αποστολή δεδομένων για να κοινοποιείς αυτόματα στατιστικά κίνησης στο Piyuo Cloud ή στον δικό σου διακομιστή για βαθύτερη ανάλυση.\\nΚοινοποιούνται μόνο ανώνυμα στατιστικά. Τα βίντεο και οι εικόνες σου δεν φεύγουν ποτέ από τη συσκευή σου.';
 
   @override
-  String get onboarding_intro_title2 => 'Πρώτα η ιδιωτικότητα';
+  String get onboarding_intro_title1 =>
+      'Πληροφορίες κίνησης σε πραγματικό χρόνο';
 
   @override
-  String get onboarding_intro_title3 => 'Λειτουργεί αυτόματα 24/7';
+  String get onboarding_intro_title2 => 'Περισσότερα από απλή καταμέτρηση';
+
+  @override
+  String get onboarding_intro_title3 => 'Με τεχνητή νοημοσύνη στη συσκευή';
+
+  @override
+  String get onboarding_intro_title4 => 'Πέρα από τη συσκευή σου';
 
   @override
   String get onboarding_next_action => 'Επόμενο';
@@ -476,10 +748,10 @@ class LocalizationEl extends Localization {
   String get onboarding_start_action => 'Έναρξη';
 
   @override
-  String get passed_by => 'Πέρασαν';
+  String get pass_by => 'Διερχόμενη κίνηση';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'Μετρά τα άτομα ή τα οχήματα που πέρασαν από αυτήν την περιοχή κατά τη διάρκεια του τρέχοντος παραθύρου καταμέτρησης.\\n\\nΚάθε άτομο ή όχημα μετριέται μόνο μία φορά για κάθε διέλευση από την περιοχή.';
 
   @override
@@ -495,8 +767,14 @@ class LocalizationEl extends Localization {
   String get payloads_screen_delivered => 'Παραδόθηκε';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Χρόνος παραμονής';
+
+  @override
   String get payloads_screen_failed_load =>
-      'Αποτυχία φόρτωσης πρόσφατων φορτίων';
+      'Δεν ήταν δυνατή η φόρτωση των πρόσφατων παρατηρήσεων';
+
+  @override
+  String get payloads_screen_footer_period => 'Παρατήρηση 5 λεπτών';
 
   @override
   String get payloads_screen_frame_processed => 'Επεξεργασμένα καρέ';
@@ -508,37 +786,50 @@ class LocalizationEl extends Localization {
   String get payloads_screen_missing_time => 'Χαμένος χρόνος';
 
   @override
-  String get payloads_screen_no_payloads => 'Δεν υπάρχουν ακόμη φορτία.';
+  String get payloads_screen_no_payloads => 'Δεν υπάρχουν ακόμη παρατηρήσεις.';
 
   @override
-  String get payloads_screen_partial => 'Το παράθυρο έληξε νωρίς (μερικό)';
+  String get payloads_screen_observation_quality => 'Ποιότητα παρατήρησης';
 
   @override
-  String get payloads_screen_partially => 'Μερική παράδοση';
+  String get payloads_screen_occupancy_group => 'Πληρότητα χώρου';
 
   @override
   String get payloads_screen_payload_not_exists =>
-      'Αυτό το φορτίο δεν υπάρχει πλέον.';
+      'Αυτή η παρατήρηση δεν υπάρχει πλέον.';
 
   @override
-  String get payloads_screen_pending => 'Σε αναμονή παράδοσης';
+  String get payloads_screen_pending => 'Σε αναμονή μεταφόρτωσης';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count σε αναμονή μεταφόρτωσης';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS επεξεργασίας';
+
+  @override
+  String get payloads_screen_report_title => 'Παρατήρηση κυκλοφορίας';
 
   @override
   String get payloads_screen_resend => 'Επανάληψη αποστολής';
 
   @override
   String get payloads_screen_select_first =>
-      'Επιλέξτε πρώτα τουλάχιστον μία ημερομηνία ή ώρα.';
+      'Επιλέξτε πρώτα τουλάχιστον μία παρατήρηση.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Επιλέξτε ημερομηνία ή ώρα για επανάληψη αποστολής';
+  String get payloads_screen_traffic_group => 'Κυκλοφορία';
 
   @override
-  String get payloads_screen_title => 'Πρόσφατα φορτία';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count μεταφορτώθηκαν';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action =>
+      'Τεκμηρίωση API';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -549,6 +840,18 @@ class LocalizationEl extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Ξεκινήστε από την αρχή';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Κανένα πρόβλημα. Το Piyuo Counter θα συνεχίσει να προσπαθεί να στείλει τα δεδομένα σας.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Δεν είναι ακόμη έτοιμος ο διακομιστής;';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Τα δεδομένα κίνησης θα σταλούν σε αυτό το URL.';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -619,7 +922,16 @@ class LocalizationEl extends Localization {
   String get settings_screen_data_server_label => 'Διακομιστής δεδομένων';
 
   @override
-  String get settings_screen_detection_target => 'Στόχος ανίχνευσης';
+  String get settings_screen_delete_upload_logs =>
+      'Διαγραφή αρχείων καταγραφής μεταφόρτωσης';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Αυτό διαγράφει οριστικά μόνο το ιστορικό μεταφόρτωσης. Τα δεδομένα κίνησης στην ουρά θα διατηρηθούν.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Τα αρχεία καταγραφής μεταφόρτωσης διαγράφηκαν.';
 
   @override
   String get settings_screen_language_title => 'Γλώσσα';
@@ -635,7 +947,7 @@ class LocalizationEl extends Localization {
   String get settings_screen_misc_label => 'Διάφορα';
 
   @override
-  String get settings_screen_object_detection => 'Ανίχνευση αντικειμένων';
+  String get settings_screen_object_detection => 'Τι να μετρήσετε';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -660,33 +972,15 @@ class LocalizationEl extends Localization {
   String get settings_screen_subscription_title => 'Συνδρομή';
 
   @override
-  String get stayed => 'Παρέμειναν';
+  String get stagnant => 'Παραμονή';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'Μετρά άτομα ή οχήματα που παρέμειναν σε αυτή την περιοχή για τουλάχιστον τον καθορισμένο χρόνο παραμονής.\\n\\nΟ προεπιλεγμένος χρόνος παραμονής είναι 15 δευτερόλεπτα και μπορεί να αλλάξει από τις Ρυθμίσεις.';
 
   @override
-  String get target_pedestrian => 'Πεζοί';
-
-  @override
-  String get target_pedestrian_help =>
-      'Μετρήστε άτομα με το μοντέλο ανίχνευσης πεζών';
-
-  @override
-  String get target_screen_subtitle =>
-      'Επιλέξτε ποιο μοντέλο ανίχνευσης θα χρησιμοποιηθεί';
-
-  @override
-  String get target_vehicle => 'Οχήματα';
-
-  @override
-  String get target_vehicle_help =>
-      'Μετρήστε αυτοκίνητα και άλλα οχήματα με το μοντέλο ανίχνευσης οχημάτων';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Ίσως είναι εκτός λειτουργίας.';
+      'Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Ελέγξτε τη διεύθυνσή του και βεβαιωθείτε ότι είναι σε λειτουργία. Δοκιμάστε ξανά.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -726,7 +1020,7 @@ class LocalizationEl extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Κάτι πήγε στραβά κατά την αποστολή δεδομένων. Δοκιμάστε ξανά.';
+      'Δεν ήταν δυνατή η αποστολή των δεδομένων. Ελέγξτε τη σύνδεσή σας και τις ρυθμίσεις του διακομιστή δεδομένων και δοκιμάστε ξανά.';
 
   @override
   String get telemetry_error_unknown_error =>
@@ -734,6 +1028,27 @@ class LocalizationEl extends Localization {
 
   @override
   String get terms => 'Όροι Παροχής Υπηρεσιών';
+
+  @override
+  String get traffic_period_custom_day => 'Προσαρμοσμένη ημέρα';
+
+  @override
+  String get traffic_period_last_month => 'Μέσος όρος προηγούμενου μήνα';
+
+  @override
+  String get traffic_period_last_week => 'Ίδια μέρα την περασμένη εβδομάδα';
+
+  @override
+  String get traffic_period_last_year => 'Μέσος όρος προηγούμενου έτους';
+
+  @override
+  String get traffic_period_live_today => 'Σήμερα ζωντανά';
+
+  @override
+  String get traffic_period_today => 'Σήμερα';
+
+  @override
+  String get traffic_period_yesterday => 'Χθες';
 
   @override
   String get upload_screen_attempt_time => 'Ώρα προσπάθειας:';
@@ -763,16 +1078,16 @@ class LocalizationEl extends Localization {
       'Ορίστε πρώτα τον διακομιστή δεδομένων.';
 
   @override
-  String get upload_screen_no_logs => 'Δεν υπάρχουν ακόμη αρχεία μεταφόρτωσης.';
+  String get upload_screen_no_logs => 'Δεν υπάρχουν ακόμη μεταφορτώσεις.';
 
   @override
-  String get upload_screen_payload_count => 'Αριθμός φορτίων';
+  String get upload_screen_payload_count => 'Πλήθος παρατηρήσεων';
 
   @override
-  String get upload_screen_payload_count_label => 'Αριθμός φορτίων:';
+  String get upload_screen_payload_count_label => 'Πλήθος παρατηρήσεων:';
 
   @override
-  String get upload_screen_payload_size => 'Μέγεθος φορτίου:';
+  String get upload_screen_payload_size => 'Μέγεθος δεδομένων:';
 
   @override
   String get upload_screen_result => 'Αποτέλεσμα:';
@@ -800,6 +1115,13 @@ class LocalizationEl extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Χθες';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Οι παρατηρήσεις είναι διαθέσιμες για μεταφόρτωση και επανάληψη της προσπάθειας για 7 ημέρες.';
+
+  @override
+  String get uploads_screen_title => 'Μεταφορτώσεις';
 
   @override
   String get url_screen_invalid_rtsp_error =>

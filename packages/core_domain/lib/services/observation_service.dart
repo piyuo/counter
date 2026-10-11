@@ -7,7 +7,7 @@ part 'observation_service.g.dart';
 /// It processes these frames and emits observation states in 5-minute window aligned to wall clock.
 abstract class ObservationService {
   /// snapshots emits when 5-minutes window finalized..
-  Stream<core_domain.ObservationState> get snapshots;
+  Stream<core_domain.Observation> get fiveMinuteObservations;
 
   /// Starts the observation service and begins processing frames.
   void start();
@@ -15,20 +15,31 @@ abstract class ObservationService {
   /// Stops the observation service and releases any resources.
   void stop();
 
-  /// Processes a single frame of tracked objects.
-  void processFrame<T>(List<T> tracks, double rotationDegrees);
-
   /// notifies the source  is paused. no further frames will be processed until resumed.
   void pause();
 
   /// notifies the source is resumed. frames will be processed again.
   void resume();
 
+  /// Processes a single frame of tracked objects.
+  void processFrame<T>(List<T> tracks, double rotationDegrees);
+
+  /// return current live observation. if service is stop or paused, it will still return empty observation of current window
+  core_domain.Observation liveObservation();
+
   /// Sets the threshold durations for stay and disappear events.
-  void setThresholdSeconds({int? stayThresholdSeconds, int? disappearThresholdSeconds});
+  void setThresholdSeconds({int? stagnantThresholdSeconds, int? disappearThresholdSeconds});
+
+  /// Resets the unfinished observation when the measured target changes.
+  void setTarget(core_domain.Target target);
 }
 
 @riverpod
 ObservationService observationService(Ref ref) {
   throw UnimplementedError('observationServiceProvider must be overridden');
 }
+
+/// State
+@riverpod
+core_domain.ObservationState observation(Ref ref) =>
+    throw UnimplementedError('observationStateProvider must be overridden');

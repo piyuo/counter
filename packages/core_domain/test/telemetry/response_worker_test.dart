@@ -31,7 +31,7 @@ void main() {
     });
 
     test('process applies server override fields from data payload', () async {
-      core_domain.DetectionType? appliedDetection;
+      core_domain.Target? appliedDetection;
       core_domain.DetectionParams? appliedDetectionParams;
       core_domain.UploadConfig? appliedDeliveryConfig;
 
@@ -48,14 +48,14 @@ void main() {
           v: 1,
           ok: true,
           data: ServerData(
-            detection: core_domain.DetectionType.human(),
+            detection: core_domain.Target.people,
             detectionParams: core_domain.DetectionParams(trackHighThresh: 0.81),
             deliveryConfig: core_domain.UploadConfig(wallClockCadenceMin: 12),
           ),
         ),
       );
 
-      expect(appliedDetection, const core_domain.DetectionType.human());
+      expect(appliedDetection, core_domain.Target.people);
       expect(appliedDetectionParams?.trackHighThresh, 0.81);
       expect(appliedDeliveryConfig?.wallClockCadenceMin, 12);
     });

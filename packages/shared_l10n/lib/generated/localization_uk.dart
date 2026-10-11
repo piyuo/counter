@@ -19,25 +19,37 @@ class LocalizationUk extends Localization {
   String get about_screen_platform => 'Платформа';
 
   @override
-  String get appeared => 'З\'явилися';
+  String get appear => 'Появи';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'Підраховує людей або транспортні засоби, перша виявлена позиція яких була всередині цієї зони.\\n\\nДопомагає зрозуміти, де починається відстеження.\\n\\n(Переважно для досвідчених користувачів)';
 
   @override
-  String get average_occupancy => 'Середня кількість';
+  String get business_periods_screen_add => 'Thêm khoảng thời gian';
 
   @override
-  String get average_occupancy_help =>
-      'Показує середню кількість людей або транспортних засобів у цій зоні протягом поточного вікна підрахунку.\\n\\nДопомагає оцінити, наскільки завантаженою була ця зона протягом усього періоду підрахунку.';
+  String get business_periods_screen_delete_confirm =>
+      'Xóa khung giờ hoạt động này?';
 
   @override
-  String get average_stay => 'Середній час перебування';
+  String get business_periods_screen_empty => 'Chưa có khung giờ hoạt động';
 
   @override
-  String get average_stay_help =>
-      'Показує середній час, який люди або транспортні засоби перебували в цій зоні.\\n\\nДовший середній час перебування може свідчити, що відвідувачі проводять у цій зоні більше часу.';
+  String get business_periods_screen_end_time => 'Giờ kết thúc';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Giờ kết thúc phải sau giờ bắt đầu';
+
+  @override
+  String get business_periods_screen_name => 'Tên';
+
+  @override
+  String get business_periods_screen_start_time => 'Giờ bắt đầu';
+
+  @override
+  String get business_periods_screen_title => 'Khung giờ hoạt động';
 
   @override
   String get camera_test_screen_help =>
@@ -70,8 +82,19 @@ class LocalizationUk extends Localization {
   String get cta_screen_custom => 'Використати власний сервер';
 
   @override
+  String get cta_screen_custom_destination => 'Ваш власний сервер';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Надсилайте дані на власний сервер.';
+
+  @override
   String get cta_screen_custom_help =>
       'Надсилайте дані про трафік безпосередньо до власного сервера або бази даних.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Виберіть, де зберігати дані про відвідуваність.';
 
   @override
   String get cta_screen_footer =>
@@ -88,6 +111,10 @@ class LocalizationUk extends Localization {
   String get cta_screen_local => 'Лише на цьому пристрої';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Зберігайте всі дані про відвідуваність на цьому пристрої.';
+
+  @override
   String get cta_screen_local_help =>
       'Зберігайте дані про трафік лише на цьому пристрої. Нічого не завантажується.';
 
@@ -100,6 +127,10 @@ class LocalizationUk extends Localization {
 
   @override
   String get cta_screen_premium => 'Преміум';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Це можна будь-коли змінити в налаштуваннях.';
 
   @override
   String get cta_screen_title =>
@@ -201,20 +232,20 @@ class LocalizationUk extends Localization {
       'Увімкніть цей параметр, щоб відобразити унікальні ID відстеження для кожного об\'єкта, який відслідковується.';
 
   @override
-  String get detection_screen_stay => 'Час перебування';
+  String get detection_screen_stagnant => 'Поріг затримки';
 
   @override
-  String get detection_screen_stay_help =>
-      'Скільки часу об\'єкт має перебувати в зоні, перш ніж буде зарахований як перебування.';
+  String get detection_screen_stagnant_help =>
+      'Мінімальний час, протягом якого об’єкт має залишатися в зоні, щоб його зарахували як затримку.';
 
   @override
-  String get detection_screen_stay_max_label => 'Із затримкою';
+  String get detection_screen_stagnant_max_label => 'Із затримкою';
 
   @override
-  String get detection_screen_stay_min_label => 'Миттєво';
+  String get detection_screen_stagnant_min_label => 'Миттєво';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       'Визначає, коли об\'єкт враховується в підрахунку перебування.\\nКоротші значення\\n• Одразу рахують перебування\\n• Краще для швидкого аналізу\\nДовші значення\\n• Ігнорують короткочасний прохідний трафік\\n• Краще для вимірювання заповненості';
 
   @override
@@ -242,6 +273,26 @@ class LocalizationUk extends Localization {
   String get detection_screen_track_memory_min_label => 'Коротка';
 
   @override
+  String get detection_type_people => 'Люди';
+
+  @override
+  String get detection_type_people_help =>
+      'Підрахунок людей за допомогою виявлення пішоходів';
+
+  @override
+  String get detection_type_screen_subtitle => 'Виберіть, що потрібно рахувати';
+
+  @override
+  String get detection_type_vehicle => 'Транспортний засіб';
+
+  @override
+  String get detection_type_vehicle_help =>
+      'Підрахунок автомобілів та іншого транспорту';
+
+  @override
+  String get detection_type_vehicles => 'Транспортні засоби';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter використовує камеру для виявлення пішоходів і транспортних засобів у реальному часі. На цьому пристрої немає доступної камери.';
 
@@ -264,43 +315,192 @@ class LocalizationUk extends Localization {
   String get device_not_supported_screen_title => 'Камеру не знайдено';
 
   @override
-  String get disappeared => 'Зникли';
+  String get disappear => 'Зникнення';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'Підраховує людей або транспортні засоби, остання виявлена позиція яких була всередині цієї зони.\\n\\nВідстеження завершується після закінчення налаштованого часу зникнення, якщо людину або транспортний засіб більше не виявлено.\\n\\n(Переважно для досвідчених користувачів)';
 
   @override
   String get dpa => 'Угода про обробку даних';
 
   @override
-  String get durationDaysShort => '%sд';
+  String durationDaysShort(Object value) {
+    return '$valueд';
+  }
 
   @override
-  String get durationHoursShort => '%sгод';
+  String durationHoursShort(Object value) {
+    return '$valueгод';
+  }
 
   @override
-  String get durationMinutesShort => '%sхв';
+  String durationMinutesShort(Object value) {
+    return '$valueхв';
+  }
 
   @override
-  String get durationSecondsShort => '%sсек';
+  String durationSecondsShort(Object value) {
+    return '$valueсек';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'Увійшли';
+  String get dwell_time_max => 'Найтриваліше завершене перебування';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'Показує найдовший час, протягом якого людина або транспортний засіб перебували в цій зоні під час поточного вікна підрахунку.\\n\\nДопомагає виявляти незвично довгі відвідування або зупинки.\\n\\nВраховуються лише завершені перебування; поточні не враховуються.';
+
+  @override
+  String get dwell_time_mean => 'Середній час завершених перебувань';
+
+  @override
+  String get dwell_time_mean_help =>
+      'Показує середній час, який люди або транспортні засоби перебували в цій зоні.\\n\\nДовший середній час перебування може свідчити, що відвідувачі проводять у цій зоні більше часу.\\n\\nВраховуються лише завершені перебування; поточні не враховуються.';
+
+  @override
+  String get entry => 'Входи';
+
+  @override
+  String get entry_help =>
       'Підраховує людей або транспортні засоби, які увійшли до цієї зони під час поточного вікна підрахунку.\\n\\nВхід враховується, коли людина або транспортний засіб переміщується ззовні всередину зони.';
 
   @override
-  String get exited => 'Вийшли';
+  String get exit => 'Виходи';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'Підраховує людей або транспортні засоби, які вийшли з цієї зони під час поточного вікна підрахунку.\\n\\nВихід враховується, коли людина або транспортний засіб переміщується зсередини зони назовні.';
+
+  @override
+  String get export_observations_action => 'Експортувати';
+
+  @override
+  String get export_observations_empty => 'За цей період спостережень немає.';
+
+  @override
+  String get export_observations_failed =>
+      'Не вдалося експортувати спостереження. Спробуйте ще раз.';
+
+  @override
+  String get export_observations_format => 'Формат';
+
+  @override
+  String get export_observations_from => 'З';
+
+  @override
+  String get export_observations_subtitle =>
+      'Експортуйте необроблені дані про рух для зовнішнього аналізу, створення власних звітів або використання з інструментами ШІ.';
+
+  @override
+  String get export_observations_title => 'Експорт спостережень';
+
+  @override
+  String get export_observations_to => 'До';
+
+  @override
+  String get insight_average_short => 'сер.';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return 'На основі $min хв · Може змінюватися';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return 'На основі $sec с · Може змінюватися';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => 'Сер. тривалість за 5 хв';
+
+  @override
+  String get insight_chart_event_unit => 'Події за 5 хв';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'Погодинний розподіл';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'Показує записані значення за кожну завершену годину. Поточна незавершена година не відображається.';
+
+  @override
+  String get insight_chart_info_description =>
+      'Показує зміну показника протягом дня у 24-годинному форматі. Кожна точка підсумовує попередню годину за доступними даними лише цього дня.';
+
+  @override
+  String get insight_chart_info_title => 'Про цей графік';
+
+  @override
+  String get insight_chart_info_units =>
+      'Для показників потоку /hr означає за годину а k означає тисячу. Наприклад 1.5k/hr означає 1500 за годину.';
+
+  @override
+  String get insight_chart_live_rate => 'Наживо';
+
+  @override
+  String get insight_chart_occupancy_unit => 'Сер. об’єктів за 5 хв';
+
+  @override
+  String get insight_compare_with => 'Порівняти з';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return 'порівняно з $period';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'Порівняння недоступне';
+
+  @override
+  String get insight_counting_paused => 'Підрахунок призупинено';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'Підрахунок призупинено · Останнє значення';
+
+  @override
+  String get insight_dashboard_title => 'Аналітика потоків';
+
+  @override
+  String get insight_error => 'Не вдалося завантажити дані';
+
+  @override
+  String get insight_hourly_rate => 'Показник за годину';
+
+  @override
+  String get insight_objects_unit => 'об’єкти';
+
+  @override
+  String get insight_past_hour_label => 'Остання година';
+
+  @override
+  String get insight_peak => 'Пік';
+
+  @override
+  String get insight_per_hour => '/год';
+
+  @override
+  String get insight_period_breakfast => 'Сніданок';
+
+  @override
+  String get insight_period_dinner => 'Вечеря';
+
+  @override
+  String get insight_period_in_progress => 'Триває';
+
+  @override
+  String get insight_period_lunch => 'Обід';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'Сьогодні: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'Додати область';
@@ -368,7 +568,10 @@ class LocalizationUk extends Localization {
   String get main_screen_interest_area_empty => 'Додати';
 
   @override
-  String get main_screen_interest_areas => 'Області інтересу';
+  String get main_screen_interest_areas => 'Зони';
+
+  @override
+  String get main_screen_latest_upload => 'Останнє завантаження';
 
   @override
   String get main_screen_server_none =>
@@ -381,24 +584,13 @@ class LocalizationUk extends Localization {
   String get main_screen_settings => 'Налаштування';
 
   @override
+  String get main_screen_target => 'Об\'єкт';
+
+  @override
   String get main_screen_upload_logs => 'Завантажити журнали';
 
   @override
-  String get main_screen_video_sources => 'Джерела відео';
-
-  @override
-  String get maximum_occupancy => 'Максимальна кількість';
-
-  @override
-  String get maximum_occupancy_help =>
-      'Показує найбільшу кількість людей або транспортних засобів, що одночасно перебували в цій зоні протягом поточного вікна підрахунку.\\n\\nДопомагає визначити пікові рівні відвідуваності або трафіку.';
-
-  @override
-  String get maximum_stay => 'Максимальний час перебування';
-
-  @override
-  String get maximum_stay_help =>
-      'Показує найдовший час, протягом якого людина або транспортний засіб перебували в цій зоні під час поточного вікна підрахунку.\\n\\nДопомагає виявляти незвично довгі відвідування або зупинки.';
+  String get main_screen_video_sources => 'Джерело відео';
 
   @override
   String get metric_events => 'Події';
@@ -432,7 +624,72 @@ class LocalizationUk extends Localization {
       'Статистика для кожного 5-хвилинного періоду';
 
   @override
+  String get observation_screen_count => 'Кількість';
+
+  @override
+  String get observation_screen_no_data => 'Немає даних';
+
+  @override
+  String get observation_screen_no_observations => 'Немає спостережень';
+
+  @override
+  String get observation_screen_observed => 'Зафіксоване';
+
+  @override
+  String get observation_screen_observed_count => 'Зафіксована кількість';
+
+  @override
+  String get observation_screen_observed_time => 'Час спостереження';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'Зафіксована кількість ÷ секунди спостереження × секунд на годину';
+
+  @override
+  String get observation_screen_subtotal => 'Проміжний підсумок';
+
+  @override
+  String get observation_screen_time => 'Час';
+
+  @override
+  String get observation_screen_total => 'Разом';
+
+  @override
+  String get observation_status_interrupted => 'Перервано';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'Відеопотік із камери перервано. Підрахунок може відновитися автоматично.';
+
+  @override
+  String get observation_status_live => 'Активно';
+
+  @override
+  String get observation_status_live_description =>
+      'Камера працює, підрахунок триває.';
+
+  @override
+  String get observation_status_stopped => 'Зупинено';
+
+  @override
+  String get observation_status_stopped_description => 'Підрахунок зупинено.';
+
+  @override
   String get occupancy => 'Поточна кількість';
+
+  @override
+  String get occupancy_max => 'Максимальна кількість';
+
+  @override
+  String get occupancy_max_help =>
+      'Показує найбільшу кількість людей або транспортних засобів, що одночасно перебували в цій зоні протягом поточного вікна підрахунку.\\n\\nДопомагає визначити пікові рівні відвідуваності або трафіку.';
+
+  @override
+  String get occupancy_mean => 'Середня кількість';
+
+  @override
+  String get occupancy_mean_help =>
+      'Показує середню кількість людей або транспортних засобів у цій зоні протягом поточного вікна підрахунку.\\n\\nДопомагає оцінити, наскільки завантаженою була ця зона протягом усього періоду підрахунку.';
 
   @override
   String get onboarding_back_action => 'Назад';
@@ -444,25 +701,36 @@ class LocalizationUk extends Localization {
   String get onboarding_cta_title => 'Куди надсилати ваші дані?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Безкоштовно. Обліковий запис не потрібен.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter використовує камеру пристрою та вбудований ШІ, щоб одразу розпізнавати людей і транспорт.\\nЗавдяки технології виявлення й відстеження додаток автоматично рахує потік пішоходів і транспорту — усе обробляється прямо на вашому пристрої.';
+      'Оцінюйте потоки людей і транспорту з першого погляду.\\nПереглядайте показники за годинами, знаходьте години пік і порівнюйте зміни з часом.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Уся обробка ШІ відбувається локально на вашому пристрої. Жодне відео, зображення, обличчя чи особисті дані не завантажуються.\\nПередаються лише анонімні зведення кожні 5 хвилин, включно зі статистикою підрахунків, заповненості, входів, виходів і часу перебування.';
+      'Одночасно вимірюйте потік руху й затримку, входи та виходи, кількість присутніх і тривалість перебування.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Просто запустіть додаток і залиште його працювати. Piyuo Counter автоматично й безперервно збирає та зберігає дані про трафік.\\nЗведення даних зберігаються кожні 5 хвилин і завантажуються щогодини до Piyuo Cloud або вашого власного сервера.';
+      'Просто спрямуйте камеру й почніть підрахунок.\\nШІ автоматично виявляє людей і транспорт та відстежує їх у реальному часі прямо на вашому пристрої.';
 
   @override
-  String get onboarding_intro_title1 => 'Підрахунок трафіку за допомогою ШІ';
+  String get onboarding_intro_text4 =>
+      'Використовуйте надсилання даних, щоб автоматично передавати статистику руху до Piyuo Cloud або на власний сервер для глибшого аналізу.\\nПередається лише анонімна статистика. Відео та зображення ніколи не залишають ваш пристрій.';
 
   @override
-  String get onboarding_intro_title2 => 'Конфіденційність насамперед';
+  String get onboarding_intro_title1 => 'Аналітика руху в реальному часі';
 
   @override
-  String get onboarding_intro_title3 => 'Автоматично працює 24/7';
+  String get onboarding_intro_title2 => 'Більше, ніж підрахунок';
+
+  @override
+  String get onboarding_intro_title3 => 'На основі ШІ на пристрої';
+
+  @override
+  String get onboarding_intro_title4 => 'За межі пристрою';
 
   @override
   String get onboarding_next_action => 'Далі';
@@ -474,10 +742,10 @@ class LocalizationUk extends Localization {
   String get onboarding_start_action => 'Почати';
 
   @override
-  String get passed_by => 'Пройшли';
+  String get pass_by => 'Потік руху';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'Підраховує людей або транспортні засоби, які пройшли через цю зону під час поточного вікна підрахунку.\\n\\nКожна людина або транспортний засіб враховується лише один раз за кожне проходження через зону.';
 
   @override
@@ -493,8 +761,14 @@ class LocalizationUk extends Localization {
   String get payloads_screen_delivered => 'Доставлено';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Час перебування';
+
+  @override
   String get payloads_screen_failed_load =>
-      'Не вдалося завантажити останні payload-и';
+      'Не вдалося завантажити останні спостереження';
+
+  @override
+  String get payloads_screen_footer_period => 'Спостереження за 5 хвилин';
 
   @override
   String get payloads_screen_frame_processed => 'Оброблені кадри';
@@ -506,37 +780,50 @@ class LocalizationUk extends Localization {
   String get payloads_screen_missing_time => 'Втрачений час';
 
   @override
-  String get payloads_screen_no_payloads => 'Поки немає payload-ів.';
+  String get payloads_screen_no_payloads => 'Спостережень ще немає.';
 
   @override
-  String get payloads_screen_partial => 'Вікно завершилося раніше (частково)';
+  String get payloads_screen_observation_quality => 'Якість спостереження';
 
   @override
-  String get payloads_screen_partially => 'Доставлено частково';
+  String get payloads_screen_occupancy_group => 'Заповненість';
 
   @override
   String get payloads_screen_payload_not_exists =>
-      'Цей payload більше не існує.';
+      'Цього спостереження більше немає.';
 
   @override
-  String get payloads_screen_pending => 'Очікує доставлення';
+  String get payloads_screen_pending => 'Очікує надсилання';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return 'Очікують надсилання: $count';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS обробки';
+
+  @override
+  String get payloads_screen_report_title => 'Спостереження за рухом';
 
   @override
   String get payloads_screen_resend => 'Надіслати повторно';
 
   @override
   String get payloads_screen_select_first =>
-      'Спочатку виберіть принаймні одну дату або годину.';
+      'Спершу виберіть принаймні одне спостереження.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Виберіть дату або годину для повторного надсилання';
+  String get payloads_screen_traffic_group => 'Рух';
 
   @override
-  String get payloads_screen_title => 'Останні payload-и';
+  String payloads_screen_uploaded_count(Object count) {
+    return 'Надіслано: $count';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action =>
+      'Документація API';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -547,6 +834,18 @@ class LocalizationUk extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Почати спочатку';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Нічого страшного. Piyuo Counter і далі намагатиметься надсилати ваші дані.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Сервер ще не готовий?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Дані про трафік надсилатимуться на цю URL-адресу.';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -615,7 +914,16 @@ class LocalizationUk extends Localization {
   String get settings_screen_data_server_label => 'Сервер даних';
 
   @override
-  String get settings_screen_detection_target => 'Ціль виявлення';
+  String get settings_screen_delete_upload_logs =>
+      'Видалити журнали завантаження';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Це назавжди видалить лише історію завантажень. Дані про трафік у черзі буде збережено.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Журнали завантаження видалено.';
 
   @override
   String get settings_screen_language_title => 'Мова';
@@ -631,7 +939,7 @@ class LocalizationUk extends Localization {
   String get settings_screen_misc_label => 'Інше';
 
   @override
-  String get settings_screen_object_detection => 'Виявлення об\'єктів';
+  String get settings_screen_object_detection => 'Що рахувати';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -655,32 +963,15 @@ class LocalizationUk extends Localization {
   String get settings_screen_subscription_title => 'Підписка';
 
   @override
-  String get stayed => 'Залишилися';
+  String get stagnant => 'Затримка';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'Підраховує людей або транспортні засоби, які перебували в цій зоні щонайменше протягом заданого часу перебування.\\n\\nТиповий час перебування становить 15 секунд і може бути змінений в Налаштуваннях.';
 
   @override
-  String get target_pedestrian => 'Пішохід';
-
-  @override
-  String get target_pedestrian_help =>
-      'Підраховуйте людей за допомогою моделі виявлення пішоходів';
-
-  @override
-  String get target_screen_subtitle => 'Виберіть модель виявлення';
-
-  @override
-  String get target_vehicle => 'Транспорт';
-
-  @override
-  String get target_vehicle_help =>
-      'Підраховуйте автомобілі та інші транспортні засоби за допомогою моделі виявлення транспорту';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'Не вдалося з\'єднатися із сервером. Можливо, він зараз недоступний.';
+      'Не вдалося підключитися до сервера. Перевірте адресу сервера й переконайтеся, що він доступний, а потім спробуйте ще раз.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -720,13 +1011,34 @@ class LocalizationUk extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Під час надсилання даних щось пішло не так. Спробуйте ще раз.';
+      'Не вдалося надіслати дані. Перевірте підключення до мережі й налаштування сервера даних, а потім спробуйте ще раз.';
 
   @override
   String get telemetry_error_unknown_error => 'Сталася неочікувана помилка.';
 
   @override
   String get terms => 'Умови користування сервісом';
+
+  @override
+  String get traffic_period_custom_day => 'Вибраний день';
+
+  @override
+  String get traffic_period_last_month => 'Середнє за минулий місяць';
+
+  @override
+  String get traffic_period_last_week => 'Той самий день минулого тижня';
+
+  @override
+  String get traffic_period_last_year => 'Середнє за минулий рік';
+
+  @override
+  String get traffic_period_live_today => 'Сьогодні наживо';
+
+  @override
+  String get traffic_period_today => 'Сьогодні';
+
+  @override
+  String get traffic_period_yesterday => 'Учора';
 
   @override
   String get upload_screen_attempt_time => 'Час спроби:';
@@ -756,16 +1068,16 @@ class LocalizationUk extends Localization {
       'Спочатку налаштуйте сервер даних.';
 
   @override
-  String get upload_screen_no_logs => 'Поки немає журналів завантаження.';
+  String get upload_screen_no_logs => 'Поки немає завантажень.';
 
   @override
-  String get upload_screen_payload_count => 'Кількість payload-ів';
+  String get upload_screen_payload_count => 'Кількість спостережень';
 
   @override
-  String get upload_screen_payload_count_label => 'Кількість payload-ів:';
+  String get upload_screen_payload_count_label => 'Кількість спостережень:';
 
   @override
-  String get upload_screen_payload_size => 'Розмір payload-а:';
+  String get upload_screen_payload_size => 'Розмір даних:';
 
   @override
   String get upload_screen_result => 'Результат:';
@@ -793,6 +1105,13 @@ class LocalizationUk extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Учора';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Спостереження можна надсилати й повторювати спроби надсилання протягом 7 днів.';
+
+  @override
+  String get uploads_screen_title => 'Надсилання';
 
   @override
   String get url_screen_invalid_rtsp_error =>

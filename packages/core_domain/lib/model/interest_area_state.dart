@@ -1,5 +1,5 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One list of areas. Every change is live; there is no draft and no save/cancel.
 /// [isEditing] only decides whether the editor UI (handles, gestures) is shown.

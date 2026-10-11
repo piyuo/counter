@@ -4,6 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('Invitation', () {
+    test('round-trips stagnant threshold JSON', () {
+      final params = core_domain.DetectionParams.fromJson({'stagnantThresholdSeconds': 123});
+
+      expect(params.stagnantThresholdSeconds, 123);
+      expect(params.toJson(), containsPair('stagnantThresholdSeconds', 123));
+    });
+
     test('constructs with required fields', () {
       const inv = core_domain.Invitation(
         businessCustomServer: core_domain.BusinessCustomServer(
@@ -15,7 +22,7 @@ void main() {
         ),
         instruction: 'Test',
         bearerToken: 'token',
-        detection: core_domain.DetectionType.human(),
+        detection: core_domain.Target.people,
         detectionParams: core_domain.DetectionParams(),
         uploadConfig: core_domain.UploadConfig(),
       );
@@ -41,7 +48,7 @@ void main() {
         'instruction': 'Test',
         'bearerToken': 'token',
         'deviceName': 'device',
-        'detection': {'runtimeType': 'human'},
+        'detection': 'people',
         'detectionParams': <String, dynamic>{},
         'deliveryConfig': <String, dynamic>{},
       });
@@ -51,7 +58,7 @@ void main() {
       expect(inv.businessCustomServer!.assignedId, 'assign123');
       expect(inv.bearerToken, 'token');
       expect(inv.instruction, 'Test');
-      expect(inv.detectionParams!.stayThresholdSeconds, 300);
+      expect(inv.detectionParams!.stagnantThresholdSeconds, 15);
       expect(inv.detectionParams!.disappearThresholdSeconds, 7);
     });
   });
