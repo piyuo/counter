@@ -18,9 +18,9 @@
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../model/business_period.dart';
 import 'data_server.dart';
 import 'detection_params.dart';
-import 'detection_type.dart';
 import 'interest_area.dart';
 import 'upload_config.dart';
 import 'video_source.dart';
@@ -48,8 +48,7 @@ sealed class AppState with _$AppState {
     // will be assign when first boot, 'https://piyuo.com/api/v1/$random'
     @Default(null) PersonalPiyuoServer? personalPiyuoServer,
 
-    /// personal subscription plan, use their own backend, setup by user.
-    /// will be assign when first boot,'http://localhost:3000'
+    /// personal subscription plan, use their own backend, configured by the user.
     @Default(null) PersonalCustomServer? personalCustomServer,
 
     /// business subscription plan, use piyuo.com backend, setup by invitation.
@@ -70,7 +69,7 @@ sealed class AppState with _$AppState {
 
     /// Vision model selection paired with [videoSource] and [detectionParams]
     /// to define the desired runtime session.
-    @Default(DetectionType.human()) DetectionType detectionType,
+    @Default(Target.people) Target target,
 
     /// Runtime tuning paired with [videoSource] and [detection].
     ///
@@ -95,8 +94,12 @@ sealed class AppState with _$AppState {
     /// configuring the vision session.
     @Default([]) List<InterestArea> interestAreas,
 
+    /// Business-local reporting periods shown in the insight dashboard.
+    /// Existing saved app state receives the default schedule when absent.
+    @Default(BusinessPeriod.defaultSchedule) List<BusinessPeriod> businessPeriods,
+
     /// Whether track IDs should be visible in the detection output.
-    @Default(false) bool isTrackIdVisible,
+    @Default(true) bool isTrackIdVisible,
   }) = _AppState;
 
   factory AppState.fromJson(Map<String, dynamic> json) => _$AppStateFromJson(json);

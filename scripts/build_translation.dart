@@ -1,4 +1,5 @@
 #!/usr/bin/env dart
+
 // ignore_for_file: avoid_print
 
 import 'dart:convert';
@@ -51,6 +52,10 @@ void main(List<String> args) {
   try {
     convertCsvToArb(csvFile, outputDirectory);
     print('✅ Successfully converted CSV to ARB files!');
+  } on FormatException catch (error) {
+    stderr.writeln('Translation build stopped. Fix ${csvFile.path} and rerun.');
+    stderr.writeln(error.message);
+    exit(1);
   } catch (e) {
     print('❌ Error converting CSV to ARB: $e');
     exit(1);
@@ -58,16 +63,10 @@ void main(List<String> args) {
 }
 
 void convertCsvToArb(File csvFile, Directory outputDir) {
-  final lines = csvFile.readAsLinesSync();
-
-  if (lines.isEmpty) {
-    throw Exception('CSV file is empty');
-  }
-
-  // Parse header to get locale information
-  final header = parseCSVLine(lines[0]);
-  if (header.isEmpty || header[0].toLowerCase() != 'key') {
-    throw Exception('Invalid CSV format. First column should be "Key"');
+  final rows = _parseCsv(csvFile.readAsStringSync());
+  final header = rows.first;
+  if (header.first.toLowerCase() != 'key') {
+    throw const FormatException('Line 1 must start with the "Key" column.');
   }
 
   // Extract locale identifiers (remove "app_" prefix if present)
@@ -87,18 +86,12 @@ void convertCsvToArb(File csvFile, Directory outputDir) {
   }
 
   // Process each data row
-  for (int rowIndex = 1; rowIndex < lines.length; rowIndex++) {
-    final line = lines[rowIndex].trim();
-    if (line.isEmpty) continue;
-
-    final values = parseCSVLine(line);
-    if (values.isEmpty) continue;
-
+  for (final values in rows.skip(1)) {
     final key = values[0];
     if (key.isEmpty) continue;
 
     // Add translations for each locale
-    for (int i = 1; i < values.length && i <= locales.length; i++) {
+    for (int i = 1; i < values.length; i++) {
       final locale = locales[i - 1];
       final translation = values[i];
 
@@ -119,42 +112,90 @@ void convertCsvToArb(File csvFile, Directory outputDir) {
   }
 }
 
-List<String> parseCSVLine(String line) {
-  final result = <String>[];
-  final buffer = StringBuffer();
-  bool inQuotes = false;
-  bool hasContent = false;
+List<List<String>> _parseCsv(String csv) {
+  if (csv.isEmpty) throw const FormatException('CSV file is empty.');
 
-  for (int i = 0; i < line.length; i++) {
-    final char = line[i];
+  final rows = <List<String>>[];
+  var row = <String>[];
+  final field = StringBuffer();
+  var inQuotes = false;
+  var quoteClosed = false;
+  var line = 1;
+  var rowStartLine = 1;
 
-    if (char == '"') {
-      if (inQuotes && i + 1 < line.length && line[i + 1] == '"') {
-        // Escaped quote
-        buffer.write('"');
-        i++; // Skip next quote
-      } else {
-        // Toggle quote state
-        inQuotes = !inQuotes;
-      }
-      hasContent = true;
-    } else if (char == ',' && !inQuotes) {
-      // End of field
-      result.add(buffer.toString());
-      buffer.clear();
-      hasContent = false;
-    } else {
-      buffer.write(char);
-      hasContent = true;
+  void finishField() {
+    row.add(field.toString());
+    field.clear();
+    quoteClosed = false;
+  }
+
+  void finishRow() {
+    finishField();
+    if (rows.isNotEmpty && row.length != rows.first.length) {
+      throw FormatException(
+        'Row starting on line $rowStartLine must match the header. '
+        'Expected ${rows.first.length} columns, found ${row.length}. '
+        'Wrap values containing commas in double quotes and keep commas for '
+        'empty cells.',
+      );
     }
+    rows.add(row);
+    row = <String>[];
   }
 
-  // Add the last field
-  if (hasContent || result.isNotEmpty) {
-    result.add(buffer.toString());
+  for (var i = 0; i < csv.length; i++) {
+    var char = csv[i];
+    final isLineBreak = char == '\r' || char == '\n';
+    if (char == '\r' && i + 1 < csv.length && csv[i + 1] == '\n') {
+      char = '\r\n';
+      i++;
+    }
+
+    if (inQuotes) {
+      if (char == '"' && i + 1 < csv.length && csv[i + 1] == '"') {
+        field.write('"');
+        i++;
+      } else if (char == '"') {
+        inQuotes = false;
+        quoteClosed = true;
+      } else {
+        field.write(char);
+      }
+    } else if (isLineBreak) {
+      finishRow();
+      rowStartLine = line + 1;
+    } else if (char == ',') {
+      finishField();
+    } else if (quoteClosed) {
+      throw FormatException(
+        'Line $line, field ${row.length + 1} has text after a closing quote. '
+        'Double any quotes inside a quoted value.',
+      );
+    } else if (char == '"') {
+      if (field.isNotEmpty) {
+        throw FormatException(
+          'Line $line, field ${row.length + 1} has a quote in an unquoted '
+          'value. Wrap the value in double quotes and double any quotes inside.',
+        );
+      }
+      inQuotes = true;
+    } else {
+      field.write(char);
+    }
+
+    if (isLineBreak) line++;
   }
 
-  return result;
+  if (inQuotes) {
+    throw FormatException(
+      'Row starting on line $rowStartLine, field ${row.length + 1} '
+      'has an unclosed quoted value.',
+    );
+  }
+  if (row.isNotEmpty || quoteClosed || field.isNotEmpty) {
+    finishRow();
+  }
+  return rows;
 }
 
 void writeArbFile(File arbFile, Map<String, String> translations) {

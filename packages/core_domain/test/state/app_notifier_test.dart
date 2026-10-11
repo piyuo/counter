@@ -7,12 +7,38 @@
 //  - applyServerConfigOverrides() applies non-null server fields atomically
 
 import 'package:core_domain/core_domain.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('AppNotifier', () {
+    test('saveBusinessPeriods sorts and persists periods by start minute', () async {
+      const laterPeriod = BusinessPeriod(id: 1, name: 'Afternoon', startMinute: 720, endMinute: 840);
+      const earlierPeriod = BusinessPeriod(id: 0, name: 'Morning', startMinute: 480, endMinute: 600);
+      const periods = [laterPeriod, earlierPeriod];
+      const sortedPeriods = [earlierPeriod, laterPeriod];
+      final repo = _FakeAppStateRepository(const AppState(deviceId: 'device-id'));
+      final tokenService = _FakeTokenGeneratorService('unused-token');
+      final authStorage = _FakeAuthStorageService();
+      final hardwareService = _FakeHardwareCapabilityService();
+      final container = ProviderContainer(
+        overrides: [
+          appStateRepositoryProvider.overrideWith((ref) => repo),
+          tokenGeneratorServiceProvider.overrideWith((ref) => tokenService),
+          authStorageServiceProvider.overrideWith((ref) => authStorage),
+          hardwareCapabilityServiceProvider.overrideWith((ref) => hardwareService),
+          usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await container.read(appProvider.notifier).saveBusinessPeriods(periods);
+
+      expect((await container.read(appProvider.future)).businessPeriods, sortedPeriods);
+      expect(repo.savedStates.single.businessPeriods, sortedPeriods);
+    });
+
     test('setBusinessDataServer() persists business server details and stores token in runtime+secure state', () async {
       const businessServer = BusinessPiyuoServer(
         url: 'https://piyuo.com/api/v1',
@@ -114,6 +140,7 @@ void main() {
       final tokenService = _FakeTokenGeneratorService('unused-token');
       final hardwareService = _FakeHardwareCapabilityService();
       final authStorage = _FakeAuthStorageService();
+      final observationService = _FakeObservationService();
       final container = ProviderContainer(
         overrides: [
           appStateRepositoryProvider.overrideWith((ref) => repo),
@@ -121,6 +148,7 @@ void main() {
           hardwareCapabilityServiceProvider.overrideWith((ref) => hardwareService),
           authStorageServiceProvider.overrideWith((ref) => authStorage),
           usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
+          observationServiceProvider.overrideWithValue(observationService),
         ],
       );
       addTearDown(container.dispose);
@@ -128,12 +156,13 @@ void main() {
       final notifier = container.read(appProvider.notifier);
 
       await notifier.applyServerConfigOverrides(
-        detectionType: const DetectionType.vehicle(),
+        target: Target.vehicle,
         deliveryConfig: const UploadConfig(wallClockCadenceMin: 15),
       );
       final state = await container.read(appProvider.future);
 
-      expect(state.detectionType, const DetectionType.vehicle());
+      expect(state.target, Target.vehicle);
+      expect(observationService.target, Target.vehicle);
       expect(state.uploadConfig.wallClockCadenceMin, 15);
       expect(state.detectionParams, const DetectionParams());
       expect(repo.saveCalls, 1);
@@ -190,6 +219,37 @@ class _FakeHardwareCapabilityService implements HardwareCapabilityService {
 
   @override
   Future<bool> isVideoSourceValid(VideoSource videoSource) async => false;
+}
+
+class _FakeObservationService implements ObservationService {
+  Target? target;
+
+  @override
+  Stream<Observation> get fiveMinuteObservations => const Stream.empty();
+
+  @override
+  Observation liveObservation() => throw UnimplementedError();
+
+  @override
+  void pause() {}
+
+  @override
+  void processFrame<T>(List<T> tracks, double rotationDegrees) {}
+
+  @override
+  void resume() {}
+
+  @override
+  void setTarget(Target target) => this.target = target;
+
+  @override
+  void setThresholdSeconds({int? stagnantThresholdSeconds, int? disappearThresholdSeconds}) {}
+
+  @override
+  void start() {}
+
+  @override
+  void stop() {}
 }
 
 class _FakeAuthStorageService implements AuthStorageService {

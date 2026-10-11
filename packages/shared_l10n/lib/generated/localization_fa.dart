@@ -19,25 +19,36 @@ class LocalizationFa extends Localization {
   String get about_screen_platform => 'پلتفرم';
 
   @override
-  String get appeared => 'ظاهر شد';
+  String get appear => 'ظهور';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'تعداد افراد یا وسایل نقلیه‌ای را که اولین موقعیت شناسایی‌شده آن‌ها داخل این ناحیه بوده است محاسبه می‌کند.\\n\\nبرای درک محل شروع ردیابی مفید است.\\n\\n(عمدتاً برای کاربران پیشرفته)';
 
   @override
-  String get average_occupancy => 'میانگین تعداد';
+  String get business_periods_screen_add => 'افزودن دوره';
 
   @override
-  String get average_occupancy_help =>
-      'میانگین تعداد افراد یا وسایل نقلیه در این ناحیه را در طول پنجره شمارش فعلی نشان می‌دهد.\\n\\nاین مقدار نشان می‌دهد که این ناحیه در طول کل پنجره شمارش چقدر شلوغ بوده است.';
+  String get business_periods_screen_delete_confirm => 'این دوره کاری حذف شود؟';
 
   @override
-  String get average_stay => 'میانگین زمان ماندگاری';
+  String get business_periods_screen_empty => 'هنوز دوره کاری‌ای وجود ندارد';
 
   @override
-  String get average_stay_help =>
-      'میانگین مدت زمانی را که افراد یا وسایل نقلیه در این ناحیه مانده‌اند نشان می‌دهد.\\n\\nمیانگین زمان بیشتر ممکن است نشان دهد که مشتریان زمان بیشتری را در این ناحیه سپری می‌کنند.';
+  String get business_periods_screen_end_time => 'زمان پایان';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'زمان پایان باید بعد از زمان شروع باشد';
+
+  @override
+  String get business_periods_screen_name => 'نام';
+
+  @override
+  String get business_periods_screen_start_time => 'زمان شروع';
+
+  @override
+  String get business_periods_screen_title => 'دوره‌های کاری';
 
   @override
   String get camera_test_screen_help =>
@@ -71,8 +82,19 @@ class LocalizationFa extends Localization {
   String get cta_screen_custom => 'استفاده از سرور خود';
 
   @override
+  String get cta_screen_custom_destination => 'سرور خودتان';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'داده‌ها را به سرور خودتان بفرستید.';
+
+  @override
   String get cta_screen_custom_help =>
       'داده‌های تردد را مستقیماً به بک‌اند یا پایگاه داده خود ارسال کنید.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'محل ذخیره داده‌های تردد خود را انتخاب کنید。';
 
   @override
   String get cta_screen_footer =>
@@ -89,6 +111,10 @@ class LocalizationFa extends Localization {
   String get cta_screen_local => 'فقط روی این دستگاه';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'همه داده‌های تردد را در این دستگاه نگه دارید。';
+
+  @override
   String get cta_screen_local_help =>
       'داده‌های تردد را فقط روی این دستگاه ذخیره کنید. هیچ داده‌ای بارگذاری نمی‌شود.';
 
@@ -101,6 +127,10 @@ class LocalizationFa extends Localization {
 
   @override
   String get cta_screen_premium => 'پریمیوم';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'هر زمان می‌توانید این مورد را در تنظیمات تغییر دهید。';
 
   @override
   String get cta_screen_title =>
@@ -202,20 +232,20 @@ class LocalizationFa extends Localization {
       'برای نمایش شناسه‌های تتبع منحصر به‌فرد برای هر کائنی که تتبع می‌شود، این گزینه را فعال کنید.';
 
   @override
-  String get detection_screen_stay => 'زمان ماندن';
+  String get detection_screen_stagnant => 'آستانه ماندگاری';
 
   @override
-  String get detection_screen_stay_help =>
-      'مدت زمانی که یک شیء باید در محدوده بماند تا به‌عنوان ماندن شمارش شود.';
+  String get detection_screen_stagnant_help =>
+      'حداقل زمانی که یک شیء باید در ناحیه بماند تا در شمارش ماندگاری لحاظ شود.';
 
   @override
-  String get detection_screen_stay_max_label => 'با تأخیر';
+  String get detection_screen_stagnant_max_label => 'با تأخیر';
 
   @override
-  String get detection_screen_stay_min_label => 'فوری';
+  String get detection_screen_stagnant_min_label => 'فوری';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       'مشخص می‌کند یک شیء چه زمانی در شمارش «توقف» مؤثر است.\\nمقادیر کوتاه‌تر\\n• توقف را فوراً می‌شمارد\\n• برای تحلیل سریع بهتر است\\nمقادیر طولانی‌تر\\n• عبور کوتاه‌مدت را نادیده می‌گیرد\\n• برای اندازه‌گیری اشغال بهتر است';
 
   @override
@@ -243,6 +273,24 @@ class LocalizationFa extends Localization {
   String get detection_screen_track_memory_min_label => 'کوتاه';
 
   @override
+  String get detection_type_people => 'افراد';
+
+  @override
+  String get detection_type_people_help => 'شمارش افراد با تشخیص عابران پیاده';
+
+  @override
+  String get detection_type_screen_subtitle => 'انتخاب کنید چه چیزی شمارش شود';
+
+  @override
+  String get detection_type_vehicle => 'وسیله نقلیه';
+
+  @override
+  String get detection_type_vehicle_help => 'شمارش خودروها و سایر وسایل نقلیه';
+
+  @override
+  String get detection_type_vehicles => 'وسایل نقلیه';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter از دوربین شما برای تشخیص عابران پیاده و وسایل نقلیه به‌صورت لحظه‌ای استفاده می‌کند. این دستگاه دوربین در دسترس ندارد.';
 
@@ -266,43 +314,193 @@ class LocalizationFa extends Localization {
   String get device_not_supported_screen_title => 'دوربین یافت نشد';
 
   @override
-  String get disappeared => 'ناپدید شد';
+  String get disappear => 'ناپدید شدن';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'تعداد افراد یا وسایل نقلیه‌ای را که آخرین موقعیت شناسایی‌شده آن‌ها داخل این ناحیه بوده است محاسبه می‌کند.\\n\\nاگر فرد یا وسیله نقلیه تا پایان زمان ناپدید شدن تنظیم‌شده دیگر شناسایی نشود، ردیابی پایان می‌یابد.\\n\\n(عمدتاً برای کاربران پیشرفته)';
 
   @override
   String get dpa => 'توافق‌نامه پردازش داده‌ها';
 
   @override
-  String get durationDaysShort => '%sر';
+  String durationDaysShort(Object value) {
+    return '$valueر';
+  }
 
   @override
-  String get durationHoursShort => '%sس';
+  String durationHoursShort(Object value) {
+    return '$valueس';
+  }
 
   @override
-  String get durationMinutesShort => '%sد';
+  String durationMinutesShort(Object value) {
+    return '$valueد';
+  }
 
   @override
-  String get durationSecondsShort => '%sث';
+  String durationSecondsShort(Object value) {
+    return '$valueث';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'وارد شد';
+  String get dwell_time_max => 'طولانی‌ترین اقامت پایان‌یافته';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'بیشترین مدت زمانی را که یک فرد یا وسیله نقلیه در این ناحیه طی پنجره شمارش فعلی مانده است نشان می‌دهد.\\n\\nبرای شناسایی توقف‌ها یا بازدیدهای غیرعادی طولانی مفید است.\\n\\nفقط مدت‌های ماندن پایان‌یافته محاسبه می‌شوند؛ موارد در حال انجام لحاظ نمی‌شوند.';
+
+  @override
+  String get dwell_time_mean => 'میانگین مدت اقامت‌های پایان‌یافته';
+
+  @override
+  String get dwell_time_mean_help =>
+      'میانگین مدت زمانی را که افراد یا وسایل نقلیه در این ناحیه مانده‌اند نشان می‌دهد.\\n\\nمیانگین زمان بیشتر ممکن است نشان دهد که مشتریان زمان بیشتری را در این ناحیه سپری می‌کنند.\\n\\nفقط مدت‌های ماندن پایان‌یافته محاسبه می‌شوند؛ موارد در حال انجام لحاظ نمی‌شوند.';
+
+  @override
+  String get entry => 'ورودها';
+
+  @override
+  String get entry_help =>
       'تعداد افراد یا وسایل نقلیه‌ای را که در طول پنجره شمارش فعلی وارد این ناحیه شده‌اند محاسبه می‌کند.\\n\\nورود زمانی شمارش می‌شود که یک فرد یا وسیله نقلیه از خارج ناحیه به داخل آن حرکت کند.';
 
   @override
-  String get exited => 'خارج شد';
+  String get exit => 'خروج‌ها';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'تعداد افراد یا وسایل نقلیه‌ای را که در طول پنجره شمارش فعلی از این ناحیه خارج شده‌اند محاسبه می‌کند.\\n\\nخروج زمانی شمارش می‌شود که یک فرد یا وسیله نقلیه از داخل ناحیه به خارج آن حرکت کند.';
+
+  @override
+  String get export_observations_action => 'صدور';
+
+  @override
+  String get export_observations_empty =>
+      'هیچ مشاهده‌ای در این بازهٔ زمانی یافت نشد.';
+
+  @override
+  String get export_observations_failed =>
+      'داده‌های مشاهده صادر نشدند. دوباره تلاش کنید.';
+
+  @override
+  String get export_observations_format => 'قالب';
+
+  @override
+  String get export_observations_from => 'از';
+
+  @override
+  String get export_observations_subtitle =>
+      'داده‌های خام تردد را برای تحلیل در ابزارهای دیگر، تهیهٔ گزارش‌های سفارشی یا استفاده با ابزارهای هوش مصنوعی صادر کنید.';
+
+  @override
+  String get export_observations_title => 'صدور داده‌های مشاهده';
+
+  @override
+  String get export_observations_to => 'تا';
+
+  @override
+  String get insight_average_short => 'میانگین';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return 'بر اساس $min دقیقه · ممکن است تغییر کند';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return 'بر اساس $sec ثانیه · ممکن است تغییر کند';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => 'میانگین مدت در هر ۵ دقیقه';
+
+  @override
+  String get insight_chart_event_unit => 'رویداد در هر ۵ دقیقه';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'نمای کلی ساعتی';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'مقادیر ثبت‌شده برای هر ساعت کامل را نشان می‌دهد. ساعت جاری که هنوز کامل نشده نمایش داده نمی‌شود.';
+
+  @override
+  String get insight_chart_info_description =>
+      'تغییرات این شاخص را در طول روز با ساعت ۲۴ ساعته نشان می‌دهد. هر نقطه ساعت گذشته را فقط بر اساس داده‌های موجود همان روز خلاصه می‌کند.';
+
+  @override
+  String get insight_chart_info_title => 'درباره این نمودار';
+
+  @override
+  String get insight_chart_info_units =>
+      'در نرخ‌های تردد ‎/hr یعنی در ساعت و k یعنی هزار. برای مثال 1.5k/hr یعنی ۱۵۰۰ در ساعت.';
+
+  @override
+  String get insight_chart_live_rate => 'زنده';
+
+  @override
+  String get insight_chart_occupancy_unit => 'میانگین اشیا در هر ۵ دقیقه';
+
+  @override
+  String get insight_compare_with => 'مقایسه با';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return 'در مقایسه با $period';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'مقایسه در دسترس نیست';
+
+  @override
+  String get insight_counting_paused => 'شمارش موقتاً متوقف شده';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'شمارش متوقف شده · آخرین مقدار ثبت‌شده';
+
+  @override
+  String get insight_dashboard_title => 'تحلیل تردد';
+
+  @override
+  String get insight_error => 'بارگذاری داده‌ها ممکن نیست';
+
+  @override
+  String get insight_hourly_rate => 'نرخ ساعتی';
+
+  @override
+  String get insight_objects_unit => 'اشیا';
+
+  @override
+  String get insight_past_hour_label => 'یک ساعت گذشته';
+
+  @override
+  String get insight_peak => 'اوج';
+
+  @override
+  String get insight_per_hour => '/ساعت';
+
+  @override
+  String get insight_period_breakfast => 'صبحانه';
+
+  @override
+  String get insight_period_dinner => 'شام';
+
+  @override
+  String get insight_period_in_progress => 'در حال انجام';
+
+  @override
+  String get insight_period_lunch => 'ناهار';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'امروز: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'افزودن ناحیه';
@@ -368,7 +566,10 @@ class LocalizationFa extends Localization {
   String get main_screen_interest_area_empty => 'افزودن';
 
   @override
-  String get main_screen_interest_areas => 'نواحی مورد علاقه';
+  String get main_screen_interest_areas => 'ناحیه‌ها';
+
+  @override
+  String get main_screen_latest_upload => 'آخرین بارگذاری';
 
   @override
   String get main_screen_server_none =>
@@ -382,24 +583,13 @@ class LocalizationFa extends Localization {
   String get main_screen_settings => 'تنظیمات';
 
   @override
+  String get main_screen_target => 'مورد';
+
+  @override
   String get main_screen_upload_logs => 'بارگذاری گزارش‌ها';
 
   @override
-  String get main_screen_video_sources => 'منابع ویدیو';
-
-  @override
-  String get maximum_occupancy => 'حداکثر تعداد';
-
-  @override
-  String get maximum_occupancy_help =>
-      'بیشترین تعداد افراد یا وسایل نقلیه موجود در این ناحیه را به‌طور هم‌زمان در طول پنجره شمارش فعلی نشان می‌دهد.\\n\\nبرای شناسایی اوج شلوغی یا ترافیک مفید است.';
-
-  @override
-  String get maximum_stay => 'حداکثر زمان ماندگاری';
-
-  @override
-  String get maximum_stay_help =>
-      'بیشترین مدت زمانی را که یک فرد یا وسیله نقلیه در این ناحیه طی پنجره شمارش فعلی مانده است نشان می‌دهد.\\n\\nبرای شناسایی توقف‌ها یا بازدیدهای غیرعادی طولانی مفید است.';
+  String get main_screen_video_sources => 'منبع ویدیو';
 
   @override
   String get metric_events => 'رویدادها';
@@ -432,7 +622,72 @@ class LocalizationFa extends Localization {
   String get metrics_counting_window => 'آمار برای هر بازه ۵ دقیقه‌ای';
 
   @override
+  String get observation_screen_count => 'تعداد';
+
+  @override
+  String get observation_screen_no_data => 'داده‌ای وجود ندارد';
+
+  @override
+  String get observation_screen_no_observations => 'هیچ مشاهده‌ای وجود ندارد';
+
+  @override
+  String get observation_screen_observed => 'مشاهده‌شده';
+
+  @override
+  String get observation_screen_observed_count => 'تعداد مشاهده‌شده';
+
+  @override
+  String get observation_screen_observed_time => 'زمان مشاهده';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'تعداد مشاهده‌شده ÷ ثانیه‌های مشاهده‌شده × ثانیه در هر ساعت';
+
+  @override
+  String get observation_screen_subtotal => 'جمع فرعی';
+
+  @override
+  String get observation_screen_time => 'زمان';
+
+  @override
+  String get observation_screen_total => 'مجموع';
+
+  @override
+  String get observation_status_interrupted => 'مختل شده';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'تصویر دوربین قطع شده است. شمارش ممکن است به‌طور خودکار از سر گرفته شود.';
+
+  @override
+  String get observation_status_live => 'فعال';
+
+  @override
+  String get observation_status_live_description =>
+      'دوربین فعال است و شمارش در حال انجام است.';
+
+  @override
+  String get observation_status_stopped => 'متوقف';
+
+  @override
+  String get observation_status_stopped_description => 'شمارش متوقف شده است.';
+
+  @override
   String get occupancy => 'تعداد فعلی';
+
+  @override
+  String get occupancy_max => 'حداکثر تعداد';
+
+  @override
+  String get occupancy_max_help =>
+      'بیشترین تعداد افراد یا وسایل نقلیه موجود در این ناحیه را به‌طور هم‌زمان در طول پنجره شمارش فعلی نشان می‌دهد.\\n\\nبرای شناسایی اوج شلوغی یا ترافیک مفید است.';
+
+  @override
+  String get occupancy_mean => 'میانگین تعداد';
+
+  @override
+  String get occupancy_mean_help =>
+      'میانگین تعداد افراد یا وسایل نقلیه در این ناحیه را در طول پنجره شمارش فعلی نشان می‌دهد.\\n\\nاین مقدار نشان می‌دهد که این ناحیه در طول کل پنجره شمارش چقدر شلوغ بوده است.';
 
   @override
   String get onboarding_back_action => 'بازگشت';
@@ -445,25 +700,36 @@ class LocalizationFa extends Localization {
   String get onboarding_cta_title => 'داده‌های شما به کجا ارسال شوند؟';
 
   @override
+  String get onboarding_free_no_account =>
+      'رایگان است. نیازی به حساب کاربری نیست.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter با دوربین گوشی و هوش مصنوعی داخلی، افراد و خودروها را همان لحظه شناسایی می‌کند.\\nبا فناوری شناسایی و ردیابی، به‌طور خودکار تردد عابران پیاده و خودروها را می‌شمارد — همه چیز روی همان دستگاه شما انجام می‌شود.';
+      'تردد افراد و وسایل نقلیه را در یک نگاه درک کنید.\\nنرخ تردد ساعتی را ببینید، زمان‌های شلوغ را پیدا کنید و الگوها را در گذر زمان مقایسه کنید.';
 
   @override
   String get onboarding_intro_text2 =>
-      'تمام پردازش هوش مصنوعی روی همان دستگاه شما انجام می‌شود. هیچ ویدیو، تصویر، چهره یا هویتی آپلود نمی‌شود.\\nفقط خلاصه‌های ناشناس هر ۵ دقیقه به اشتراک گذاشته می‌شود، شامل آمار تعداد، اشغال، ورود، خروج و مدت توقف.';
+      'جریان عبوری و ماندن، ورود و خروج، تعداد افراد حاضر و مدت حضورشان را هم‌زمان اندازه بگیرید.';
 
   @override
   String get onboarding_intro_text3 =>
-      'فقط برنامه را اجرا کنید و بگذارید کار کند. Piyuo Counter به‌طور مداوم داده‌های ترافیک را جمع‌آوری و ذخیره می‌کند.\\nخلاصه داده‌ها هر ۵ دقیقه ذخیره و هر ساعت به Piyuo Cloud یا سرور شخصی شما آپلود می‌شود.';
+      'فقط دوربین را به سمت موردنظر بگیرید و شمارش را شروع کنید.\\nهوش مصنوعی افراد و وسایل نقلیه را به‌طور خودکار و در لحظه مستقیماً روی دستگاه شما شناسایی و دنبال می‌کند.';
 
   @override
-  String get onboarding_intro_title1 => 'شمارش تردد با هوش مصنوعی';
+  String get onboarding_intro_text4 =>
+      'برای تحلیل دقیق‌تر، با قابلیت ارسال داده آمار تردد را به‌طور خودکار با Piyuo Cloud یا سرور خودتان به اشتراک بگذارید.\\nفقط آمار ناشناس به اشتراک گذاشته می‌شود. ویدیوها و تصاویر شما هرگز از دستگاه خارج نمی‌شوند.';
 
   @override
-  String get onboarding_intro_title2 => 'حریم خصوصی از ابتدا';
+  String get onboarding_intro_title1 => 'بینش لحظه‌ای از تردد';
 
   @override
-  String get onboarding_intro_title3 => 'به‌صورت خودکار ۲۴ ساعته اجرا می‌شود';
+  String get onboarding_intro_title2 => 'فراتر از شمارش';
+
+  @override
+  String get onboarding_intro_title3 => 'با هوش مصنوعی روی دستگاه';
+
+  @override
+  String get onboarding_intro_title4 => 'فراتر از دستگاه شما';
 
   @override
   String get onboarding_next_action => 'بعدی';
@@ -475,10 +741,10 @@ class LocalizationFa extends Localization {
   String get onboarding_start_action => 'شروع';
 
   @override
-  String get passed_by => 'عبور کرده';
+  String get pass_by => 'جریان عبوری';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'تعداد افراد یا وسایل نقلیه‌ای را که در طول پنجره شمارش فعلی از این ناحیه عبور کرده‌اند محاسبه می‌کند.\\n\\nهر فرد یا وسیله نقلیه برای هر بار عبور از ناحیه فقط یک بار شمارش می‌شود.';
 
   @override
@@ -494,7 +760,13 @@ class LocalizationFa extends Localization {
   String get payloads_screen_delivered => 'تحویل شد';
 
   @override
-  String get payloads_screen_failed_load => 'بارگیری بسته‌های اخیر ناموفق بود';
+  String get payloads_screen_dwell_time_group => 'مدت ماندگاری';
+
+  @override
+  String get payloads_screen_failed_load => 'بارگیری مشاهده‌های اخیر ممکن نبود';
+
+  @override
+  String get payloads_screen_footer_period => 'مشاهده ۵ دقیقه‌ای';
 
   @override
   String get payloads_screen_frame_processed => 'فریم‌های پردازش‌شده';
@@ -506,36 +778,49 @@ class LocalizationFa extends Localization {
   String get payloads_screen_missing_time => 'زمان از دست‌رفته';
 
   @override
-  String get payloads_screen_no_payloads => 'هنوز بسته‌ای وجود ندارد.';
+  String get payloads_screen_no_payloads => 'هنوز مشاهده‌ای وجود ندارد.';
 
   @override
-  String get payloads_screen_partial => 'بازه زودتر پایان یافت (ناقص)';
+  String get payloads_screen_observation_quality => 'کیفیت مشاهده';
 
   @override
-  String get payloads_screen_partially => 'تحویل جزئی';
+  String get payloads_screen_occupancy_group => 'اشغال';
 
   @override
-  String get payloads_screen_payload_not_exists => 'این بسته دیگر وجود ندارد.';
+  String get payloads_screen_payload_not_exists =>
+      'این مشاهده دیگر وجود ندارد.';
 
   @override
-  String get payloads_screen_pending => 'در انتظار ارسال';
+  String get payloads_screen_pending => 'در انتظار بارگذاری';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count در انتظار بارگذاری';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS پردازش';
+
+  @override
+  String get payloads_screen_report_title => 'گزارش مشاهده تردد';
 
   @override
   String get payloads_screen_resend => 'ارسال مجدد';
 
   @override
   String get payloads_screen_select_first =>
-      'ابتدا حداقل یک تاریخ یا ساعت را انتخاب کنید.';
+      'ابتدا دست‌کم یک مشاهده را انتخاب کنید.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'برای ارسال مجدد بر اساس تاریخ یا ساعت انتخاب کنید';
+  String get payloads_screen_traffic_group => 'تردد';
 
   @override
-  String get payloads_screen_title => 'بسته‌های اخیر';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count بارگذاری شده';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action => 'مستندات API';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -546,6 +831,18 @@ class LocalizationFa extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'شروع دوباره';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'مشکلی نیست. Piyuo Counter همچنان برای ارسال داده‌های شما تلاش می‌کند.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'سرور هنوز آماده نیست؟';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'داده‌های تردد به این نشانی ارسال می‌شوند.';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -613,7 +910,15 @@ class LocalizationFa extends Localization {
   String get settings_screen_data_server_label => 'سرور داده';
 
   @override
-  String get settings_screen_detection_target => 'هدف تشخیص';
+  String get settings_screen_delete_upload_logs => 'حذف گزارش‌های بارگذاری';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'این کار فقط سابقه بارگذاری را برای همیشه حذف می‌کند. داده‌های تردد در صف باقی می‌مانند.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'گزارش‌های بارگذاری حذف شدند.';
 
   @override
   String get settings_screen_language_title => 'زبان';
@@ -629,7 +934,7 @@ class LocalizationFa extends Localization {
   String get settings_screen_misc_label => 'متفرقه';
 
   @override
-  String get settings_screen_object_detection => 'تشخیص اشیا';
+  String get settings_screen_object_detection => 'چه چیزی شمارش شود؟';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -654,32 +959,15 @@ class LocalizationFa extends Localization {
   String get settings_screen_subscription_title => 'اشتراک';
 
   @override
-  String get stayed => 'ماندند';
+  String get stagnant => 'ماندن';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'تعداد افراد یا وسایل نقلیه‌ای را که حداقل به مدت زمان ماندگاری تنظیم‌شده در این ناحیه باقی مانده‌اند محاسبه می‌کند.\\n\\nزمان ماندگاری پیش‌فرض ۱۵ ثانیه است و در تنظیمات قابل تغییر است.';
 
   @override
-  String get target_pedestrian => 'عابر پیاده';
-
-  @override
-  String get target_pedestrian_help =>
-      'افراد را با مدل تشخیص عابر پیاده شمارش کنید';
-
-  @override
-  String get target_screen_subtitle => 'مدل تشخیص موردنظر را انتخاب کنید';
-
-  @override
-  String get target_vehicle => 'وسیله نقلیه';
-
-  @override
-  String get target_vehicle_help =>
-      'خودروها و سایر وسایل نقلیه را با مدل تشخیص خودرو شمارش کنید';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'اتصال به سرور برقرار نشد. ممکن است سرور در حال حاضر آفلاین باشد.';
+      'اتصال به سرور برقرار نشد. نشانی سرور را بررسی کنید و مطمئن شوید که سرور آنلاین است، سپس دوباره تلاش کنید.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -719,13 +1007,34 @@ class LocalizationFa extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'هنگام ارسال داده مشکلی پیش آمد. لطفاً دوباره تلاش کنید.';
+      'ارسال داده‌ها انجام نشد. اتصال شبکه و تنظیمات سرور داده را بررسی کنید، سپس دوباره تلاش کنید.';
 
   @override
   String get telemetry_error_unknown_error => 'خطای غیرمنتظره‌ای رخ داد.';
 
   @override
   String get terms => 'شرایط استفاده از خدمات';
+
+  @override
+  String get traffic_period_custom_day => 'روز دلخواه';
+
+  @override
+  String get traffic_period_last_month => 'میانگین ماه گذشته';
+
+  @override
+  String get traffic_period_last_week => 'همان روز در هفته گذشته';
+
+  @override
+  String get traffic_period_last_year => 'میانگین سال گذشته';
+
+  @override
+  String get traffic_period_live_today => 'امروز زنده';
+
+  @override
+  String get traffic_period_today => 'امروز';
+
+  @override
+  String get traffic_period_yesterday => 'دیروز';
 
   @override
   String get upload_screen_attempt_time => 'زمان تلاش:';
@@ -755,16 +1064,16 @@ class LocalizationFa extends Localization {
       'لطفاً ابتدا سرور داده را تنظیم کنید.';
 
   @override
-  String get upload_screen_no_logs => 'هنوز گزارشی از بارگذاری وجود ندارد.';
+  String get upload_screen_no_logs => 'هنوز بارگذاری‌ای وجود ندارد.';
 
   @override
-  String get upload_screen_payload_count => 'تعداد بسته‌ها';
+  String get upload_screen_payload_count => 'تعداد مشاهده‌ها';
 
   @override
-  String get upload_screen_payload_count_label => 'تعداد بسته‌ها:';
+  String get upload_screen_payload_count_label => 'تعداد مشاهده‌ها:';
 
   @override
-  String get upload_screen_payload_size => 'اندازه بسته:';
+  String get upload_screen_payload_size => 'حجم داده‌ها:';
 
   @override
   String get upload_screen_result => 'نتیجه:';
@@ -792,6 +1101,13 @@ class LocalizationFa extends Localization {
 
   @override
   String get upload_screen_yesterday => 'دیروز';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'مشاهده‌ها تا ۷ روز برای بارگذاری و تلاش مجدد در دسترس هستند.';
+
+  @override
+  String get uploads_screen_title => 'بارگذاری‌ها';
 
   @override
   String get url_screen_invalid_rtsp_error =>

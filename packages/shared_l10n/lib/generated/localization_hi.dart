@@ -19,25 +19,38 @@ class LocalizationHi extends Localization {
   String get about_screen_platform => 'प्लेटफॉर्म';
 
   @override
-  String get appeared => 'दिखाई दिए';
+  String get appear => 'प्रकट हुए';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'उन लोगों या वाहनों की संख्या गिनता है जिनकी पहली पहचान की गई स्थिति इस क्षेत्र के भीतर थी।\\n\\nयह समझने में मदद करता है कि ट्रैकिंग कहाँ से शुरू होती है।\\n\\n(मुख्य रूप से उन्नत उपयोगकर्ताओं के लिए)';
 
   @override
-  String get average_occupancy => 'औसत उपस्थिति';
+  String get business_periods_screen_add => 'अवधि जोड़ें';
 
   @override
-  String get average_occupancy_help =>
-      'वर्तमान गणना अवधि के दौरान इस क्षेत्र में लोगों या वाहनों की औसत संख्या दिखाता है।\\n\\nयह पूरे गणना समय के दौरान क्षेत्र की व्यस्तता को समझने में मदद करता है।';
+  String get business_periods_screen_delete_confirm =>
+      'क्या यह व्यावसायिक अवधि हटानी है?';
 
   @override
-  String get average_stay => 'औसत ठहराव समय';
+  String get business_periods_screen_empty =>
+      'अभी तक कोई व्यावसायिक अवधि नहीं है';
 
   @override
-  String get average_stay_help =>
-      'इस क्षेत्र में लोगों या वाहनों के औसत ठहराव समय को दिखाता है।\\n\\nअधिक औसत ठहराव समय यह दिखा सकता है कि ग्राहक इस क्षेत्र में अधिक समय बिता रहे हैं।';
+  String get business_periods_screen_end_time => 'समाप्ति का समय';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'समाप्ति का समय शुरू होने के समय के बाद होना चाहिए';
+
+  @override
+  String get business_periods_screen_name => 'नाम';
+
+  @override
+  String get business_periods_screen_start_time => 'शुरू होने का समय';
+
+  @override
+  String get business_periods_screen_title => 'व्यावसायिक अवधि';
 
   @override
   String get camera_test_screen_help =>
@@ -71,8 +84,18 @@ class LocalizationHi extends Localization {
   String get cta_screen_custom => 'अपना सर्वर उपयोग करें';
 
   @override
+  String get cta_screen_custom_destination => 'आपका अपना सर्वर';
+
+  @override
+  String get cta_screen_custom_destination_help => 'अपने सर्वर पर डेटा भेजें।';
+
+  @override
   String get cta_screen_custom_help =>
       'ट्रैफ़िक डेटा सीधे अपने बैकएंड या डेटाबेस पर भेजें.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'चुनें कि आपका ट्रैफ़िक डेटा कहाँ सहेजा जाए।';
 
   @override
   String get cta_screen_footer =>
@@ -89,6 +112,10 @@ class LocalizationHi extends Localization {
   String get cta_screen_local => 'केवल इस डिवाइस पर';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'ट्रैफ़िक का सारा डेटा इसी डिवाइस पर रखें।';
+
+  @override
   String get cta_screen_local_help =>
       'ट्रैफ़िक डेटा केवल इस डिवाइस पर संग्रहीत करें। कोई डेटा अपलोड नहीं किया जाता।';
 
@@ -101,6 +128,10 @@ class LocalizationHi extends Localization {
 
   @override
   String get cta_screen_premium => 'प्रीमियम';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'आप इसे सेटिंग्स में कभी भी बदल सकते हैं।';
 
   @override
   String get cta_screen_title =>
@@ -141,7 +172,7 @@ class LocalizationHi extends Localization {
 
   @override
   String get detection_screen_disappear_dialog =>
-      'यह तय करता है कि किसी वस्तु का पता न चलने के बाद AI उसे \\अदृश्य\\ चिह्नित करने से पहले कितनी देर प्रतीक्षा करता है।\\nछोटे मान\\n• वस्तुओं को जल्दी अदृश्य चिह्नित करते हैं\\n• तेज़ यातायात के लिए बेहतर\\n• अस्थायी रूप से छिपी वस्तुओं को गलत तरीके से अदृश्य चिह्नित कर सकते हैं\\nबड़े मान\\n• वस्तुओं को अदृश्य चिह्नित करने से पहले अधिक प्रतीक्षा करते हैं\\n• जब वस्तुएं संक्षेप में अवरुद्ध या छूट जाती हैं तो बेहतर\\n• अदृश्य होने की घटनाओं में देरी करते हैं';
+      'यह तय करता है कि किसी वस्तु का पता न चलने के बाद AI उसे \\अदृश्य\\\" चिह्नित करने से पहले कितनी देर प्रतीक्षा करता है।\\nछोटे मान\\n• वस्तुओं को जल्दी अदृश्य चिह्नित करते हैं\\n• तेज़ यातायात के लिए बेहतर\\n• अस्थायी रूप से छिपी वस्तुओं को गलत तरीके से अदृश्य चिह्नित कर सकते हैं\\nबड़े मान\\n• वस्तुओं को अदृश्य चिह्नित करने से पहले अधिक प्रतीक्षा करते हैं\\n• जब वस्तुएं संक्षेप में अवरुद्ध या छूट जाती हैं तो बेहतर\\n• अदृश्य होने की घटनाओं में देरी करते हैं\"';
 
   @override
   String get detection_screen_disappear_help =>
@@ -202,21 +233,21 @@ class LocalizationHi extends Localization {
       'इस विकल्प को सक्षम करें ताकि प्रत्येक ट्रैक की गई वस्तु के लिए अद्वितीय ट्रैक आईडी दिखाई दे।';
 
   @override
-  String get detection_screen_stay => 'रुकने का समय';
+  String get detection_screen_stagnant => 'ठहराव की समय-सीमा';
 
   @override
-  String get detection_screen_stay_help =>
-      'किसी वस्तु को रुकना माने जाने से पहले उसे क्षेत्र में कितनी देर रहना होगा।';
+  String get detection_screen_stagnant_help =>
+      'किसी वस्तु को ठहराव के रूप में गिने जाने से पहले क्षेत्र में रहने का न्यूनतम समय।';
 
   @override
-  String get detection_screen_stay_max_label => 'विलंबित';
+  String get detection_screen_stagnant_max_label => 'विलंबित';
 
   @override
-  String get detection_screen_stay_min_label => 'तुरंत';
+  String get detection_screen_stagnant_min_label => 'तुरंत';
 
   @override
-  String get detection_screen_stay_threshold =>
-      'यह तय करता है कि कोई वस्तु \\Stay\\ गिनती में कब योगदान देती है।\\nछोटे मान\\n• तुरंत ठहराव गिनते हैं\\n• त्वरित विश्लेषण के लिए बेहतर\\nबड़े मान\\n• संक्षिप्त गुजरने वाले यातायात को अनदेखा करते हैं\\n• अधिभोग मापने के लिए बेहतर';
+  String get detection_screen_stagnant_threshold =>
+      'यह तय करता है कि कोई वस्तु \\Stay\\\" गिनती में कब योगदान देती है।\\nछोटे मान\\n• तुरंत ठहराव गिनते हैं\\n• त्वरित विश्लेषण के लिए बेहतर\\nबड़े मान\\n• संक्षिप्त गुजरने वाले यातायात को अनदेखा करते हैं\\n• अधिभोग मापने के लिए बेहतर\"';
 
   @override
   String get detection_screen_subtitle =>
@@ -243,6 +274,27 @@ class LocalizationHi extends Localization {
   String get detection_screen_track_memory_min_label => 'छोटा';
 
   @override
+  String get detection_type_people => 'लोग';
+
+  @override
+  String get detection_type_people_help =>
+      'पैदल यात्री पहचान से लोगों की गिनती करें';
+
+  @override
+  String get detection_type_screen_subtitle =>
+      'चुनें कि आप क्या गिनना चाहते हैं';
+
+  @override
+  String get detection_type_vehicle => 'वाहन';
+
+  @override
+  String get detection_type_vehicle_help =>
+      'कारों और अन्य वाहनों की गिनती करें';
+
+  @override
+  String get detection_type_vehicles => 'वाहन';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter आपके कैमरे का उपयोग करके पैदल यात्रियों और वाहनों का रीयल-टाइम में पता लगाता है। इस डिवाइस में कैमरा उपलब्ध नहीं है.';
 
@@ -266,43 +318,193 @@ class LocalizationHi extends Localization {
   String get device_not_supported_screen_title => 'कैमरा नहीं मिला';
 
   @override
-  String get disappeared => 'गायब हुए';
+  String get disappear => 'गायब हुए';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'उन लोगों या वाहनों की संख्या गिनता है जिनकी अंतिम पहचानी गई स्थिति इस क्षेत्र के भीतर थी।\\n\\nयदि निर्धारित Disappear Time तक व्यक्ति या वाहन का पता नहीं चलता, तो ट्रैकिंग समाप्त हो जाती है।\\n\\n(मुख्य रूप से उन्नत उपयोगकर्ताओं के लिए)';
 
   @override
   String get dpa => 'डेटा प्रोसेसिंग एग्रीमेंट';
 
   @override
-  String get durationDaysShort => '%sदि';
+  String durationDaysShort(Object value) {
+    return '$valueदि';
+  }
 
   @override
-  String get durationHoursShort => '%sघं';
+  String durationHoursShort(Object value) {
+    return '$valueघं';
+  }
 
   @override
-  String get durationMinutesShort => '%sमि';
+  String durationMinutesShort(Object value) {
+    return '$valueमि';
+  }
 
   @override
-  String get durationSecondsShort => '%sसे';
+  String durationSecondsShort(Object value) {
+    return '$valueसे';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'प्रवेश किया';
+  String get dwell_time_max => 'सबसे लंबा समाप्त ठहराव';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'वर्तमान गणना अवधि के दौरान किसी व्यक्ति या वाहन के इस क्षेत्र में सबसे लंबे समय तक ठहरने की अवधि दिखाता है।\\n\\nअसामान्य रूप से लंबे ठहराव या रुकने की पहचान करने में उपयोगी।\\n\\nकेवल समाप्त हो चुके ठहराव शामिल हैं; जारी ठहराव शामिल नहीं हैं।';
+
+  @override
+  String get dwell_time_mean => 'समाप्त ठहराव का औसत समय';
+
+  @override
+  String get dwell_time_mean_help =>
+      'इस क्षेत्र में लोगों या वाहनों के औसत ठहराव समय को दिखाता है।\\n\\nअधिक औसत ठहराव समय यह दिखा सकता है कि ग्राहक इस क्षेत्र में अधिक समय बिता रहे हैं।\\n\\nकेवल समाप्त हो चुके ठहराव शामिल हैं; जारी ठहराव शामिल नहीं हैं।';
+
+  @override
+  String get entry => 'प्रवेश';
+
+  @override
+  String get entry_help =>
       'वर्तमान गणना अवधि के दौरान इस क्षेत्र में प्रवेश करने वाले लोगों या वाहनों की संख्या गिनता है।\\n\\nजब कोई व्यक्ति या वाहन क्षेत्र के बाहर से अंदर आता है, तो एक प्रवेश गिना जाता है।';
 
   @override
-  String get exited => 'बाहर निकले';
+  String get exit => 'निकास';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'वर्तमान गणना अवधि के दौरान इस क्षेत्र से बाहर जाने वाले लोगों या वाहनों की संख्या गिनता है।\\n\\nजब कोई व्यक्ति या वाहन क्षेत्र के अंदर से बाहर जाता है, तो एक निकास गिना जाता है।';
+
+  @override
+  String get export_observations_action => 'निर्यात करें';
+
+  @override
+  String get export_observations_empty =>
+      'इस तारीख सीमा में कोई अवलोकन नहीं मिला।';
+
+  @override
+  String get export_observations_failed =>
+      'अवलोकन निर्यात नहीं हो सके। फिर से कोशिश करें।';
+
+  @override
+  String get export_observations_format => 'प्रारूप';
+
+  @override
+  String get export_observations_from => 'शुरू की तारीख';
+
+  @override
+  String get export_observations_subtitle =>
+      'बाहरी विश्लेषण, कस्टम रिपोर्ट या एआई टूल में उपयोग के लिए कच्चा ट्रैफ़िक डेटा निर्यात करें।';
+
+  @override
+  String get export_observations_title => 'अवलोकन निर्यात करें';
+
+  @override
+  String get export_observations_to => 'अंत की तारीख';
+
+  @override
+  String get insight_average_short => 'औसत';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return '$min मिनट के आधार पर · बदल सकता है';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return '$sec सेकंड के आधार पर · बदल सकता है';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => 'हर 5 मिनट में औसत अवधि';
+
+  @override
+  String get insight_chart_event_unit => 'हर 5 मिनट में घटनाएँ';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'घंटे के अनुसार विवरण';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'हर पूरे घंटे के दर्ज मान दिखाता है। वर्तमान अधूरा घंटा नहीं दिखाया जाता।';
+
+  @override
+  String get insight_chart_info_description =>
+      'यह 24 घंटे के समय प्रारूप में दिन भर इस माप के बदलाव को दिखाता है। हर बिंदु केवल उसी दिन के उपलब्ध डेटा से पिछले एक घंटे का सार दिखाता है.';
+
+  @override
+  String get insight_chart_info_title => 'इस चार्ट के बारे में';
+
+  @override
+  String get insight_chart_info_units =>
+      'ट्रैफ़िक दरों में /hr का अर्थ प्रति घंटा और k का अर्थ हज़ार है। उदाहरण के लिए 1.5k/hr का अर्थ 1500 प्रति घंटा है।';
+
+  @override
+  String get insight_chart_live_rate => 'लाइव';
+
+  @override
+  String get insight_chart_occupancy_unit => 'हर 5 मिनट में औसत वस्तुएँ';
+
+  @override
+  String get insight_compare_with => 'से तुलना करें';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return '$period की तुलना में';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'तुलना उपलब्ध नहीं';
+
+  @override
+  String get insight_counting_paused => 'गिनती रुकी हुई है';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'गिनती रुकी हुई है · अंतिम दर्ज मान';
+
+  @override
+  String get insight_dashboard_title => 'आवागमन विश्लेषण';
+
+  @override
+  String get insight_error => 'डेटा लोड नहीं हो सका';
+
+  @override
+  String get insight_hourly_rate => 'प्रति घंटे की दर';
+
+  @override
+  String get insight_objects_unit => 'वस्तुएँ';
+
+  @override
+  String get insight_past_hour_label => 'पिछला घंटा';
+
+  @override
+  String get insight_peak => 'अधिकतम';
+
+  @override
+  String get insight_per_hour => '/घंटा';
+
+  @override
+  String get insight_period_breakfast => 'नाश्ता';
+
+  @override
+  String get insight_period_dinner => 'रात का खाना';
+
+  @override
+  String get insight_period_in_progress => 'जारी है';
+
+  @override
+  String get insight_period_lunch => 'दोपहर का भोजन';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'आज: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'क्षेत्र जोड़ें';
@@ -368,7 +570,10 @@ class LocalizationHi extends Localization {
   String get main_screen_interest_area_empty => 'जोड़ें';
 
   @override
-  String get main_screen_interest_areas => 'रुचि क्षेत्र';
+  String get main_screen_interest_areas => 'क्षेत्र';
+
+  @override
+  String get main_screen_latest_upload => 'पिछला अपलोड';
 
   @override
   String get main_screen_server_none =>
@@ -381,24 +586,13 @@ class LocalizationHi extends Localization {
   String get main_screen_settings => 'सेटिंग्स';
 
   @override
+  String get main_screen_target => 'प्रकार';
+
+  @override
   String get main_screen_upload_logs => 'लॉग अपलोड करें';
 
   @override
   String get main_screen_video_sources => 'वीडियो स्रोत';
-
-  @override
-  String get maximum_occupancy => 'अधिकतम उपस्थिति';
-
-  @override
-  String get maximum_occupancy_help =>
-      'वर्तमान गणना अवधि के दौरान किसी भी समय इस क्षेत्र में मौजूद लोगों या वाहनों की अधिकतम संख्या दिखाता है।\\n\\nभीड़ या यातायात के सबसे व्यस्त समय की पहचान करने में उपयोगी।';
-
-  @override
-  String get maximum_stay => 'अधिकतम ठहराव समय';
-
-  @override
-  String get maximum_stay_help =>
-      'वर्तमान गणना अवधि के दौरान किसी व्यक्ति या वाहन के इस क्षेत्र में सबसे लंबे समय तक ठहरने की अवधि दिखाता है।\\n\\nअसामान्य रूप से लंबे ठहराव या रुकने की पहचान करने में उपयोगी।';
 
   @override
   String get metric_events => 'इवेंट';
@@ -431,7 +625,72 @@ class LocalizationHi extends Localization {
   String get metrics_counting_window => 'हर 5 मिनट की अवधि के आँकड़े';
 
   @override
+  String get observation_screen_count => 'गणना';
+
+  @override
+  String get observation_screen_no_data => 'कोई डेटा नहीं';
+
+  @override
+  String get observation_screen_no_observations => 'कोई अवलोकन नहीं';
+
+  @override
+  String get observation_screen_observed => 'अवलोकित';
+
+  @override
+  String get observation_screen_observed_count => 'अवलोकित संख्या';
+
+  @override
+  String get observation_screen_observed_time => 'अवलोकन समय';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'अवलोकित संख्या ÷ अवलोकित सेकंड × प्रति घंटे सेकंड';
+
+  @override
+  String get observation_screen_subtotal => 'उप-योग';
+
+  @override
+  String get observation_screen_time => 'समय';
+
+  @override
+  String get observation_screen_total => 'कुल';
+
+  @override
+  String get observation_status_interrupted => 'अस्थायी रुकावट';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'कैमरे का वीडियो बाधित है। गिनती अपने आप फिर शुरू हो सकती है।';
+
+  @override
+  String get observation_status_live => 'सक्रिय';
+
+  @override
+  String get observation_status_live_description =>
+      'कैमरा चालू है और गिनती जारी है।';
+
+  @override
+  String get observation_status_stopped => 'बंद';
+
+  @override
+  String get observation_status_stopped_description => 'गिनती बंद हो गई है।';
+
+  @override
   String get occupancy => 'वर्तमान संख्या';
+
+  @override
+  String get occupancy_max => 'अधिकतम संख्या';
+
+  @override
+  String get occupancy_max_help =>
+      'वर्तमान गणना अवधि के दौरान किसी भी समय इस क्षेत्र में मौजूद लोगों या वाहनों की अधिकतम संख्या दिखाता है।\\n\\nभीड़ या यातायात के सबसे व्यस्त समय की पहचान करने में उपयोगी।';
+
+  @override
+  String get occupancy_mean => 'औसत संख्या';
+
+  @override
+  String get occupancy_mean_help =>
+      'वर्तमान गणना अवधि के दौरान इस क्षेत्र में लोगों या वाहनों की औसत संख्या दिखाता है।\\n\\nयह पूरे गणना समय के दौरान क्षेत्र की व्यस्तता को समझने में मदद करता है।';
 
   @override
   String get onboarding_back_action => 'वापस';
@@ -443,25 +702,36 @@ class LocalizationHi extends Localization {
   String get onboarding_cta_title => 'आपका डेटा कहाँ भेजा जाए?';
 
   @override
+  String get onboarding_free_no_account =>
+      'मुफ़्त इस्तेमाल। खाते की ज़रूरत नहीं।';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter आपके फ़ोन के कैमरे और उसी में मौजूद AI से लोगों और वाहनों को तुरंत पहचानता है।\\nपहचान और ट्रैकिंग तकनीक की मदद से, यह पैदल यात्रियों और वाहनों की आवाजाही अपने आप गिनता है — सब कुछ आपके फ़ोन पर ही होता है।';
+      'लोगों और वाहनों की आवाजाही एक नज़र में समझें।\\nहर घंटे का ट्रैफ़िक देखें, व्यस्त समय पहचानें और समय के साथ पैटर्न की तुलना करें।';
 
   @override
   String get onboarding_intro_text2 =>
-      'सारा AI प्रोसेसिंग आपके फ़ोन पर ही होता है। कोई वीडियो, तस्वीर, चेहरा या पहचान अपलोड नहीं की जाती।\\nसिर्फ़ हर 5 मिनट में गुमनाम सारांश साझा किया जाता है, जिसमें गिनती, अधिभोग, प्रवेश, निकास, और ठहराव समय के आँकड़े शामिल हैं।';
+      'एक साथ गुज़रने वाला यातायात और ठहराव, प्रवेश और निकास, मौजूद लोगों की संख्या और उनके रुकने का समय मापें.';
 
   @override
   String get onboarding_intro_text3 =>
-      'बस ऐप शुरू करें और उसे चलने दें। Piyuo Counter अपने आप लगातार ट्रैफ़िक डेटा इकट्ठा करता और सहेजता है।\\nडेटा सारांश हर 5 मिनट में सहेजा जाता है और हर घंटे Piyuo Cloud या आपके अपने सर्वर पर अपलोड होता है।';
+      'बस कैमरा सामने रखें और गिनती शुरू करें।\\nAI सीधे आपके डिवाइस पर लोगों और वाहनों को रियल-टाइम में अपने आप पहचानता और ट्रैक करता है।';
 
   @override
-  String get onboarding_intro_title1 => 'एआई ट्रैफ़िक गणना';
+  String get onboarding_intro_text4 =>
+      'गहन विश्लेषण के लिए Send Data का उपयोग करके ट्रैफ़िक के आँकड़े अपने आप Piyuo Cloud या अपने सर्वर से साझा करें।\\nकेवल गुमनाम आँकड़े साझा किए जाते हैं। आपके वीडियो और तस्वीरें कभी भी डिवाइस से बाहर नहीं जाते।';
 
   @override
-  String get onboarding_intro_title2 => 'डिज़ाइन से ही गोपनीयता';
+  String get onboarding_intro_title1 => 'रियल-टाइम ट्रैफ़िक जानकारी';
 
   @override
-  String get onboarding_intro_title3 => '24/7 अपने आप चलता है';
+  String get onboarding_intro_title2 => 'सिर्फ़ गिनती से बढ़कर';
+
+  @override
+  String get onboarding_intro_title3 => 'डिवाइस पर AI से संचालित';
+
+  @override
+  String get onboarding_intro_title4 => 'अपने डिवाइस से आगे';
 
   @override
   String get onboarding_next_action => 'अगला';
@@ -473,10 +743,10 @@ class LocalizationHi extends Localization {
   String get onboarding_start_action => 'शुरू करें';
 
   @override
-  String get passed_by => 'गुज़रे';
+  String get pass_by => 'गुज़रने वाला यातायात';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'वर्तमान गणना अवधि के दौरान इस क्षेत्र से गुजरने वाले लोगों या वाहनों की संख्या गिनता है।\\n\\nप्रत्येक व्यक्ति या वाहन को क्षेत्र से प्रत्येक बार गुजरने पर केवल एक बार गिना जाता है।';
 
   @override
@@ -492,7 +762,13 @@ class LocalizationHi extends Localization {
   String get payloads_screen_delivered => 'वितरित';
 
   @override
-  String get payloads_screen_failed_load => 'हाल के पेलोड लोड करने में विफल';
+  String get payloads_screen_dwell_time_group => 'ठहरने का समय';
+
+  @override
+  String get payloads_screen_failed_load => 'हाल के अवलोकन लोड नहीं हो सके';
+
+  @override
+  String get payloads_screen_footer_period => '5 मिनट का अवलोकन';
 
   @override
   String get payloads_screen_frame_processed => 'प्रोसेस किए गए फ़्रेम';
@@ -504,35 +780,48 @@ class LocalizationHi extends Localization {
   String get payloads_screen_missing_time => 'छूटा हुआ समय';
 
   @override
-  String get payloads_screen_no_payloads => 'अभी तक कोई पेलोड नहीं।';
+  String get payloads_screen_no_payloads => 'अभी तक कोई अवलोकन नहीं है।';
 
   @override
-  String get payloads_screen_partial => 'विंडो जल्दी समाप्त हुई (आंशिक)';
+  String get payloads_screen_observation_quality => 'अवलोकन गुणवत्ता';
 
   @override
-  String get payloads_screen_partially => 'आंशिक रूप से वितरित';
+  String get payloads_screen_occupancy_group => 'अधिभोग';
 
   @override
-  String get payloads_screen_payload_not_exists => 'यह पेलोड अब मौजूद नहीं है।';
+  String get payloads_screen_payload_not_exists =>
+      'यह अवलोकन अब मौजूद नहीं है।';
 
   @override
-  String get payloads_screen_pending => 'प्रेषण लंबित';
+  String get payloads_screen_pending => 'अपलोड बाकी है';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count का अपलोड बाकी है';
+  }
 
   @override
   String get payloads_screen_process_fps => 'प्रोसेस FPS';
 
   @override
+  String get payloads_screen_report_title => 'यातायात अवलोकन';
+
+  @override
   String get payloads_screen_resend => 'फिर भेजें';
 
   @override
-  String get payloads_screen_select_first =>
-      'पहले कम से कम एक तारीख या घंटा चुनें।';
+  String get payloads_screen_select_first => 'पहले कम से कम एक अवलोकन चुनें।';
 
   @override
-  String get payloads_screen_subtitle => 'फिर भेजने के लिए तारीख या घंटा चुनें';
+  String get payloads_screen_traffic_group => 'यातायात';
 
   @override
-  String get payloads_screen_title => 'हाल के पेलोड';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count अपलोड हो चुके हैं';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action => 'API दस्तावेज़';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -543,6 +832,18 @@ class LocalizationHi extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'फिर से शुरू करें';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'कोई बात नहीं। Piyuo Counter आपका डेटा भेजने की कोशिश करता रहेगा।';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'सर्वर अभी तैयार नहीं है?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'ट्रैफ़िक डेटा इस URL पर भेजा जाएगा。';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -610,7 +911,15 @@ class LocalizationHi extends Localization {
   String get settings_screen_data_server_label => 'डेटा सर्वर';
 
   @override
-  String get settings_screen_detection_target => 'पहचान लक्ष्य';
+  String get settings_screen_delete_upload_logs => 'अपलोड लॉग हटाएं';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'इससे केवल अपलोड इतिहास स्थायी रूप से हटेगा। कतार में मौजूद ट्रैफ़िक डेटा सुरक्षित रहेगा।';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'अपलोड लॉग हटा दिए गए।';
 
   @override
   String get settings_screen_language_title => 'भाषा';
@@ -626,7 +935,7 @@ class LocalizationHi extends Localization {
   String get settings_screen_misc_label => 'विविध';
 
   @override
-  String get settings_screen_object_detection => 'ऑब्जेक्ट पहचान';
+  String get settings_screen_object_detection => 'क्या गिनें';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -650,32 +959,15 @@ class LocalizationHi extends Localization {
   String get settings_screen_subscription_title => 'सदस्यता';
 
   @override
-  String get stayed => 'रुके';
+  String get stagnant => 'ठहराव';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'इस क्षेत्र में कम से कम निर्धारित ठहराव समय तक रुके लोगों या वाहनों की संख्या गिनता है।\\n\\nडिफ़ॉल्ट Stay Time 15 सेकंड है और इसे Settings में बदला जा सकता है।';
 
   @override
-  String get target_pedestrian => 'पैदल यात्री';
-
-  @override
-  String get target_pedestrian_help =>
-      'पैदल यात्री पहचान मॉडल से लोगों की गिनती करें';
-
-  @override
-  String get target_screen_subtitle => 'कौन सा पहचान मॉडल उपयोग करना है, चुनें';
-
-  @override
-  String get target_vehicle => 'वाहन';
-
-  @override
-  String get target_vehicle_help =>
-      'वाहन मॉडल से कारों और अन्य वाहनों की गिनती करें';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'सर्वर से संपर्क नहीं हो सका। हो सकता है यह अभी ऑफ़लाइन हो।';
+      'सर्वर से कनेक्ट नहीं हो सका। सर्वर का पता जाँचें और पक्का करें कि वह ऑनलाइन है, फिर दोबारा कोशिश करें।';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -715,13 +1007,34 @@ class LocalizationHi extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'डेटा भेजते समय कुछ गड़बड़ हुई। कृपया पुनः प्रयास करें।';
+      'डेटा नहीं भेजा जा सका। अपना नेटवर्क कनेक्शन और डेटा सर्वर की सेटिंग जाँचें और दोबारा कोशिश करें।';
 
   @override
   String get telemetry_error_unknown_error => 'एक अप्रत्याशित त्रुटि हुई।';
 
   @override
   String get terms => 'सेवा की शर्तें';
+
+  @override
+  String get traffic_period_custom_day => 'चुना हुआ दिन';
+
+  @override
+  String get traffic_period_last_month => 'पिछले महीने का औसत';
+
+  @override
+  String get traffic_period_last_week => 'पिछले सप्ताह का यही दिन';
+
+  @override
+  String get traffic_period_last_year => 'पिछले साल का औसत';
+
+  @override
+  String get traffic_period_live_today => 'आज लाइव';
+
+  @override
+  String get traffic_period_today => 'आज';
+
+  @override
+  String get traffic_period_yesterday => 'कल';
 
   @override
   String get upload_screen_attempt_time => 'प्रयास का समय:';
@@ -748,16 +1061,16 @@ class LocalizationHi extends Localization {
   String get upload_screen_no_data_server => 'कृपया पहले डेटा सर्वर सेट करें।';
 
   @override
-  String get upload_screen_no_logs => 'अभी तक कोई अपलोड लॉग नहीं।';
+  String get upload_screen_no_logs => 'अभी तक कोई अपलोड नहीं।';
 
   @override
-  String get upload_screen_payload_count => 'पेलोड की संख्या';
+  String get upload_screen_payload_count => 'अवलोकनों की संख्या';
 
   @override
-  String get upload_screen_payload_count_label => 'पेलोड की संख्या:';
+  String get upload_screen_payload_count_label => 'अवलोकनों की संख्या:';
 
   @override
-  String get upload_screen_payload_size => 'पेलोड आकार:';
+  String get upload_screen_payload_size => 'डेटा का आकार:';
 
   @override
   String get upload_screen_result => 'परिणाम:';
@@ -785,6 +1098,13 @@ class LocalizationHi extends Localization {
 
   @override
   String get upload_screen_yesterday => 'कल';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'अवलोकन 7 दिनों तक अपलोड करने और फिर से कोशिश करने के लिए उपलब्ध रहते हैं।';
+
+  @override
+  String get uploads_screen_title => 'अपलोड';
 
   @override
   String get url_screen_invalid_rtsp_error =>

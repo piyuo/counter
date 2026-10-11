@@ -1,0 +1,5 @@
+dependency_overrides:
+  camera_android_camerax:
+    path: ../../../flutter_vision_camera_camerax/packages/camera/camera_android_camerax
+  camera_avfoundation:
+    path: ../../../flutter_vision_camera_avfoundation/packages/camera/camera_avfoundation

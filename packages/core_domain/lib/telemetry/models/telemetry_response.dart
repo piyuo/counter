@@ -25,7 +25,7 @@ abstract class TelemetryResponse with _$TelemetryResponse {
 @freezed
 abstract class ServerData with _$ServerData {
   const factory ServerData({
-    DetectionType? detection,
+    Target? detection,
     DetectionParams? detectionParams,
     UploadConfig? deliveryConfig,
     ServerConfig? config,

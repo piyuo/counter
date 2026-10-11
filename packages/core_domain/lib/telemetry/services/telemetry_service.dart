@@ -4,17 +4,17 @@
 
 import 'dart:async';
 
+import 'package:core_domain/model/observation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../models/telemetry_payload.dart';
 import 'telemetry_transport.dart' as core_domain;
 
 part 'telemetry_service.g.dart';
 
 abstract class TelemetryService {
-  /// Adds [payload] to the persistent queue.
-  Future<void> enqueue(TelemetryPayload payload);
+  /// Adds [Observation] to the persistent queue.
+  Future<void> add(Observation observation);
 
   /// Current and future next scheduled upload times.
   ///
@@ -26,7 +26,7 @@ abstract class TelemetryService {
   /// Intended for explicit user-triggered resend actions from history views.
   /// This is a one-shot attempt and does not schedule automatic retries.
   /// Returns true when all payloads are uploaded successfully.
-  Future<bool> sendNow(List<TelemetryPayload> payloads);
+  Future<bool> sendNow(List<Observation> observations);
 
   /// Runs one full upload pass: drains the queue in [UploadConfig.maxBatchSize]
   /// batches, Call on user press 'upload now' button.
@@ -47,6 +47,7 @@ abstract class TelemetryService {
   /// based on the current [UploadConfig.wallClockCadenceMin].
   Future<DateTime> nextUploadTime();
 
+  void refreshSchedule();
   // ---------------------------------------------------------------------------
   // Upload status — reflects the outcome of the most recent flush().
   // All fields are null until the first flush completes.
@@ -68,7 +69,7 @@ abstract class TelemetryService {
   /// Machine-readable error code from the last failed attempt.
   String? get lastError;
 
-  /// Machine-readable error code from the last failed attempt.
+  /// Server URL used by the current or most recent upload attempt, when available.
   String? get url;
 }
 

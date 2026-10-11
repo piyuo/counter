@@ -1,19 +1,7 @@
-// TOC:
-//  - NavigationEvent: sealed class for one-shot navigation events (carries path + extra)
-//  - NavigationAction: wraps NavigationEvent with push() or go() intent
-//  - NavigationEventBus: bus.push() adds to stack, bus.go() replaces stack
-//  - navigationEventBusProvider: NavigationEventBus for the router
-//  - NavigationWidgetRefX: ref.push() / ref.go() shortcuts for widgets
-//
-// Architecture note:
-//  - Events are ephemeral — fire-and-forget. No consume() or clear() needed.
-//  - The router subscribes to the stream and calls router.push() or router.go()
-//    directly, bypassing GoRouter's redirect cycle for user-initiated navigation.
-//  - State-driven routing (lifecycle, flow gates) still uses RouteRule/redirect.
-
 import 'dart:async';
 
 import 'package:core_domain/navigation/routes/onboarding_routes.dart';
+import 'package:core_domain/services/dashboard_service.dart';
 import 'package:core_domain/state/models/invitation.dart';
 import 'package:core_domain/telemetry/models/upload_log.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -48,6 +36,12 @@ class OpenSettings extends NavigationEvent {
   String? get path => '/settings';
 }
 
+class OpenBusinessPeriods extends NavigationEvent {
+  const OpenBusinessPeriods();
+  @override
+  String? get path => '/settings/business-periods';
+}
+
 class OpenInterestAreas extends NavigationEvent {
   const OpenInterestAreas();
   @override
@@ -70,6 +64,12 @@ class OpenSettingsLocal extends NavigationEvent {
   const OpenSettingsLocal();
   @override
   String? get path => '/settings/local';
+}
+
+class OpenExportObservations extends NavigationEvent {
+  const OpenExportObservations();
+  @override
+  String? get path => '/settings/export-observations';
 }
 
 /// Request to navigate to the detection parameters screen.
@@ -113,21 +113,21 @@ class OpenUploadLogDetail extends NavigationEvent {
   Object? get extra => log;
 }
 
-/// Request to navigate to the recent payloads screen.
-class OpenPayloadsRecent extends NavigationEvent {
-  const OpenPayloadsRecent();
+class OpenPayloads extends NavigationEvent {
+  const OpenPayloads();
   @override
-  String? get path => '/recent-payloads';
+  String? get path => '/payloads';
 }
 
-/// Request to navigate to one recent payload delivery-hour group.
-class OpenPayloadsHour extends NavigationEvent {
-  const OpenPayloadsHour({required this.slotMs});
+/// Request to navigate to five-minute observations for one dashboard metric.
+class OpenMetricDetail extends NavigationEvent {
+  const OpenMetricDetail({required this.areaId, required this.metric});
 
-  final int slotMs;
+  final int areaId;
+  final DashboardMetric metric;
 
   @override
-  String? get path => '/recent-payloads/hour/$slotMs';
+  String? get path => '/metric-detail/$areaId/${metric.name}';
 }
 
 /// Request to navigate to one recent payload detail.
@@ -137,7 +137,7 @@ class OpenPayloadDetail extends NavigationEvent {
   final String payloadId;
 
   @override
-  String? get path => '/recent-payloads/payload/$payloadId';
+  String? get path => '/payloads/payload/$payloadId';
 }
 
 /// Request to navigate to the video sources screen.
@@ -189,6 +189,12 @@ class OpenOnboarding2 extends NavigationEvent {
   const OpenOnboarding2();
   @override
   String? get path => OnboardingRoutes.onboardingIntroCollect;
+}
+
+class OpenOnboarding3 extends NavigationEvent {
+  const OpenOnboarding3();
+  @override
+  String? get path => OnboardingRoutes.onboardingIntroExplore;
 }
 
 /// Request to navigate to onboarding camera test screen.

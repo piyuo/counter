@@ -1,28 +1,12 @@
-import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:shared_l10n/shared_l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'widgets/onboarding_scaffold.dart';
+import 'onboarding_intro_page.dart';
 
-class OnboardingScreen extends ConsumerWidget {
+class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return OnboardingScaffold(
-      title: context.l.onboarding_intro_title1,
-      showSkipIntro: true,
-      onNextButtonPressed: () => ref.push(const core_domain.OpenOnboarding1()),
-      builder: (context) => [
-        Text(
-          context.l.onboarding_intro_text1.replaceAll('\\n', '\n\n'),
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        onboardingSpacer(),
-        onboardingImage('assets/images/welcome1.png'),
-      ],
-    );
+  Widget build(BuildContext context) {
+    return const OnboardingIntroPage(pageIndex: 0);
   }
 }

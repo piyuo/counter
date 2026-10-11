@@ -4,14 +4,15 @@ import 'dart:math';
 import 'package:core_domain/app_flow/models/app_flow.dart';
 import 'package:core_domain/app_flow/models/app_flow_event.dart';
 import 'package:core_domain/app_flow/providers/app_flow_notifier.dart';
+import 'package:core_domain/model/business_period.dart';
 import 'package:core_domain/services/hardware_capability_service.dart';
+import 'package:core_domain/services/observation_service.dart';
 import 'package:core_domain/services/token_generator_service.dart';
 import 'package:core_domain/services/usage_service.dart';
 import 'package:core_domain/services/vision_service.dart';
 import 'package:core_domain/state/models/app_state.dart';
 import 'package:core_domain/state/models/data_server.dart';
 import 'package:core_domain/state/models/detection_params.dart';
-import 'package:core_domain/state/models/detection_type.dart';
 import 'package:core_domain/state/models/interest_area.dart';
 import 'package:core_domain/state/models/upload_config.dart';
 import 'package:core_domain/state/models/video_source.dart';
@@ -32,16 +33,17 @@ abstract class AppController {
   Future<void> boot();
   Future<void> clearInterestAreas();
   Future<void> setVideoSource(VideoSource videoSource);
-  Future<void> setDetectionType(DetectionType detectionType);
+  Future<void> setDetectionType(Target target);
   Future<void> setDetectionParams(DetectionParams detectionParams);
   Future<void> saveInterestAreaDatas(List<InterestArea> areas);
+  Future<void> saveBusinessPeriods(List<BusinessPeriod> periods);
   Future<void> selectPersonalPiyuoServer();
   Future<void> selectPersonalCustomServer(String url, String token);
   Future<void> selectBusinessPiyuoServer(BusinessPiyuoServer server, String token);
   Future<void> selectBusinessCustomServer(BusinessCustomServer server, String token);
   Future<void> selectNoDataServer();
   Future<void> applyServerConfigOverrides({
-    DetectionType? detectionType,
+    Target? target,
     DetectionParams? detectionParams,
     UploadConfig? deliveryConfig,
   });
@@ -75,7 +77,6 @@ class AppNotifier extends _$AppNotifier implements AppController {
         deviceId: const Uuid().v4(),
         uploadJitterSec: jitter,
         personalPiyuoServer: PersonalPiyuoServer(url: '$_kPiyuoCloudUrl/$random'),
-        personalCustomServer: PersonalCustomServer(url: 'http://localhost:3000'),
       );
     }
     loadedState = await _prepareDefaultVideoSource(loadedState);
@@ -91,7 +92,7 @@ class AppNotifier extends _$AppNotifier implements AppController {
   Future<void> _scheduleReconcile() async {
     final appFlow = ref.read(appFlowProvider);
     if (appFlow is! SessionRunning || !state.hasValue) {
-      await ref.read(visionRuntimeServiceProvider).stop();
+      await ref.read(visionServiceProvider).stop();
       ref.read(appRuntimeProvider.notifier).setIsVisionRunning(false);
       return;
     }
@@ -180,7 +181,7 @@ class AppNotifier extends _$AppNotifier implements AppController {
       return;
     }
     ref.read(usageServiceProvider).logEvent(SetSourceEvent(source: getVideoSourceName(videoSource)));
-    final visionRuntimeService = ref.read(visionRuntimeServiceProvider);
+    final visionRuntimeService = ref.read(visionServiceProvider);
     final isVideoTypeChanged = await visionRuntimeService.isVideoTypeChanged(videoSource);
     if (isVideoTypeChanged == false) {
       appkit.logInfo('[AppNotifier] Video source type unchanged, current: ${current.videoSource}, new: $videoSource');
@@ -202,12 +203,12 @@ class AppNotifier extends _$AppNotifier implements AppController {
     }
 
     appkit.logInfo('[AppNotifier] Starting vision runtime with video source: ${currentState.videoSource}');
-    await ref.read(visionRuntimeServiceProvider).stop();
+    await ref.read(visionServiceProvider).stop();
     await ref
-        .read(visionRuntimeServiceProvider)
+        .read(visionServiceProvider)
         .start(
           videoSource: currentState.videoSource,
-          detectionType: currentState.detectionType,
+          detectionType: currentState.target,
           detectionParams: currentState.detectionParams,
           interestAreaDatas: currentState.interestAreas,
           isTrackIdVisible: currentState.isTrackIdVisible,
@@ -215,16 +216,17 @@ class AppNotifier extends _$AppNotifier implements AppController {
   }
 
   @override
-  Future<void> setDetectionType(DetectionType detectionType) async {
+  Future<void> setDetectionType(Target target) async {
     final current = await future;
     final updated = current.copyWith(
-      detectionType: detectionType,
-      detectionParams: detectionType is DetectionHuman ? DetectionParams() : DetectionParams.vehicle(),
+      target: target,
+      detectionParams: target == Target.people ? DetectionParams() : DetectionParams.vehicle(),
     ); // reset detection params when changing type
     state = AsyncData(updated);
+    ref.read(observationServiceProvider).setTarget(target);
     await repo.save(updated);
 
-    await ref.read(usageServiceProvider).logEvent(SetTargetEvent(target: detectionType.toString()));
+    await ref.read(usageServiceProvider).logEvent(SetTargetEvent(target: target.toString()));
     final appRuntimeState = ref.read(appRuntimeProvider);
     if (!appRuntimeState.isVisionRunning) {
       return;
@@ -243,13 +245,22 @@ class AppNotifier extends _$AppNotifier implements AppController {
     if (!appRuntimeState.isVisionRunning) {
       return;
     }
-    await ref.read(visionRuntimeServiceProvider).setParams(detectionParams);
+    await ref.read(visionServiceProvider).setParams(detectionParams);
   }
 
   @override
   Future<void> saveInterestAreaDatas(List<InterestArea> areas) async {
     final current = await future;
     final updated = current.copyWith(interestAreas: areas);
+    state = AsyncData(updated);
+    await repo.save(updated);
+  }
+
+  @override
+  Future<void> saveBusinessPeriods(List<BusinessPeriod> periods) async {
+    final current = await future;
+    final sortedPeriods = periods.toList()..sort((a, b) => a.startMinute.compareTo(b.startMinute));
+    final updated = current.copyWith(businessPeriods: sortedPeriods);
     state = AsyncData(updated);
     await repo.save(updated);
   }
@@ -329,20 +340,23 @@ class AppNotifier extends _$AppNotifier implements AppController {
 
   @override
   Future<void> applyServerConfigOverrides({
-    DetectionType? detectionType,
+    Target? target,
     DetectionParams? detectionParams,
     UploadConfig? deliveryConfig,
   }) async {
-    if (detectionType == null && detectionParams == null && deliveryConfig == null) {
+    if (target == null && detectionParams == null && deliveryConfig == null) {
       return;
     }
 
     final current = await future;
     final updated = current.copyWith(
-      detectionType: detectionType ?? current.detectionType,
+      target: target ?? current.target,
       detectionParams: detectionParams ?? current.detectionParams,
       uploadConfig: deliveryConfig ?? current.uploadConfig,
     );
+    if (updated.target != current.target) {
+      ref.read(observationServiceProvider).setTarget(updated.target);
+    }
     await _saveUpdatedState(updated);
   }
 
@@ -352,7 +366,7 @@ class AppNotifier extends _$AppNotifier implements AppController {
     final updated = current.copyWith(isTrackIdVisible: isVisible);
     state = AsyncData(updated);
     repo.save(updated);
-    ref.read(visionRuntimeServiceProvider).setTrackIdVisible(isVisible);
+    ref.read(visionServiceProvider).setTrackIdVisible(isVisible);
   }
 
   @override
@@ -364,7 +378,7 @@ class AppNotifier extends _$AppNotifier implements AppController {
     final hasCompletedCameraTest = currentState.hasCompletedCameraTest;
     final videoSource = currentState.videoSource;
 
-    await ref.read(visionRuntimeServiceProvider).stop();
+    await ref.read(visionServiceProvider).stop();
     final newState = AppState(
       deviceId: deviceId,
       hasCompletedCameraTest: hasCompletedCameraTest,

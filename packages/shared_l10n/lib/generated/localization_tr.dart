@@ -19,25 +19,37 @@ class LocalizationTr extends Localization {
   String get about_screen_platform => 'Platform';
 
   @override
-  String get appeared => 'Göründü';
+  String get appear => 'Görünmeler';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'İlk algılanan konumu bu alanın içinde olan kişi veya araçları sayar.\\n\\nTakibin nerede başladığını anlamaya yardımcı olur.\\n\\n(Temel olarak ileri düzey kullanıcılar içindir)';
 
   @override
-  String get average_occupancy => 'Ortalama Kişi Sayısı';
+  String get business_periods_screen_add => 'Додати період';
 
   @override
-  String get average_occupancy_help =>
-      'Geçerli sayım penceresi boyunca bu alandaki ortalama kişi veya araç sayısını gösterir.\\n\\nBu, alanın tüm sayım süresi boyunca ne kadar yoğun olduğunu anlamanıza yardımcı olur.';
+  String get business_periods_screen_delete_confirm =>
+      'Видалити цей період роботи?';
 
   @override
-  String get average_stay => 'Ortalama Kalış Süresi';
+  String get business_periods_screen_empty => 'Періодів роботи ще немає';
 
   @override
-  String get average_stay_help =>
-      'Bu alanda kişi veya araçların ortalama kalış süresini gösterir.\\n\\nDaha uzun ortalama kalış süresi, müşterilerin bu alanda daha fazla zaman geçirdiğini gösterebilir.';
+  String get business_periods_screen_end_time => 'Час завершення';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Час завершення має бути пізніше за час початку';
+
+  @override
+  String get business_periods_screen_name => 'Назва';
+
+  @override
+  String get business_periods_screen_start_time => 'Час початку';
+
+  @override
+  String get business_periods_screen_title => 'Періоди роботи';
 
   @override
   String get camera_test_screen_help =>
@@ -71,8 +83,19 @@ class LocalizationTr extends Localization {
   String get cta_screen_custom => 'Kendi Sunucunuzu Kullanın';
 
   @override
+  String get cta_screen_custom_destination => 'Kendi sunucunuz';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Kendi sunucunuza veri gönderin.';
+
+  @override
   String get cta_screen_custom_help =>
       'Trafik verilerini doğrudan kendi arka ucunuza veya veritabanınıza gönderin.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Trafik verilerinizi nerede saklayacağınızı seçin.';
 
   @override
   String get cta_screen_footer =>
@@ -89,6 +112,10 @@ class LocalizationTr extends Localization {
   String get cta_screen_local => 'Yalnızca Bu Cihaz';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Tüm trafik verilerini bu cihazda saklayın.';
+
+  @override
   String get cta_screen_local_help =>
       'Yalnızca bu cihazda trafik verilerini saklayın. Hiçbir veri yüklenmez.';
 
@@ -101,6 +128,10 @@ class LocalizationTr extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Bunu istediğiniz zaman Ayarlar\'dan değiştirebilirsiniz.';
 
   @override
   String get cta_screen_title =>
@@ -202,20 +233,20 @@ class LocalizationTr extends Localization {
       'Bu seçeneği etkinleştirerek, izlenen her nesne için benzersiz track ID\'lerini görüntüleyin.';
 
   @override
-  String get detection_screen_stay => 'Kalma Süresi';
+  String get detection_screen_stagnant => 'Oyalanma Eşiği';
 
   @override
-  String get detection_screen_stay_help =>
-      'Bir nesnenin kalma olarak sayılması için alanda ne kadar süre kalması gerektiğini belirler.';
+  String get detection_screen_stagnant_help =>
+      'Bir nesnenin oyalanma olarak sayılması için alanda kalması gereken en kısa süre.';
 
   @override
-  String get detection_screen_stay_max_label => 'Gecikmeli';
+  String get detection_screen_stagnant_max_label => 'Gecikmeli';
 
   @override
-  String get detection_screen_stay_min_label => 'Anında';
+  String get detection_screen_stagnant_min_label => 'Anında';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       'Bir nesnenin ne zaman Kalış sayımına katkıda bulunduğunu belirler.\\nDaha kısa değerler\\n• Kalışı hemen sayar\\n• Hızlı analiz için daha iyidir\\nDaha uzun değerler\\n• Kısa geçiş trafiğini yok sayar\\n• Doluluk ölçümü için daha iyidir';
 
   @override
@@ -243,6 +274,25 @@ class LocalizationTr extends Localization {
   String get detection_screen_track_memory_min_label => 'Kısa';
 
   @override
+  String get detection_type_people => 'İnsanlar';
+
+  @override
+  String get detection_type_people_help => 'Yaya algılamayla insanları sayın';
+
+  @override
+  String get detection_type_screen_subtitle => 'Neyi saymak istediğinizi seçin';
+
+  @override
+  String get detection_type_vehicle => 'Araç';
+
+  @override
+  String get detection_type_vehicle_help =>
+      'Otomobilleri ve diğer araçları sayın';
+
+  @override
+  String get detection_type_vehicles => 'Araçlar';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter, yayaları ve araçları gerçek zamanlı algılamak için kameranızı kullanır. Bu cihazda kullanılabilir bir kamera yok.';
 
@@ -266,43 +316,193 @@ class LocalizationTr extends Localization {
   String get device_not_supported_screen_title => 'Kamera bulunamadı';
 
   @override
-  String get disappeared => 'Kayboldu';
+  String get disappear => 'Kaybolmalar';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'Son algılanan konumu bu alanın içinde olan kişi veya araçları sayar.\\n\\nKişi veya araç artık algılanmazsa, izleme ayarlanan Kaybolma Süresi sonunda sona erer.\\n\\n(Temel olarak ileri düzey kullanıcılar içindir)';
 
   @override
   String get dpa => 'Veri İşleme Sözleşmesi';
 
   @override
-  String get durationDaysShort => '%sg';
+  String durationDaysShort(Object value) {
+    return '${value}g';
+  }
 
   @override
-  String get durationHoursShort => '%ssa';
+  String durationHoursShort(Object value) {
+    return '${value}sa';
+  }
 
   @override
-  String get durationMinutesShort => '%sdk';
+  String durationMinutesShort(Object value) {
+    return '${value}dk';
+  }
 
   @override
-  String get durationSecondsShort => '%ssn';
+  String durationSecondsShort(Object value) {
+    return '${value}sn';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'Girdi';
+  String get dwell_time_max => 'En Uzun Tamamlanan Kalış';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'Geçerli sayım penceresi sırasında bir kişi veya aracın bu alanda kaldığı en uzun süreyi gösterir.\\n\\nOlağan dışı uzun ziyaretleri veya duraklamaları belirlemek için kullanışlıdır.\\n\\nYalnızca tamamlanan kalışlar hesaba katılır; devam edenler hariç tutulur.';
+
+  @override
+  String get dwell_time_mean => 'Tamamlanan Kalışların Ortalama Süresi';
+
+  @override
+  String get dwell_time_mean_help =>
+      'Bu alanda kişi veya araçların ortalama kalış süresini gösterir.\\n\\nDaha uzun ortalama kalış süresi, müşterilerin bu alanda daha fazla zaman geçirdiğini gösterebilir.\\n\\nYalnızca tamamlanan kalışlar hesaba katılır; devam edenler hariç tutulur.';
+
+  @override
+  String get entry => 'Girişler';
+
+  @override
+  String get entry_help =>
       'Geçerli sayım penceresi sırasında bu alana giren kişi veya araçları sayar.\\n\\nBir kişi veya araç alanın dışından içine geçtiğinde bir giriş sayılır.';
 
   @override
-  String get exited => 'Çıktı';
+  String get exit => 'Çıkışlar';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'Bu alandan geçerli sayım penceresi sırasında çıkan kişi veya araçları sayar.\\n\\nBir kişi veya araç alanın içinden dışına geçtiğinde bir çıkış sayılır.';
+
+  @override
+  String get export_observations_action => 'Dışa aktar';
+
+  @override
+  String get export_observations_empty =>
+      'Bu tarih aralığında gözlem bulunamadı.';
+
+  @override
+  String get export_observations_failed =>
+      'Gözlemler dışa aktarılamadı. Tekrar deneyin.';
+
+  @override
+  String get export_observations_format => 'Biçim';
+
+  @override
+  String get export_observations_from => 'Başlangıç tarihi';
+
+  @override
+  String get export_observations_subtitle =>
+      'Ham trafik verilerini harici analiz, özel raporlar veya yapay zekâ araçlarıyla kullanım için dışa aktarın.';
+
+  @override
+  String get export_observations_title => 'Gözlemleri dışa aktar';
+
+  @override
+  String get export_observations_to => 'Bitiş tarihi';
+
+  @override
+  String get insight_average_short => 'ort.';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return '$min dk veriye dayanır · Değişebilir';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return '$sec sn veriye dayanır · Değişebilir';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => '5 dk. başına ort. süre';
+
+  @override
+  String get insight_chart_event_unit => '5 dk. başına olay';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'Saatlik döküm';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'Tamamlanan her saat için kaydedilen değerleri gösterir. Henüz tamamlanmamış olan mevcut saat gösterilmez.';
+
+  @override
+  String get insight_chart_info_description =>
+      'Bu ölçümün gün boyunca 24 saatlik biçimde nasıl değiştiğini gösterir. Her nokta yalnızca aynı günün mevcut verileriyle önceki bir saati özetler.';
+
+  @override
+  String get insight_chart_info_title => 'Bu grafik hakkında';
+
+  @override
+  String get insight_chart_info_units =>
+      'Trafik oranlarında /hr saat başına anlamına gelir ve k bin demektir. Örneğin 1.5k/hr saatte 1500 anlamına gelir.';
+
+  @override
+  String get insight_chart_live_rate => 'Canlı';
+
+  @override
+  String get insight_chart_occupancy_unit => '5 dk. başına ort. nesne';
+
+  @override
+  String get insight_compare_with => 'Şununla karşılaştır';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return '$period ile karşılaştırıldığında';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'Karşılaştırma yok';
+
+  @override
+  String get insight_counting_paused => 'Sayım duraklatıldı';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'Sayım duraklatıldı · Son kaydedilen değer';
+
+  @override
+  String get insight_dashboard_title => 'Hareket Analizi';
+
+  @override
+  String get insight_error => 'Veriler yüklenemedi';
+
+  @override
+  String get insight_hourly_rate => 'Saatlik oran';
+
+  @override
+  String get insight_objects_unit => 'nesne';
+
+  @override
+  String get insight_past_hour_label => 'Son 1 saat';
+
+  @override
+  String get insight_peak => 'En yüksek';
+
+  @override
+  String get insight_per_hour => '/sa.';
+
+  @override
+  String get insight_period_breakfast => 'Kahvaltı';
+
+  @override
+  String get insight_period_dinner => 'Akşam yemeği';
+
+  @override
+  String get insight_period_in_progress => 'Devam ediyor';
+
+  @override
+  String get insight_period_lunch => 'Öğle yemeği';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'Bugün: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'Alan ekle';
@@ -367,7 +567,10 @@ class LocalizationTr extends Localization {
   String get main_screen_interest_area_empty => 'Ekle';
 
   @override
-  String get main_screen_interest_areas => 'İlgi Alanları';
+  String get main_screen_interest_areas => 'Alanlar';
+
+  @override
+  String get main_screen_latest_upload => 'Son yükleme';
 
   @override
   String get main_screen_server_none => 'Veriler yalnızca bu cihazda saklanır';
@@ -380,24 +583,13 @@ class LocalizationTr extends Localization {
   String get main_screen_settings => 'Ayarlar';
 
   @override
+  String get main_screen_target => 'Tür';
+
+  @override
   String get main_screen_upload_logs => 'Bağlantı günlüklerini yükle';
 
   @override
-  String get main_screen_video_sources => 'Video kaynakları';
-
-  @override
-  String get maximum_occupancy => 'Maksimum Kişi Sayısı';
-
-  @override
-  String get maximum_occupancy_help =>
-      'Geçerli sayım penceresi sırasında aynı anda bu alanda bulunan en yüksek kişi veya araç sayısını gösterir.\\n\\nEn yoğun kalabalık veya trafik seviyelerini belirlemek için kullanışlıdır.';
-
-  @override
-  String get maximum_stay => 'Maksimum Kalış Süresi';
-
-  @override
-  String get maximum_stay_help =>
-      'Geçerli sayım penceresi sırasında bir kişi veya aracın bu alanda kaldığı en uzun süreyi gösterir.\\n\\nOlağan dışı uzun ziyaretleri veya duraklamaları belirlemek için kullanışlıdır.';
+  String get main_screen_video_sources => 'Video kaynağı';
 
   @override
   String get metric_events => 'Olaylar';
@@ -431,7 +623,72 @@ class LocalizationTr extends Localization {
       'Her 5 dakikalık dönem için istatistikler';
 
   @override
+  String get observation_screen_count => 'Sayı';
+
+  @override
+  String get observation_screen_no_data => 'Veri yok';
+
+  @override
+  String get observation_screen_no_observations => 'Gözlem yok';
+
+  @override
+  String get observation_screen_observed => 'Gözlemlenen';
+
+  @override
+  String get observation_screen_observed_count => 'Gözlemlenen sayı';
+
+  @override
+  String get observation_screen_observed_time => 'Gözlem süresi';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'Gözlemlenen sayı ÷ gözlem saniyesi × saatteki saniye';
+
+  @override
+  String get observation_screen_subtotal => 'Alt toplam';
+
+  @override
+  String get observation_screen_time => 'Saat';
+
+  @override
+  String get observation_screen_total => 'Toplam';
+
+  @override
+  String get observation_status_interrupted => 'Kesintiye uğradı';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'Kamera görüntüsü kesildi. Sayım otomatik olarak devam edebilir.';
+
+  @override
+  String get observation_status_live => 'Aktif';
+
+  @override
+  String get observation_status_live_description =>
+      'Kamera etkin ve sayım devam ediyor.';
+
+  @override
+  String get observation_status_stopped => 'Durduruldu';
+
+  @override
+  String get observation_status_stopped_description => 'Sayım durduruldu.';
+
+  @override
   String get occupancy => 'Güncel Sayı';
+
+  @override
+  String get occupancy_max => 'Maksimum sayı';
+
+  @override
+  String get occupancy_max_help =>
+      'Geçerli sayım penceresi sırasında aynı anda bu alanda bulunan en yüksek kişi veya araç sayısını gösterir.\\n\\nEn yoğun kalabalık veya trafik seviyelerini belirlemek için kullanışlıdır.';
+
+  @override
+  String get occupancy_mean => 'Ortalama sayı';
+
+  @override
+  String get occupancy_mean_help =>
+      'Geçerli sayım penceresi boyunca bu alandaki ortalama kişi veya araç sayısını gösterir.\\n\\nBu, alanın tüm sayım süresi boyunca ne kadar yoğun olduğunu anlamanıza yardımcı olur.';
 
   @override
   String get onboarding_back_action => 'Geri';
@@ -443,25 +700,35 @@ class LocalizationTr extends Localization {
   String get onboarding_cta_title => 'Verileriniz nereye gönderilsin?';
 
   @override
+  String get onboarding_free_no_account => 'Ücretsiz kullanım. Hesap gerekmez.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter, cihazının kamerasını ve yerleşik yapay zekayı kullanarak insanları ve araçları anında tanır.\\nAlgılama ve izleme teknolojisiyle yaya ve araç trafiğini otomatik olarak sayar — hepsi doğrudan cihazında işlenir.';
+      'İnsan ve araç trafiğini bir bakışta anlayın.\\nSaatlik trafik yoğunluğunu görün, yoğun dönemleri keşfedin ve zaman içindeki örüntüleri karşılaştırın.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Tüm yapay zeka işlemleri cihazında yerel olarak gerçekleşir. Hiçbir video, görüntü, yüz veya kimlik yüklenmez.\\nYalnızca 5 dakikalık anonim özetler paylaşılır; bunlara sayım, doluluk, giriş, çıkış ve kalış süresi istatistikleri dahildir.';
+      'Aynı anda geçiş trafiğini ve oyalanmayı, giriş çıkış sayılarını, içerideki kişi sayısını ve kalış süresini ölçün.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Uygulamayı başlatıp çalışır durumda bırakman yeterli. Piyuo Counter trafik verilerini otomatik olarak sürekli toplar ve kaydeder.\\nVeri özetleri her 5 dakikada bir kaydedilir ve her saat Piyuo Cloud\'a veya kendi sunucuna yüklenir.';
+      'Kameranızı yöneltip saymaya başlayın.\\nYapay zekâ insanları ve araçları doğrudan cihazınızda gerçek zamanlı olarak otomatik algılar ve takip eder.';
 
   @override
-  String get onboarding_intro_title1 => 'Yapay Zekâ ile Trafik Sayımı';
+  String get onboarding_intro_text4 =>
+      'Derinlemesine analiz için trafik istatistiklerini Piyuo Cloud veya kendi sunucunuzla otomatik olarak paylaşmak üzere Veri Gönder özelliğini kullanın.\\nYalnızca anonim istatistikler paylaşılır. Videolarınız ve görselleriniz cihazınızdan hiçbir zaman ayrılmaz.';
 
   @override
-  String get onboarding_intro_title2 => 'Gizlilik Önceliklidir';
+  String get onboarding_intro_title1 => 'Gerçek Zamanlı Trafik Analizleri';
 
   @override
-  String get onboarding_intro_title3 => '7/24 Otomatik Çalışır';
+  String get onboarding_intro_title2 => 'Saymaktan Daha Fazlası';
+
+  @override
+  String get onboarding_intro_title3 => 'Cihaz Üzerinde Yapay Zekâ ile';
+
+  @override
+  String get onboarding_intro_title4 => 'Cihazınızın Ötesine';
 
   @override
   String get onboarding_next_action => 'İleri';
@@ -473,10 +740,10 @@ class LocalizationTr extends Localization {
   String get onboarding_start_action => 'Başlat';
 
   @override
-  String get passed_by => 'Geçenler';
+  String get pass_by => 'Geçiş trafiği';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'Geçerli sayım penceresi sırasında bu alandan geçen kişi veya araçları sayar.\\n\\nHer kişi veya araç, alandan her geçişinde yalnızca bir kez sayılır.';
 
   @override
@@ -492,7 +759,13 @@ class LocalizationTr extends Localization {
   String get payloads_screen_delivered => 'Teslim edildi';
 
   @override
-  String get payloads_screen_failed_load => 'Son payload\'lar yüklenemedi';
+  String get payloads_screen_dwell_time_group => 'Kalma Süresi';
+
+  @override
+  String get payloads_screen_failed_load => 'Son gözlemler yüklenemedi';
+
+  @override
+  String get payloads_screen_footer_period => '5 dakikalık gözlem';
 
   @override
   String get payloads_screen_frame_processed => 'İşlenen kareler';
@@ -504,37 +777,48 @@ class LocalizationTr extends Localization {
   String get payloads_screen_missing_time => 'Eksik süre';
 
   @override
-  String get payloads_screen_no_payloads => 'Daha payload yok.';
+  String get payloads_screen_no_payloads => 'Henüz gözlem yok.';
 
   @override
-  String get payloads_screen_partial => 'Pencere erken sona erdi (kısmi)';
+  String get payloads_screen_observation_quality => 'Gözlem Kalitesi';
 
   @override
-  String get payloads_screen_partially => 'Kısmen teslim edildi';
+  String get payloads_screen_occupancy_group => 'Doluluk';
 
   @override
   String get payloads_screen_payload_not_exists =>
-      'Bu payload artık mevcut değil.';
+      'Bu gözlem artık mevcut değil.';
 
   @override
-  String get payloads_screen_pending => 'Teslimat bekliyor';
+  String get payloads_screen_pending => 'Yükleme bekleniyor';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count yükleme bekliyor';
+  }
 
   @override
   String get payloads_screen_process_fps => 'İşleme FPS';
 
   @override
+  String get payloads_screen_report_title => 'Trafik Gözlemi';
+
+  @override
   String get payloads_screen_resend => 'Yeniden gönder';
 
   @override
-  String get payloads_screen_select_first =>
-      'Önce en az bir tarih veya saat seçin.';
+  String get payloads_screen_select_first => 'Önce en az bir gözlem seçin.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Tekrar göndermek için tarih veya saat seçin';
+  String get payloads_screen_traffic_group => 'Trafik';
 
   @override
-  String get payloads_screen_title => 'Son payload\'lar';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count yüklendi';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action => 'API Belgeleri';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -545,6 +829,18 @@ class LocalizationTr extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Baştan Başla';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Sorun değil. Piyuo Counter verilerinizi göndermeyi denemeye devam edecek.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Sunucu henüz hazır değil mi?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Trafik verileri bu URL\'ye gönderilecek.';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -612,7 +908,15 @@ class LocalizationTr extends Localization {
   String get settings_screen_data_server_label => 'Veri Sunucusu';
 
   @override
-  String get settings_screen_detection_target => 'Algılama Hedefi';
+  String get settings_screen_delete_upload_logs => 'Yükleme kayıtlarını sil';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Yalnızca yükleme geçmişi kalıcı olarak silinir. Kuyruktaki trafik verileri korunur.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Yükleme kayıtları silindi.';
 
   @override
   String get settings_screen_language_title => 'Dil';
@@ -628,7 +932,7 @@ class LocalizationTr extends Localization {
   String get settings_screen_misc_label => 'Diğer';
 
   @override
-  String get settings_screen_object_detection => 'Nesne Algılama';
+  String get settings_screen_object_detection => 'Ne sayılacak?';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -653,32 +957,15 @@ class LocalizationTr extends Localization {
   String get settings_screen_subscription_title => 'Abonelik';
 
   @override
-  String get stayed => 'Kaldı';
+  String get stagnant => 'Oyalanma';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'Bu alanda en az ayarlanan Bekleme Süresi kadar kalan kişi veya araçları sayar.\\n\\nVarsayılan Bekleme Süresi 15 saniyedir ve Ayarlar\'dan değiştirilebilir.';
 
   @override
-  String get target_pedestrian => 'Yaya';
-
-  @override
-  String get target_pedestrian_help =>
-      'Yaya algılama modeliyle insanları sayın';
-
-  @override
-  String get target_screen_subtitle => 'Kullanılacak algılama modelini seçin';
-
-  @override
-  String get target_vehicle => 'Araç';
-
-  @override
-  String get target_vehicle_help =>
-      'Araç modeliyle otomobil ve diğer araçları sayın';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'Sunucuya ulaşılamadı. Şu anda çevrimdışı olabilir.';
+      'Sunucuya bağlanılamadı. Sunucu adresini kontrol edin ve sunucunun çevrimiçi olduğundan emin olun, ardından tekrar deneyin.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -718,13 +1005,34 @@ class LocalizationTr extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Veri gönderilirken bir sorun oluştu. Lütfen tekrar deneyin.';
+      'Veriler gönderilemedi. Bağlantınızı ve veri sunucusu ayarlarını kontrol edin, ardından tekrar deneyin.';
 
   @override
   String get telemetry_error_unknown_error => 'Beklenmeyen bir hata oluştu.';
 
   @override
   String get terms => 'Hizmet Koşulları';
+
+  @override
+  String get traffic_period_custom_day => 'Özel gün';
+
+  @override
+  String get traffic_period_last_month => 'Geçen ayın ortalaması';
+
+  @override
+  String get traffic_period_last_week => 'Geçen haftanın aynı günü';
+
+  @override
+  String get traffic_period_last_year => 'Geçen yılın ortalaması';
+
+  @override
+  String get traffic_period_live_today => 'Bugün canlı';
+
+  @override
+  String get traffic_period_today => 'Bugün';
+
+  @override
+  String get traffic_period_yesterday => 'Dün';
 
   @override
   String get upload_screen_attempt_time => 'Deneme zamanı:';
@@ -753,16 +1061,16 @@ class LocalizationTr extends Localization {
       'Lütfen önce Veri Sunucusunu ayarlayın.';
 
   @override
-  String get upload_screen_no_logs => 'Henüz yükleme kaydı yok.';
+  String get upload_screen_no_logs => 'Henüz yükleme yok.';
 
   @override
-  String get upload_screen_payload_count => 'Payload Sayısı';
+  String get upload_screen_payload_count => 'Gözlem sayısı';
 
   @override
-  String get upload_screen_payload_count_label => 'Payload sayısı:';
+  String get upload_screen_payload_count_label => 'Gözlem sayısı:';
 
   @override
-  String get upload_screen_payload_size => 'Payload boyutu:';
+  String get upload_screen_payload_size => 'Veri boyutu:';
 
   @override
   String get upload_screen_result => 'Sonuç:';
@@ -790,6 +1098,13 @@ class LocalizationTr extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Dün';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Gözlemler 7 gün boyunca yüklenebilir ve başarısız yüklemeler yeniden denenebilir.';
+
+  @override
+  String get uploads_screen_title => 'Yüklemeler';
 
   @override
   String get url_screen_invalid_rtsp_error =>

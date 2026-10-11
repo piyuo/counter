@@ -19,25 +19,37 @@ class LocalizationSr extends Localization {
   String get about_screen_platform => 'Platforma';
 
   @override
-  String get appeared => 'Pojavili se';
+  String get appear => 'Pojavljivanja';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'Broji ljude ili vozila čija je prva otkrivena pozicija bila unutar ove oblasti.\\n\\nPomaže da se razume gde praćenje počinje.\\n\\n(Uglavnom namenjeno naprednim korisnicima)';
 
   @override
-  String get average_occupancy => 'Prosečna popunjenost';
+  String get business_periods_screen_add => 'เพิ่มช่วงเวลา';
 
   @override
-  String get average_occupancy_help =>
-      'Prikazuje prosečan broj ljudi ili vozila u ovoj oblasti tokom trenutnog perioda brojanja.\\n\\nPomaže da se proceni koliko je oblast bila prometna tokom celog perioda brojanja.';
+  String get business_periods_screen_delete_confirm =>
+      'ลบช่วงเวลาทำการนี้หรือไม่?';
 
   @override
-  String get average_stay => 'Prosečno vreme zadržavanja';
+  String get business_periods_screen_empty => 'ยังไม่มีช่วงเวลาทำการ';
 
   @override
-  String get average_stay_help =>
-      'Prikazuje prosečno vreme koje su ljudi ili vozila proveli u ovoj oblasti.\\n\\nDuže prosečno zadržavanje može značiti da posetioci provode više vremena u ovoj oblasti.';
+  String get business_periods_screen_end_time => 'เวลาสิ้นสุด';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น';
+
+  @override
+  String get business_periods_screen_name => 'ชื่อ';
+
+  @override
+  String get business_periods_screen_start_time => 'เวลาเริ่มต้น';
+
+  @override
+  String get business_periods_screen_title => 'ช่วงเวลาทำการ';
 
   @override
   String get camera_test_screen_help =>
@@ -70,8 +82,19 @@ class LocalizationSr extends Localization {
   String get cta_screen_custom => 'Koristi svoj server';
 
   @override
+  String get cta_screen_custom_destination => 'Vaš sopstveni server';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Šaljite podatke na sopstveni server.';
+
+  @override
   String get cta_screen_custom_help =>
       'Šaljite podatke o saobraćaju direktno na svoj backend ili bazu podataka.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Izaberite gde ćete čuvati podatke o posetiocima.';
 
   @override
   String get cta_screen_footer =>
@@ -88,6 +111,10 @@ class LocalizationSr extends Localization {
   String get cta_screen_local => 'Samo na ovom uređaju';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Čuvajte sve podatke o posetiocima na ovom uređaju.';
+
+  @override
   String get cta_screen_local_help =>
       'Čuvajte podatke o saobraćaju samo na ovom uređaju. Ništa se ne otprema.';
 
@@ -100,6 +127,10 @@ class LocalizationSr extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Ovo možete promeniti u podešavanjima u bilo kom trenutku.';
 
   @override
   String get cta_screen_title =>
@@ -201,20 +232,20 @@ class LocalizationSr extends Localization {
       'Omogućite ovu opciju da prikazuje jedinstvene ID-je praćenja za svaki praćeni objekat.';
 
   @override
-  String get detection_screen_stay => 'Vreme zadržavanja';
+  String get detection_screen_stagnant => 'Prag zadržavanja';
 
   @override
-  String get detection_screen_stay_help =>
-      'Koliko dugo objekat mora ostati u području pre nego što se računa kao zadržavanje.';
+  String get detection_screen_stagnant_help =>
+      'Minimalno vreme koje objekat mora provesti u oblasti da bi se računao kao zadržavanje.';
 
   @override
-  String get detection_screen_stay_max_label => 'Odloženo';
+  String get detection_screen_stagnant_max_label => 'Odloženo';
 
   @override
-  String get detection_screen_stay_min_label => 'Odmah';
+  String get detection_screen_stagnant_min_label => 'Odmah';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       'Одређује када објекат доприноси броју „Задржавања“.\\nКраће вредности\\n• Одмах броје задржавање\\n• Боље за брзу анализу\\nДуже вредности\\n• Занемарују кратак пролазни саобраћај\\n• Боље за мерење попуњености';
 
   @override
@@ -242,6 +273,26 @@ class LocalizationSr extends Localization {
   String get detection_screen_track_memory_min_label => 'Kratko';
 
   @override
+  String get detection_type_people => 'Ljudi';
+
+  @override
+  String get detection_type_people_help =>
+      'Brojite ljude pomoću detekcije pešaka';
+
+  @override
+  String get detection_type_screen_subtitle =>
+      'Izaberite šta želite da brojite';
+
+  @override
+  String get detection_type_vehicle => 'Vozilo';
+
+  @override
+  String get detection_type_vehicle_help => 'Brojite automobile i druga vozila';
+
+  @override
+  String get detection_type_vehicles => 'Vozila';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter koristi kameru za otkrivanje pešaka i vozila u realnom vremenu. Ovaj uređaj nema dostupnu kameru.';
 
@@ -265,43 +316,192 @@ class LocalizationSr extends Localization {
   String get device_not_supported_screen_title => 'Kamera nije pronađena';
 
   @override
-  String get disappeared => 'Nestali';
+  String get disappear => 'Nestajanja';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'Broji ljude ili vozila čija je poslednja otkrivena pozicija bila unutar ove oblasti.\\n\\nPraćenje se završava nakon podešenog vremena nestanka ako osoba ili vozilo više nisu otkriveni.\\n\\n(Uglavnom namenjeno naprednim korisnicima)';
 
   @override
   String get dpa => 'Sporazum o obradi podataka';
 
   @override
-  String get durationDaysShort => '%sd';
+  String durationDaysShort(Object value) {
+    return '${value}d';
+  }
 
   @override
-  String get durationHoursShort => '%sh';
+  String durationHoursShort(Object value) {
+    return '${value}h';
+  }
 
   @override
-  String get durationMinutesShort => '%smin';
+  String durationMinutesShort(Object value) {
+    return '${value}min';
+  }
 
   @override
-  String get durationSecondsShort => '%ssek';
+  String durationSecondsShort(Object value) {
+    return '${value}sek';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'Ušli';
+  String get dwell_time_max => 'Najduže završeno zadržavanje';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'Prikazuje najduže vreme koje su osoba ili vozilo proveli u ovoj oblasti tokom trenutnog perioda brojanja.\\n\\nKorisno za prepoznavanje neuobičajeno dugih poseta ili zaustavljanja.\\n\\nRačunaju se samo završena zadržavanja; ona koja još traju se ne računaju.';
+
+  @override
+  String get dwell_time_mean => 'Prosečno trajanje završenih zadržavanja';
+
+  @override
+  String get dwell_time_mean_help =>
+      'Prikazuje prosečno vreme koje su ljudi ili vozila proveli u ovoj oblasti.\\n\\nDuže prosečno zadržavanje može značiti da posetioci provode više vremena u ovoj oblasti.\\n\\nRačunaju se samo završena zadržavanja; ona koja još traju se ne računaju.';
+
+  @override
+  String get entry => 'Ulazi';
+
+  @override
+  String get entry_help =>
       'Broji ljude ili vozila koja su ušla u ovu oblast tokom trenutnog perioda brojanja.\\n\\nUlazak se računa kada se osoba ili vozilo kreće izvan oblasti ka unutra.';
 
   @override
-  String get exited => 'Izašli';
+  String get exit => 'Izlazi';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'Broji ljude ili vozila koja su izašla iz ove oblasti tokom trenutnog perioda brojanja.\\n\\nIzlazak se računa kada se osoba ili vozilo kreće iz unutrašnjosti oblasti ka spolja.';
+
+  @override
+  String get export_observations_action => 'Извези';
+
+  @override
+  String get export_observations_empty => 'Нема посматрања у овом периоду.';
+
+  @override
+  String get export_observations_failed =>
+      'Извоз посматрања није успео. Покушајте поново.';
+
+  @override
+  String get export_observations_format => 'Формат';
+
+  @override
+  String get export_observations_from => 'Од';
+
+  @override
+  String get export_observations_subtitle =>
+      'Извезите сирове податке о саобраћају за спољну анализу, прилагођене извештаје или коришћење са алатима вештачке интелигенције.';
+
+  @override
+  String get export_observations_title => 'Извоз посматрања';
+
+  @override
+  String get export_observations_to => 'До';
+
+  @override
+  String get insight_average_short => 'pros.';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return 'На основу $min мин · Може да варира';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return 'На основу $sec сек · Може да варира';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => 'Prosek trajanja na 5 min';
+
+  @override
+  String get insight_chart_event_unit => 'Događaji na 5 min';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'Satni pregled';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'Prikazuje zabeležene vrednosti za svaki završeni sat. Tekući nezavršeni sat se ne prikazuje.';
+
+  @override
+  String get insight_chart_info_description =>
+      'Prikazuje promene ove vrednosti tokom dana u 24-časovnom formatu. Svaka tačka sažima prethodni sat na osnovu dostupnih podataka samo za taj dan.';
+
+  @override
+  String get insight_chart_info_title => 'O ovom grafikonu';
+
+  @override
+  String get insight_chart_info_units =>
+      'Za stope saobraćaja /hr znači po satu a k znači hiljadu. Na primer 1.5k/hr znači 1500 po satu.';
+
+  @override
+  String get insight_chart_live_rate => 'Uživo';
+
+  @override
+  String get insight_chart_occupancy_unit => 'Prosek objekata na 5 min';
+
+  @override
+  String get insight_compare_with => 'Uporedi sa';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return 'u poređenju sa $period';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'Poređenje nije dostupno';
+
+  @override
+  String get insight_counting_paused => 'Brojanje pauzirano';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'Brojanje pauzirano · Poslednja vrednost';
+
+  @override
+  String get insight_dashboard_title => 'Analiza kretanja';
+
+  @override
+  String get insight_error => 'Nije moguće učitati podatke';
+
+  @override
+  String get insight_hourly_rate => 'Stopa po satu';
+
+  @override
+  String get insight_objects_unit => 'objekti';
+
+  @override
+  String get insight_past_hour_label => 'Poslednji sat';
+
+  @override
+  String get insight_peak => 'Maksimum';
+
+  @override
+  String get insight_per_hour => '/h';
+
+  @override
+  String get insight_period_breakfast => 'Doručak';
+
+  @override
+  String get insight_period_dinner => 'Večera';
+
+  @override
+  String get insight_period_in_progress => 'U toku';
+
+  @override
+  String get insight_period_lunch => 'Ručak';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'Danas: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'Dodaj oblast';
@@ -367,7 +567,10 @@ class LocalizationSr extends Localization {
   String get main_screen_interest_area_empty => 'Dodaj';
 
   @override
-  String get main_screen_interest_areas => 'Oblasti interesovanja';
+  String get main_screen_interest_areas => 'Oblasti';
+
+  @override
+  String get main_screen_latest_upload => 'Poslednje slanje';
 
   @override
   String get main_screen_server_none => 'Podaci se čuvaju samo na ovom uređaju';
@@ -380,24 +583,13 @@ class LocalizationSr extends Localization {
   String get main_screen_settings => 'Podešavanja';
 
   @override
+  String get main_screen_target => 'Objekat';
+
+  @override
   String get main_screen_upload_logs => 'Otpremi zapisnike';
 
   @override
-  String get main_screen_video_sources => 'Izvori videa';
-
-  @override
-  String get maximum_occupancy => 'Maksimalna popunjenost';
-
-  @override
-  String get maximum_occupancy_help =>
-      'Prikazuje najveći broj ljudi ili vozila koji su se istovremeno nalazili u ovoj oblasti tokom trenutnog perioda brojanja.\\n\\nKorisno za utvrđivanje perioda najveće gužve ili saobraćaja.';
-
-  @override
-  String get maximum_stay => 'Maksimalno vreme zadržavanja';
-
-  @override
-  String get maximum_stay_help =>
-      'Prikazuje najduže vreme koje su osoba ili vozilo proveli u ovoj oblasti tokom trenutnog perioda brojanja.\\n\\nKorisno za prepoznavanje neuobičajeno dugih poseta ili zaustavljanja.';
+  String get main_screen_video_sources => 'Izvor videa';
 
   @override
   String get metric_events => 'Događaji';
@@ -431,7 +623,73 @@ class LocalizationSr extends Localization {
       'Statistika za svaki period od 5 minuta';
 
   @override
+  String get observation_screen_count => 'Broj';
+
+  @override
+  String get observation_screen_no_data => 'Nema podataka';
+
+  @override
+  String get observation_screen_no_observations => 'Nema posmatranja';
+
+  @override
+  String get observation_screen_observed => 'Uočeno';
+
+  @override
+  String get observation_screen_observed_count => 'Uočeni broj';
+
+  @override
+  String get observation_screen_observed_time => 'Vreme posmatranja';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'Uočeni broj ÷ sekunde posmatranja × sekundi na sat';
+
+  @override
+  String get observation_screen_subtotal => 'Međuzbir';
+
+  @override
+  String get observation_screen_time => 'Vreme';
+
+  @override
+  String get observation_screen_total => 'Ukupno';
+
+  @override
+  String get observation_status_interrupted => 'Prekinuto';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'Prenos sa kamere je prekinut. Brojanje se može automatski nastaviti.';
+
+  @override
+  String get observation_status_live => 'Aktivno';
+
+  @override
+  String get observation_status_live_description =>
+      'Kamera je aktivna i brojanje je u toku.';
+
+  @override
+  String get observation_status_stopped => 'Zaustavljeno';
+
+  @override
+  String get observation_status_stopped_description =>
+      'Brojanje je zaustavljeno.';
+
+  @override
   String get occupancy => 'Тренутни број';
+
+  @override
+  String get occupancy_max => 'Maksimalan broj';
+
+  @override
+  String get occupancy_max_help =>
+      'Prikazuje najveći broj ljudi ili vozila koji su se istovremeno nalazili u ovoj oblasti tokom trenutnog perioda brojanja.\\n\\nKorisno za utvrđivanje perioda najveće gužve ili saobraćaja.';
+
+  @override
+  String get occupancy_mean => 'Prosečan broj';
+
+  @override
+  String get occupancy_mean_help =>
+      'Prikazuje prosečan broj ljudi ili vozila u ovoj oblasti tokom trenutnog perioda brojanja.\\n\\nPomaže da se proceni koliko je oblast bila prometna tokom celog perioda brojanja.';
 
   @override
   String get onboarding_back_action => 'Nazad';
@@ -443,25 +701,36 @@ class LocalizationSr extends Localization {
   String get onboarding_cta_title => 'Gde treba slati vaše podatke?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Besplatno za korišćenje. Nalog nije potreban.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter користи камеру твог уређаја и уграђену AI да одмах препозна људе и возила.\\nЗахваљујући технологији детекције и праћења, аутоматски броји проток пешака и возила — све се обрађује директно на твом уређају.';
+      'Razumite kretanje ljudi i vozila na prvi pogled.\\nPregledajte saobraćaj po satima, pronađite najprometnije periode i uporedite obrasce kroz vreme.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Сва AI обрада се одвија локално на твом уређају. Ниједан видео, слика, лице или идентитет се не шаље.\\nДеле се само анонимни сажеци на сваких 5 минута, укључујући статистику бројања, попуњености, улазака, излазака и времена задржавања.';
+      'Istovremeno merite prolazni saobraćaj i zadržavanje, ulaske i izlaske, broj prisutnih i trajanje boravka.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Само покрени апликацију и остави је да ради. Piyuo Counter аутоматски и непрекидно прикупља и чува податке о саобраћају.\\nСажеци података се чувају на сваких 5 минута и шаљу сваког сата на Piyuo Cloud или твој сопствени сервер.';
+      'Samo usmerite kameru i počnite brojanje.\\nAI automatski prepoznaje i prati ljude i vozila u realnom vremenu direktno na vašem uređaju.';
 
   @override
-  String get onboarding_intro_title1 => 'AI brojanje saobraćaja';
+  String get onboarding_intro_text4 =>
+      'Koristite slanje podataka za automatsko deljenje statistike saobraćaja sa Piyuo Cloud-om ili sopstvenim serverom radi detaljnije analize.\\nDele se samo anonimni statistički podaci. Video-snimci i slike nikada ne napuštaju vaš uređaj.';
 
   @override
-  String get onboarding_intro_title2 => 'Privatnost na prvom mestu';
+  String get onboarding_intro_title1 => 'Uvid u saobraćaj u realnom vremenu';
 
   @override
-  String get onboarding_intro_title3 => 'Radi automatski 24/7';
+  String get onboarding_intro_title2 => 'Više od samog brojanja';
+
+  @override
+  String get onboarding_intro_title3 => 'Pokreće ga AI na uređaju';
+
+  @override
+  String get onboarding_intro_title4 => 'Van uređaja dalje';
 
   @override
   String get onboarding_next_action => 'Sledeće';
@@ -473,10 +742,10 @@ class LocalizationSr extends Localization {
   String get onboarding_start_action => 'Pokreni';
 
   @override
-  String get passed_by => 'Prošli';
+  String get pass_by => 'Prolazni saobraćaj';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'Broji ljude ili vozila koja su prošla kroz ovu oblast tokom trenutnog perioda brojanja.\\n\\nSvaka osoba ili vozilo broji se samo jednom za svaki prolazak kroz oblast.';
 
   @override
@@ -492,8 +761,14 @@ class LocalizationSr extends Localization {
   String get payloads_screen_delivered => 'Dostavljeno';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Vreme zadržavanja';
+
+  @override
   String get payloads_screen_failed_load =>
-      'Neuspešno učitavanje nedavnih payload-a';
+      'Nije moguće učitati nedavna posmatranja';
+
+  @override
+  String get payloads_screen_footer_period => 'Posmatranje od 5 minuta';
 
   @override
   String get payloads_screen_frame_processed => 'Obrađeni frejmovi';
@@ -505,37 +780,50 @@ class LocalizationSr extends Localization {
   String get payloads_screen_missing_time => 'Nedostajuće vreme';
 
   @override
-  String get payloads_screen_no_payloads => 'Još nema payload-a.';
+  String get payloads_screen_no_payloads => 'Još nema posmatranja.';
 
   @override
-  String get payloads_screen_partial => 'Prozor je završen ranije (delimično)';
+  String get payloads_screen_observation_quality => 'Kvalitet posmatranja';
 
   @override
-  String get payloads_screen_partially => 'Delimično dostavljeno';
+  String get payloads_screen_occupancy_group => 'Zauzetost';
 
   @override
   String get payloads_screen_payload_not_exists =>
-      'Ovaj payload više ne postoji.';
+      'Ovo posmatranje više ne postoji.';
 
   @override
-  String get payloads_screen_pending => 'Čeka isporuku';
+  String get payloads_screen_pending => 'Čeka na slanje';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return 'Čeka na slanje: $count';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS obrade';
+
+  @override
+  String get payloads_screen_report_title => 'Posmatranje saobraćaja';
 
   @override
   String get payloads_screen_resend => 'Ponovo pošalji';
 
   @override
   String get payloads_screen_select_first =>
-      'Prvo izaberite barem jedan datum ili sat.';
+      'Prvo izaberite bar jedno posmatranje.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Izaberite datum ili sat za ponovno slanje';
+  String get payloads_screen_traffic_group => 'Saobraćaj';
 
   @override
-  String get payloads_screen_title => 'Nedavni payloadi';
+  String payloads_screen_uploaded_count(Object count) {
+    return 'Poslato: $count';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action =>
+      'API dokumentacija';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -546,6 +834,18 @@ class LocalizationSr extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Počni ispočetka';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Nema problema. Piyuo Counter će nastaviti da pokušava da pošalje vaše podatke.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Server još nije spreman?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Podaci o saobraćaju biće poslati na ovaj URL.';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -614,7 +914,15 @@ class LocalizationSr extends Localization {
   String get settings_screen_data_server_label => 'Server podataka';
 
   @override
-  String get settings_screen_detection_target => 'Cilj detekcije';
+  String get settings_screen_delete_upload_logs => 'Obriši dnevnike otpremanja';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Ovo trajno briše samo istoriju otpremanja. Podaci o saobraćaju u redu čekanja biće sačuvani.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Dnevnici otpremanja su obrisani.';
 
   @override
   String get settings_screen_language_title => 'Jezik';
@@ -630,7 +938,7 @@ class LocalizationSr extends Localization {
   String get settings_screen_misc_label => 'Razno';
 
   @override
-  String get settings_screen_object_detection => 'Detekcija objekata';
+  String get settings_screen_object_detection => 'Šta brojati';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -654,33 +962,15 @@ class LocalizationSr extends Localization {
   String get settings_screen_subscription_title => 'Pretplata';
 
   @override
-  String get stayed => 'Ostali';
+  String get stagnant => 'Zadržavanje';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'Broji ljude ili vozila koja su ostala u ovoj oblasti najmanje tokom podešenog vremena zadržavanja.\\n\\nPodrazumevano vreme zadržavanja je 15 sekundi i može se promeniti u Podešavanjima.';
 
   @override
-  String get target_pedestrian => 'Pešak';
-
-  @override
-  String get target_pedestrian_help =>
-      'Brojite ljude pomoću modela za detekciju pešaka';
-
-  @override
-  String get target_screen_subtitle =>
-      'Izaberite model detekcije koji želite da koristite';
-
-  @override
-  String get target_vehicle => 'Vozilo';
-
-  @override
-  String get target_vehicle_help =>
-      'Brojite automobile i druga vozila pomoću modela za detekciju vozila';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'Сервер није доступан. Можда је тренутно ван мреже.';
+      'Povezivanje sa serverom nije uspelo. Proveri adresu servera i da li je server na mreži, pa pokušaj ponovo.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -720,13 +1010,34 @@ class LocalizationSr extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Нешто је пошло по злу приликом слања података. Покушајте поново.';
+      'Slanje podataka nije uspelo. Proveri mrežnu vezu i podešavanja servera za podatke, pa pokušaj ponovo.';
 
   @override
   String get telemetry_error_unknown_error => 'Дошло је до неочекиване грешке.';
 
   @override
   String get terms => 'Uslovi korišćenja';
+
+  @override
+  String get traffic_period_custom_day => 'Izabrani dan';
+
+  @override
+  String get traffic_period_last_month => 'Prosek prošlog meseca';
+
+  @override
+  String get traffic_period_last_week => 'Isti dan prošle nedelje';
+
+  @override
+  String get traffic_period_last_year => 'Prosek prošle godine';
+
+  @override
+  String get traffic_period_live_today => 'Danas uživo';
+
+  @override
+  String get traffic_period_today => 'Danas';
+
+  @override
+  String get traffic_period_yesterday => 'Juče';
 
   @override
   String get upload_screen_attempt_time => 'Vreme pokušaja:';
@@ -755,16 +1066,16 @@ class LocalizationSr extends Localization {
   String get upload_screen_no_data_server => 'Prvo podesite server za podatke.';
 
   @override
-  String get upload_screen_no_logs => 'Još nema zapisa o otpremanju.';
+  String get upload_screen_no_logs => 'Још nema otpremanja.';
 
   @override
-  String get upload_screen_payload_count => 'Broj payload-a';
+  String get upload_screen_payload_count => 'Broj posmatranja';
 
   @override
-  String get upload_screen_payload_count_label => 'Broj payload-a:';
+  String get upload_screen_payload_count_label => 'Broj posmatranja:';
 
   @override
-  String get upload_screen_payload_size => 'Veličina payload-a:';
+  String get upload_screen_payload_size => 'Veličina podataka:';
 
   @override
   String get upload_screen_result => 'Rezultat:';
@@ -792,6 +1103,13 @@ class LocalizationSr extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Juče';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Posmatranja se mogu slati i ponovo pokušati poslati tokom 7 dana.';
+
+  @override
+  String get uploads_screen_title => 'Slanje';
 
   @override
   String get url_screen_invalid_rtsp_error =>

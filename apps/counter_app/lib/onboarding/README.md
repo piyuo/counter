@@ -2,15 +2,16 @@
 
 ## Overview
 
-This document explains the design decisions behind the 3-page onboarding flow used in Piyuo Counter.
+This document explains the design decisions behind the 4-page onboarding flow used in Piyuo Counter.
 
 The onboarding is intentionally simple. Its purpose is not to teach every feature or technical detail. Instead, it gives first-time users a clear mental model of:
 
-1. What Piyuo Counter does
-2. Why it is privacy-safe
-3. How it operates automatically
+1. How to understand real-time traffic patterns
+2. What can be measured beyond counts
+3. How on-device AI collects traffic statistics
+4. How optional data sharing extends analysis beyond the device
 
-The onboarding should be understandable within a few seconds per page and fit comfortably on a single screen without scrolling.
+The onboarding should be understandable within a few seconds per page and fit on a single screen where possible. It must remain scrollable on smaller screens and with larger accessibility text.
 
 ---
 
@@ -31,7 +32,7 @@ The application uses:
 - Local telemetry storage
 - Periodic telemetry uploads
 
-The system continuously analyzes movement and generates aggregated traffic summaries every 5 minutes.
+The system continuously analyzes movement and generates aggregated traffic summaries every 5 minutes. When data sharing is configured, summaries are delivered periodically.
 
 Typical metrics include:
 
@@ -75,7 +76,7 @@ The onboarding is intentionally focused on high-level concepts rather than imple
 
 Each onboarding page should:
 
-- Fit on one screen
+- Fit on one screen where possible, while allowing scrolling when needed
 - Require no scrolling
 - Contain only 2 short text sections
 - Include one supporting image
@@ -133,7 +134,7 @@ Many users immediately assume:
 
 Piyuo Counter is intentionally designed to avoid these problems.
 
-The application only uploads aggregated summaries every 5 minutes.
+When data sharing is configured, the application shares only anonymous aggregated statistics.
 
 No raw media leaves the device:
 
@@ -263,51 +264,21 @@ The onboarding should feel safe, practical, and operational rather than surveill
 
 # Final Onboarding Structure
 
-## Page 1 — What It Does
+## Page 1 — Real-Time Traffic Insights
 
-### Goal
+Show hourly rates, busy periods, and traffic pattern comparisons for people and vehicles.
 
-Explain AI-powered traffic counting.
+## Page 2 — More Than Just Counting
 
-### Key Concepts
+Introduce passing and lingering traffic, entries, exits, occupancy, and stay duration.
 
-- camera input
-- pedestrian detection
-- vehicle detection
-- occupancy measurement
-- local AI processing
+## Page 3 — Powered by On-Device AI
 
----
+Explain simple camera setup and real-time on-device detection and tracking.
 
-## Page 2 — Privacy
+## Page 4 — Go Beyond Your Device
 
-### Goal
-
-Reduce surveillance concerns immediately.
-
-### Key Concepts
-
-- no video upload
-- no images uploaded
-- no identities stored
-- anonymous aggregated summaries
-- privacy-first architecture
-
----
-
-## Page 3 — Automation
-
-### Goal
-
-Explain operational simplicity.
-
-### Key Concepts
-
-- autonomous operation
-- continuous monitoring
-- local storage
-- hourly uploads
-- cloud or self-hosted backend
+Present Send Data as an optional way to share anonymous statistics with Piyuo Cloud or a server, while reassuring users that video and images remain on the device.
 
 ---
 

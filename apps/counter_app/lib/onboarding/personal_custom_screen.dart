@@ -1,7 +1,7 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:flutter/material.dart';
 import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 import 'widgets/onboarding_scaffold.dart';
@@ -24,7 +24,11 @@ class _PersonalCustomServerScreenState extends ConsumerState<PersonalCustomScree
     super.initState();
     final appState = ref.read(core_domain.appProvider).asData?.value;
     assert(appState != null, 'AppState should be available when PersonalCustomServerScreen is initialized.');
-    final existingUrl = appState?.personalCustomServer?.url ?? 'http://localhost:3000';
+    final savedUrl = appState?.personalCustomServer?.url;
+    final hasUnconfiguredLegacyDefault =
+        appState?.dataServerSelection == core_domain.DataServerSelection.unspecified &&
+        savedUrl == 'http://localhost:3000';
+    final existingUrl = hasUnconfiguredLegacyDefault ? '' : savedUrl ?? '';
     _userTypedUrlController = TextEditingController(text: existingUrl);
     _userTypedUrlController.addListener(_onBackendUrlChanged);
   }
@@ -47,7 +51,7 @@ class _PersonalCustomServerScreenState extends ConsumerState<PersonalCustomScree
   @override
   Widget build(BuildContext context) {
     return OnboardingScaffold(
-      title: context.l.cta_screen_custom,
+      title: context.l.cta_screen_custom_destination,
 
       onNextButtonPressed: _isValidating
           ? null
@@ -78,13 +82,9 @@ class _PersonalCustomServerScreenState extends ConsumerState<PersonalCustomScree
             },
 
       builder: (context) => [
-        Text(
-          context.l.cta_screen_custom_help,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
+        Text(context.l.custom_server_screen_server_url_label, style: Theme.of(context).textTheme.titleSmall),
 
-        onboardingSpacer(),
+        const SizedBox(height: 8),
 
         TextField(
           controller: _userTypedUrlController,
@@ -93,7 +93,7 @@ class _PersonalCustomServerScreenState extends ConsumerState<PersonalCustomScree
           enableSuggestions: false,
 
           decoration: InputDecoration(
-            hintText: 'http://localhost:3000',
+            hintText: 'https://your-server.com',
             hintStyle: TextStyle(color: Colors.grey.shade400),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12.0),
@@ -123,57 +123,55 @@ class _PersonalCustomServerScreenState extends ConsumerState<PersonalCustomScree
           ),
         ),
 
+        const SizedBox(height: 8),
+
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Text(context.l.personal_custom_screen_url_description, style: Theme.of(context).textTheme.bodySmall),
+        ),
+
         if (_urlError != null)
           Align(
             alignment: Alignment.centerLeft,
-
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(0, 4, 0, 0),
-
+              padding: const EdgeInsets.only(top: 4),
               child: Text(_urlError!, style: const TextStyle(fontSize: 14, color: Colors.red)),
             ),
           ),
 
-        if (_urlError != null)
-          TextButton(
-            onPressed: () {
-              _userTypedUrlController.value = const TextEditingValue(
-                text: 'http://localhost:3000',
-                selection: TextSelection.collapsed(offset: 8),
-              );
-            },
+        const SizedBox(height: 16),
 
-            style: TextButton.styleFrom(
-              padding: EdgeInsets.zero,
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-
-            child: Text(
-              context.l.personal_custom_screen_reset_action,
-              style: TextStyle(fontSize: 14, color: Colors.blue),
-            ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.l.personal_custom_screen_server_not_ready_title,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                context.l.personal_custom_screen_server_not_ready_message,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
           ),
-
-        onboardingSpacer(),
-
-        Text(
-          context.l.personal_custom_screen_build_server.replaceAll('\\n', '\n'),
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
         ),
 
         const SizedBox(height: 8),
 
-        TextButton(
-          onPressed: () {
-            appkit.netOpenUrl('https://piyuo.com/en/docs/payload-format');
-          },
-
-          child: Text(context.l.personal_custom_screen_help_action),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () {
+              appkit.netOpenUrl('https://piyuo.com/en/docs/payload-format');
+            },
+            icon: const Icon(Icons.open_in_new, size: 16),
+            label: Text(context.l.personal_custom_screen_api_documentation_action),
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+          ),
         ),
-
-        onboardingSpacer(),
       ],
     );
   }

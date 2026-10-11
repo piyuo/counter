@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A row of dot indicators for a carousel/page-view.
 ///
@@ -24,6 +24,7 @@ class CarouselPageIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final indicatorColor = Theme.of(context).colorScheme.onSurface;
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: List.generate(pageCount, (index) {
@@ -33,11 +34,11 @@ class CarouselPageIndicator extends StatelessWidget {
           child: Container(
             width: 10.0,
             height: 10.0,
-            margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 4.0),
+            margin: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 4.0),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               // Active dot is nearly opaque; inactive dots are dimmed
-              color: Colors.black.withValues(alpha: isActive ? 0.9 : 0.2),
+              color: indicatorColor.withValues(alpha: isActive ? 0.9 : 0.2),
             ),
           ),
         );

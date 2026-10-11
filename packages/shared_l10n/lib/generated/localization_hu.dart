@@ -19,25 +19,37 @@ class LocalizationHu extends Localization {
   String get about_screen_platform => 'Platform';
 
   @override
-  String get appeared => 'Megjelent';
+  String get appear => 'Megjelenések';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'Megszámolja azokat az embereket vagy járműveket, amelyek első észlelt pozíciója ezen a területen belül volt.\\n\\nSegít megérteni, hol kezdődik a követés.\\n\\n(Elsősorban haladó felhasználóknak)';
 
   @override
-  String get average_occupancy => 'Átlagos létszám';
+  String get business_periods_screen_add => 'Időszak hozzáadása';
 
   @override
-  String get average_occupancy_help =>
-      'Megmutatja az emberek vagy járművek átlagos számát ezen a területen az aktuális számlálási időszak alatt.\\n\\nSegít megmutatni, mennyire volt forgalmas a terület a teljes időszak során.';
+  String get business_periods_screen_delete_confirm =>
+      'Törli ezt az üzleti időszakot?';
 
   @override
-  String get average_stay => 'Átlagos tartózkodási idő';
+  String get business_periods_screen_empty => 'Még nincsenek üzleti időszakok';
 
   @override
-  String get average_stay_help =>
-      'Megmutatja, hogy az emberek vagy járművek átlagosan mennyi ideig maradtak ezen a területen.\\n\\nA hosszabb átlagos tartózkodási idő arra utalhat, hogy az ügyfelek több időt töltenek ezen a területen.';
+  String get business_periods_screen_end_time => 'Befejezési idő';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'A befejezési időnek a kezdési idő után kell lennie';
+
+  @override
+  String get business_periods_screen_name => 'Név';
+
+  @override
+  String get business_periods_screen_start_time => 'Kezdési idő';
+
+  @override
+  String get business_periods_screen_title => 'Üzleti időszakok';
 
   @override
   String get camera_test_screen_help =>
@@ -72,8 +84,19 @@ class LocalizationHu extends Localization {
   String get cta_screen_custom => 'Saját szerver használata';
 
   @override
+  String get cta_screen_custom_destination => 'Saját szerver';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Küldje az adatokat a saját szerverére.';
+
+  @override
   String get cta_screen_custom_help =>
       'Küldje a forgalmi adatokat közvetlenül saját backendjébe vagy adatbázisába.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Válassza ki, hol tárolja a forgalmi adatokat.';
 
   @override
   String get cta_screen_footer =>
@@ -90,6 +113,10 @@ class LocalizationHu extends Localization {
   String get cta_screen_local => 'Csak ezen az eszközön';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Minden forgalmi adatot ezen az eszközön tároljon.';
+
+  @override
   String get cta_screen_local_help =>
       'A forgalmi adatokat csak ezen az eszközön tárolja. Semmi sem kerül feltöltésre.';
 
@@ -102,6 +129,10 @@ class LocalizationHu extends Localization {
 
   @override
   String get cta_screen_premium => 'Prémium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Ezt bármikor módosíthatja a Beállításokban.';
 
   @override
   String get cta_screen_title =>
@@ -204,20 +235,20 @@ class LocalizationHu extends Localization {
       'Engedélyezze ezt az opciót az egyes követett objektumok egyedi nyomon követési azonosítóinak megjelenítéséhez.';
 
   @override
-  String get detection_screen_stay => 'Tartózkodási idő';
+  String get detection_screen_stagnant => 'Tartózkodási küszöb';
 
   @override
-  String get detection_screen_stay_help =>
-      'Mennyi ideig kell egy objektumnak a területen maradnia, hogy tartózkodásnak számítson.';
+  String get detection_screen_stagnant_help =>
+      'Az a minimális idő, ameddig egy objektumnak a területen kell maradnia, hogy tartózkodásként számolják.';
 
   @override
-  String get detection_screen_stay_max_label => 'Késleltetett';
+  String get detection_screen_stagnant_max_label => 'Késleltetett';
 
   @override
-  String get detection_screen_stay_min_label => 'Azonnali';
+  String get detection_screen_stagnant_min_label => 'Azonnali';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       'Meghatározza, mikor járul hozzá egy objektum a Tartózkodás számlálásához.\\nRövidebb értékek\\n• Azonnal számolják a tartózkodást\\n• Jobb gyors elemzéshez\\nHosszabb értékek\\n• Figyelmen kívül hagyják a rövid átmenő forgalmat\\n• Jobb a foglaltság méréséhez';
 
   @override
@@ -245,6 +276,26 @@ class LocalizationHu extends Localization {
   String get detection_screen_track_memory_min_label => 'Rövid';
 
   @override
+  String get detection_type_people => 'Emberek';
+
+  @override
+  String get detection_type_people_help =>
+      'Emberek számlálása gyalogosfelismeréssel';
+
+  @override
+  String get detection_type_screen_subtitle =>
+      'Válassza ki, mit szeretne számolni';
+
+  @override
+  String get detection_type_vehicle => 'Jármű';
+
+  @override
+  String get detection_type_vehicle_help => 'Autók és más járművek számlálása';
+
+  @override
+  String get detection_type_vehicles => 'Járművek';
+
+  @override
   String get device_not_supported_screen_body =>
       'A Piyuo Counter a kameráját használja a gyalogosok és járművek valós idejű észlelésére. Ezen az eszközön nincs elérhető kamera.';
 
@@ -268,43 +319,193 @@ class LocalizationHu extends Localization {
   String get device_not_supported_screen_title => 'Kamera nem található';
 
   @override
-  String get disappeared => 'Eltűnt';
+  String get disappear => 'Eltűnések';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'Megszámolja azokat az embereket vagy járműveket, amelyek utolsó észlelt pozíciója ezen a területen belül volt.\\n\\nA követés a beállított eltűnési idő után ér véget, ha a személy vagy jármű már nem észlelhető.\\n\\n(Elsősorban haladó felhasználóknak)';
 
   @override
   String get dpa => 'Adatfeldolgozási megállapodás';
 
   @override
-  String get durationDaysShort => '%sn';
+  String durationDaysShort(Object value) {
+    return '${value}n';
+  }
 
   @override
-  String get durationHoursShort => '%só';
+  String durationHoursShort(Object value) {
+    return '$valueó';
+  }
 
   @override
-  String get durationMinutesShort => '%sp';
+  String durationMinutesShort(Object value) {
+    return '${value}p';
+  }
 
   @override
-  String get durationSecondsShort => '%smp';
+  String durationSecondsShort(Object value) {
+    return '${value}mp';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'Belépett';
+  String get dwell_time_max => 'Leghosszabb lezárt tartózkodás';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'Megmutatja, hogy egy személy vagy jármű mennyi ideig tartózkodott a leghosszabb ideig ezen a területen az aktuális számlálási időszak alatt.\\n\\nSegít azonosítani a szokatlanul hosszú tartózkodásokat vagy megállásokat.\\n\\nCsak a lezárt tartózkodások számítanak bele; a folyamatban lévők nem.';
+
+  @override
+  String get dwell_time_mean => 'Lezárt tartózkodások átlagos ideje';
+
+  @override
+  String get dwell_time_mean_help =>
+      'Megmutatja, hogy az emberek vagy járművek átlagosan mennyi ideig maradtak ezen a területen.\\n\\nA hosszabb átlagos tartózkodási idő arra utalhat, hogy az ügyfelek több időt töltenek ezen a területen.\\n\\nCsak a lezárt tartózkodások számítanak bele; a folyamatban lévők nem.';
+
+  @override
+  String get entry => 'Belépések';
+
+  @override
+  String get entry_help =>
       'Megszámolja azokat az embereket vagy járműveket, amelyek az aktuális számlálási időszak alatt beléptek erre a területre.\\n\\nBelépés akkor kerül számításra, amikor egy személy vagy jármű a területen kívülről belülre mozog.';
 
   @override
-  String get exited => 'Kilépett';
+  String get exit => 'Kilépések';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'Megszámolja azokat az embereket vagy járműveket, amelyek az aktuális számlálási időszak alatt elhagyták ezt a területet.\\n\\nKilépés akkor kerül számításra, amikor egy személy vagy jármű a területen belülről kifelé mozog.';
+
+  @override
+  String get export_observations_action => 'Exportálás';
+
+  @override
+  String get export_observations_empty =>
+      'Ebben az időszakban nem található megfigyelés.';
+
+  @override
+  String get export_observations_failed =>
+      'A megfigyelések exportálása sikertelen. Próbáld újra.';
+
+  @override
+  String get export_observations_format => 'Formátum';
+
+  @override
+  String get export_observations_from => 'Kezdődátum';
+
+  @override
+  String get export_observations_subtitle =>
+      'Exportáld a nyers forgalmi adatokat külső elemzéshez, egyéni jelentésekhez vagy MI-eszközökkel való használatra.';
+
+  @override
+  String get export_observations_title => 'Megfigyelések exportálása';
+
+  @override
+  String get export_observations_to => 'Záródátum';
+
+  @override
+  String get insight_average_short => 'átl.';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return '$min perc alapján · Ingadozhat';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return '$sec mp alapján · Ingadozhat';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => 'Átl. idő / 5 perc';
+
+  @override
+  String get insight_chart_event_unit => 'Esemény / 5 perc';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'Óránkénti bontás';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'Az egyes teljes órákban rögzített értékeket mutatja. Az aktuális befejezetlen óra nem jelenik meg.';
+
+  @override
+  String get insight_chart_info_description =>
+      'A mutató napi változását mutatja 24 órás időformátumban. Minden pont az előző órát összegzi az adott nap rendelkezésre álló adatai alapján.';
+
+  @override
+  String get insight_chart_info_title => 'Erről a diagramról';
+
+  @override
+  String get insight_chart_info_units =>
+      'A forgalmi értékeknél a /hr óránkénti értéket jelent a k pedig ezret. Például az 1.5k/hr óránként 1500-at jelent.';
+
+  @override
+  String get insight_chart_live_rate => 'Élő';
+
+  @override
+  String get insight_chart_occupancy_unit => 'Átl. objektum / 5 perc';
+
+  @override
+  String get insight_compare_with => 'Összehasonlítás ezzel';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return '$period értékéhez képest';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'Nincs összehasonlítás';
+
+  @override
+  String get insight_counting_paused => 'Számlálás szünetel';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'Számlálás szünetel · Utolsó rögzített érték';
+
+  @override
+  String get insight_dashboard_title => 'Forgalmi elemzések';
+
+  @override
+  String get insight_error => 'Az adatok nem tölthetők be';
+
+  @override
+  String get insight_hourly_rate => 'Óránkénti ráta';
+
+  @override
+  String get insight_objects_unit => 'objektum';
+
+  @override
+  String get insight_past_hour_label => 'Elmúlt óra';
+
+  @override
+  String get insight_peak => 'Csúcs';
+
+  @override
+  String get insight_per_hour => '/ó';
+
+  @override
+  String get insight_period_breakfast => 'Reggeli';
+
+  @override
+  String get insight_period_dinner => 'Vacsora';
+
+  @override
+  String get insight_period_in_progress => 'Folyamatban';
+
+  @override
+  String get insight_period_lunch => 'Ebéd';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'Ma: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'Terület hozzáadása';
@@ -371,7 +572,10 @@ class LocalizationHu extends Localization {
   String get main_screen_interest_area_empty => 'Hozzáadás';
 
   @override
-  String get main_screen_interest_areas => 'Érdeklődési Területek';
+  String get main_screen_interest_areas => 'Területek';
+
+  @override
+  String get main_screen_latest_upload => 'Legutóbbi feltöltés';
 
   @override
   String get main_screen_server_none =>
@@ -385,24 +589,13 @@ class LocalizationHu extends Localization {
   String get main_screen_settings => 'Beállítások';
 
   @override
+  String get main_screen_target => 'Típus';
+
+  @override
   String get main_screen_upload_logs => 'Naplók feltöltése';
 
   @override
-  String get main_screen_video_sources => 'Videóforrások';
-
-  @override
-  String get maximum_occupancy => 'Maximális létszám';
-
-  @override
-  String get maximum_occupancy_help =>
-      'Megmutatja az emberek vagy járművek legnagyobb egyidejű számát ezen a területen az aktuális számlálási időszak alatt.\\n\\nSegít azonosítani a csúcsforgalmi időszakokat.';
-
-  @override
-  String get maximum_stay => 'Maximális tartózkodási idő';
-
-  @override
-  String get maximum_stay_help =>
-      'Megmutatja, hogy egy személy vagy jármű mennyi ideig tartózkodott a leghosszabb ideig ezen a területen az aktuális számlálási időszak alatt.\\n\\nSegít azonosítani a szokatlanul hosszú tartózkodásokat vagy megállásokat.';
+  String get main_screen_video_sources => 'Videóforrás';
 
   @override
   String get metric_events => 'Események';
@@ -436,7 +629,72 @@ class LocalizationHu extends Localization {
       'Statisztikák minden 5 perces időszakhoz';
 
   @override
+  String get observation_screen_count => 'Darabszám';
+
+  @override
+  String get observation_screen_no_data => 'Nincs adat';
+
+  @override
+  String get observation_screen_no_observations => 'Nincs megfigyelés';
+
+  @override
+  String get observation_screen_observed => 'Megfigyelt';
+
+  @override
+  String get observation_screen_observed_count => 'Megfigyelt darabszám';
+
+  @override
+  String get observation_screen_observed_time => 'Megfigyelési idő';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'Megfigyelt darabszám ÷ megfigyelt másodpercek × másodperc óránként';
+
+  @override
+  String get observation_screen_subtotal => 'Részösszeg';
+
+  @override
+  String get observation_screen_time => 'Idő';
+
+  @override
+  String get observation_screen_total => 'Összesen';
+
+  @override
+  String get observation_status_interrupted => 'Megszakadt';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'A kamerakép megszakadt. A számlálás automatikusan folytatódhat.';
+
+  @override
+  String get observation_status_live => 'Aktív';
+
+  @override
+  String get observation_status_live_description =>
+      'A kamera aktív és a számlálás folyamatban van.';
+
+  @override
+  String get observation_status_stopped => 'Leállítva';
+
+  @override
+  String get observation_status_stopped_description => 'A számlálás leállt.';
+
+  @override
   String get occupancy => 'Jelenlegi darabszám';
+
+  @override
+  String get occupancy_max => 'Maximális szám';
+
+  @override
+  String get occupancy_max_help =>
+      'Megmutatja az emberek vagy járművek legnagyobb egyidejű számát ezen a területen az aktuális számlálási időszak alatt.\\n\\nSegít azonosítani a csúcsforgalmi időszakokat.';
+
+  @override
+  String get occupancy_mean => 'Átlagos szám';
+
+  @override
+  String get occupancy_mean_help =>
+      'Megmutatja az emberek vagy járművek átlagos számát ezen a területen az aktuális számlálási időszak alatt.\\n\\nSegít megmutatni, mennyire volt forgalmas a terület a teljes időszak során.';
 
   @override
   String get onboarding_back_action => 'Vissza';
@@ -448,25 +706,37 @@ class LocalizationHu extends Localization {
   String get onboarding_cta_title => 'Hová kerüljenek az adatai?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Ingyen használható. Nincs szükség fiókra.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'A Piyuo Counter a készüléked kameráját és beépített AI-ját használja, hogy valós időben felismerje az embereket és járműveket.\\nFelismerési és követési technológiával automatikusan megszámolja a gyalogos- és járműforgalmat — mindez közvetlenül a készülékeden történik.';
+      'Egy pillantással átláthatod a gyalogos- és járműforgalmat.\\nLásd az óránkénti forgalmat, találd meg a forgalmas időszakokat, és hasonlítsd össze a mintákat az idő múlásával.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Minden AI-feldolgozás helyben, a készülékeden történik. Nem töltünk fel videót, képet, arcot vagy személyazonosságot.\\nCsak névtelen, 5 percenkénti összesítéseket osztunk meg, amelyek tartalmazzák a számlálást, foglaltságot, be- és kilépéseket, valamint a tartózkodási idő statisztikáit.';
+      'Mérd egyszerre az áthaladó forgalmat és a helyben maradást, a belépéseket és kilépéseket, a jelenlévők számát és a tartózkodási időt.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Csak indítsd el az alkalmazást, és hagyd futni. A Piyuo Counter folyamatosan és automatikusan gyűjti és tárolja a forgalmi adatokat.\\nAz adatösszesítők 5 percenként mentődnek, és óránként feltöltődnek a Piyuo Cloud-ra vagy a saját szerveredre.';
+      'Irányítsd a kamerát a megfelelő helyre, és kezdd el a számlálást.\\nAz AI automatikusan, valós időben ismeri fel és követi az embereket és járműveket közvetlenül a készülékeden.';
 
   @override
-  String get onboarding_intro_title1 => 'AI forgalomszámlálás';
+  String get onboarding_intro_text4 =>
+      'A Send Data segítségével automatikusan megoszthatod a forgalmi statisztikákat a Piyuo Clouddal vagy a saját szervereddel a részletesebb elemzéshez.\\nCsak névtelen statisztikák kerülnek megosztásra. A videók és képek soha nem hagyják el a készülékedet.';
 
   @override
-  String get onboarding_intro_title2 => 'Adatvédelem mindenekelőtt';
+  String get onboarding_intro_title1 => 'Valós idejű forgalmi betekintés';
 
   @override
-  String get onboarding_intro_title3 => 'Automatikusan működik éjjel-nappal';
+  String get onboarding_intro_title2 => 'Több mint számlálás';
+
+  @override
+  String get onboarding_intro_title3 =>
+      'Eszközön futó mesterséges intelligenciával';
+
+  @override
+  String get onboarding_intro_title4 => 'A készülékeden túl';
 
   @override
   String get onboarding_next_action => 'Következő';
@@ -478,10 +748,10 @@ class LocalizationHu extends Localization {
   String get onboarding_start_action => 'Indítás';
 
   @override
-  String get passed_by => 'Áthaladt';
+  String get pass_by => 'Áthaladó forgalom';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'Megszámolja azokat az embereket vagy járműveket, amelyek az aktuális számlálási időszak alatt áthaladtak ezen a területen.\\n\\nMinden személy vagy jármű áthaladásonként csak egyszer kerül megszámolásra.';
 
   @override
@@ -497,8 +767,14 @@ class LocalizationHu extends Localization {
   String get payloads_screen_delivered => 'Kézbesítve';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Tartózkodási idő';
+
+  @override
   String get payloads_screen_failed_load =>
-      'Nem sikerült betölteni a legutóbbi payloadokat';
+      'A legutóbbi megfigyeléseket nem sikerült betölteni';
+
+  @override
+  String get payloads_screen_footer_period => '5 perces megfigyelés';
 
   @override
   String get payloads_screen_frame_processed => 'Feldolgozott képkockák';
@@ -510,38 +786,50 @@ class LocalizationHu extends Localization {
   String get payloads_screen_missing_time => 'Hiányzó idő';
 
   @override
-  String get payloads_screen_no_payloads => 'Még nincsenek payloadok.';
+  String get payloads_screen_no_payloads => 'Még nincsenek megfigyelések.';
 
   @override
-  String get payloads_screen_partial =>
-      'Az időablak korán véget ért (részleges)';
+  String get payloads_screen_observation_quality => 'Megfigyelés minősége';
 
   @override
-  String get payloads_screen_partially => 'Részben kézbesítve';
+  String get payloads_screen_occupancy_group => 'Foglaltság';
 
   @override
   String get payloads_screen_payload_not_exists =>
-      'Ez a payload már nem létezik.';
+      'Ez a megfigyelés már nem létezik.';
 
   @override
-  String get payloads_screen_pending => 'Függőben lévő kézbesítés';
+  String get payloads_screen_pending => 'Feltöltésre vár';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count vár feltöltésre';
+  }
 
   @override
   String get payloads_screen_process_fps => 'Feldolgozási FPS';
+
+  @override
+  String get payloads_screen_report_title => 'Forgalom megfigyelése';
 
   @override
   String get payloads_screen_resend => 'Újraküldés';
 
   @override
   String get payloads_screen_select_first =>
-      'Először válasszon ki legalább egy dátumot vagy órát.';
+      'Először válasszon ki legalább egy megfigyelést.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Válasszon dátum vagy óra szerint az újraküldéshez';
+  String get payloads_screen_traffic_group => 'Forgalom';
 
   @override
-  String get payloads_screen_title => 'Legutóbbi payloadok';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count feltöltve';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action =>
+      'API-dokumentáció';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -553,6 +841,18 @@ class LocalizationHu extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Újrakezdés';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Semmi gond. A Piyuo Counter továbbra is megpróbálja elküldeni az adatait.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Még nincs kész a szerver?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'A forgalmi adatok erre az URL-re lesznek elküldve.';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -620,7 +920,15 @@ class LocalizationHu extends Localization {
   String get settings_screen_data_server_label => 'Adatszerver';
 
   @override
-  String get settings_screen_detection_target => 'Észlelési cél';
+  String get settings_screen_delete_upload_logs => 'Feltöltési naplók törlése';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Ez véglegesen csak a feltöltési előzményeket törli. A sorban lévő forgalmi adatok megmaradnak.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'A feltöltési naplók törölve.';
 
   @override
   String get settings_screen_language_title => 'Nyelv';
@@ -636,7 +944,7 @@ class LocalizationHu extends Localization {
   String get settings_screen_misc_label => 'Egyéb';
 
   @override
-  String get settings_screen_object_detection => 'Objektumészlelés';
+  String get settings_screen_object_detection => 'Mit számoljon?';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -661,33 +969,15 @@ class LocalizationHu extends Localization {
   String get settings_screen_subscription_title => 'Előfizetés';
 
   @override
-  String get stayed => 'Tartózkodott';
+  String get stagnant => 'Időzés';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'Megszámolja azokat az embereket vagy járműveket, amelyek legalább a beállított tartózkodási ideig ezen a területen maradtak.\\n\\nAz alapértelmezett tartózkodási idő 15 másodperc, amely a Beállításokban módosítható.';
 
   @override
-  String get target_pedestrian => 'Gyalogos';
-
-  @override
-  String get target_pedestrian_help =>
-      'Emberek számlálása a gyalogosfelismerő modellel';
-
-  @override
-  String get target_screen_subtitle =>
-      'Válassza ki a használni kívánt felismerési modellt';
-
-  @override
-  String get target_vehicle => 'Jármű';
-
-  @override
-  String get target_vehicle_help =>
-      'Autók és más járművek számlálása a járműfelismerő modellel';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'A szerver nem elérhető. Lehet, hogy jelenleg offline állapotban van.';
+      'Nem sikerült csatlakozni a szerverhez. Ellenőrizd a szerver címét, győződj meg róla, hogy a szerver elérhető, majd próbáld újra.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -727,13 +1017,34 @@ class LocalizationHu extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Hiba történt az adatok küldése közben. Próbáld újra.';
+      'Nem sikerült elküldeni az adatokat. Ellenőrizd a hálózati kapcsolatot és az adatszerver beállításait, majd próbáld újra.';
 
   @override
   String get telemetry_error_unknown_error => 'Váratlan hiba történt.';
 
   @override
   String get terms => 'Szolgáltatási feltételek';
+
+  @override
+  String get traffic_period_custom_day => 'Egyéni nap';
+
+  @override
+  String get traffic_period_last_month => 'Előző hónap átlaga';
+
+  @override
+  String get traffic_period_last_week => 'Múlt hét ugyanezen napja';
+
+  @override
+  String get traffic_period_last_year => 'Előző év átlaga';
+
+  @override
+  String get traffic_period_live_today => 'Mai nap élőben';
+
+  @override
+  String get traffic_period_today => 'Ma';
+
+  @override
+  String get traffic_period_yesterday => 'Tegnap';
 
   @override
   String get upload_screen_attempt_time => 'Próbálkozás ideje:';
@@ -763,16 +1074,16 @@ class LocalizationHu extends Localization {
       'Először állítsa be az adatszervert.';
 
   @override
-  String get upload_screen_no_logs => 'Még nincsenek feltöltési naplók.';
+  String get upload_screen_no_logs => 'Még nincsenek feltöltések.';
 
   @override
-  String get upload_screen_payload_count => 'Payloadok száma';
+  String get upload_screen_payload_count => 'Megfigyelések száma';
 
   @override
-  String get upload_screen_payload_count_label => 'Payloadok száma:';
+  String get upload_screen_payload_count_label => 'Megfigyelések száma:';
 
   @override
-  String get upload_screen_payload_size => 'Payload mérete:';
+  String get upload_screen_payload_size => 'Adatméret:';
 
   @override
   String get upload_screen_result => 'Eredmény:';
@@ -800,6 +1111,13 @@ class LocalizationHu extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Tegnap';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'A megfigyelések 7 napig feltölthetők. Ez idő alatt a sikertelen feltöltések újrapróbálhatók.';
+
+  @override
+  String get uploads_screen_title => 'Feltöltések';
 
   @override
   String get url_screen_invalid_rtsp_error =>

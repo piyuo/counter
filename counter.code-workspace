@@ -62,6 +62,7 @@
                 "group": "Default"
             }
         ],
-        "favorites.sortOrder": "ASC"
+        "favorites.sortOrder": "ASC",
+        "chat.editing.autoAcceptDelay": 1
     }
 }

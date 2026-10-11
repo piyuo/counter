@@ -11,15 +11,8 @@ workspace:
   - packages/shared_l10n
 dev_dependencies:
   melos: ^8.8.0
-
-
-# Vendored copy of firebase_core with the "windows" plugin platform stripped, so
-# `flutter build windows` never tries to download/link the Firebase C++ SDK.
-# See third_party/firebase_core/README.md.
 dependency_overrides:
   cli_util: ^0.6.0 # melos required higher version, but flutter_launcher_icons like 0.4.1 , so we lock at higher version
-  firebase_core:
-    path: third_party/firebase_core
 
 melos:
   command:
@@ -49,7 +42,8 @@ melos:
       run: melos exec -- flutter analyze
 
     test:
-      run: melos exec -- flutter test
+      run: melos exec -c 1 --dir-exists=test --fail-fast -- flutter test
+      description: Run tests one package at a time to avoid the Flutter startup lock.
 
     upgrade:
       run: melos exec -- "flutter pub upgrade"

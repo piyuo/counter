@@ -1,9 +1,9 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/widgets/selection_checkbox.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:flutter/material.dart';
 import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart' as shared_l10n;
 
 class SettingsScreen extends ConsumerWidget {
@@ -15,13 +15,9 @@ class SettingsScreen extends ConsumerWidget {
     if (appState == null) {
       return const SizedBox.shrink();
     }
+    final telemetry = ref.watch(core_domain.telemetryServiceProvider);
     final localization = appkit.Localization.of(context);
     final currentLocalDisplayLabel = localization.language;
-
-    final isPedestrian = switch (appState.detectionType) {
-      core_domain.DetectionVehicle() => false,
-      _ => true,
-    };
 
     return feature_pip.PipScaffold(
       builder: (scrollController) => SingleChildScrollView(
@@ -92,27 +88,18 @@ class SettingsScreen extends ConsumerWidget {
               child: Column(
                 children: [
                   ListTile(
-                    leading: Icon(isPedestrian ? Icons.directions_walk : Icons.directions_car),
-                    title: Text(context.l.settings_screen_detection_target),
-                    subtitle: Text(
-                      isPedestrian ? context.l.target_pedestrian : context.l.target_vehicle,
-                      style: TextStyle(fontSize: 12, color: Colors.grey.shade300),
-                    ),
-                    trailing: Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [SizedBox(width: 10), Icon(Icons.arrow_forward_ios)],
-                    ),
-                    onTap: () {
-                      ref.push(const core_domain.OpenTarget());
-                    },
-                  ),
-                  ListTile(
                     leading: const Icon(Icons.tune),
                     title: Text(context.l.detection_screen_title),
                     trailing: const Icon(Icons.arrow_forward_ios),
                     onTap: () {
                       ref.push(const core_domain.OpenDetection());
                     },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.save_alt),
+                    title: Text(context.l.export_observations_title),
+                    trailing: const Icon(Icons.arrow_forward_ios),
+                    onTap: () => ref.push(const core_domain.OpenExportObservations()),
                   ),
                 ],
               ),
@@ -137,6 +124,12 @@ class SettingsScreen extends ConsumerWidget {
                       onTap: () {},
                     ),
                   ListTile(
+                    leading: const Icon(Icons.schedule),
+                    title: Text(context.l.business_periods_screen_title),
+                    trailing: const Icon(Icons.arrow_forward_ios),
+                    onTap: () => ref.push(const core_domain.OpenBusinessPeriods()),
+                  ),
+                  ListTile(
                     leading: const Icon(Icons.language),
                     title: Text(context.l.settings_screen_language_title),
                     subtitle: Text(currentLocalDisplayLabel),
@@ -149,17 +142,44 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             Padding(
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () async {
+                    final confirmed = await appkit.showConfirm(
+                      title: context.l.settings_screen_delete_upload_logs,
+                      message: context.l.settings_screen_delete_upload_logs_body,
+                    );
+                    if (confirmed != true || !context.mounted) return;
+                    try {
+                      await ref.read(core_domain.telemetryQueueProvider).deleteAllUploadLogs();
+                      if (!context.mounted) return;
+                      appkit.showMessage(message: context.l.settings_screen_delete_upload_logs_success);
+                    } catch (error) {
+                      if (!context.mounted) return;
+                      appkit.showMessage(message: '$error');
+                    }
+                  },
+                  icon: const Icon(Icons.delete_outline),
+                  label: Text(context.l.settings_screen_delete_upload_logs),
+                  style: OutlinedButton.styleFrom(foregroundColor: Colors.red, minimumSize: const Size.fromHeight(52)),
+                ),
+              ),
+            ),
+            Padding(
               padding: const EdgeInsets.fromLTRB(16, 32, 16, 16),
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: () async {
+                    final resetNotifier = ref.read(core_domain.resetAppProvider.notifier);
                     final confirmed = await appkit.showConfirm(
                       title: context.l.settings_screen_reset_all_data_title,
                       message: context.l.settings_screen_reset_all_data_body,
                     );
                     if (confirmed != true) return;
-                    await ref.read(core_domain.resetAppProvider.notifier).reset();
+                    await resetNotifier.reset();
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.red.withValues(alpha: 0.7),
@@ -178,6 +198,35 @@ class SettingsScreen extends ConsumerWidget {
   Widget _selectionCheckbox(BuildContext context, {required bool selected}) {
     return IgnorePointer(
       child: SelectionCheckbox(value: selected, onChanged: (_) {}),
+    );
+  }
+
+  String _formatVeryShortLocalTime(BuildContext context, DateTime? value) {
+    if (value == null) return '--';
+    final local = value.toLocal();
+    final alwaysUse24HourFormat = MediaQuery.maybeOf(context)?.alwaysUse24HourFormat ?? false;
+    return MaterialLocalizations.of(
+      context,
+    ).formatTimeOfDay(TimeOfDay.fromDateTime(local), alwaysUse24HourFormat: alwaysUse24HourFormat);
+  }
+}
+
+class _StatusIconWithTime extends StatelessWidget {
+  const _StatusIconWithTime({required this.icon, required this.color, required this.timeLabel});
+
+  final IconData icon;
+  final Color color;
+  final String timeLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: color, size: 14),
+        const SizedBox(width: 4),
+        Text(timeLabel),
+      ],
     );
   }
 }

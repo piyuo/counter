@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:core_runtime/telemetry/drift_telemetry_database.dart';
+import 'package:core_runtime/database/app_database.dart';
 import 'package:core_runtime/telemetry/drift_telemetry_queue.dart';
 import 'package:core_runtime/telemetry/http_telemetry_transport.dart';
 import 'package:core_runtime/telemetry/native_telemetry_service.dart';
@@ -18,14 +18,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 
-Future<TelemetryDatabaseFun> _openTempTelemetryDb() async {
+Future<AppDatabaseFun> _openTempTelemetryDb() async {
   final tempDir = await Directory.systemTemp.createTemp('native_telemetry_service_integration_test_');
   final dbPath = '${tempDir.path}${Platform.pathSeparator}telemetry_test.db';
-  final db = await DriftTelemetryDatabase.open(filePath: dbPath);
+  final db = await AppDatabase.open(filePath: dbPath);
 
   addTearDown(() async {
     await db()!.close();
-    await DriftTelemetryDatabase.removeFile(filePath: dbPath);
+    await AppDatabase.removeFile(filePath: dbPath);
     if (await tempDir.exists()) {
       await tempDir.delete(recursive: true);
     }
@@ -34,43 +34,55 @@ Future<TelemetryDatabaseFun> _openTempTelemetryDb() async {
   return db;
 }
 
+core_domain.Observation _observation({required DateTime startUtc}) {
+  final startBusiness = startUtc.toLocal();
+  final year = startBusiness.year;
+  final month = startBusiness.month;
+  final day = startBusiness.day;
+  final hour = startBusiness.hour;
+  final minute = startBusiness.minute;
+  return core_domain.Observation(
+    target: core_domain.Target.people,
+    granularity: core_domain.ObservationGranularity.minutes5,
+    year: year,
+    month: month,
+    day: day,
+    hour: hour,
+    minute: minute,
+    frameCount: 0,
+    coveredSeconds: 1,
+    areas: const [],
+  );
+}
+
+int _observationId({required DateTime startUtc}) => _observation(startUtc: startUtc).id;
+
+int _payloadId({required DateTime startUtc}) => _observationId(startUtc: startUtc);
+
 void main() {
   group('NativeTelemetryService integration', () {
     test('flush applies server detection/detectionParams/deliveryConfig overrides to AppState', () async {
       final repo = _FakeAppStateRepository(const core_domain.AppState(deviceId: 'device-1'));
+      final observationService = _FakeObservationService();
       final container = ProviderContainer(
         overrides: [
           core_domain.appStateRepositoryProvider.overrideWith((ref) => repo),
           core_domain.hardwareCapabilityServiceProvider.overrideWith((ref) => _FakeHardwareCapabilityService()),
           core_domain.authStorageServiceProvider.overrideWith((ref) => _FakeAuthStorageService()),
+          core_domain.observationServiceProvider.overrideWithValue(observationService),
         ],
       );
       addTearDown(container.dispose);
-
       final queue = _ReadyOnceQueue(
-        core_domain.QueuedPayload(
-          id: 'p1',
-          payload: core_domain.TelemetryPayload(
-            startUtc: DateTime.utc(2026, 1, 1, 0, 0),
-            startBusiness: DateTime(2026, 1, 1, 0, 0),
-            businessDate: '2026-01-01',
-            session: 'session-1',
-            sequence: 1,
-            frameCount: 0,
-            missingSec: 0,
-            confidence: 0.0,
-            isPartial: false,
-            coverage: 1.0,
-            fps: 0.0,
-            areas: const [],
-          ),
+        core_domain.QueuedObservation(
+          observation: _observation(startUtc: DateTime.utc(2026, 1, 1, 0, 0)),
           createdAtUtc: DateTime.utc(2026, 1, 1, 0, 0),
         ),
       );
 
       final responseBody = jsonEncode({
         'error': '',
-        'detection': {'runtimeType': 'vehicle'},
+        'detection': 'vehicle',
         'detectionParams': {'trackHighThresh': 0.77},
         'deliveryConfig': {'intervalMin': 15},
       });
@@ -87,14 +99,13 @@ void main() {
           bearerToken: 'tok',
         ),
         queue: queue,
-        serializer: const _JsonSerializer(),
         transport: transport,
         responseWorker: core_domain.ResponseWorker(
           onServerConfigOverride: ({detectionType, detectionParams, deliveryConfig}) async {
             await container
                 .read(core_domain.appProvider.notifier)
                 .applyServerConfigOverrides(
-                  detectionType: detectionType,
+                  target: detectionType,
                   detectionParams: detectionParams,
                   deliveryConfig: deliveryConfig,
                 );
@@ -105,10 +116,11 @@ void main() {
       await service.uploadNow();
 
       final state = await container.read(core_domain.appProvider.future);
-      expect(state.detectionType, const core_domain.DetectionType.vehicle());
+      expect(state.target, core_domain.Target.vehicle);
+      expect(observationService.target, core_domain.Target.vehicle);
       expect(state.detectionParams.trackHighThresh, 0.77);
       expect(state.uploadConfig.wallClockCadenceMin, 15);
-      expect(queue.markedSuccessIds, ['p1']);
+      expect(queue.markedSuccessIds, [_observationId(startUtc: DateTime.utc(2026, 1, 1, 0, 0))]);
     });
 
     test('flush with malformed JSON still marks success and keeps AppState unchanged', () async {
@@ -124,22 +136,8 @@ void main() {
       addTearDown(container.dispose);
 
       final queue = _ReadyOnceQueue(
-        core_domain.QueuedPayload(
-          id: 'p2',
-          payload: core_domain.TelemetryPayload(
-            startUtc: DateTime.utc(2026, 1, 1, 0, 5),
-            startBusiness: DateTime(2026, 1, 1, 0, 5),
-            businessDate: '2026-01-01',
-            session: 'session-1',
-            sequence: 1,
-            frameCount: 0,
-            missingSec: 0,
-            confidence: 0.0,
-            isPartial: false,
-            coverage: 1.0,
-            fps: 0.0,
-            areas: const [],
-          ),
+        core_domain.QueuedObservation(
+          observation: _observation(startUtc: DateTime.utc(2026, 1, 1, 0, 5)),
           createdAtUtc: DateTime.utc(2026, 1, 1, 0, 0),
         ),
       );
@@ -156,14 +154,13 @@ void main() {
           bearerToken: 'tok',
         ),
         queue: queue,
-        serializer: const _JsonSerializer(),
         transport: transport,
         responseWorker: core_domain.ResponseWorker(
           onServerConfigOverride: ({detectionType, detectionParams, deliveryConfig}) async {
             await container
                 .read(core_domain.appProvider.notifier)
                 .applyServerConfigOverrides(
-                  detectionType: detectionType,
+                  target: detectionType,
                   detectionParams: detectionParams,
                   deliveryConfig: deliveryConfig,
                 );
@@ -175,7 +172,7 @@ void main() {
 
       final state = await container.read(core_domain.appProvider.future);
       expect(state, initialState);
-      expect(queue.markedSuccessIds, ['p2']);
+      expect(queue.markedSuccessIds, [_observationId(startUtc: DateTime.utc(2026, 1, 1, 0, 5))]);
     });
 
     test('flush marks delivered history and pruneExpired applies retention on Drift queue', () async {
@@ -191,42 +188,27 @@ void main() {
           bearerToken: 'tok',
         ),
         queue: queue,
-        serializer: const _JsonSerializer(),
         transport: const _NoopSuccessTransport(),
       );
 
-      await service.enqueue(
-        core_domain.TelemetryPayload(
-          startUtc: DateTime.utc(2026, 1, 1, 0, 0),
-          startBusiness: DateTime(2026, 1, 1, 0, 0),
-          businessDate: '2026-01-01',
-          session: 'session-1',
-          sequence: 1,
-          frameCount: 0,
-          missingSec: 0,
-          confidence: 0.0,
-          isPartial: false,
-          coverage: 1.0,
-          fps: 0.0,
-          areas: const [],
-        ),
-      );
+      await service.add(_observation(startUtc: DateTime.utc(2026, 1, 1, 0, 0)));
 
       await service.uploadNow();
 
       final availableBeforePrune = await queue.fetchRecent(daysBack: 7);
-      expect(availableBeforePrune.map((p) => p.id), contains('session-1-1'));
+      final payloadId = _payloadId(startUtc: DateTime.utc(2026, 1, 1, 0, 0));
+      expect(availableBeforePrune.map((p) => p.observation.id), contains(payloadId));
       expect(await queue.pendingCount(), 0);
 
       final oldCreatedMs = DateTime.now().toUtc().subtract(const Duration(days: 11)).millisecondsSinceEpoch;
       await (db()!.update(
         db()!.telemetryQueue,
-      )..where((t) => t.id.equals('session-1-1'))).write(TelemetryQueueCompanion(createdAtMs: Value(oldCreatedMs)));
+      )..where((t) => t.id.equals(payloadId))).write(TelemetryQueueCompanion(createdAtMs: Value(oldCreatedMs)));
 
       await queue.pruneExpired(DateTime.now().toUtc().subtract(const Duration(days: 10)));
 
       final availableAfterPrune = await queue.fetchRecent(daysBack: 7);
-      expect(availableAfterPrune.map((p) => p.id), isNot(contains('session-1-1')));
+      expect(availableAfterPrune.map((p) => p.observation.id), isNot(contains(payloadId)));
     });
 
     test('repeated flush does not resend already-delivered payload', () async {
@@ -243,26 +225,10 @@ void main() {
           bearerToken: 'tok',
         ),
         queue: queue,
-        serializer: const _JsonSerializer(),
         transport: transport,
       );
 
-      await service.enqueue(
-        core_domain.TelemetryPayload(
-          startUtc: DateTime.utc(2026, 1, 1, 0, 0),
-          startBusiness: DateTime(2026, 1, 1, 0, 0),
-          businessDate: '2026-01-01',
-          session: 'session-1',
-          sequence: 1,
-          frameCount: 0,
-          missingSec: 0,
-          confidence: 0.0,
-          isPartial: false,
-          coverage: 1.0,
-          fps: 0.0,
-          areas: const [],
-        ),
-      );
+      await service.add(_observation(startUtc: DateTime.utc(2026, 1, 1, 0, 0)));
 
       await service.uploadNow();
       await service.uploadNow();
@@ -270,8 +236,8 @@ void main() {
       expect(transport.sendCount, 1);
       expect(await queue.pendingCount(), 0);
       final available = await queue.fetchRecent(daysBack: 7);
-      final delivered = available.where((p) => p.uploadedAtUtc != null).map((p) => p.id);
-      expect(delivered, contains('session-1-1'));
+      final delivered = available.where((p) => p.uploadedAtUtc != null).map((p) => p.observation.id);
+      expect(delivered, contains(_payloadId(startUtc: DateTime.utc(2026, 1, 1, 0, 0))));
     });
 
     test('pruneExpired keeps recent payloads and does not remove pending payloads', () async {
@@ -286,53 +252,22 @@ void main() {
           bearerToken: 'tok',
         ),
         queue: queue,
-        serializer: const _JsonSerializer(),
         transport: const _NoopSuccessTransport(),
       );
 
       // First payload is delivered via flush.
-      await service.enqueue(
-        core_domain.TelemetryPayload(
-          startUtc: DateTime.utc(2026, 1, 1, 0, 0),
-          startBusiness: DateTime(2026, 1, 1, 0, 0),
-          businessDate: '2026-01-01',
-          session: 'session-1',
-          sequence: 1,
-          frameCount: 0,
-          missingSec: 0,
-          confidence: 0.0,
-          isPartial: false,
-          coverage: 1.0,
-          fps: 0.0,
-          areas: const [],
-        ),
-      );
+      await service.add(_observation(startUtc: DateTime.utc(2026, 1, 1, 0, 0)));
       await service.uploadNow();
 
       // Second payload remains pending (not flushed).
-      await service.enqueue(
-        core_domain.TelemetryPayload(
-          startUtc: DateTime.utc(2026, 1, 1, 1, 0),
-          startBusiness: DateTime(2026, 1, 1, 1, 0),
-          businessDate: '2026-01-01',
-          session: 'session-1',
-          sequence: 2,
-          frameCount: 0,
-          missingSec: 0,
-          confidence: 0.0,
-          isPartial: false,
-          coverage: 1.0,
-          fps: 0.0,
-          areas: const [],
-        ),
-      );
+      await service.add(_observation(startUtc: DateTime.utc(2026, 1, 1, 1, 0)));
 
       await queue.pruneExpired(DateTime.now().toUtc().subtract(const Duration(days: 10)));
 
       final available = await queue.fetchRecent(daysBack: 7);
       final pending = await queue.fetchReady(limit: 10);
-      expect(available.map((p) => p.id), contains('session-1-1'));
-      expect(pending.map((p) => p.id), contains('session-1-2'));
+      expect(available.map((p) => p.observation.id), contains(_payloadId(startUtc: DateTime.utc(2026, 1, 1, 0, 0))));
+      expect(pending.map((p) => p.observation.id), contains(_payloadId(startUtc: DateTime.utc(2026, 1, 1, 1, 0))));
       expect(await queue.pendingCount(), 1);
     });
   });
@@ -377,6 +312,37 @@ class _FakeHardwareCapabilityService implements core_domain.HardwareCapabilitySe
 
   @override
   Future<bool> isVideoSourceValid(core_domain.VideoSource videoSource) async => false;
+}
+
+class _FakeObservationService implements core_domain.ObservationService {
+  core_domain.Target? target;
+
+  @override
+  Stream<core_domain.Observation> get fiveMinuteObservations => const Stream.empty();
+
+  @override
+  core_domain.Observation liveObservation() => throw UnimplementedError();
+
+  @override
+  void pause() {}
+
+  @override
+  void processFrame<T>(List<T> tracks, double rotationDegrees) {}
+
+  @override
+  void resume() {}
+
+  @override
+  void setTarget(core_domain.Target target) => this.target = target;
+
+  @override
+  void setThresholdSeconds({int? stagnantThresholdSeconds, int? disappearThresholdSeconds}) {}
+
+  @override
+  void start() {}
+
+  @override
+  void stop() {}
 }
 
 class _FakeAuthStorageService implements core_domain.AuthStorageService {
@@ -426,15 +392,15 @@ class _FakeAppStateRepository implements core_domain.AppStateRepository {
 class _ReadyOnceQueue implements core_domain.TelemetryQueue {
   _ReadyOnceQueue(this.pending);
 
-  final core_domain.QueuedPayload pending;
+  final core_domain.QueuedObservation pending;
   bool _returned = false;
-  final List<String> markedSuccessIds = [];
+  final List<int> markedSuccessIds = [];
 
   @override
-  Future<void> enqueue(core_domain.TelemetryPayload payload) async {}
+  Future<void> add(core_domain.Observation observation) async {}
 
   @override
-  Future<List<core_domain.QueuedPayload>> fetchReady({int limit = 10}) async {
+  Future<List<core_domain.QueuedObservation>> fetchReady({int limit = 10}) async {
     if (_returned) return const [];
     _returned = true;
     return [pending];
@@ -449,6 +415,9 @@ class _ReadyOnceQueue implements core_domain.TelemetryQueue {
   }
 
   @override
+  Stream<core_domain.UploadLogList?> watchLatestUploadLog() => Stream.value(null);
+
+  @override
   Future<core_domain.UploadLog?> fetchUploadLogById(int id) async {
     return null;
   }
@@ -457,10 +426,13 @@ class _ReadyOnceQueue implements core_domain.TelemetryQueue {
   Future<void> pruneUploadLogs(DateTime before) async {}
 
   @override
+  Future<void> deleteAllUploadLogs() async {}
+
+  @override
   Future<void> pruneExpired(DateTime before) async {}
 
   @override
-  Future<void> markUploadedBatch(List<String> ids) async {
+  Future<void> markUploadedBatch(List<int> ids) async {
     markedSuccessIds.addAll(ids);
   }
 
@@ -468,35 +440,12 @@ class _ReadyOnceQueue implements core_domain.TelemetryQueue {
   Future<int> pendingCount() async => _returned ? 0 : 1;
 
   @override
-  Future<List<core_domain.QueuedPayload>> fetchRecent({int daysBack = 10}) async {
+  Future<List<core_domain.QueuedObservation>> fetchRecent({int daysBack = 10}) async {
     return _returned ? const [] : [pending];
   }
 
   @override
   Future<void> reset() async {}
-}
-
-class _JsonSerializer implements core_domain.PayloadSerializer {
-  const _JsonSerializer();
-
-  @override
-  String get contentType => 'application/json';
-
-  @override
-  List<int> serialize(
-    List<core_domain.TelemetryPayload> payloads, {
-    required int schemaVersion,
-    required String deviceId,
-    String? projectId,
-    String? assignId,
-  }) {
-    final body = <String, Object?>{
-      'schema': schemaVersion,
-      'deviceId': deviceId,
-      'payloads': payloads.map((p) => p.toJson()).toList(growable: false),
-    };
-    return utf8.encode(jsonEncode(body));
-  }
 }
 
 class _FakeHttpClient extends http.BaseClient {

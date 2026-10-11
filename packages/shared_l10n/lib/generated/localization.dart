@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'localization_ar.dart' deferred as localization_ar;
@@ -103,8 +103,7 @@ abstract class Localization {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -112,9 +111,7 @@ abstract class Localization {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -168,41 +165,65 @@ abstract class Localization {
   /// **'Platform'**
   String get about_screen_platform;
 
-  /// No description provided for @appeared.
+  /// No description provided for @appear.
   ///
   /// In en, this message translates to:
   /// **'Appeared'**
-  String get appeared;
+  String get appear;
 
-  /// No description provided for @appeared_help.
+  /// No description provided for @appear_help.
   ///
   /// In en, this message translates to:
   /// **'Counts people or vehicles whose first detected position was inside this area.\\n\\nUseful for understanding where tracking begins.\\n\\n(Primarily intended for advanced users.)'**
-  String get appeared_help;
+  String get appear_help;
 
-  /// No description provided for @average_occupancy.
+  /// No description provided for @business_periods_screen_add.
   ///
   /// In en, this message translates to:
-  /// **'Average Occupancy'**
-  String get average_occupancy;
+  /// **'Add period'**
+  String get business_periods_screen_add;
 
-  /// No description provided for @average_occupancy_help.
+  /// No description provided for @business_periods_screen_delete_confirm.
   ///
   /// In en, this message translates to:
-  /// **'Shows the average number of people or vehicles in this area during the current counting window.\\n\\nThis helps measure how busy the area was over the entire counting window.'**
-  String get average_occupancy_help;
+  /// **'Delete this business period?'**
+  String get business_periods_screen_delete_confirm;
 
-  /// No description provided for @average_stay.
+  /// No description provided for @business_periods_screen_empty.
   ///
   /// In en, this message translates to:
-  /// **'Average Stay'**
-  String get average_stay;
+  /// **'No business periods yet.'**
+  String get business_periods_screen_empty;
 
-  /// No description provided for @average_stay_help.
+  /// No description provided for @business_periods_screen_end_time.
   ///
   /// In en, this message translates to:
-  /// **'Shows the average time people or vehicles stayed in this area.\\n\\nA longer average stay may indicate customers are spending more time in this area.'**
-  String get average_stay_help;
+  /// **'End time'**
+  String get business_periods_screen_end_time;
+
+  /// No description provided for @business_periods_screen_invalid_range.
+  ///
+  /// In en, this message translates to:
+  /// **'End time must be after start time.'**
+  String get business_periods_screen_invalid_range;
+
+  /// No description provided for @business_periods_screen_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get business_periods_screen_name;
+
+  /// No description provided for @business_periods_screen_start_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get business_periods_screen_start_time;
+
+  /// No description provided for @business_periods_screen_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Business periods'**
+  String get business_periods_screen_title;
 
   /// No description provided for @camera_test_screen_help.
   ///
@@ -258,16 +279,34 @@ abstract class Localization {
   /// **'Use Your Own Server'**
   String get cta_screen_custom;
 
+  /// No description provided for @cta_screen_custom_destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Own Server'**
+  String get cta_screen_custom_destination;
+
+  /// No description provided for @cta_screen_custom_destination_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Send data to your own server.'**
+  String get cta_screen_custom_destination_help;
+
   /// No description provided for @cta_screen_custom_help.
   ///
   /// In en, this message translates to:
   /// **'Send traffic data directly to your own backend or database.'**
   String get cta_screen_custom_help;
 
+  /// No description provided for @cta_screen_destination_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where to store your traffic data.'**
+  String get cta_screen_destination_intro;
+
   /// No description provided for @cta_screen_footer.
   ///
   /// In en, this message translates to:
-  /// **'By continuing, you agree to the Terms of Service and Privacy Policy and Data Processing Agreement.'**
+  /// **'By continuing, you agree to the Terms of Service, Privacy Policy, and Data Processing Agreement.'**
   String get cta_screen_footer;
 
   /// No description provided for @cta_screen_invitation.
@@ -287,6 +326,12 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Local Device Only'**
   String get cta_screen_local;
+
+  /// No description provided for @cta_screen_local_destination_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep all traffic data on this device.'**
+  String get cta_screen_local_destination_help;
 
   /// No description provided for @cta_screen_local_help.
   ///
@@ -311,6 +356,12 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Premium'**
   String get cta_screen_premium;
+
+  /// No description provided for @cta_screen_settings_reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this anytime in Settings.'**
+  String get cta_screen_settings_reminder;
 
   /// No description provided for @cta_screen_title.
   ///
@@ -486,35 +537,35 @@ abstract class Localization {
   /// **'Enable this option to show unique track IDs for each tracked object.'**
   String get detection_screen_show_track_id_help;
 
-  /// No description provided for @detection_screen_stay.
+  /// No description provided for @detection_screen_stagnant.
   ///
   /// In en, this message translates to:
-  /// **'Stay Time'**
-  String get detection_screen_stay;
+  /// **'Lingering Threshold'**
+  String get detection_screen_stagnant;
 
-  /// No description provided for @detection_screen_stay_help.
+  /// No description provided for @detection_screen_stagnant_help.
   ///
   /// In en, this message translates to:
-  /// **'How long an object must remain in the area before it is counted as a stay.'**
-  String get detection_screen_stay_help;
+  /// **'Minimum time an object must remain in the area before it is counted as Lingering.'**
+  String get detection_screen_stagnant_help;
 
-  /// No description provided for @detection_screen_stay_max_label.
+  /// No description provided for @detection_screen_stagnant_max_label.
   ///
   /// In en, this message translates to:
   /// **'Delayed'**
-  String get detection_screen_stay_max_label;
+  String get detection_screen_stagnant_max_label;
 
-  /// No description provided for @detection_screen_stay_min_label.
+  /// No description provided for @detection_screen_stagnant_min_label.
   ///
   /// In en, this message translates to:
   /// **'Instant'**
-  String get detection_screen_stay_min_label;
+  String get detection_screen_stagnant_min_label;
 
-  /// No description provided for @detection_screen_stay_threshold.
+  /// No description provided for @detection_screen_stagnant_threshold.
   ///
   /// In en, this message translates to:
   /// **'Determines when an object contributes to the Stay count.\\nShorter values\\n• Count stays immediately\\n• Better for quick analysis\\nLonger values\\n• Ignore brief pass-through traffic\\n• Better for occupancy measurement'**
-  String get detection_screen_stay_threshold;
+  String get detection_screen_stagnant_threshold;
 
   /// No description provided for @detection_screen_subtitle.
   ///
@@ -558,6 +609,42 @@ abstract class Localization {
   /// **'Short'**
   String get detection_screen_track_memory_min_label;
 
+  /// No description provided for @detection_type_people.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get detection_type_people;
+
+  /// No description provided for @detection_type_people_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Count people using pedestrian detection'**
+  String get detection_type_people_help;
+
+  /// No description provided for @detection_type_screen_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what you want to count'**
+  String get detection_type_screen_subtitle;
+
+  /// No description provided for @detection_type_vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get detection_type_vehicle;
+
+  /// No description provided for @detection_type_vehicle_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Count cars and other vehicles'**
+  String get detection_type_vehicle_help;
+
+  /// No description provided for @detection_type_vehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles'**
+  String get detection_type_vehicles;
+
   /// No description provided for @device_not_supported_screen_body.
   ///
   /// In en, this message translates to:
@@ -594,17 +681,17 @@ abstract class Localization {
   /// **'Camera not found'**
   String get device_not_supported_screen_title;
 
-  /// No description provided for @disappeared.
+  /// No description provided for @disappear.
   ///
   /// In en, this message translates to:
   /// **'Disappeared'**
-  String get disappeared;
+  String get disappear;
 
-  /// No description provided for @disappeared_help.
+  /// No description provided for @disappear_help.
   ///
   /// In en, this message translates to:
   /// **'Counts people or vehicles whose last detected position was inside this area.\\n\\nTracking ends after the configured Disappear Time if the person or vehicle is no longer detected.\\n\\n(Primarily intended for advanced users.)'**
-  String get disappeared_help;
+  String get disappear_help;
 
   /// No description provided for @dpa.
   ///
@@ -615,56 +702,302 @@ abstract class Localization {
   /// No description provided for @durationDaysShort.
   ///
   /// In en, this message translates to:
-  /// **'%sd'**
-  String get durationDaysShort;
+  /// **'{value}d'**
+  String durationDaysShort(Object value);
 
   /// No description provided for @durationHoursShort.
   ///
   /// In en, this message translates to:
-  /// **'%sh'**
-  String get durationHoursShort;
+  /// **'{value}h'**
+  String durationHoursShort(Object value);
 
   /// No description provided for @durationMinutesShort.
   ///
   /// In en, this message translates to:
-  /// **'%sm'**
-  String get durationMinutesShort;
+  /// **'{value}m'**
+  String durationMinutesShort(Object value);
 
   /// No description provided for @durationSecondsShort.
   ///
   /// In en, this message translates to:
-  /// **'%ss'**
-  String get durationSecondsShort;
+  /// **'{value}s'**
+  String durationSecondsShort(Object value);
 
   /// No description provided for @durationTwoUnit.
   ///
   /// In en, this message translates to:
-  /// **'%first %second'**
-  String get durationTwoUnit;
+  /// **'{first} {second}'**
+  String durationTwoUnit(Object first, Object second);
 
-  /// No description provided for @entered.
+  /// No description provided for @dwell_time_max.
   ///
   /// In en, this message translates to:
-  /// **'Entered'**
-  String get entered;
+  /// **'Longest Completed Stay'**
+  String get dwell_time_max;
 
-  /// No description provided for @entered_help.
+  /// No description provided for @dwell_time_max_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the longest time a person or vehicle stayed in this area during the current counting window.\\n\\nUseful for identifying unusually long visits or stops.\\n\\nOnly completed stays are included; ongoing stays are excluded.'**
+  String get dwell_time_max_help;
+
+  /// No description provided for @dwell_time_mean.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. Completed Stay'**
+  String get dwell_time_mean;
+
+  /// No description provided for @dwell_time_mean_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the average time people or vehicles stayed in this area.\\n\\nA longer average stay may indicate customers are spending more time in this area.\\n\\nOnly completed stays are included; ongoing stays are excluded.'**
+  String get dwell_time_mean_help;
+
+  /// No description provided for @entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get entry;
+
+  /// No description provided for @entry_help.
   ///
   /// In en, this message translates to:
   /// **'Counts people or vehicles that entered this area during the current counting window.\\n\\nAn entry is counted when a person or vehicle moves from outside the area to inside.'**
-  String get entered_help;
+  String get entry_help;
 
-  /// No description provided for @exited.
+  /// No description provided for @exit.
   ///
   /// In en, this message translates to:
-  /// **'Exited'**
-  String get exited;
+  /// **'Exits'**
+  String get exit;
 
-  /// No description provided for @exited_help.
+  /// No description provided for @exit_help.
   ///
   /// In en, this message translates to:
   /// **'Counts people or vehicles that left this area during the current counting window.\\n\\nAn exit is counted when a person or vehicle moves from inside the area to outside.'**
-  String get exited_help;
+  String get exit_help;
+
+  /// No description provided for @export_observations_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get export_observations_action;
+
+  /// No description provided for @export_observations_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No observations found for this date range.'**
+  String get export_observations_empty;
+
+  /// No description provided for @export_observations_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export observations. Try again.'**
+  String get export_observations_failed;
+
+  /// No description provided for @export_observations_format.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get export_observations_format;
+
+  /// No description provided for @export_observations_from.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get export_observations_from;
+
+  /// No description provided for @export_observations_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export raw traffic data for external analysis, custom reports, or use with AI tools.'**
+  String get export_observations_subtitle;
+
+  /// No description provided for @export_observations_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Export observations'**
+  String get export_observations_title;
+
+  /// No description provided for @export_observations_to.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get export_observations_to;
+
+  /// No description provided for @insight_average_short.
+  ///
+  /// In en, this message translates to:
+  /// **'avg.'**
+  String get insight_average_short;
+
+  /// No description provided for @insight_based_on_min.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on {min} min · May fluctuate'**
+  String insight_based_on_min(Object min);
+
+  /// No description provided for @insight_based_on_sec.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on {sec} sec · May fluctuate'**
+  String insight_based_on_sec(Object sec);
+
+  /// No description provided for @insight_chart_dwell_unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. duration per 5 min'**
+  String get insight_chart_dwell_unit;
+
+  /// No description provided for @insight_chart_event_unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Events per 5 min'**
+  String get insight_chart_event_unit;
+
+  /// No description provided for @insight_chart_hourly_breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly breakdown'**
+  String get insight_chart_hourly_breakdown;
+
+  /// No description provided for @insight_chart_hourly_info.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows recorded values for each complete clock hour. The current incomplete hour is hidden.'**
+  String get insight_chart_hourly_info;
+
+  /// No description provided for @insight_chart_info_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows how this metric changes throughout the day using a 24-hour clock. Each point summarizes the previous hour using available observations from that day only.'**
+  String get insight_chart_info_description;
+
+  /// No description provided for @insight_chart_info_title.
+  ///
+  /// In en, this message translates to:
+  /// **'About this chart'**
+  String get insight_chart_info_title;
+
+  /// No description provided for @insight_chart_info_units.
+  ///
+  /// In en, this message translates to:
+  /// **'For traffic rates, /hr means per hour, and k means thousand. For example, 1.5k/hr means 1,500 per hour.'**
+  String get insight_chart_info_units;
+
+  /// No description provided for @insight_chart_live_rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get insight_chart_live_rate;
+
+  /// No description provided for @insight_chart_occupancy_unit.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. objects per 5 min'**
+  String get insight_chart_occupancy_unit;
+
+  /// No description provided for @insight_compare_with.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with'**
+  String get insight_compare_with;
+
+  /// No description provided for @insight_comparison_period.
+  ///
+  /// In en, this message translates to:
+  /// **'vs. {period}'**
+  String insight_comparison_period(Object period);
+
+  /// No description provided for @insight_comparison_unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison unavailable'**
+  String get insight_comparison_unavailable;
+
+  /// No description provided for @insight_counting_paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting paused'**
+  String get insight_counting_paused;
+
+  /// No description provided for @insight_counting_paused_last_recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting paused · Last recorded'**
+  String get insight_counting_paused_last_recorded;
+
+  /// No description provided for @insight_dashboard_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic Insights'**
+  String get insight_dashboard_title;
+
+  /// No description provided for @insight_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load insights'**
+  String get insight_error;
+
+  /// No description provided for @insight_hourly_rate.
+  ///
+  /// In en, this message translates to:
+  /// **'Hourly rate'**
+  String get insight_hourly_rate;
+
+  /// No description provided for @insight_objects_unit.
+  ///
+  /// In en, this message translates to:
+  /// **'objects'**
+  String get insight_objects_unit;
+
+  /// No description provided for @insight_past_hour_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Past hour'**
+  String get insight_past_hour_label;
+
+  /// No description provided for @insight_peak.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get insight_peak;
+
+  /// No description provided for @insight_per_hour.
+  ///
+  /// In en, this message translates to:
+  /// **'/hr'**
+  String get insight_per_hour;
+
+  /// No description provided for @insight_period_breakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get insight_period_breakfast;
+
+  /// No description provided for @insight_period_dinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner'**
+  String get insight_period_dinner;
+
+  /// No description provided for @insight_period_in_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get insight_period_in_progress;
+
+  /// No description provided for @insight_period_lunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get insight_period_lunch;
+
+  /// No description provided for @insight_today_chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {metric}'**
+  String insight_today_chart(Object metric);
 
   /// No description provided for @interest_areas_screen_add_area.
   ///
@@ -783,8 +1116,14 @@ abstract class Localization {
   /// No description provided for @main_screen_interest_areas.
   ///
   /// In en, this message translates to:
-  /// **'Interest Areas'**
+  /// **'Areas'**
   String get main_screen_interest_areas;
+
+  /// No description provided for @main_screen_latest_upload.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest upload'**
+  String get main_screen_latest_upload;
 
   /// No description provided for @main_screen_server_none.
   ///
@@ -804,6 +1143,12 @@ abstract class Localization {
   /// **'Settings'**
   String get main_screen_settings;
 
+  /// No description provided for @main_screen_target.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get main_screen_target;
+
   /// No description provided for @main_screen_upload_logs.
   ///
   /// In en, this message translates to:
@@ -813,32 +1158,8 @@ abstract class Localization {
   /// No description provided for @main_screen_video_sources.
   ///
   /// In en, this message translates to:
-  /// **'Video Sources'**
+  /// **'Video Source'**
   String get main_screen_video_sources;
-
-  /// No description provided for @maximum_occupancy.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum Occupancy'**
-  String get maximum_occupancy;
-
-  /// No description provided for @maximum_occupancy_help.
-  ///
-  /// In en, this message translates to:
-  /// **'Shows the highest number of people or vehicles in this area at the same time during the current counting window.\\n\\nUseful for identifying peak crowd or traffic levels.'**
-  String get maximum_occupancy_help;
-
-  /// No description provided for @maximum_stay.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum Stay'**
-  String get maximum_stay;
-
-  /// No description provided for @maximum_stay_help.
-  ///
-  /// In en, this message translates to:
-  /// **'Shows the longest time a person or vehicle stayed in this area during the current counting window.\\n\\nUseful for identifying unusually long visits or stops.'**
-  String get maximum_stay_help;
 
   /// No description provided for @metric_events.
   ///
@@ -900,11 +1221,131 @@ abstract class Localization {
   /// **'Statistics for Each 5-Minute Period'**
   String get metrics_counting_window;
 
+  /// No description provided for @observation_screen_count.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get observation_screen_count;
+
+  /// No description provided for @observation_screen_no_data.
+  ///
+  /// In en, this message translates to:
+  /// **'No data'**
+  String get observation_screen_no_data;
+
+  /// No description provided for @observation_screen_no_observations.
+  ///
+  /// In en, this message translates to:
+  /// **'No observations'**
+  String get observation_screen_no_observations;
+
+  /// No description provided for @observation_screen_observed.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed'**
+  String get observation_screen_observed;
+
+  /// No description provided for @observation_screen_observed_count.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed count'**
+  String get observation_screen_observed_count;
+
+  /// No description provided for @observation_screen_observed_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Observed time'**
+  String get observation_screen_observed_time;
+
+  /// No description provided for @observation_screen_rate_calculation.
+  ///
+  /// In en, this message translates to:
+  /// **'Count ÷ observed seconds × seconds per hour'**
+  String get observation_screen_rate_calculation;
+
+  /// No description provided for @observation_screen_subtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtotal'**
+  String get observation_screen_subtotal;
+
+  /// No description provided for @observation_screen_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get observation_screen_time;
+
+  /// No description provided for @observation_screen_total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get observation_screen_total;
+
+  /// No description provided for @observation_status_interrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Interrupted'**
+  String get observation_status_interrupted;
+
+  /// No description provided for @observation_status_interrupted_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera feed interrupted. Counting may resume automatically.'**
+  String get observation_status_interrupted_description;
+
+  /// No description provided for @observation_status_live.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get observation_status_live;
+
+  /// No description provided for @observation_status_live_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera is active and counting is running.'**
+  String get observation_status_live_description;
+
+  /// No description provided for @observation_status_stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get observation_status_stopped;
+
+  /// No description provided for @observation_status_stopped_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting has stopped.'**
+  String get observation_status_stopped_description;
+
   /// No description provided for @occupancy.
   ///
   /// In en, this message translates to:
   /// **'Current Count'**
   String get occupancy;
+
+  /// No description provided for @occupancy_max.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum Occupancy'**
+  String get occupancy_max;
+
+  /// No description provided for @occupancy_max_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the highest number of people or vehicles in this area at the same time during the current counting window.\\n\\nUseful for identifying peak crowd or traffic levels.'**
+  String get occupancy_max_help;
+
+  /// No description provided for @occupancy_mean.
+  ///
+  /// In en, this message translates to:
+  /// **'Average Occupancy'**
+  String get occupancy_mean;
+
+  /// No description provided for @occupancy_mean_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the average number of people or vehicles in this area during the current counting window.\\n\\nThis helps measure how busy the area was over the entire counting window.'**
+  String get occupancy_mean_help;
 
   /// No description provided for @onboarding_back_action.
   ///
@@ -924,41 +1365,59 @@ abstract class Localization {
   /// **'Where should your data go?'**
   String get onboarding_cta_title;
 
+  /// No description provided for @onboarding_free_no_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to use. No account required.'**
+  String get onboarding_free_no_account;
+
   /// No description provided for @onboarding_intro_text1.
   ///
   /// In en, this message translates to:
-  /// **'Piyuo Counter uses your camera and on-device AI to spot people and vehicles in real time.\\nUsing detection and tracking technology, it automatically counts foot traffic and vehicle traffic — all processed right on your device.'**
+  /// **'Understand people and vehicle traffic at a glance.\\nSee hourly traffic rates, discover busy periods, and compare traffic patterns over time.'**
   String get onboarding_intro_text1;
 
   /// No description provided for @onboarding_intro_text2.
   ///
   /// In en, this message translates to:
-  /// **'All AI processing happens locally on your device. No video, images, faces, or identities are uploaded.\\nOnly anonymous 5-minute summaries are shared, including counts, occupancy, entries, exits, and dwell time statistics.'**
+  /// **'Measure Pass-by Traffic, Lingering Traffic, entries, exits, how many are present, and how long they stay — all at the same time.'**
   String get onboarding_intro_text2;
 
   /// No description provided for @onboarding_intro_text3.
   ///
   /// In en, this message translates to:
-  /// **'Just start the app and leave it running. Piyuo Counter continuously collects and stores traffic data automatically.\\nData summaries are saved every 5 minutes and uploaded hourly to Piyuo Cloud or your own server.'**
+  /// **'Simply point your camera and start counting.\\nAI automatically detects and tracks people and vehicles in real time, directly on your device.'**
   String get onboarding_intro_text3;
+
+  /// No description provided for @onboarding_intro_text4.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Send Data to automatically share traffic statistics with Piyuo Cloud or your own server for deeper analysis.\\nOnly anonymous statistics are shared. Your video and images never leave your device.'**
+  String get onboarding_intro_text4;
 
   /// No description provided for @onboarding_intro_title1.
   ///
   /// In en, this message translates to:
-  /// **'AI Traffic Counting'**
+  /// **'Real-Time Traffic Insights'**
   String get onboarding_intro_title1;
 
   /// No description provided for @onboarding_intro_title2.
   ///
   /// In en, this message translates to:
-  /// **'Privacy-First by Design'**
+  /// **'More Than Just Counting'**
   String get onboarding_intro_title2;
 
   /// No description provided for @onboarding_intro_title3.
   ///
   /// In en, this message translates to:
-  /// **'Runs Automatically 24/7'**
+  /// **'Powered by On-Device AI'**
   String get onboarding_intro_title3;
+
+  /// No description provided for @onboarding_intro_title4.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Beyond Your Device'**
+  String get onboarding_intro_title4;
 
   /// No description provided for @onboarding_next_action.
   ///
@@ -978,17 +1437,17 @@ abstract class Localization {
   /// **'Start'**
   String get onboarding_start_action;
 
-  /// No description provided for @passed_by.
+  /// No description provided for @pass_by.
   ///
   /// In en, this message translates to:
-  /// **'Passed By'**
-  String get passed_by;
+  /// **'Pass-by Traffic'**
+  String get pass_by;
 
-  /// No description provided for @passed_by_help.
+  /// No description provided for @pass_by_help.
   ///
   /// In en, this message translates to:
   /// **'Counts people or vehicles that passed through this area during the current counting window.\\n\\nEach person or vehicle is counted only once for each pass through the area.'**
-  String get passed_by_help;
+  String get pass_by_help;
 
   /// No description provided for @payloads_screen_area.
   ///
@@ -1014,11 +1473,23 @@ abstract class Localization {
   /// **'Delivered'**
   String get payloads_screen_delivered;
 
+  /// No description provided for @payloads_screen_dwell_time_group.
+  ///
+  /// In en, this message translates to:
+  /// **'Dwell Time'**
+  String get payloads_screen_dwell_time_group;
+
   /// No description provided for @payloads_screen_failed_load.
   ///
   /// In en, this message translates to:
-  /// **'Failed to load recent payloads'**
+  /// **'Failed to load recent observations'**
   String get payloads_screen_failed_load;
+
+  /// No description provided for @payloads_screen_footer_period.
+  ///
+  /// In en, this message translates to:
+  /// **'5-minute observation'**
+  String get payloads_screen_footer_period;
 
   /// No description provided for @payloads_screen_frame_processed.
   ///
@@ -1041,38 +1512,50 @@ abstract class Localization {
   /// No description provided for @payloads_screen_no_payloads.
   ///
   /// In en, this message translates to:
-  /// **'No payloads yet.'**
+  /// **'No observations yet.'**
   String get payloads_screen_no_payloads;
 
-  /// No description provided for @payloads_screen_partial.
+  /// No description provided for @payloads_screen_observation_quality.
   ///
   /// In en, this message translates to:
-  /// **'Window ended early (partial)'**
-  String get payloads_screen_partial;
+  /// **'Observation Quality'**
+  String get payloads_screen_observation_quality;
 
-  /// No description provided for @payloads_screen_partially.
+  /// No description provided for @payloads_screen_occupancy_group.
   ///
   /// In en, this message translates to:
-  /// **'Partially delivered'**
-  String get payloads_screen_partially;
+  /// **'Occupancy'**
+  String get payloads_screen_occupancy_group;
 
   /// No description provided for @payloads_screen_payload_not_exists.
   ///
   /// In en, this message translates to:
-  /// **'This payload no longer exists.'**
+  /// **'This observation no longer exists.'**
   String get payloads_screen_payload_not_exists;
 
   /// No description provided for @payloads_screen_pending.
   ///
   /// In en, this message translates to:
-  /// **'Pending delivery'**
+  /// **'Pending upload'**
   String get payloads_screen_pending;
+
+  /// No description provided for @payloads_screen_pending_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pending upload'**
+  String payloads_screen_pending_count(Object count);
 
   /// No description provided for @payloads_screen_process_fps.
   ///
   /// In en, this message translates to:
   /// **'Process FPS'**
   String get payloads_screen_process_fps;
+
+  /// No description provided for @payloads_screen_report_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic Observation'**
+  String get payloads_screen_report_title;
 
   /// No description provided for @payloads_screen_resend.
   ///
@@ -1083,20 +1566,26 @@ abstract class Localization {
   /// No description provided for @payloads_screen_select_first.
   ///
   /// In en, this message translates to:
-  /// **'Select at least one date or hour first.'**
+  /// **'Select at least one observation first.'**
   String get payloads_screen_select_first;
 
-  /// No description provided for @payloads_screen_subtitle.
+  /// No description provided for @payloads_screen_traffic_group.
   ///
   /// In en, this message translates to:
-  /// **'Select by date or hour to resend'**
-  String get payloads_screen_subtitle;
+  /// **'Traffic'**
+  String get payloads_screen_traffic_group;
 
-  /// No description provided for @payloads_screen_title.
+  /// No description provided for @payloads_screen_uploaded_count.
   ///
   /// In en, this message translates to:
-  /// **'Recent Payloads'**
-  String get payloads_screen_title;
+  /// **'{count} uploaded'**
+  String payloads_screen_uploaded_count(Object count);
+
+  /// No description provided for @personal_custom_screen_api_documentation_action.
+  ///
+  /// In en, this message translates to:
+  /// **'API Documentation'**
+  String get personal_custom_screen_api_documentation_action;
 
   /// No description provided for @personal_custom_screen_build_server.
   ///
@@ -1115,6 +1604,24 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Start Over'**
   String get personal_custom_screen_reset_action;
+
+  /// No description provided for @personal_custom_screen_server_not_ready_message.
+  ///
+  /// In en, this message translates to:
+  /// **'No problem. Piyuo Counter will keep trying to send your data.'**
+  String get personal_custom_screen_server_not_ready_message;
+
+  /// No description provided for @personal_custom_screen_server_not_ready_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Server not ready yet?'**
+  String get personal_custom_screen_server_not_ready_title;
+
+  /// No description provided for @personal_custom_screen_url_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic data will be sent to this URL.'**
+  String get personal_custom_screen_url_description;
 
   /// No description provided for @personal_custom_success_screen_help.
   ///
@@ -1230,11 +1737,23 @@ abstract class Localization {
   /// **'Data Server'**
   String get settings_screen_data_server_label;
 
-  /// No description provided for @settings_screen_detection_target.
+  /// No description provided for @settings_screen_delete_upload_logs.
   ///
   /// In en, this message translates to:
-  /// **'Detection Target'**
-  String get settings_screen_detection_target;
+  /// **'Delete upload logs'**
+  String get settings_screen_delete_upload_logs;
+
+  /// No description provided for @settings_screen_delete_upload_logs_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes upload history only. Queued traffic data will be kept.'**
+  String get settings_screen_delete_upload_logs_body;
+
+  /// No description provided for @settings_screen_delete_upload_logs_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload logs deleted.'**
+  String get settings_screen_delete_upload_logs_success;
 
   /// No description provided for @settings_screen_language_title.
   ///
@@ -1263,7 +1782,7 @@ abstract class Localization {
   /// No description provided for @settings_screen_object_detection.
   ///
   /// In en, this message translates to:
-  /// **'Object Detection'**
+  /// **'What to Count'**
   String get settings_screen_object_detection;
 
   /// No description provided for @settings_screen_piyuo_subtitle.
@@ -1302,52 +1821,22 @@ abstract class Localization {
   /// **'Subscription'**
   String get settings_screen_subscription_title;
 
-  /// No description provided for @stayed.
+  /// No description provided for @stagnant.
   ///
   /// In en, this message translates to:
-  /// **'Stayed'**
-  String get stayed;
+  /// **'Lingering'**
+  String get stagnant;
 
-  /// No description provided for @stayed_help.
+  /// No description provided for @stagnant_help.
   ///
   /// In en, this message translates to:
   /// **'Counts people or vehicles that remained in this area for at least the configured Stay Time.\\n\\nThe default Stay Time is 15 seconds and can be changed in Settings.'**
-  String get stayed_help;
-
-  /// No description provided for @target_pedestrian.
-  ///
-  /// In en, this message translates to:
-  /// **'Pedestrian'**
-  String get target_pedestrian;
-
-  /// No description provided for @target_pedestrian_help.
-  ///
-  /// In en, this message translates to:
-  /// **'Count people using the pedestrian detection model'**
-  String get target_pedestrian_help;
-
-  /// No description provided for @target_screen_subtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose which detection model to use'**
-  String get target_screen_subtitle;
-
-  /// No description provided for @target_vehicle.
-  ///
-  /// In en, this message translates to:
-  /// **'Vehicle'**
-  String get target_vehicle;
-
-  /// No description provided for @target_vehicle_help.
-  ///
-  /// In en, this message translates to:
-  /// **'Count cars and other vehicles using the vehicle model'**
-  String get target_vehicle_help;
+  String get stagnant_help;
 
   /// No description provided for @telemetry_error_connection_refused.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reach the server. It may be offline or unreachable right now.'**
+  /// **'Couldn\'t connect to the server. Check the server address and make sure the server is online, then try again.'**
   String get telemetry_error_connection_refused;
 
   /// No description provided for @telemetry_error_connection_reset.
@@ -1407,7 +1896,7 @@ abstract class Localization {
   /// No description provided for @telemetry_error_transport_exception.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while sending data. Please try again.'**
+  /// **'Couldn\'t send the data. Check your connection and the Data Server settings, then try again.'**
   String get telemetry_error_transport_exception;
 
   /// No description provided for @telemetry_error_unknown_error.
@@ -1421,6 +1910,48 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Terms of Service'**
   String get terms;
+
+  /// No description provided for @traffic_period_custom_day.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Day'**
+  String get traffic_period_custom_day;
+
+  /// No description provided for @traffic_period_last_month.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Month Average'**
+  String get traffic_period_last_month;
+
+  /// No description provided for @traffic_period_last_week.
+  ///
+  /// In en, this message translates to:
+  /// **'Same day last week'**
+  String get traffic_period_last_week;
+
+  /// No description provided for @traffic_period_last_year.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Year Average'**
+  String get traffic_period_last_year;
+
+  /// No description provided for @traffic_period_live_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Today'**
+  String get traffic_period_live_today;
+
+  /// No description provided for @traffic_period_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get traffic_period_today;
+
+  /// No description provided for @traffic_period_yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get traffic_period_yesterday;
 
   /// No description provided for @upload_screen_attempt_time.
   ///
@@ -1473,25 +2004,25 @@ abstract class Localization {
   /// No description provided for @upload_screen_no_logs.
   ///
   /// In en, this message translates to:
-  /// **'No upload logs yet.'**
+  /// **'No uploads yet.'**
   String get upload_screen_no_logs;
 
   /// No description provided for @upload_screen_payload_count.
   ///
   /// In en, this message translates to:
-  /// **'Payload Count'**
+  /// **'Observation count'**
   String get upload_screen_payload_count;
 
   /// No description provided for @upload_screen_payload_count_label.
   ///
   /// In en, this message translates to:
-  /// **'Payload Count:'**
+  /// **'Observation count:'**
   String get upload_screen_payload_count_label;
 
   /// No description provided for @upload_screen_payload_size.
   ///
   /// In en, this message translates to:
-  /// **'Payload Size:'**
+  /// **'Data size:'**
   String get upload_screen_payload_size;
 
   /// No description provided for @upload_screen_result.
@@ -1547,6 +2078,18 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Yesterday'**
   String get upload_screen_yesterday;
+
+  /// No description provided for @uploads_screen_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Observations are available for upload and retry for 7 days'**
+  String get uploads_screen_subtitle;
+
+  /// No description provided for @uploads_screen_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploads'**
+  String get uploads_screen_title;
 
   /// No description provided for @url_screen_invalid_rtsp_error.
   ///

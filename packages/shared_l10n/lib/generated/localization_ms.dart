@@ -19,25 +19,37 @@ class LocalizationMs extends Localization {
   String get about_screen_platform => 'Platform';
 
   @override
-  String get appeared => 'Muncul';
+  String get appear => 'Kemunculan';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'Mengira bilangan orang atau kenderaan yang kedudukan pertama dikesan berada di dalam kawasan ini.\\n\\nMembantu memahami di mana penjejakan bermula.\\n\\n(Untuk pengguna lanjutan)';
 
   @override
-  String get average_occupancy => 'Purata Bilangan';
+  String get business_periods_screen_add => 'ကာလထည့်ရန်';
 
   @override
-  String get average_occupancy_help =>
-      'Menunjukkan purata bilangan orang atau kenderaan di kawasan ini sepanjang tetingkap pengiraan semasa.\\n\\nIni membantu menunjukkan tahap kesibukan kawasan sepanjang tempoh pengiraan.';
+  String get business_periods_screen_delete_confirm =>
+      'ဤလုပ်ငန်းအချိန်ကို ဖျက်မလား။';
 
   @override
-  String get average_stay => 'Purata Tempoh Tinggal';
+  String get business_periods_screen_empty => 'လုပ်ငန်းအချိန်များ မရှိသေးပါ';
 
   @override
-  String get average_stay_help =>
-      'Menunjukkan purata tempoh orang atau kenderaan berada di kawasan ini.\\n\\nPurata tempoh yang lebih lama mungkin menunjukkan pelanggan meluangkan lebih banyak masa di kawasan ini.';
+  String get business_periods_screen_end_time => 'ပြီးဆုံးချိန်';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'ပြီးဆုံးချိန်သည် စတင်ချိန်ထက် နောက်ကျရမည်';
+
+  @override
+  String get business_periods_screen_name => 'အမည်';
+
+  @override
+  String get business_periods_screen_start_time => 'စတင်ချိန်';
+
+  @override
+  String get business_periods_screen_title => 'လုပ်ငန်းအချိန်များ';
 
   @override
   String get camera_test_screen_help =>
@@ -70,8 +82,19 @@ class LocalizationMs extends Localization {
   String get cta_screen_custom => 'Gunakan Pelayan Sendiri';
 
   @override
+  String get cta_screen_custom_destination => 'Pelayan anda sendiri';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Hantar data ke pelayan anda sendiri.';
+
+  @override
   String get cta_screen_custom_help =>
       'Hantar data trafik terus ke backend atau pangkalan data anda.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Pilih tempat untuk menyimpan data trafik anda.';
 
   @override
   String get cta_screen_footer =>
@@ -88,6 +111,10 @@ class LocalizationMs extends Localization {
   String get cta_screen_local => 'Peranti Ini Sahaja';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Simpan semua data trafik pada peranti ini.';
+
+  @override
   String get cta_screen_local_help =>
       'Simpan data trafik hanya pada peranti ini. Tiada data dimuat naik.';
 
@@ -100,6 +127,10 @@ class LocalizationMs extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Anda boleh mengubahnya pada bila-bila masa dalam Tetapan.';
 
   @override
   String get cta_screen_title =>
@@ -201,20 +232,20 @@ class LocalizationMs extends Localization {
       'Aktifkan pilihan ini untuk menampilkan ID penjejakan unik untuk setiap objek yang dijejaki.';
 
   @override
-  String get detection_screen_stay => 'Tempoh Tinggal';
+  String get detection_screen_stagnant => 'Ambang Tempoh Tinggal';
 
   @override
-  String get detection_screen_stay_help =>
-      'Berapa lama objek mesti berada dalam kawasan sebelum dikira sebagai tinggal.';
+  String get detection_screen_stagnant_help =>
+      'Tempoh minimum objek mesti berada di kawasan sebelum dikira sebagai tinggal.';
 
   @override
-  String get detection_screen_stay_max_label => 'Ditunda';
+  String get detection_screen_stagnant_max_label => 'Ditunda';
 
   @override
-  String get detection_screen_stay_min_label => 'Serta-merta';
+  String get detection_screen_stagnant_min_label => 'Serta-merta';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       'Menentukan bila objek menyumbang kepada kiraan Stay (Tinggal).\\nNilai lebih pendek\\n• Mengira tinggal serta-merta\\n• Lebih baik untuk analisis pantas\\nNilai lebih panjang\\n• Mengabaikan lalu lintas laluan sekilas\\n• Lebih baik untuk pengukuran penghunian';
 
   @override
@@ -242,6 +273,25 @@ class LocalizationMs extends Localization {
   String get detection_screen_track_memory_min_label => 'Pendek';
 
   @override
+  String get detection_type_people => 'Orang';
+
+  @override
+  String get detection_type_people_help =>
+      'Kira orang dengan pengesanan pejalan kaki';
+
+  @override
+  String get detection_type_screen_subtitle => 'Pilih apa yang ingin dikira';
+
+  @override
+  String get detection_type_vehicle => 'Kenderaan';
+
+  @override
+  String get detection_type_vehicle_help => 'Kira kereta dan kenderaan lain';
+
+  @override
+  String get detection_type_vehicles => 'Kenderaan';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter menggunakan kamera anda untuk mengesan pejalan kaki dan kenderaan dalam masa nyata. Peranti ini tidak mempunyai kamera yang tersedia.';
 
@@ -265,43 +315,193 @@ class LocalizationMs extends Localization {
   String get device_not_supported_screen_title => 'Kamera tidak ditemui';
 
   @override
-  String get disappeared => 'Hilang';
+  String get disappear => 'Kehilangan jejak';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'Mengira bilangan orang atau kenderaan yang kedudukan terakhir dikesan berada di dalam kawasan ini.\\n\\nPenjejakan berakhir selepas Tempoh Hilang yang ditetapkan jika orang atau kenderaan tidak lagi dikesan.\\n\\n(Untuk pengguna lanjutan)';
 
   @override
   String get dpa => 'Perjanjian Pemprosesan Data';
 
   @override
-  String get durationDaysShort => '%sh';
+  String durationDaysShort(Object value) {
+    return '${value}h';
+  }
 
   @override
-  String get durationHoursShort => '%sj';
+  String durationHoursShort(Object value) {
+    return '${value}j';
+  }
 
   @override
-  String get durationMinutesShort => '%sm';
+  String durationMinutesShort(Object value) {
+    return '${value}m';
+  }
 
   @override
-  String get durationSecondsShort => '%ss';
+  String durationSecondsShort(Object value) {
+    return '${value}s';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'Masuk';
+  String get dwell_time_max => 'Tempoh Tinggal Selesai Paling Lama';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'Menunjukkan tempoh paling lama seseorang atau kenderaan berada di kawasan ini sepanjang tetingkap pengiraan semasa.\\n\\nBerguna untuk mengenal pasti lawatan atau hentian yang luar biasa lama.\\n\\nHanya tempoh tinggal yang telah selesai diambil kira; yang masih berlangsung tidak termasuk.';
+
+  @override
+  String get dwell_time_mean => 'Purata Tempoh Tinggal Selesai';
+
+  @override
+  String get dwell_time_mean_help =>
+      'Menunjukkan purata tempoh orang atau kenderaan berada di kawasan ini.\\n\\nPurata tempoh yang lebih lama mungkin menunjukkan pelanggan meluangkan lebih banyak masa di kawasan ini.\\n\\nHanya tempoh tinggal yang telah selesai diambil kira; yang masih berlangsung tidak termasuk.';
+
+  @override
+  String get entry => 'Bilangan masuk';
+
+  @override
+  String get entry_help =>
       'Mengira bilangan orang atau kenderaan yang memasuki kawasan ini semasa tetingkap pengiraan semasa.\\n\\nSatu kemasukan dikira apabila seseorang atau kenderaan bergerak dari luar kawasan ke dalam kawasan.';
 
   @override
-  String get exited => 'Keluar';
+  String get exit => 'Bilangan keluar';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'Mengira bilangan orang atau kenderaan yang keluar dari kawasan ini semasa tetingkap pengiraan semasa.\\n\\nSatu keluar dikira apabila seseorang atau kenderaan bergerak dari dalam kawasan ke luar kawasan.';
+
+  @override
+  String get export_observations_action => 'Eksport';
+
+  @override
+  String get export_observations_empty =>
+      'Tiada pemerhatian dalam julat tarikh ini.';
+
+  @override
+  String get export_observations_failed =>
+      'Pemerhatian tidak dapat dieksport. Cuba lagi.';
+
+  @override
+  String get export_observations_format => 'Format';
+
+  @override
+  String get export_observations_from => 'Dari';
+
+  @override
+  String get export_observations_subtitle =>
+      'Eksport data trafik mentah untuk analisis luaran, laporan tersuai atau penggunaan dengan alat AI.';
+
+  @override
+  String get export_observations_title => 'Eksport pemerhatian';
+
+  @override
+  String get export_observations_to => 'Hingga';
+
+  @override
+  String get insight_average_short => 'purata';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return 'Berdasarkan $min min · Mungkin berubah';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return 'Berdasarkan $sec saat · Mungkin berubah';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => 'Purata tempoh setiap 5 min';
+
+  @override
+  String get insight_chart_event_unit => 'Peristiwa setiap 5 min';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'Pecahan mengikut jam';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'Menunjukkan nilai yang direkodkan bagi setiap jam yang lengkap. Jam semasa yang belum lengkap tidak dipaparkan.';
+
+  @override
+  String get insight_chart_info_description =>
+      'Menunjukkan perubahan metrik ini sepanjang hari dalam format 24 jam. Setiap titik merumuskan sejam sebelumnya berdasarkan data yang tersedia pada hari yang sama sahaja.';
+
+  @override
+  String get insight_chart_info_title => 'Tentang carta ini';
+
+  @override
+  String get insight_chart_info_units =>
+      'Bagi kadar trafik /hr bermaksud sejam dan k bermaksud ribu. Contohnya 1.5k/hr bermaksud 1500 sejam.';
+
+  @override
+  String get insight_chart_live_rate => 'Langsung';
+
+  @override
+  String get insight_chart_occupancy_unit => 'Purata objek setiap 5 min';
+
+  @override
+  String get insight_compare_with => 'Bandingkan dengan';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return 'berbanding $period';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'Perbandingan tiada';
+
+  @override
+  String get insight_counting_paused => 'Pengiraan dijeda';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'Pengiraan dijeda · Bacaan terakhir';
+
+  @override
+  String get insight_dashboard_title => 'Analisis Pergerakan';
+
+  @override
+  String get insight_error => 'Gagal memuatkan data';
+
+  @override
+  String get insight_hourly_rate => 'Kadar sejam';
+
+  @override
+  String get insight_objects_unit => 'objek';
+
+  @override
+  String get insight_past_hour_label => 'Jam terakhir';
+
+  @override
+  String get insight_peak => 'Puncak';
+
+  @override
+  String get insight_per_hour => '/jam';
+
+  @override
+  String get insight_period_breakfast => 'Sarapan';
+
+  @override
+  String get insight_period_dinner => 'Makan malam';
+
+  @override
+  String get insight_period_in_progress => 'Sedang berlangsung';
+
+  @override
+  String get insight_period_lunch => 'Makan tengah hari';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'Hari ini: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'Tambah kawasan';
@@ -367,7 +567,10 @@ class LocalizationMs extends Localization {
   String get main_screen_interest_area_empty => 'Tambah';
 
   @override
-  String get main_screen_interest_areas => 'Kawasan Minat';
+  String get main_screen_interest_areas => 'Kawasan';
+
+  @override
+  String get main_screen_latest_upload => 'Muat naik terakhir';
 
   @override
   String get main_screen_server_none => 'Data disimpan pada peranti ini sahaja';
@@ -379,24 +582,13 @@ class LocalizationMs extends Localization {
   String get main_screen_settings => 'Tetapan';
 
   @override
+  String get main_screen_target => 'Objek';
+
+  @override
   String get main_screen_upload_logs => 'Muat Naik Log';
 
   @override
   String get main_screen_video_sources => 'Sumber video';
-
-  @override
-  String get maximum_occupancy => 'Bilangan Maksimum';
-
-  @override
-  String get maximum_occupancy_help =>
-      'Menunjukkan bilangan tertinggi orang atau kenderaan yang berada di kawasan ini pada masa yang sama sepanjang tetingkap pengiraan semasa.\\n\\nBerguna untuk mengenal pasti waktu paling sibuk.';
-
-  @override
-  String get maximum_stay => 'Tempoh Tinggal Maksimum';
-
-  @override
-  String get maximum_stay_help =>
-      'Menunjukkan tempoh paling lama seseorang atau kenderaan berada di kawasan ini sepanjang tetingkap pengiraan semasa.\\n\\nBerguna untuk mengenal pasti lawatan atau hentian yang luar biasa lama.';
 
   @override
   String get metric_events => 'Peristiwa';
@@ -429,7 +621,73 @@ class LocalizationMs extends Localization {
   String get metrics_counting_window => 'Statistik bagi setiap tempoh 5 minit';
 
   @override
+  String get observation_screen_count => 'Bilangan';
+
+  @override
+  String get observation_screen_no_data => 'Tiada data';
+
+  @override
+  String get observation_screen_no_observations => 'Tiada pemerhatian';
+
+  @override
+  String get observation_screen_observed => 'Diperhatikan';
+
+  @override
+  String get observation_screen_observed_count => 'Bilangan diperhatikan';
+
+  @override
+  String get observation_screen_observed_time => 'Masa pemerhatian';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'Bilangan diperhatikan ÷ saat pemerhatian × saat sejam';
+
+  @override
+  String get observation_screen_subtotal => 'Subjumlah';
+
+  @override
+  String get observation_screen_time => 'Masa';
+
+  @override
+  String get observation_screen_total => 'Jumlah';
+
+  @override
+  String get observation_status_interrupted => 'Terganggu';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'Suapan kamera terganggu. Pengiraan mungkin disambung semula secara automatik.';
+
+  @override
+  String get observation_status_live => 'Aktif';
+
+  @override
+  String get observation_status_live_description =>
+      'Kamera aktif dan pengiraan sedang dijalankan.';
+
+  @override
+  String get observation_status_stopped => 'Dihentikan';
+
+  @override
+  String get observation_status_stopped_description =>
+      'Pengiraan telah dihentikan.';
+
+  @override
   String get occupancy => 'Bilangan Semasa';
+
+  @override
+  String get occupancy_max => 'Bilangan maksimum';
+
+  @override
+  String get occupancy_max_help =>
+      'Menunjukkan bilangan tertinggi orang atau kenderaan yang berada di kawasan ini pada masa yang sama sepanjang tetingkap pengiraan semasa.\\n\\nBerguna untuk mengenal pasti waktu paling sibuk.';
+
+  @override
+  String get occupancy_mean => 'Bilangan purata';
+
+  @override
+  String get occupancy_mean_help =>
+      'Menunjukkan purata bilangan orang atau kenderaan di kawasan ini sepanjang tetingkap pengiraan semasa.\\n\\nIni membantu menunjukkan tahap kesibukan kawasan sepanjang tempoh pengiraan.';
 
   @override
   String get onboarding_back_action => 'Kembali';
@@ -441,25 +699,36 @@ class LocalizationMs extends Localization {
   String get onboarding_cta_title => 'Ke manakah data anda hendak dihantar?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Percuma digunakan. Tiada akaun diperlukan.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter menggunakan kamera peranti anda dan AI terbina dalam untuk mengesan orang dan kenderaan secara langsung.\\nMelalui teknologi pengesanan dan penjejakan, ia secara automatik mengira aliran pejalan kaki dan kenderaan — semuanya diproses terus di peranti anda.';
+      'Fahami aliran orang dan kenderaan sepintas lalu.\\nLihat kadar trafik setiap jam, kenal pasti waktu sibuk dan bandingkan coraknya dari semasa ke semasa.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Semua pemprosesan AI berlaku secara tempatan di peranti anda. Tiada video, imej, wajah atau identiti dimuat naik.\\nHanya ringkasan tanpa nama setiap 5 minit dikongsi, termasuk statistik kiraan, penghunian, kemasukan, keluar, dan masa tinggal.';
+      'Ukur aliran lalu lintas dan orang yang berhenti lama, jumlah masuk dan keluar, bilangan orang yang berada di lokasi serta tempoh mereka berada di situ secara serentak.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Cukup mulakan aplikasi dan biarkan ia berjalan. Piyuo Counter secara automatik terus mengumpul dan menyimpan data trafik.\\nRingkasan data disimpan setiap 5 minit dan dimuat naik setiap jam ke Piyuo Cloud atau pelayan anda sendiri.';
+      'Halakan kamera dan mula mengira.\\nAI mengesan dan menjejak orang serta kenderaan secara automatik dalam masa nyata terus pada peranti anda.';
 
   @override
-  String get onboarding_intro_title1 => 'Pengiraan Trafik AI';
+  String get onboarding_intro_text4 =>
+      'Gunakan Hantar Data untuk berkongsi statistik trafik secara automatik dengan Piyuo Cloud atau pelayan anda sendiri bagi analisis yang lebih mendalam.\\nHanya statistik tanpa nama dikongsi. Video dan imej anda tidak akan meninggalkan peranti.';
 
   @override
-  String get onboarding_intro_title2 => 'Direka untuk Privasi';
+  String get onboarding_intro_title1 => 'Wawasan Trafik Masa Nyata';
 
   @override
-  String get onboarding_intro_title3 => 'Berjalan Automatik 24/7';
+  String get onboarding_intro_title2 => 'Lebih Daripada Sekadar Mengira';
+
+  @override
+  String get onboarding_intro_title3 => 'Dikuasakan AI Pada Peranti';
+
+  @override
+  String get onboarding_intro_title4 => 'Melangkaui Peranti Anda';
 
   @override
   String get onboarding_next_action => 'Seterusnya';
@@ -471,10 +740,10 @@ class LocalizationMs extends Localization {
   String get onboarding_start_action => 'Mula';
 
   @override
-  String get passed_by => 'Melepasi';
+  String get pass_by => 'Aliran lalu lintas';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'Mengira bilangan orang atau kenderaan yang melalui kawasan ini semasa tetingkap pengiraan semasa.\\n\\nSetiap orang atau kenderaan dikira sekali sahaja bagi setiap kali melalui kawasan ini.';
 
   @override
@@ -490,7 +759,14 @@ class LocalizationMs extends Localization {
   String get payloads_screen_delivered => 'Berjaya dihantar';
 
   @override
-  String get payloads_screen_failed_load => 'Gagal memuat payload terkini';
+  String get payloads_screen_dwell_time_group => 'Tempoh Kunjungan';
+
+  @override
+  String get payloads_screen_failed_load =>
+      'Gagal memuatkan pemerhatian terkini';
+
+  @override
+  String get payloads_screen_footer_period => 'Pemerhatian 5 minit';
 
   @override
   String get payloads_screen_frame_processed => 'Bingkai diproses';
@@ -502,38 +778,50 @@ class LocalizationMs extends Localization {
   String get payloads_screen_missing_time => 'Masa yang hilang';
 
   @override
-  String get payloads_screen_no_payloads => 'Belum ada payload.';
+  String get payloads_screen_no_payloads => 'Belum ada pemerhatian.';
 
   @override
-  String get payloads_screen_partial =>
-      'Tetingkap tamat lebih awal (sebahagian)';
+  String get payloads_screen_observation_quality => 'Kualiti Pemerhatian';
 
   @override
-  String get payloads_screen_partially => 'Sebahagian berjaya dihantar';
+  String get payloads_screen_occupancy_group => 'Penghunian';
 
   @override
   String get payloads_screen_payload_not_exists =>
-      'Payload ini tidak lagi wujud.';
+      'Pemerhatian ini tidak lagi wujud.';
 
   @override
-  String get payloads_screen_pending => 'Menunggu penghantaran';
+  String get payloads_screen_pending => 'Menunggu muat naik';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count menunggu muat naik';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS pemprosesan';
+
+  @override
+  String get payloads_screen_report_title => 'Pemerhatian Trafik';
 
   @override
   String get payloads_screen_resend => 'Hantar semula';
 
   @override
   String get payloads_screen_select_first =>
-      'Pilih sekurang-kurangnya satu tarikh atau jam terlebih dahulu.';
+      'Pilih sekurang-kurangnya satu pemerhatian dahulu.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Pilih mengikut tarikh atau jam untuk hantar semula';
+  String get payloads_screen_traffic_group => 'Trafik';
 
   @override
-  String get payloads_screen_title => 'Payload terkini';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count telah dimuat naik';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action =>
+      'Dokumentasi API';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -544,6 +832,18 @@ class LocalizationMs extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Mula Semula';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Tiada masalah. Piyuo Counter akan terus cuba menghantar data anda.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Pelayan belum bersedia?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Data trafik akan dihantar ke URL ini.';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -611,7 +911,15 @@ class LocalizationMs extends Localization {
   String get settings_screen_data_server_label => 'Pelayan Data';
 
   @override
-  String get settings_screen_detection_target => 'Sasaran Pengesanan';
+  String get settings_screen_delete_upload_logs => 'Padam log muat naik';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Tindakan ini hanya memadam sejarah muat naik secara kekal. Data trafik dalam barisan akan dikekalkan.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Log muat naik dipadamkan.';
 
   @override
   String get settings_screen_language_title => 'Bahasa';
@@ -627,7 +935,7 @@ class LocalizationMs extends Localization {
   String get settings_screen_misc_label => 'Lain-lain';
 
   @override
-  String get settings_screen_object_detection => 'Pengesanan Objek';
+  String get settings_screen_object_detection => 'Apa yang hendak dikira';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -652,32 +960,15 @@ class LocalizationMs extends Localization {
   String get settings_screen_subscription_title => 'Langganan';
 
   @override
-  String get stayed => 'Kekal';
+  String get stagnant => 'Berhenti lama';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'Mengira bilangan orang atau kenderaan yang berada di kawasan ini sekurang-kurangnya selama Tempoh Tinggal yang ditetapkan.\\n\\nTempoh Tinggal lalai ialah 15 saat dan boleh diubah dalam Tetapan.';
 
   @override
-  String get target_pedestrian => 'Pejalan kaki';
-
-  @override
-  String get target_pedestrian_help =>
-      'Kira orang menggunakan model pengesanan pejalan kaki';
-
-  @override
-  String get target_screen_subtitle => 'Pilih model pengesanan untuk digunakan';
-
-  @override
-  String get target_vehicle => 'Kenderaan';
-
-  @override
-  String get target_vehicle_help =>
-      'Kira kereta dan kenderaan lain menggunakan model kenderaan';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'Tidak dapat menghubungi pelayan. Mungkin pelayan sedang luar talian.';
+      'Tidak dapat menyambung ke pelayan. Semak alamat pelayan dan pastikan pelayan dalam talian, kemudian cuba lagi.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -717,13 +1008,34 @@ class LocalizationMs extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Sesuatu tidak kena semasa menghantar data. Sila cuba lagi.';
+      'Data tidak dapat dihantar. Semak sambungan dan tetapan pelayan data, kemudian cuba lagi.';
 
   @override
   String get telemetry_error_unknown_error => 'Ralat tidak dijangka berlaku.';
 
   @override
   String get terms => 'Terma Perkhidmatan';
+
+  @override
+  String get traffic_period_custom_day => 'Hari Pilihan';
+
+  @override
+  String get traffic_period_last_month => 'Purata bulan lepas';
+
+  @override
+  String get traffic_period_last_week => 'Hari sama minggu lepas';
+
+  @override
+  String get traffic_period_last_year => 'Purata tahun lepas';
+
+  @override
+  String get traffic_period_live_today => 'Hari Ini Langsung';
+
+  @override
+  String get traffic_period_today => 'Hari ini';
+
+  @override
+  String get traffic_period_yesterday => 'Semalam';
 
   @override
   String get upload_screen_attempt_time => 'Masa percubaan:';
@@ -752,16 +1064,16 @@ class LocalizationMs extends Localization {
       'Sila tetapkan Pelayan Data terlebih dahulu.';
 
   @override
-  String get upload_screen_no_logs => 'Belum ada log muat naik.';
+  String get upload_screen_no_logs => 'Belum ada muat naik.';
 
   @override
-  String get upload_screen_payload_count => 'Bilangan Payload';
+  String get upload_screen_payload_count => 'Bilangan pemerhatian';
 
   @override
-  String get upload_screen_payload_count_label => 'Bilangan payload:';
+  String get upload_screen_payload_count_label => 'Bilangan pemerhatian:';
 
   @override
-  String get upload_screen_payload_size => 'Saiz payload:';
+  String get upload_screen_payload_size => 'Saiz data:';
 
   @override
   String get upload_screen_result => 'Keputusan:';
@@ -789,6 +1101,13 @@ class LocalizationMs extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Semalam';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Pemerhatian boleh dimuat naik dan percubaan boleh diulang dalam tempoh 7 hari.';
+
+  @override
+  String get uploads_screen_title => 'Muat naik';
 
   @override
   String get url_screen_invalid_rtsp_error =>

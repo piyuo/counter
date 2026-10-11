@@ -19,25 +19,35 @@ class LocalizationZh extends Localization {
   String get about_screen_platform => '平台';
 
   @override
-  String get appeared => '出现';
+  String get appear => '出現';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       '統計首次偵測位置位於此區域內的人員或車輛數量。\\n\\n可協助了解追蹤目標最初出現的位置。\\n\\n（主要提供進階使用者使用）';
 
   @override
-  String get average_occupancy => '平均人数';
+  String get business_periods_screen_add => '新增時段';
 
   @override
-  String get average_occupancy_help =>
-      '顯示目前計數期間內，此區域中的人員或車輛平均數量。\\n\\n可協助了解此區域在整個計數期間內的繁忙程度。';
+  String get business_periods_screen_delete_confirm => '要刪除此營業時段嗎？';
 
   @override
-  String get average_stay => '平均停留时间';
+  String get business_periods_screen_empty => '目前沒有營業時段';
 
   @override
-  String get average_stay_help =>
-      '顯示人員或車輛在此區域內的平均停留時間。\\n\\n較長的平均停留時間，可能表示顧客在此區域停留較久。';
+  String get business_periods_screen_end_time => '結束時間';
+
+  @override
+  String get business_periods_screen_invalid_range => '結束時間必須晚於開始時間';
+
+  @override
+  String get business_periods_screen_name => '名稱';
+
+  @override
+  String get business_periods_screen_start_time => '開始時間';
+
+  @override
+  String get business_periods_screen_title => '營業時段';
 
   @override
   String get camera_test_screen_help =>
@@ -68,7 +78,16 @@ class LocalizationZh extends Localization {
   String get cta_screen_custom => '使用自己的伺服器';
 
   @override
+  String get cta_screen_custom_destination => '您自己的伺服器';
+
+  @override
+  String get cta_screen_custom_destination_help => '將資料傳送至您自己的伺服器。';
+
+  @override
   String get cta_screen_custom_help => '將流量資料直接傳送到您自己的後端或資料庫。';
+
+  @override
+  String get cta_screen_destination_intro => '選擇流量資料的儲存位置。';
 
   @override
   String get cta_screen_footer => '繼續操作即表示您同意服務條款、隱私權政策及資料處理協議。';
@@ -83,6 +102,9 @@ class LocalizationZh extends Localization {
   String get cta_screen_local => '僅限本機';
 
   @override
+  String get cta_screen_local_destination_help => '將所有流量資料保存在此裝置上。';
+
+  @override
   String get cta_screen_local_help => '僅將流量資料儲存在此裝置上。不會上傳任何資料。';
 
   @override
@@ -93,6 +115,9 @@ class LocalizationZh extends Localization {
 
   @override
   String get cta_screen_premium => '進階版';
+
+  @override
+  String get cta_screen_settings_reminder => '之後可隨時在「設定」中更改。';
 
   @override
   String get cta_screen_title =>
@@ -190,19 +215,19 @@ class LocalizationZh extends Localization {
   String get detection_screen_show_track_id_help => '啟用此選項可顯示每個追蹤物體的唯一追蹤 ID。';
 
   @override
-  String get detection_screen_stay => '停留時間';
+  String get detection_screen_stagnant => '停留門檻';
 
   @override
-  String get detection_screen_stay_help => '物件必須在區域內停留多久才會被計為一次停留。';
+  String get detection_screen_stagnant_help => '物體必須在區域內停留的最短時間，達到後才會計入「停留」次數。';
 
   @override
-  String get detection_screen_stay_max_label => '延後';
+  String get detection_screen_stagnant_max_label => '延後';
 
   @override
-  String get detection_screen_stay_min_label => '立即';
+  String get detection_screen_stagnant_min_label => '立即';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       '決定物體何時計入「停留」計數。\\n數值較短\\n• 立即計入停留\\n• 較適合快速分析\\n數值較長\\n• 忽略短暫經過的流量\\n• 較適合佔用率測量';
 
   @override
@@ -229,6 +254,24 @@ class LocalizationZh extends Localization {
   String get detection_screen_track_memory_min_label => '短';
 
   @override
+  String get detection_type_people => '人員';
+
+  @override
+  String get detection_type_people_help => '使用行人偵測統計人數';
+
+  @override
+  String get detection_type_screen_subtitle => '選擇要統計的對象';
+
+  @override
+  String get detection_type_vehicle => '車輛';
+
+  @override
+  String get detection_type_vehicle_help => '統計汽車和其他車輛';
+
+  @override
+  String get detection_type_vehicles => '車輛';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter 使用您的相機即時偵測行人與車輛。此裝置沒有可用的相機。';
 
@@ -249,43 +292,189 @@ class LocalizationZh extends Localization {
   String get device_not_supported_screen_title => '找不到相機';
 
   @override
-  String get disappeared => '消失';
+  String get disappear => '消失';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       '統計最後一次偵測位置仍在此區域內的人員或車輛數量。\\n\\n如果人員或車輛在設定的消失時間內沒有再次被偵測到，追蹤將結束。\\n\\n（主要提供進階使用者使用）';
 
   @override
   String get dpa => '資料處理協議';
 
   @override
-  String get durationDaysShort => '%s天';
+  String durationDaysShort(Object value) {
+    return '$value天';
+  }
 
   @override
-  String get durationHoursShort => '%s時';
+  String durationHoursShort(Object value) {
+    return '$value時';
+  }
 
   @override
-  String get durationMinutesShort => '%s分';
+  String durationMinutesShort(Object value) {
+    return '$value分';
+  }
 
   @override
-  String get durationSecondsShort => '%s秒';
+  String durationSecondsShort(Object value) {
+    return '$value秒';
+  }
 
   @override
-  String get durationTwoUnit => '%first%second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first$second';
+  }
 
   @override
-  String get entered => '進入';
+  String get dwell_time_max => '已結束停留的最長時間';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      '顯示目前計數期間內，人員或車輛在此區域停留的最長時間。\\n\\n可用來發現異常長時間停留或停車的情況。\\n\\n僅計入已結束的停留，不包含仍在進行中的停留。';
+
+  @override
+  String get dwell_time_mean => '已結束停留的平均時間';
+
+  @override
+  String get dwell_time_mean_help =>
+      '顯示人員或車輛在此區域內的平均停留時間。\\n\\n較長的平均停留時間，可能表示顧客在此區域停留較久。\\n\\n僅計入已結束的停留，不包含仍在進行中的停留。';
+
+  @override
+  String get entry => '進入次數';
+
+  @override
+  String get entry_help =>
       '統計目前計數期間內進入此區域的人員或車輛數量。\\n\\n當人員或車輛從區域外移動到區域內時，會計為一次進入。';
 
   @override
-  String get exited => '離開';
+  String get exit => '離開次數';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       '統計目前計數期間內離開此區域的人員或車輛數量。\\n\\n當人員或車輛從區域內移動到區域外時，會計為一次離開。';
+
+  @override
+  String get export_observations_action => '匯出';
+
+  @override
+  String get export_observations_empty => '這個日期範圍內沒有觀測資料。';
+
+  @override
+  String get export_observations_failed => '無法匯出觀測資料。請再試一次。';
+
+  @override
+  String get export_observations_format => '格式';
+
+  @override
+  String get export_observations_from => '開始日期';
+
+  @override
+  String get export_observations_subtitle =>
+      '匯出原始流量資料，以便進行外部分析、製作自訂報告或搭配 AI 工具使用。';
+
+  @override
+  String get export_observations_title => '匯出觀測資料';
+
+  @override
+  String get export_observations_to => '結束日期';
+
+  @override
+  String get insight_average_short => '平均';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return '基于 $min 分钟 · 可能波动';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return '基于 $sec 秒 · 可能波动';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => '每 5 分鐘平均時間';
+
+  @override
+  String get insight_chart_event_unit => '每 5 分鐘事件數';
+
+  @override
+  String get insight_chart_hourly_breakdown => '每小時概覽';
+
+  @override
+  String get insight_chart_hourly_info => '顯示每個完整時段的已記錄數值。目前尚未完成的時段不會顯示。';
+
+  @override
+  String get insight_chart_info_description =>
+      '以24小時制顯示這項指標全天的變化。每個資料點根據當天可用的觀測資料彙總過去一小時的數值。';
+
+  @override
+  String get insight_chart_info_title => '關於此圖表';
+
+  @override
+  String get insight_chart_info_units =>
+      '對於流量速率，/hr 表示每小時，k 表示千。例如 1.5k/hr 代表每小時 1500。';
+
+  @override
+  String get insight_chart_live_rate => '即時';
+
+  @override
+  String get insight_chart_occupancy_unit => '每 5 分鐘平均物件數';
+
+  @override
+  String get insight_compare_with => '比較對象';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return '與$period相比';
+  }
+
+  @override
+  String get insight_comparison_unavailable => '無法比較';
+
+  @override
+  String get insight_counting_paused => '計數已暫停';
+
+  @override
+  String get insight_counting_paused_last_recorded => '計數已暫停 · 最後記錄值';
+
+  @override
+  String get insight_dashboard_title => '流量分析';
+
+  @override
+  String get insight_error => '無法載入分析資料';
+
+  @override
+  String get insight_hourly_rate => '每小時比率';
+
+  @override
+  String get insight_objects_unit => '物件';
+
+  @override
+  String get insight_past_hour_label => '過去一小時';
+
+  @override
+  String get insight_peak => '最高值';
+
+  @override
+  String get insight_per_hour => '/小時';
+
+  @override
+  String get insight_period_breakfast => '早餐';
+
+  @override
+  String get insight_period_dinner => '晚餐';
+
+  @override
+  String get insight_period_in_progress => '進行中';
+
+  @override
+  String get insight_period_lunch => '午餐';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return '今日：$metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => '新增區域';
@@ -347,7 +536,10 @@ class LocalizationZh extends Localization {
   String get main_screen_interest_area_empty => '新增';
 
   @override
-  String get main_screen_interest_areas => '感興趣區域';
+  String get main_screen_interest_areas => '區域';
+
+  @override
+  String get main_screen_latest_upload => '最近一次上傳';
 
   @override
   String get main_screen_server_none => '資料僅儲存在此裝置上';
@@ -359,24 +551,13 @@ class LocalizationZh extends Localization {
   String get main_screen_settings => '設定';
 
   @override
+  String get main_screen_target => '計數對象';
+
+  @override
   String get main_screen_upload_logs => '上傳記錄';
 
   @override
   String get main_screen_video_sources => '視訊來源';
-
-  @override
-  String get maximum_occupancy => '最大人数';
-
-  @override
-  String get maximum_occupancy_help =>
-      '顯示目前計數期間內，此區域同時存在的人員或車輛最高數量。\\n\\n可協助了解人流或車流的高峰時段。';
-
-  @override
-  String get maximum_stay => '最長停留时间';
-
-  @override
-  String get maximum_stay_help =>
-      '顯示目前計數期間內，人員或車輛在此區域停留的最長時間。\\n\\n可用來發現異常長時間停留或停車的情況。';
 
   @override
   String get metric_events => '事件';
@@ -409,7 +590,69 @@ class LocalizationZh extends Localization {
   String get metrics_counting_window => '每 5 分鐘產生一次的統計資料';
 
   @override
+  String get observation_screen_count => '數量';
+
+  @override
+  String get observation_screen_no_data => '無資料';
+
+  @override
+  String get observation_screen_no_observations => '無觀測資料';
+
+  @override
+  String get observation_screen_observed => '觀測';
+
+  @override
+  String get observation_screen_observed_count => '觀測數量';
+
+  @override
+  String get observation_screen_observed_time => '觀測時間';
+
+  @override
+  String get observation_screen_rate_calculation => '觀測數量 ÷ 觀測秒數 × 每小時秒數';
+
+  @override
+  String get observation_screen_subtotal => '小計';
+
+  @override
+  String get observation_screen_time => '時間';
+
+  @override
+  String get observation_screen_total => '總計';
+
+  @override
+  String get observation_status_interrupted => '暫時中斷';
+
+  @override
+  String get observation_status_interrupted_description => '攝影機影像中斷，計數可能會自動恢復';
+
+  @override
+  String get observation_status_live => '計數中';
+
+  @override
+  String get observation_status_live_description => '攝影機運作正常，正在進行計數';
+
+  @override
+  String get observation_status_stopped => '已停止';
+
+  @override
+  String get observation_status_stopped_description => '計數已停止';
+
+  @override
   String get occupancy => '目前數量';
+
+  @override
+  String get occupancy_max => '最大數量';
+
+  @override
+  String get occupancy_max_help =>
+      '顯示目前計數期間內，此區域同時存在的人員或車輛最高數量。\\n\\n可協助了解人流或車流的高峰時段。';
+
+  @override
+  String get occupancy_mean => '平均數量';
+
+  @override
+  String get occupancy_mean_help =>
+      '顯示目前計數期間內，此區域中的人員或車輛平均數量。\\n\\n可協助了解此區域在整個計數期間內的繁忙程度。';
 
   @override
   String get onboarding_back_action => '返回';
@@ -421,25 +664,34 @@ class LocalizationZh extends Localization {
   String get onboarding_cta_title => '您的資料要傳送到哪裡？';
 
   @override
-  String get onboarding_intro_text1 =>
-      'Piyuo Counter 用你手機的相機和內建 AI，即時偵測行人和車輛。\\n透過辨識追蹤技術，自動計算車流量與人流量 — 全部都在你的裝置上完成。';
+  String get onboarding_free_no_account => '免費使用，無需註冊帳號。';
 
   @override
-  String get onboarding_intro_text2 =>
-      '所有 AI 運算都在你的裝置上完成，不會上傳任何影片、照片、臉部或身分資訊。\\n只會分享每 5 分鐘一次的匿名統計摘要，內容包含計數、佔用率、進出人次與停留時間等數據。';
+  String get onboarding_intro_text1 =>
+      '一眼掌握人流與車流。\\n查看每小時流量，找出繁忙時段，並比較不同時期的交通模式。';
+
+  @override
+  String get onboarding_intro_text2 => '同時測量經過流量、停留流量、進入與離開人數、現場人數及停留時間。';
 
   @override
   String get onboarding_intro_text3 =>
-      '只要開啟應用程式並讓它持續運作即可。Piyuo Counter 會自動不間斷地收集並儲存交通數據。\\n數據摘要每 5 分鐘儲存一次，並每小時上傳至 Piyuo Cloud 或你自己的伺服器。';
+      '只要將相機對準目標區域即可開始計數。\\nAI 會在你的裝置上即時自動偵測並追蹤人員和車輛。';
 
   @override
-  String get onboarding_intro_title1 => 'AI 人流與車流計數';
+  String get onboarding_intro_text4 =>
+      '使用「傳送資料」功能，自動將交通統計資料分享至 Piyuo Cloud 或你自己的伺服器，以進行深入分析。\\n分享的只有匿名統計資料。影片和影像不會離開你的裝置。';
 
   @override
-  String get onboarding_intro_title2 => '隱私優先設計';
+  String get onboarding_intro_title1 => '即時交通洞察';
 
   @override
-  String get onboarding_intro_title3 => '全天候 24/7 自動運作';
+  String get onboarding_intro_title2 => '不只是計數';
+
+  @override
+  String get onboarding_intro_title3 => '由裝置端 AI 驅動';
+
+  @override
+  String get onboarding_intro_title4 => '不只在你的裝置上';
 
   @override
   String get onboarding_next_action => '下一步';
@@ -451,10 +703,10 @@ class LocalizationZh extends Localization {
   String get onboarding_start_action => '開始';
 
   @override
-  String get passed_by => '經過';
+  String get pass_by => '經過流量';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       '統計目前計數期間內經過此區域的人員或車輛數量。\\n\\n每位人員或每輛車每次經過此區域時，只會計數一次。';
 
   @override
@@ -470,7 +722,13 @@ class LocalizationZh extends Localization {
   String get payloads_screen_delivered => '已送達';
 
   @override
-  String get payloads_screen_failed_load => '無法載入最近資料';
+  String get payloads_screen_dwell_time_group => '停留時間';
+
+  @override
+  String get payloads_screen_failed_load => '無法載入最近的觀測資料';
+
+  @override
+  String get payloads_screen_footer_period => '5 分鐘觀測';
 
   @override
   String get payloads_screen_frame_processed => '已處理影格';
@@ -482,34 +740,47 @@ class LocalizationZh extends Localization {
   String get payloads_screen_missing_time => '缺失時間';
 
   @override
-  String get payloads_screen_no_payloads => '尚無資料。';
+  String get payloads_screen_no_payloads => '尚無觀測資料。';
 
   @override
-  String get payloads_screen_partial => '視窗提前結束（部分）';
+  String get payloads_screen_observation_quality => '觀測品質';
 
   @override
-  String get payloads_screen_partially => '部分送達';
+  String get payloads_screen_occupancy_group => '佔用情況';
 
   @override
-  String get payloads_screen_payload_not_exists => '此資料已不存在。';
+  String get payloads_screen_payload_not_exists => '此筆觀測資料已不存在。';
 
   @override
-  String get payloads_screen_pending => '等待傳送';
+  String get payloads_screen_pending => '等待上傳';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count 筆等待上傳';
+  }
 
   @override
   String get payloads_screen_process_fps => '處理 FPS';
 
   @override
+  String get payloads_screen_report_title => '交通觀測報告';
+
+  @override
   String get payloads_screen_resend => '重新傳送';
 
   @override
-  String get payloads_screen_select_first => '請先選擇至少一個日期或小時。';
+  String get payloads_screen_select_first => '請先選擇至少一筆觀測資料。';
 
   @override
-  String get payloads_screen_subtitle => '依日期或小時選擇以重新傳送';
+  String get payloads_screen_traffic_group => '車流';
 
   @override
-  String get payloads_screen_title => '最近資料';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count 筆已上傳';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action => 'API 文件';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -520,6 +791,16 @@ class LocalizationZh extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => '重新開始';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      '沒問題。Piyuo Counter 會持續嘗試傳送您的資料。';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title => '伺服器還沒準備好？';
+
+  @override
+  String get personal_custom_screen_url_description => '流量資料會傳送至此網址。';
 
   @override
   String get personal_custom_success_screen_help => '點選下方的 Start 開始計數。';
@@ -581,7 +862,14 @@ class LocalizationZh extends Localization {
   String get settings_screen_data_server_label => '資料伺服器';
 
   @override
-  String get settings_screen_detection_target => '偵測目標';
+  String get settings_screen_delete_upload_logs => '刪除上傳記錄';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      '這只會永久刪除上傳記錄。佇列中的流量資料會保留。';
+
+  @override
+  String get settings_screen_delete_upload_logs_success => '已刪除上傳記錄。';
 
   @override
   String get settings_screen_language_title => '語言';
@@ -596,7 +884,7 @@ class LocalizationZh extends Localization {
   String get settings_screen_misc_label => '其他';
 
   @override
-  String get settings_screen_object_detection => '物件偵測';
+  String get settings_screen_object_detection => '統計對象';
 
   @override
   String get settings_screen_piyuo_subtitle => '將流量資料儲存在 Piyuo 雲端，並使用儀表板與商業洞察。';
@@ -617,29 +905,15 @@ class LocalizationZh extends Localization {
   String get settings_screen_subscription_title => '訂閱';
 
   @override
-  String get stayed => '停留';
+  String get stagnant => '停留';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       '統計在此區域內停留時間達到設定值的人員或車輛數量。\\n\\n預設停留時間為 15 秒，可在設定中修改。';
 
   @override
-  String get target_pedestrian => '行人';
-
-  @override
-  String get target_pedestrian_help => '使用行人偵測模型統計人數';
-
-  @override
-  String get target_screen_subtitle => '選擇要使用的偵測模型';
-
-  @override
-  String get target_vehicle => '車輛';
-
-  @override
-  String get target_vehicle_help => '使用車輛偵測模型統計汽車和其他車輛';
-
-  @override
-  String get telemetry_error_connection_refused => '無法連線至伺服器，目前可能處於離線狀態。';
+  String get telemetry_error_connection_refused =>
+      '無法連線到伺服器。請確認伺服器位址正確且伺服器在線上，再試一次。';
 
   @override
   String get telemetry_error_connection_reset => '連線已重設，請檢查網路連線後再試一次。';
@@ -669,13 +943,35 @@ class LocalizationZh extends Localization {
   String get telemetry_error_socket_error => '發生網路連線問題，請檢查您的網路連線。';
 
   @override
-  String get telemetry_error_transport_exception => '傳送資料時發生問題，請再試一次。';
+  String get telemetry_error_transport_exception =>
+      '無法傳送資料。請檢查網路連線和資料伺服器設定，再試一次。';
 
   @override
   String get telemetry_error_unknown_error => '發生未預期的錯誤。';
 
   @override
   String get terms => '服務條款';
+
+  @override
+  String get traffic_period_custom_day => '自訂日期';
+
+  @override
+  String get traffic_period_last_month => '上月平均';
+
+  @override
+  String get traffic_period_last_week => '上週同一天';
+
+  @override
+  String get traffic_period_last_year => '去年平均';
+
+  @override
+  String get traffic_period_live_today => '今日即時';
+
+  @override
+  String get traffic_period_today => '今日';
+
+  @override
+  String get traffic_period_yesterday => '昨天';
 
   @override
   String get upload_screen_attempt_time => '嘗試時間:';
@@ -702,13 +998,13 @@ class LocalizationZh extends Localization {
   String get upload_screen_no_data_server => '請先設定資料伺服器。';
 
   @override
-  String get upload_screen_no_logs => '尚無上傳紀錄。';
+  String get upload_screen_no_logs => '尚未上傳。';
 
   @override
-  String get upload_screen_payload_count => '資料數量';
+  String get upload_screen_payload_count => '觀測筆數';
 
   @override
-  String get upload_screen_payload_count_label => '資料數量:';
+  String get upload_screen_payload_count_label => '觀測筆數:';
 
   @override
   String get upload_screen_payload_size => '資料大小:';
@@ -739,6 +1035,12 @@ class LocalizationZh extends Localization {
 
   @override
   String get upload_screen_yesterday => '昨天';
+
+  @override
+  String get uploads_screen_subtitle => '觀測資料可在 7 天內上傳或重試。';
+
+  @override
+  String get uploads_screen_title => '上傳';
 
   @override
   String get url_screen_invalid_rtsp_error => 'RTSP URL 必須包含主機名稱。';
@@ -823,25 +1125,35 @@ class LocalizationZhCn extends LocalizationZh {
   String get about_screen_platform => '平台';
 
   @override
-  String get appeared => '出现';
+  String get appear => '出现';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       '统计首次检测位置位于此区域内的人员或车辆数量。\\n\\n有助于了解跟踪从何处开始。\\n\\n（主要供高级用户使用）';
 
   @override
-  String get average_occupancy => '平均人数';
+  String get business_periods_screen_add => '新增时段';
 
   @override
-  String get average_occupancy_help =>
-      '显示当前计数窗口期间此区域内人员或车辆的平均数量。\\n\\n有助于了解该区域在整个计数窗口内的繁忙程度。';
+  String get business_periods_screen_delete_confirm => '删除此营业时段吗？';
 
   @override
-  String get average_stay => '平均停留时间';
+  String get business_periods_screen_empty => '暂无营业时段。';
 
   @override
-  String get average_stay_help =>
-      '显示人员或车辆在此区域内的平均停留时间。\\n\\n较长的平均停留时间可能表示顾客在该区域停留更久。';
+  String get business_periods_screen_end_time => '结束时间';
+
+  @override
+  String get business_periods_screen_invalid_range => '结束时间必须晚于开始时间';
+
+  @override
+  String get business_periods_screen_name => '名称';
+
+  @override
+  String get business_periods_screen_start_time => '开始时间';
+
+  @override
+  String get business_periods_screen_title => '营业时段';
 
   @override
   String get camera_test_screen_help =>
@@ -872,7 +1184,16 @@ class LocalizationZhCn extends LocalizationZh {
   String get cta_screen_custom => '使用自己的服务器';
 
   @override
+  String get cta_screen_custom_destination => '您自己的服务器';
+
+  @override
+  String get cta_screen_custom_destination_help => '将数据发送到您自己的服务器。';
+
+  @override
   String get cta_screen_custom_help => '将流量数据直接发送到您自己的后端或数据库。';
+
+  @override
+  String get cta_screen_destination_intro => '选择流量数据的存储位置。';
 
   @override
   String get cta_screen_footer => '继续操作即表示您同意服务条款、隐私政策及数据处理协议。';
@@ -887,6 +1208,9 @@ class LocalizationZhCn extends LocalizationZh {
   String get cta_screen_local => '仅限本机';
 
   @override
+  String get cta_screen_local_destination_help => '在此设备上保存所有流量数据。';
+
+  @override
   String get cta_screen_local_help => '仅将流量数据保存在此设备上。不会上传任何数据。';
 
   @override
@@ -897,6 +1221,9 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get cta_screen_premium => '高级版';
+
+  @override
+  String get cta_screen_settings_reminder => '您可以随时在设置中更改。';
 
   @override
   String get cta_screen_title =>
@@ -994,19 +1321,19 @@ class LocalizationZhCn extends LocalizationZh {
   String get detection_screen_show_track_id_help => '启用此选项以显示每个被跟踪对象的唯一跟踪 ID。';
 
   @override
-  String get detection_screen_stay => '停留时间';
+  String get detection_screen_stagnant => '停留门槛';
 
   @override
-  String get detection_screen_stay_help => '对象必须在区域内停留多久才会被计为一次停留。';
+  String get detection_screen_stagnant_help => '对象必须在区域内停留的最短时间，达到后才计入“停留”次数。';
 
   @override
-  String get detection_screen_stay_max_label => '延迟';
+  String get detection_screen_stagnant_max_label => '延迟';
 
   @override
-  String get detection_screen_stay_min_label => '立即';
+  String get detection_screen_stagnant_min_label => '立即';
 
   @override
-  String get detection_screen_stay_threshold =>
+  String get detection_screen_stagnant_threshold =>
       '决定物体何时计入“停留”计数。\\n数值较短\\n• 立即计入停留\\n• 更适合快速分析\\n数值较长\\n• 忽略短暂经过的流量\\n• 更适合占用率测量';
 
   @override
@@ -1033,6 +1360,24 @@ class LocalizationZhCn extends LocalizationZh {
   String get detection_screen_track_memory_min_label => '短';
 
   @override
+  String get detection_type_people => '人员';
+
+  @override
+  String get detection_type_people_help => '使用行人检测统计人数';
+
+  @override
+  String get detection_type_screen_subtitle => '选择要统计的对象';
+
+  @override
+  String get detection_type_vehicle => '车辆';
+
+  @override
+  String get detection_type_vehicle_help => '统计汽车和其他车辆';
+
+  @override
+  String get detection_type_vehicles => '车辆';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter 使用您的摄像头实时检测行人和车辆。此设备没有可用的摄像头。';
 
@@ -1053,43 +1398,189 @@ class LocalizationZhCn extends LocalizationZh {
   String get device_not_supported_screen_title => '找不到摄像头';
 
   @override
-  String get disappeared => '消失';
+  String get disappear => '消失';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       '统计最后一次检测位置位于此区域内的人员或车辆数量。\\n\\n如果人员或车辆在设定的消失时间内未再次被检测到，则跟踪结束。\\n\\n（主要供高级用户使用）';
 
   @override
   String get dpa => '数据处理协议';
 
   @override
-  String get durationDaysShort => '%s天';
+  String durationDaysShort(Object value) {
+    return '$value天';
+  }
 
   @override
-  String get durationHoursShort => '%s时';
+  String durationHoursShort(Object value) {
+    return '$value时';
+  }
 
   @override
-  String get durationMinutesShort => '%s分';
+  String durationMinutesShort(Object value) {
+    return '$value分';
+  }
 
   @override
-  String get durationSecondsShort => '%s秒';
+  String durationSecondsShort(Object value) {
+    return '$value秒';
+  }
 
   @override
-  String get durationTwoUnit => '%first%second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first$second';
+  }
 
   @override
-  String get entered => '进入';
+  String get dwell_time_max => '已结束停留的最长时长';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      '显示当前计数窗口期间人员或车辆在此区域内停留的最长时间。\\n\\n有助于识别异常长时间的停留或停车。\\n\\n仅计入已结束的停留，不包含仍在进行中的停留。';
+
+  @override
+  String get dwell_time_mean => '已结束停留的平均时长';
+
+  @override
+  String get dwell_time_mean_help =>
+      '显示人员或车辆在此区域内的平均停留时间。\\n\\n较长的平均停留时间可能表示顾客在该区域停留更久。\\n\\n仅计入已结束的停留，不包含仍在进行中的停留。';
+
+  @override
+  String get entry => '进入次数';
+
+  @override
+  String get entry_help =>
       '统计当前计数窗口期间进入此区域的人员或车辆数量。\\n\\n当人员或车辆从区域外移动到区域内时，计为一次进入。';
 
   @override
-  String get exited => '离开';
+  String get exit => '离开次数';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       '统计当前计数窗口期间离开此区域的人员或车辆数量。\\n\\n当人员或车辆从区域内移动到区域外时，计为一次离开。';
+
+  @override
+  String get export_observations_action => '导出';
+
+  @override
+  String get export_observations_empty => '此日期范围内没有观测数据。';
+
+  @override
+  String get export_observations_failed => '无法导出观测数据。请重试。';
+
+  @override
+  String get export_observations_format => '格式';
+
+  @override
+  String get export_observations_from => '开始日期';
+
+  @override
+  String get export_observations_subtitle =>
+      '导出原始流量数据，用于外部分析、制作自定义报告或搭配 AI 工具使用。';
+
+  @override
+  String get export_observations_title => '导出观测数据';
+
+  @override
+  String get export_observations_to => '结束日期';
+
+  @override
+  String get insight_average_short => '平均';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return '基于 $min 分钟 · 可能波动';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return '基于 $sec 秒 · 可能波动';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => '每 5 分钟平均时长';
+
+  @override
+  String get insight_chart_event_unit => '每 5 分钟事件数';
+
+  @override
+  String get insight_chart_hourly_breakdown => '每小时明细';
+
+  @override
+  String get insight_chart_hourly_info => '显示每个完整小时的记录值。当前尚未结束的小时不会显示。';
+
+  @override
+  String get insight_chart_info_description =>
+      '以24小时制显示这项指标全天的变化。每个数据点根据当天可用的观测数据汇总过去一小时的数值。';
+
+  @override
+  String get insight_chart_info_title => '关于此图表';
+
+  @override
+  String get insight_chart_info_units =>
+      '对于流量速率，/hr 表示每小时，k 表示千。例如 1.5k/hr 代表每小时 1500。';
+
+  @override
+  String get insight_chart_live_rate => '实时';
+
+  @override
+  String get insight_chart_occupancy_unit => '每 5 分钟平均物体数';
+
+  @override
+  String get insight_compare_with => '比较对象';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return '与$period相比';
+  }
+
+  @override
+  String get insight_comparison_unavailable => '暂无对比数据';
+
+  @override
+  String get insight_counting_paused => '计数已暂停';
+
+  @override
+  String get insight_counting_paused_last_recorded => '计数已暂停 · 最后记录值';
+
+  @override
+  String get insight_dashboard_title => '流量分析';
+
+  @override
+  String get insight_error => '无法加载分析数据';
+
+  @override
+  String get insight_hourly_rate => '每小时比率';
+
+  @override
+  String get insight_objects_unit => '物体';
+
+  @override
+  String get insight_past_hour_label => '过去一小时';
+
+  @override
+  String get insight_peak => '峰值';
+
+  @override
+  String get insight_per_hour => '/小时';
+
+  @override
+  String get insight_period_breakfast => '早餐';
+
+  @override
+  String get insight_period_dinner => '晚餐';
+
+  @override
+  String get insight_period_in_progress => '进行中';
+
+  @override
+  String get insight_period_lunch => '午餐';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return '今日：$metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => '新增区域';
@@ -1151,7 +1642,10 @@ class LocalizationZhCn extends LocalizationZh {
   String get main_screen_interest_area_empty => '添加';
 
   @override
-  String get main_screen_interest_areas => '感兴趣区域';
+  String get main_screen_interest_areas => '区域';
+
+  @override
+  String get main_screen_latest_upload => '最近一次上传';
 
   @override
   String get main_screen_server_none => '数据仅保存在此设备上';
@@ -1163,24 +1657,13 @@ class LocalizationZhCn extends LocalizationZh {
   String get main_screen_settings => '设置';
 
   @override
+  String get main_screen_target => '计数对象';
+
+  @override
   String get main_screen_upload_logs => '上传日志';
 
   @override
   String get main_screen_video_sources => '视频来源';
-
-  @override
-  String get maximum_occupancy => '最大人数';
-
-  @override
-  String get maximum_occupancy_help =>
-      '显示当前计数窗口期间此区域内同时存在的最高人员或车辆数量。\\n\\n有助于识别人流或车流高峰。';
-
-  @override
-  String get maximum_stay => '最长停留时间';
-
-  @override
-  String get maximum_stay_help =>
-      '显示当前计数窗口期间人员或车辆在此区域内停留的最长时间。\\n\\n有助于识别异常长时间的停留或停车。';
 
   @override
   String get metric_events => '事件';
@@ -1213,7 +1696,69 @@ class LocalizationZhCn extends LocalizationZh {
   String get metrics_counting_window => '每 5 分钟生成一次的统计数据';
 
   @override
+  String get observation_screen_count => '数量';
+
+  @override
+  String get observation_screen_no_data => '无数据';
+
+  @override
+  String get observation_screen_no_observations => '无观测数据';
+
+  @override
+  String get observation_screen_observed => '观测';
+
+  @override
+  String get observation_screen_observed_count => '观测数量';
+
+  @override
+  String get observation_screen_observed_time => '观测时间';
+
+  @override
+  String get observation_screen_rate_calculation => '观测数量 ÷ 观测秒数 × 每小时秒数';
+
+  @override
+  String get observation_screen_subtotal => '小计';
+
+  @override
+  String get observation_screen_time => '时间';
+
+  @override
+  String get observation_screen_total => '总计';
+
+  @override
+  String get observation_status_interrupted => '暂时中断';
+
+  @override
+  String get observation_status_interrupted_description => '摄像头画面中断，计数可能会自动恢复';
+
+  @override
+  String get observation_status_live => '计数中';
+
+  @override
+  String get observation_status_live_description => '摄像头运行正常，正在进行计数';
+
+  @override
+  String get observation_status_stopped => '已停止';
+
+  @override
+  String get observation_status_stopped_description => '计数已停止';
+
+  @override
   String get occupancy => '当前数量';
+
+  @override
+  String get occupancy_max => '最大数量';
+
+  @override
+  String get occupancy_max_help =>
+      '显示当前计数窗口期间此区域内同时存在的最高人员或车辆数量。\\n\\n有助于识别人流或车流高峰。';
+
+  @override
+  String get occupancy_mean => '平均数量';
+
+  @override
+  String get occupancy_mean_help =>
+      '显示当前计数窗口期间此区域内人员或车辆的平均数量。\\n\\n有助于了解该区域在整个计数窗口内的繁忙程度。';
 
   @override
   String get onboarding_back_action => '返回';
@@ -1225,25 +1770,34 @@ class LocalizationZhCn extends LocalizationZh {
   String get onboarding_cta_title => '您的数据要发送到哪里？';
 
   @override
-  String get onboarding_intro_text1 =>
-      'Piyuo Counter 用你手机的摄像头和内置 AI，实时识别行人和车辆。\\n通过识别追踪技术，自动计算车流量与人流量 — 全部都在你的设备上完成。';
+  String get onboarding_free_no_account => '免费使用，无需注册账号。';
 
   @override
-  String get onboarding_intro_text2 =>
-      '所有 AI 运算都在你的设备上完成，不会上传任何视频、照片、面部或身份信息。\\n只会分享每 5 分钟一次的匿名统计摘要，内容包含计数、占用率、进出人次与停留时间等数据。';
+  String get onboarding_intro_text1 =>
+      '一眼了解人流与车流。\\n查看每小时流量，找出繁忙时段，并比较不同时间的交通模式。';
+
+  @override
+  String get onboarding_intro_text2 => '同时测量经过流量、停留流量、进入与离开人数、现场人数及停留时间。';
 
   @override
   String get onboarding_intro_text3 =>
-      '只要打开应用程序并让它持续运行即可。Piyuo Counter 会自动不间断地收集并存储交通数据。\\n数据摘要每 5 分钟保存一次，并每小时上传至 Piyuo Cloud 或你自己的服务器。';
+      '只需对准摄像头即可开始计数。\\nAI 会直接在你的设备上实时自动检测并追踪人员和车辆。';
 
   @override
-  String get onboarding_intro_title1 => 'AI 人流与车流计数';
+  String get onboarding_intro_text4 =>
+      '使用“发送数据”功能，可自动将交通统计信息分享至 Piyuo Cloud 或你自己的服务器，以便深入分析。\\n分享的仅是匿名统计信息。视频和图片绝不会离开你的设备。';
 
   @override
-  String get onboarding_intro_title2 => '隐私优先设计';
+  String get onboarding_intro_title1 => '实时交通洞察';
 
   @override
-  String get onboarding_intro_title3 => '全天候 24/7 自动运行';
+  String get onboarding_intro_title2 => '不只是计数';
+
+  @override
+  String get onboarding_intro_title3 => '由设备端 AI 驱动';
+
+  @override
+  String get onboarding_intro_title4 => '超越设备本身';
 
   @override
   String get onboarding_next_action => '下一步';
@@ -1255,10 +1809,10 @@ class LocalizationZhCn extends LocalizationZh {
   String get onboarding_start_action => '开始';
 
   @override
-  String get passed_by => '经过';
+  String get pass_by => '经过流量';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       '统计当前计数窗口期间经过此区域的人员或车辆数量。\\n\\n每位人员或每辆车辆每次经过该区域时只会计数一次。';
 
   @override
@@ -1274,7 +1828,13 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_delivered => '已送达';
 
   @override
-  String get payloads_screen_failed_load => '无法加载最近数据';
+  String get payloads_screen_dwell_time_group => '停留时间';
+
+  @override
+  String get payloads_screen_failed_load => '无法加载最近的观测数据';
+
+  @override
+  String get payloads_screen_footer_period => '5分钟观察';
 
   @override
   String get payloads_screen_frame_processed => '已处理帧';
@@ -1286,34 +1846,47 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_missing_time => '缺失时间';
 
   @override
-  String get payloads_screen_no_payloads => '暂无数据。';
+  String get payloads_screen_no_payloads => '暂无观测数据。';
 
   @override
-  String get payloads_screen_partial => '窗口提前结束（部分）';
+  String get payloads_screen_observation_quality => '观察质量';
 
   @override
-  String get payloads_screen_partially => '部分送达';
+  String get payloads_screen_occupancy_group => '占用情况';
 
   @override
-  String get payloads_screen_payload_not_exists => '此数据已不存在。';
+  String get payloads_screen_payload_not_exists => '此条观测记录已不存在。';
 
   @override
-  String get payloads_screen_pending => '等待发送';
+  String get payloads_screen_pending => '等待上传';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count 条等待上传';
+  }
 
   @override
   String get payloads_screen_process_fps => '处理 FPS';
 
   @override
+  String get payloads_screen_report_title => '交通观察报告';
+
+  @override
   String get payloads_screen_resend => '重新发送';
 
   @override
-  String get payloads_screen_select_first => '请先选择至少一个日期或小时。';
+  String get payloads_screen_select_first => '请先选择至少一条观测记录。';
 
   @override
-  String get payloads_screen_subtitle => '按日期或小时选择以重新发送';
+  String get payloads_screen_traffic_group => '交通';
 
   @override
-  String get payloads_screen_title => '最近数据';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count 条已上传';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action => 'API 文档';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -1324,6 +1897,16 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get personal_custom_screen_reset_action => '重新开始';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      '没问题。Piyuo Counter 会继续尝试发送您的数据。';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title => '服务器还没准备好吗？';
+
+  @override
+  String get personal_custom_screen_url_description => '流量数据将发送到此 URL。';
 
   @override
   String get personal_custom_success_screen_help => '点击下方的 Start 开始计数。';
@@ -1385,7 +1968,14 @@ class LocalizationZhCn extends LocalizationZh {
   String get settings_screen_data_server_label => '数据服务器';
 
   @override
-  String get settings_screen_detection_target => '检测目标';
+  String get settings_screen_delete_upload_logs => '删除上传记录';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      '此操作只会永久删除上传历史。队列中的流量数据将保留。';
+
+  @override
+  String get settings_screen_delete_upload_logs_success => '已删除上传记录。';
 
   @override
   String get settings_screen_language_title => '语言';
@@ -1400,7 +1990,7 @@ class LocalizationZhCn extends LocalizationZh {
   String get settings_screen_misc_label => '其他';
 
   @override
-  String get settings_screen_object_detection => '对象检测';
+  String get settings_screen_object_detection => '统计对象';
 
   @override
   String get settings_screen_piyuo_subtitle => '将流量数据存储到 Piyuo 云端，并使用仪表板和商业洞察。';
@@ -1421,29 +2011,15 @@ class LocalizationZhCn extends LocalizationZh {
   String get settings_screen_subscription_title => '订阅';
 
   @override
-  String get stayed => '停留';
+  String get stagnant => '停留';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       '统计在此区域内停留时间达到设定停留时间的人员或车辆数量。\\n\\n默认停留时间为15秒，可在设置中修改。';
 
   @override
-  String get target_pedestrian => '行人';
-
-  @override
-  String get target_pedestrian_help => '使用行人检测模型统计人数';
-
-  @override
-  String get target_screen_subtitle => '选择要使用的检测模型';
-
-  @override
-  String get target_vehicle => '车辆';
-
-  @override
-  String get target_vehicle_help => '使用车辆检测模型统计汽车和其他车辆';
-
-  @override
-  String get telemetry_error_connection_refused => '无法连接到服务器，目前可能处于离线状态。';
+  String get telemetry_error_connection_refused =>
+      '无法连接到服务器。请确认服务器地址正确且服务器在线，然后重试。';
 
   @override
   String get telemetry_error_connection_reset => '连接已重置，请检查网络连接后重试。';
@@ -1473,13 +2049,35 @@ class LocalizationZhCn extends LocalizationZh {
   String get telemetry_error_socket_error => '发生网络连接问题，请检查您的网络连接。';
 
   @override
-  String get telemetry_error_transport_exception => '发送数据时出现问题，请重试。';
+  String get telemetry_error_transport_exception =>
+      '无法发送数据。请检查网络连接和数据服务器设置，然后重试。';
 
   @override
   String get telemetry_error_unknown_error => '发生意外错误。';
 
   @override
   String get terms => '服务条款';
+
+  @override
+  String get traffic_period_custom_day => '自定义日期';
+
+  @override
+  String get traffic_period_last_month => '上月平均';
+
+  @override
+  String get traffic_period_last_week => '上周同一天';
+
+  @override
+  String get traffic_period_last_year => '去年平均';
+
+  @override
+  String get traffic_period_live_today => '今日实时';
+
+  @override
+  String get traffic_period_today => '今日';
+
+  @override
+  String get traffic_period_yesterday => '昨天';
 
   @override
   String get upload_screen_attempt_time => '尝试时间:';
@@ -1506,13 +2104,13 @@ class LocalizationZhCn extends LocalizationZh {
   String get upload_screen_no_data_server => '请先设置数据服务器。';
 
   @override
-  String get upload_screen_no_logs => '暂无上传记录。';
+  String get upload_screen_no_logs => '尚未上传。';
 
   @override
-  String get upload_screen_payload_count => '数据数量';
+  String get upload_screen_payload_count => '观测条数';
 
   @override
-  String get upload_screen_payload_count_label => '数据数量:';
+  String get upload_screen_payload_count_label => '观测条数:';
 
   @override
   String get upload_screen_payload_size => '数据大小:';
@@ -1543,6 +2141,12 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get upload_screen_yesterday => '昨天';
+
+  @override
+  String get uploads_screen_subtitle => '观测数据可在 7 天内上传或重试。';
+
+  @override
+  String get uploads_screen_title => '上传';
 
   @override
   String get url_screen_invalid_rtsp_error => 'RTSP URL 必须包含主机名。';

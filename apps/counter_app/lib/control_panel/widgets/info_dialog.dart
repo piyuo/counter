@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Shows a light-themed info dialog with white background and black text
 /// regardless of the current app theme.

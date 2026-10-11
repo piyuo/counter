@@ -9,9 +9,8 @@
 //  - DeliveryConfigRouteData: typed route for '/delivery-config'
 //  - UploadLogsRouteData: typed route for '/upload-logs'
 //  - UploadLogDetailRouteData: typed route for '/upload-logs/detail/:attemptedAtMs/:successFlag'
-//  - RecentPayloadsRouteData: typed route for '/recent-payloads'
-//  - RecentPayloadHourRouteData: typed route for '/recent-payloads/hour/:slotMs'
-//  - RecentPayloadDetailRouteData: typed route for '/recent-payloads/payload/:payloadId'
+//  - PayloadsRouteData: typed route for '/payloads'
+//  - RecentPayloadDetailRouteData: typed route for '/payloads/payload/:payloadId'
 //  - LanguageRouteData: typed route for '/language'
 //  - LiveUrlRouteData: typed route for '/live-url'
 //  - VideoSourcesRouteData: typed route for '/video-sources'
@@ -23,29 +22,34 @@
 //  - Paths are the single source of truth; ControlPanelRoutes only keeps root/start/liveStreamOnly.
 
 import 'package:core_domain/core_domain.dart' as core_domain;
+import 'package:core_domain/model/business_period.dart';
 import 'package:counter_app/control_panel/about_screen.dart';
 import 'package:counter_app/control_panel/build_info_screen.dart';
+import 'package:counter_app/control_panel/business_period/business_period_detail_screen.dart';
+import 'package:counter_app/control_panel/business_period/business_periods_screen.dart';
 import 'package:counter_app/control_panel/custom_server_screen.dart';
 import 'package:counter_app/control_panel/detection_screen.dart';
 import 'package:counter_app/control_panel/device_not_supported_screen.dart';
+import 'package:counter_app/control_panel/export_observations_screen.dart';
+import 'package:counter_app/control_panel/insights/details/metric_detail_screen.dart';
 import 'package:counter_app/control_panel/interest_area_screen.dart';
 import 'package:counter_app/control_panel/language_screen.dart';
 import 'package:counter_app/control_panel/loading_screen.dart';
 import 'package:counter_app/control_panel/main_screen.dart';
 import 'package:counter_app/control_panel/payload_detail_screen.dart';
-import 'package:counter_app/control_panel/payloads_hour_screen.dart';
-import 'package:counter_app/control_panel/payloads_recent_screen.dart';
 import 'package:counter_app/control_panel/piyuo_server_screen.dart';
 import 'package:counter_app/control_panel/settings_screen.dart';
 import 'package:counter_app/control_panel/target_screen.dart';
 import 'package:counter_app/control_panel/upload_detail_screen.dart';
 import 'package:counter_app/control_panel/upload_logs_screen.dart';
+import 'package:counter_app/control_panel/uploads_screen.dart';
 import 'package:counter_app/control_panel/url_screen.dart';
 import 'package:counter_app/control_panel/video_sources_screen.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../control_panel/local_only_screen.dart';
+import 'business_period_routes.dart';
 import 'cupertino_route_data.dart';
 
 part 'control_panel_route_data.g.dart';
@@ -80,6 +84,32 @@ class SettingsRouteData extends CupertinoRouteData with $SettingsRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const SettingsScreen();
+}
+
+@TypedGoRoute<ExportObservationsRouteData>(path: '/settings/export-observations')
+class ExportObservationsRouteData extends CupertinoRouteData with $ExportObservationsRouteData {
+  const ExportObservationsRouteData();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const ExportObservationsScreen();
+}
+
+@TypedGoRoute<BusinessPeriodsRouteData>(path: BusinessPeriodRoutes.list)
+class BusinessPeriodsRouteData extends CupertinoRouteData with $BusinessPeriodsRouteData {
+  const BusinessPeriodsRouteData();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const BusinessPeriodsScreen();
+}
+
+@TypedGoRoute<BusinessPeriodDetailRouteData>(path: BusinessPeriodRoutes.detail)
+class BusinessPeriodDetailRouteData extends CupertinoRouteData with $BusinessPeriodDetailRouteData {
+  const BusinessPeriodDetailRouteData({this.$extra});
+
+  final BusinessPeriod? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => BusinessPeriodDetailScreen(period: $extra);
 }
 
 @TypedGoRoute<SettingsPiyuoRouteData>(path: '/settings/piyuo')
@@ -135,7 +165,7 @@ class TargetRouteData extends CupertinoRouteData with $TargetRouteData {
   const TargetRouteData();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const TargetScreen();
+  Widget build(BuildContext context, GoRouterState state) => const DetectionTypeScreen();
 }
 
 @TypedGoRoute<UploadLogsRouteData>(path: '/upload-logs')
@@ -160,25 +190,30 @@ class UploadLogDetailRouteData extends CupertinoRouteData with $UploadLogDetailR
   }
 }
 
-@TypedGoRoute<RecentPayloadsRouteData>(path: '/recent-payloads')
-class RecentPayloadsRouteData extends CupertinoRouteData with $RecentPayloadsRouteData {
-  const RecentPayloadsRouteData();
+@TypedGoRoute<PayloadsRouteData>(path: '/payloads')
+class PayloadsRouteData extends CupertinoRouteData with $PayloadsRouteData {
+  const PayloadsRouteData();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const PayloadsRecentScreen();
+  Widget build(BuildContext context, GoRouterState state) => const UploadsScreen();
 }
 
-@TypedGoRoute<RecentPayloadHourRouteData>(path: '/recent-payloads/hour/:slotMs')
-class RecentPayloadHourRouteData extends CupertinoRouteData with $RecentPayloadHourRouteData {
-  const RecentPayloadHourRouteData({required this.slotMs});
+@TypedGoRoute<MetricDetailRouteData>(path: '/metric-detail/:areaId/:metric')
+class MetricDetailRouteData extends CupertinoRouteData with $MetricDetailRouteData {
+  const MetricDetailRouteData({required this.areaId, required this.metric});
 
-  final int slotMs;
+  final int areaId;
+  final String metric;
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => PayloadsHourScreen(slotMs: slotMs);
+  Widget build(BuildContext context, GoRouterState state) {
+    final selectedMetric = core_domain.DashboardMetric.values.where((value) => value.name == metric).firstOrNull;
+    assert(selectedMetric != null, 'metric $metric not found');
+    return MetricDetailScreen(areaId: areaId, metric: selectedMetric!);
+  }
 }
 
-@TypedGoRoute<RecentPayloadDetailRouteData>(path: '/recent-payloads/payload/:payloadId')
+@TypedGoRoute<RecentPayloadDetailRouteData>(path: '/payloads/payload/:payloadId')
 class RecentPayloadDetailRouteData extends CupertinoRouteData with $RecentPayloadDetailRouteData {
   const RecentPayloadDetailRouteData({required this.payloadId});
 

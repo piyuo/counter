@@ -1,5 +1,5 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_vision/flutter_vision.dart' as vision;
@@ -69,9 +69,11 @@ class _CameraTestScreenState extends ConsumerState<CameraTestScreen> {
 
   Future<void> stopAndGoToNext() async {
     await compatibilityNotifier.stop();
-    if (!context.mounted) return;
+    if (!mounted) return;
 
     await ref.read(core_domain.appProvider.notifier).completeCameraTest();
+    if (!mounted) return;
+
     ref.go(const core_domain.OpenOnboardingCTA());
   }
 
@@ -155,19 +157,17 @@ class _CameraTestScreenState extends ConsumerState<CameraTestScreen> {
         }
 
         await compatibilityNotifier.stop();
-
         if (!context.mounted) return;
-
         Navigator.pop(context);
       },
       child: OnboardingScaffold(
-        title: context.l.camera_test_screen_title,
+        title: testSuccessFPS == null ? context.l.camera_test_screen_title : null,
+        automaticallyImplyLeading: testSuccessFPS == null,
         nextButtonAction: NextButtonAction.next,
         onNextButtonPressed: testSuccessFPS == null ? null : stopAndGoToNext,
         popEnabled: !isTestStarting,
         builder: (context) => [
-          getLine1(),
-          const SizedBox(height: 12),
+          if (testSuccessFPS == null) ...[getLine1(), const SizedBox(height: 12)],
           getLine2(),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 16, 8, 8),

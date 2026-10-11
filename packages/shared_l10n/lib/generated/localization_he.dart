@@ -19,25 +19,37 @@ class LocalizationHe extends Localization {
   String get about_screen_platform => 'פלטפורמה';
 
   @override
-  String get appeared => 'הופיעו';
+  String get appear => 'הופעות';
 
   @override
-  String get appeared_help =>
+  String get appear_help =>
       'סופר אנשים או כלי רכב שהמיקום הראשון שזוהה עבורם היה בתוך אזור זה.\\n\\nמסייע להבין היכן מתחיל המעקב.\\n\\n(מיועד בעיקר למשתמשים מתקדמים)';
 
   @override
-  String get average_occupancy => 'תפוסה ממוצעת';
+  String get business_periods_screen_add => 'הוסף תקופה';
 
   @override
-  String get average_occupancy_help =>
-      'מציג את מספר האנשים או כלי הרכב הממוצע באזור זה במהלך חלון הספירה הנוכחי.\\n\\nמסייע להבין עד כמה האזור היה עמוס לאורך כל חלון הספירה.';
+  String get business_periods_screen_delete_confirm =>
+      'למחוק את שעות הפעילות האלה?';
 
   @override
-  String get average_stay => 'משך שהייה ממוצע';
+  String get business_periods_screen_empty => 'עדיין אין שעות פעילות';
 
   @override
-  String get average_stay_help =>
-      'מציג את משך השהייה הממוצע של אנשים או כלי רכב באזור זה.\\n\\nמשך שהייה ממוצע ארוך יותר עשוי להעיד שלקוחות מבלים יותר זמן באזור זה.';
+  String get business_periods_screen_end_time => 'שעת סיום';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'שעת הסיום חייבת להיות אחרי שעת ההתחלה';
+
+  @override
+  String get business_periods_screen_name => 'שם';
+
+  @override
+  String get business_periods_screen_start_time => 'שעת התחלה';
+
+  @override
+  String get business_periods_screen_title => 'עסקים שעות';
 
   @override
   String get camera_test_screen_help =>
@@ -70,8 +82,18 @@ class LocalizationHe extends Localization {
   String get cta_screen_custom => 'השתמש בשרת שלך';
 
   @override
+  String get cta_screen_custom_destination => 'השרת שלך';
+
+  @override
+  String get cta_screen_custom_destination_help => 'שלח נתונים לשרת שלך.';
+
+  @override
   String get cta_screen_custom_help =>
       'שלח נתוני תנועה ישירות לשרת או למסד הנתונים שלך.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'בחר היכן לשמור את נתוני התנועה שלך.';
 
   @override
   String get cta_screen_footer =>
@@ -88,6 +110,10 @@ class LocalizationHe extends Localization {
   String get cta_screen_local => 'במכשיר זה בלבד';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'שמור את כל נתוני התנועה במכשיר הזה.';
+
+  @override
   String get cta_screen_local_help =>
       'שמור את נתוני התנועה רק במכשיר זה. שום דבר לא מועלה.';
 
@@ -100,6 +126,9 @@ class LocalizationHe extends Localization {
 
   @override
   String get cta_screen_premium => 'פרימיום';
+
+  @override
+  String get cta_screen_settings_reminder => 'אפשר לשנות זאת בכל עת בהגדרות.';
 
   @override
   String get cta_screen_title =>
@@ -201,21 +230,21 @@ class LocalizationHe extends Localization {
       'הפעל אפשרות זו כדי להציג מזהי עקיבה ייחודיים לכל אובייקט שעוקב אחריו.';
 
   @override
-  String get detection_screen_stay => 'זמן שהייה';
+  String get detection_screen_stagnant => 'סף שהייה';
 
   @override
-  String get detection_screen_stay_help =>
-      'משך הזמן שאובייקט חייב להישאר באזור לפני שייחשב כשהייה.';
+  String get detection_screen_stagnant_help =>
+      'משך הזמן המינימלי שעצם חייב להישאר באזור כדי להיספר כשהייה.';
 
   @override
-  String get detection_screen_stay_max_label => 'מושהה';
+  String get detection_screen_stagnant_max_label => 'מושהה';
 
   @override
-  String get detection_screen_stay_min_label => 'מיידי';
+  String get detection_screen_stagnant_min_label => 'מיידי';
 
   @override
-  String get detection_screen_stay_threshold =>
-      'קובע מתי אובייקט תורם לספירת \\שהייה\\.\\nערכים קצרים יותר\\n• סופרים שהייה מיד\\n• טובים יותר לניתוח מהיר\\nערכים ארוכים יותר\\n• מתעלמים ממעבר קצר\\n• טובים יותר למדידת תפוסה';
+  String get detection_screen_stagnant_threshold =>
+      'קובע מתי אובייקט תורם לספירת \\שהייה\\\".\\nערכים קצרים יותר\\n• סופרים שהייה מיד\\n• טובים יותר לניתוח מהיר\\nערכים ארוכים יותר\\n• מתעלמים ממעבר קצר\\n• טובים יותר למדידת תפוסה\"';
 
   @override
   String get detection_screen_subtitle =>
@@ -242,6 +271,25 @@ class LocalizationHe extends Localization {
   String get detection_screen_track_memory_min_label => 'קצר';
 
   @override
+  String get detection_type_people => 'אנשים';
+
+  @override
+  String get detection_type_people_help =>
+      'ספירת אנשים באמצעות זיהוי הולכי רגל';
+
+  @override
+  String get detection_type_screen_subtitle => 'בחרו מה לספור';
+
+  @override
+  String get detection_type_vehicle => 'כלי רכב';
+
+  @override
+  String get detection_type_vehicle_help => 'ספירת מכוניות וכלי רכב אחרים';
+
+  @override
+  String get detection_type_vehicles => 'כלי רכב';
+
+  @override
   String get device_not_supported_screen_body =>
       'Piyuo Counter משתמש במצלמה שלך כדי לזהות הולכי רגל וכלי רכב בזמן אמת. למכשיר זה אין מצלמה זמינה.';
 
@@ -264,43 +312,192 @@ class LocalizationHe extends Localization {
   String get device_not_supported_screen_title => 'לא נמצאה מצלמה';
 
   @override
-  String get disappeared => 'נעלמו';
+  String get disappear => 'היעלמויות';
 
   @override
-  String get disappeared_help =>
+  String get disappear_help =>
       'סופר אנשים או כלי רכב שהמיקום האחרון שזוהה עבורם היה בתוך אזור זה.\\n\\nהמעקב מסתיים לאחר זמן ההיעלמות שהוגדר אם האדם או כלי הרכב אינם מזוהים עוד.\\n\\n(מיועד בעיקר למשתמשים מתקדמים)';
 
   @override
   String get dpa => 'הסכם עיבוד נתונים';
 
   @override
-  String get durationDaysShort => '%sי';
+  String durationDaysShort(Object value) {
+    return '$valueי';
+  }
 
   @override
-  String get durationHoursShort => '%sשע';
+  String durationHoursShort(Object value) {
+    return '$valueשע';
+  }
 
   @override
-  String get durationMinutesShort => '%sדק';
+  String durationMinutesShort(Object value) {
+    return '$valueדק';
+  }
 
   @override
-  String get durationSecondsShort => '%sשנ';
+  String durationSecondsShort(Object value) {
+    return '$valueשנ';
+  }
 
   @override
-  String get durationTwoUnit => '%first %second';
+  String durationTwoUnit(Object first, Object second) {
+    return '$first $second';
+  }
 
   @override
-  String get entered => 'נכנסו';
+  String get dwell_time_max => 'משך השהייה הארוך ביותר שהסתיימה';
 
   @override
-  String get entered_help =>
+  String get dwell_time_max_help =>
+      'מציג את משך השהייה הארוך ביותר של אדם או כלי רכב באזור זה במהלך חלון הספירה הנוכחי.\\n\\nמסייע לזהות ביקורים או עצירות ארוכים במיוחד.\\n\\nרק שהיות שהסתיימו נכללות; שהיות שעדיין נמשכות אינן נכללות.';
+
+  @override
+  String get dwell_time_mean => 'משך שהייה ממוצע שהסתיימה';
+
+  @override
+  String get dwell_time_mean_help =>
+      'מציג את משך השהייה הממוצע של אנשים או כלי רכב באזור זה.\\n\\nמשך שהייה ממוצע ארוך יותר עשוי להעיד שלקוחות מבלים יותר זמן באזור זה.\\n\\nרק שהיות שהסתיימו נכללות; שהיות שעדיין נמשכות אינן נכללות.';
+
+  @override
+  String get entry => 'כניסות';
+
+  @override
+  String get entry_help =>
       'סופר אנשים או כלי רכב שנכנסו לאזור זה במהלך חלון הספירה הנוכחי.\\n\\nכניסה נספרת כאשר אדם או כלי רכב עוברים מחוץ לאזור אל תוך האזור.';
 
   @override
-  String get exited => 'יצאו';
+  String get exit => 'יציאות';
 
   @override
-  String get exited_help =>
+  String get exit_help =>
       'סופר אנשים או כלי רכב שיצאו מאזור זה במהלך חלון הספירה הנוכחי.\\n\\nיציאה נספרת כאשר אדם או כלי רכב עוברים מתוך האזור אל מחוצה לו.';
+
+  @override
+  String get export_observations_action => 'ייצוא';
+
+  @override
+  String get export_observations_empty => 'לא נמצאו תצפיות בטווח תאריכים זה.';
+
+  @override
+  String get export_observations_failed =>
+      'לא ניתן לייצא את התצפיות. אפשר לנסות שוב.';
+
+  @override
+  String get export_observations_format => 'פורמט';
+
+  @override
+  String get export_observations_from => 'מתאריך';
+
+  @override
+  String get export_observations_subtitle =>
+      'ייצאו נתוני תנועה גולמיים לניתוח חיצוני, להכנת דוחות מותאמים אישית או לשימוש בכלי בינה מלאכותית.';
+
+  @override
+  String get export_observations_title => 'ייצוא תצפיות';
+
+  @override
+  String get export_observations_to => 'עד תאריך';
+
+  @override
+  String get insight_average_short => 'ממוצע';
+
+  @override
+  String insight_based_on_min(Object min) {
+    return 'מבוסס על $min דקות · עשוי להשתנות';
+  }
+
+  @override
+  String insight_based_on_sec(Object sec) {
+    return 'מבוסס על $sec שניות · עשוי להשתנות';
+  }
+
+  @override
+  String get insight_chart_dwell_unit => 'משך ממוצע לכל 5 דקות';
+
+  @override
+  String get insight_chart_event_unit => 'אירועים לכל 5 דקות';
+
+  @override
+  String get insight_chart_hourly_breakdown => 'פירוט לפי שעה';
+
+  @override
+  String get insight_chart_hourly_info =>
+      'מציג את הערכים שנרשמו עבור כל שעה שהושלמה. השעה הנוכחית שטרם הסתיימה אינה מוצגת.';
+
+  @override
+  String get insight_chart_info_description =>
+      'מציג כיצד המדד משתנה לאורך היום בשעון של 24 שעות. כל נקודה מסכמת את השעה הקודמת לפי הנתונים הזמינים מאותו יום בלבד.';
+
+  @override
+  String get insight_chart_info_title => 'על התרשים הזה';
+
+  @override
+  String get insight_chart_info_units =>
+      'בשיעורי התנועה ‎/hr פירושו לשעה ו-k פירושו אלף. לדוגמה 1.5k/hr פירושו 1500 לשעה.';
+
+  @override
+  String get insight_chart_live_rate => 'חי';
+
+  @override
+  String get insight_chart_occupancy_unit => 'ממוצע עצמים לכל 5 דקות';
+
+  @override
+  String get insight_compare_with => 'השוואה ל־';
+
+  @override
+  String insight_comparison_period(Object period) {
+    return 'בהשוואה ל$period';
+  }
+
+  @override
+  String get insight_comparison_unavailable => 'השוואה אינה זמינה';
+
+  @override
+  String get insight_counting_paused => 'הספירה מושהית';
+
+  @override
+  String get insight_counting_paused_last_recorded =>
+      'הספירה מושהית · ערך אחרון שנרשם';
+
+  @override
+  String get insight_dashboard_title => 'ניתוח תנועה';
+
+  @override
+  String get insight_error => 'לא ניתן לטעון נתונים';
+
+  @override
+  String get insight_hourly_rate => 'קצב לשעה';
+
+  @override
+  String get insight_objects_unit => 'עצמים';
+
+  @override
+  String get insight_past_hour_label => 'השעה האחרונה';
+
+  @override
+  String get insight_peak => 'שיא';
+
+  @override
+  String get insight_per_hour => '/שעה';
+
+  @override
+  String get insight_period_breakfast => 'ארוחת בוקר';
+
+  @override
+  String get insight_period_dinner => 'ארוחת ערב';
+
+  @override
+  String get insight_period_in_progress => 'בתהליך';
+
+  @override
+  String get insight_period_lunch => 'ארוחת צהריים';
+
+  @override
+  String insight_today_chart(Object metric) {
+    return 'היום: $metric';
+  }
 
   @override
   String get interest_areas_screen_add_area => 'הוסף אזור';
@@ -365,7 +562,10 @@ class LocalizationHe extends Localization {
   String get main_screen_interest_area_empty => 'הוסף';
 
   @override
-  String get main_screen_interest_areas => 'אזורי עניין';
+  String get main_screen_interest_areas => 'אזורים';
+
+  @override
+  String get main_screen_latest_upload => 'העלאה אחרונה';
 
   @override
   String get main_screen_server_none => 'הנתונים נשמרים במכשיר זה בלבד';
@@ -377,24 +577,13 @@ class LocalizationHe extends Localization {
   String get main_screen_settings => 'הגדרות';
 
   @override
+  String get main_screen_target => 'פריט';
+
+  @override
   String get main_screen_upload_logs => 'העלאת יומנים';
 
   @override
-  String get main_screen_video_sources => 'מקורות וידאו';
-
-  @override
-  String get maximum_occupancy => 'תפוסה מרבית';
-
-  @override
-  String get maximum_occupancy_help =>
-      'מציג את המספר הגבוה ביותר של אנשים או כלי רכב שנמצאו באזור זה בו-זמנית במהלך חלון הספירה הנוכחי.\\n\\nמסייע לזהות זמני עומס או שיאי תנועה.';
-
-  @override
-  String get maximum_stay => 'משך שהייה מרבי';
-
-  @override
-  String get maximum_stay_help =>
-      'מציג את משך השהייה הארוך ביותר של אדם או כלי רכב באזור זה במהלך חלון הספירה הנוכחי.\\n\\nמסייע לזהות ביקורים או עצירות ארוכים במיוחד.';
+  String get main_screen_video_sources => 'מקור וידאו';
 
   @override
   String get metric_events => 'אירועים';
@@ -427,7 +616,72 @@ class LocalizationHe extends Localization {
   String get metrics_counting_window => 'סטטיסטיקות לכל פרק זמן של 5 דקות';
 
   @override
+  String get observation_screen_count => 'ספירה';
+
+  @override
+  String get observation_screen_no_data => 'אין נתונים';
+
+  @override
+  String get observation_screen_no_observations => 'אין תצפיות';
+
+  @override
+  String get observation_screen_observed => 'נצפה';
+
+  @override
+  String get observation_screen_observed_count => 'המספר שנצפה';
+
+  @override
+  String get observation_screen_observed_time => 'זמן התצפית';
+
+  @override
+  String get observation_screen_rate_calculation =>
+      'המספר שנצפה ÷ שניות שנצפו × שניות בשעה';
+
+  @override
+  String get observation_screen_subtotal => 'סכום ביניים';
+
+  @override
+  String get observation_screen_time => 'זמן';
+
+  @override
+  String get observation_screen_total => 'סך הכול';
+
+  @override
+  String get observation_status_interrupted => 'הופסק זמנית';
+
+  @override
+  String get observation_status_interrupted_description =>
+      'שידור המצלמה נקטע. הספירה עשויה להתחדש אוטומטית.';
+
+  @override
+  String get observation_status_live => 'פעיל';
+
+  @override
+  String get observation_status_live_description =>
+      'המצלמה פעילה והספירה מתבצעת.';
+
+  @override
+  String get observation_status_stopped => 'הופסק';
+
+  @override
+  String get observation_status_stopped_description => 'הספירה הופסקה.';
+
+  @override
   String get occupancy => 'מספר נוכחי';
+
+  @override
+  String get occupancy_max => 'מספר מרבי';
+
+  @override
+  String get occupancy_max_help =>
+      'מציג את המספר הגבוה ביותר של אנשים או כלי רכב שנמצאו באזור זה בו-זמנית במהלך חלון הספירה הנוכחי.\\n\\nמסייע לזהות זמני עומס או שיאי תנועה.';
+
+  @override
+  String get occupancy_mean => 'מספר ממוצע';
+
+  @override
+  String get occupancy_mean_help =>
+      'מציג את מספר האנשים או כלי הרכב הממוצע באזור זה במהלך חלון הספירה הנוכחי.\\n\\nמסייע להבין עד כמה האזור היה עמוס לאורך כל חלון הספירה.';
 
   @override
   String get onboarding_back_action => 'חזרה';
@@ -439,25 +693,35 @@ class LocalizationHe extends Localization {
   String get onboarding_cta_title => 'לאן יישלחו הנתונים שלך?';
 
   @override
+  String get onboarding_free_no_account => 'חינם לשימוש. אין צורך בחשבון.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter משתמש במצלמה של המכשיר שלך ובבינה מלאכותית מובנית כדי לזהות אנשים ורכבים בזמן אמת.\\nבזכות טכנולוגיית זיהוי ומעקב, הוא סופר אוטומטית תנועת הולכי רגל ורכבים — הכול קורה ישירות במכשיר שלך.';
+      'הבינו במבט אחד את תנועת האנשים והרכבים.\\nראו את היקפי התנועה בכל שעה, זהו שעות עמוסות והשוו דפוסים לאורך זמן.';
 
   @override
   String get onboarding_intro_text2 =>
-      'כל עיבוד ה-AI מתבצע מקומית במכשיר שלך. שום וידאו, תמונות, פרצופים או זהויות לא מועלים.\\nרק סיכומים אנונימיים כל 5 דקות משותפים, כולל ספירות, תפוסה, כניסות, יציאות וזמן שהייה.';
+      'מדדו במקביל תנועה חולפת ושהייה, כניסות ויציאות, מספר הנוכחים ומשך השהייה שלהם.';
 
   @override
   String get onboarding_intro_text3 =>
-      'פשוט הפעל את האפליקציה והשאר אותה פועלת. Piyuo Counter אוסף ושומר נתוני תנועה באופן רציף ואוטומטי.\\nסיכומי הנתונים נשמרים כל 5 דקות ומועלים כל שעה ל-Piyuo Cloud או לשרת שלך.';
+      'פשוט כוונו את המצלמה והתחילו לספור.\\nהבינה המלאכותית מזהה ועוקבת אחר אנשים וכלי רכב בזמן אמת ישירות במכשיר שלכם.';
 
   @override
-  String get onboarding_intro_title1 => 'ספירת תנועה באמצעות AI';
+  String get onboarding_intro_text4 =>
+      'השתמשו באפשרות שליחת הנתונים כדי לשתף אוטומטית נתוני תנועה עם Piyuo Cloud או עם השרת שלכם לניתוח מעמיק יותר.\\nמשותפים רק נתונים סטטיסטיים אנונימיים. הסרטונים והתמונות שלכם לעולם אינם עוזבים את המכשיר.';
 
   @override
-  String get onboarding_intro_title2 => 'פרטיות תחילה';
+  String get onboarding_intro_title1 => 'תובנות תנועה בזמן אמת';
 
   @override
-  String get onboarding_intro_title3 => 'פועל אוטומטית 24/7';
+  String get onboarding_intro_title2 => 'יותר מסתם ספירה';
+
+  @override
+  String get onboarding_intro_title3 => 'מופעל באמצעות בינה מלאכותית במכשיר';
+
+  @override
+  String get onboarding_intro_title4 => 'מעבר למכשיר שלך';
 
   @override
   String get onboarding_next_action => 'הבא';
@@ -469,10 +733,10 @@ class LocalizationHe extends Localization {
   String get onboarding_start_action => 'התחל';
 
   @override
-  String get passed_by => 'עברו';
+  String get pass_by => 'תנועה חולפת';
 
   @override
-  String get passed_by_help =>
+  String get pass_by_help =>
       'סופר אנשים או כלי רכב שעברו דרך אזור זה במהלך חלון הספירה הנוכחי.\\n\\nכל אדם או כלי רכב נספר פעם אחת בלבד עבור כל מעבר באזור.';
 
   @override
@@ -488,7 +752,13 @@ class LocalizationHe extends Localization {
   String get payloads_screen_delivered => 'נמסר';
 
   @override
-  String get payloads_screen_failed_load => 'טעינת המטענים האחרונים נכשלה';
+  String get payloads_screen_dwell_time_group => 'זמן שהייה';
+
+  @override
+  String get payloads_screen_failed_load => 'לא ניתן לטעון את התצפיות האחרונות';
+
+  @override
+  String get payloads_screen_footer_period => 'תצפית של 5 דקות';
 
   @override
   String get payloads_screen_frame_processed => 'פריימים שעובדו';
@@ -500,35 +770,47 @@ class LocalizationHe extends Localization {
   String get payloads_screen_missing_time => 'זמן חסר';
 
   @override
-  String get payloads_screen_no_payloads => 'אין עדיין מטענים.';
+  String get payloads_screen_no_payloads => 'אין עדיין תצפיות.';
 
   @override
-  String get payloads_screen_partial => 'החלון הסתיים מוקדם (חלקי)';
+  String get payloads_screen_observation_quality => 'איכות התצפית';
 
   @override
-  String get payloads_screen_partially => 'נמסר חלקית';
+  String get payloads_screen_occupancy_group => 'תפוסה';
 
   @override
-  String get payloads_screen_payload_not_exists => 'מטען זה כבר אינו קיים.';
+  String get payloads_screen_payload_not_exists => 'התצפית הזו כבר אינה קיימת.';
 
   @override
-  String get payloads_screen_pending => 'ממתין למסירה';
+  String get payloads_screen_pending => 'בהמתנה להעלאה';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count בהמתנה להעלאה';
+  }
 
   @override
   String get payloads_screen_process_fps => 'עיבוד FPS';
 
   @override
+  String get payloads_screen_report_title => 'תצפית תנועה';
+
+  @override
   String get payloads_screen_resend => 'שלח שוב';
 
   @override
-  String get payloads_screen_select_first =>
-      'בחר תחילה לפחות תאריך או שעה אחת.';
+  String get payloads_screen_select_first => 'יש לבחור תחילה לפחות תצפית אחת.';
 
   @override
-  String get payloads_screen_subtitle => 'בחר לפי תאריך או שעה לשליחה מחדש';
+  String get payloads_screen_traffic_group => 'תנועה';
 
   @override
-  String get payloads_screen_title => 'מטענים אחרונים';
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count הועלו';
+  }
+
+  @override
+  String get personal_custom_screen_api_documentation_action => 'תיעוד API';
 
   @override
   String get personal_custom_screen_build_server =>
@@ -539,6 +821,18 @@ class LocalizationHe extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'התחל מחדש';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'אין בעיה. Piyuo Counter ימשיך לנסות לשלוח את הנתונים שלך.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'השרת עדיין לא מוכן?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'נתוני התנועה יישלחו לכתובת URL זו.';
 
   @override
   String get personal_custom_success_screen_help =>
@@ -605,7 +899,15 @@ class LocalizationHe extends Localization {
   String get settings_screen_data_server_label => 'שרת נתונים';
 
   @override
-  String get settings_screen_detection_target => 'יעד הזיהוי';
+  String get settings_screen_delete_upload_logs => 'מחיקת יומני העלאה';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'פעולה זו תמחק לצמיתות את היסטוריית ההעלאות בלבד. נתוני התנועה שבתור יישמרו.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'יומני ההעלאה נמחקו.';
 
   @override
   String get settings_screen_language_title => 'שפה';
@@ -621,7 +923,7 @@ class LocalizationHe extends Localization {
   String get settings_screen_misc_label => 'שונות';
 
   @override
-  String get settings_screen_object_detection => 'זיהוי אובייקטים';
+  String get settings_screen_object_detection => 'מה לספור';
 
   @override
   String get settings_screen_piyuo_subtitle =>
@@ -645,32 +947,15 @@ class LocalizationHe extends Localization {
   String get settings_screen_subscription_title => 'מינוי';
 
   @override
-  String get stayed => 'שהו';
+  String get stagnant => 'שהייה';
 
   @override
-  String get stayed_help =>
+  String get stagnant_help =>
       'סופר אנשים או כלי רכב שנשארו באזור זה לפחות למשך זמן השהייה שהוגדר.\\n\\nברירת המחדל של זמן השהייה היא 15 שניות וניתן לשנות אותה בהגדרות.';
 
   @override
-  String get target_pedestrian => 'הולך רגל';
-
-  @override
-  String get target_pedestrian_help =>
-      'ספור אנשים באמצעות מודל זיהוי הולכי רגל';
-
-  @override
-  String get target_screen_subtitle => 'בחר את מודל הזיהוי שבו ברצונך להשתמש';
-
-  @override
-  String get target_vehicle => 'רכב';
-
-  @override
-  String get target_vehicle_help =>
-      'ספור מכוניות וכלי רכב אחרים באמצעות מודל זיהוי כלי רכב';
-
-  @override
   String get telemetry_error_connection_refused =>
-      'לא ניתן להתחבר לשרת. ייתכן שהוא לא זמין כרגע.';
+      'לא ניתן להתחבר לשרת. בדוק את כתובת השרת, ודא שהוא מקוון ונסה שוב.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -709,13 +994,34 @@ class LocalizationHe extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'משהו השתבש בעת שליחת הנתונים. נסה שוב.';
+      'לא ניתן לשלוח את הנתונים. בדוק את החיבור לרשת ואת הגדרות שרת הנתונים ונסה שוב.';
 
   @override
   String get telemetry_error_unknown_error => 'אירעה שגיאה בלתי צפויה.';
 
   @override
   String get terms => 'תנאי השירות';
+
+  @override
+  String get traffic_period_custom_day => 'יום מותאם אישית';
+
+  @override
+  String get traffic_period_last_month => 'ממוצע החודש שעבר';
+
+  @override
+  String get traffic_period_last_week => 'אותו יום בשבוע שעבר';
+
+  @override
+  String get traffic_period_last_year => 'ממוצע השנה שעברה';
+
+  @override
+  String get traffic_period_live_today => 'היום בזמן אמת';
+
+  @override
+  String get traffic_period_today => 'היום';
+
+  @override
+  String get traffic_period_yesterday => 'אתמול';
 
   @override
   String get upload_screen_attempt_time => 'זמן הניסיון:';
@@ -742,16 +1048,16 @@ class LocalizationHe extends Localization {
   String get upload_screen_no_data_server => 'אנא הגדר תחילה את שרת הנתונים.';
 
   @override
-  String get upload_screen_no_logs => 'אין עדיין יומני העלאה.';
+  String get upload_screen_no_logs => 'אין עדיין העלאות.';
 
   @override
-  String get upload_screen_payload_count => 'מספר מטענים';
+  String get upload_screen_payload_count => 'מספר התצפיות';
 
   @override
-  String get upload_screen_payload_count_label => 'מספר מטענים:';
+  String get upload_screen_payload_count_label => 'מספר התצפיות:';
 
   @override
-  String get upload_screen_payload_size => 'גודל המטען:';
+  String get upload_screen_payload_size => 'גודל הנתונים:';
 
   @override
   String get upload_screen_result => 'תוצאה:';
@@ -779,6 +1085,13 @@ class LocalizationHe extends Localization {
 
   @override
   String get upload_screen_yesterday => 'אתמול';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'אפשר להעלות תצפיות ולנסות שוב במשך 7 ימים.';
+
+  @override
+  String get uploads_screen_title => 'העלאות';
 
   @override
   String get url_screen_invalid_rtsp_error =>

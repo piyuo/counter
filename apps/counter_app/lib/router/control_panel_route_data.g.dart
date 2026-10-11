@@ -11,6 +11,9 @@ List<RouteBase> get $appRoutes => [
   $startRouteData,
   $interestAreasRouteData,
   $settingsRouteData,
+  $exportObservationsRouteData,
+  $businessPeriodsRouteData,
+  $businessPeriodDetailRouteData,
   $settingsPiyuoRouteData,
   $settingsServerRouteData,
   $settingsLocalRouteData,
@@ -20,8 +23,8 @@ List<RouteBase> get $appRoutes => [
   $targetRouteData,
   $uploadLogsRouteData,
   $uploadLogDetailRouteData,
-  $recentPayloadsRouteData,
-  $recentPayloadHourRouteData,
+  $payloadsRouteData,
+  $metricDetailRouteData,
   $recentPayloadDetailRouteData,
   $languageRouteData,
   $liveUrlRouteData,
@@ -135,6 +138,93 @@ mixin $SettingsRouteData on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $exportObservationsRouteData => GoRouteData.$route(
+  path: '/settings/export-observations',
+  hasOverriddenOnExit: false,
+  factory: $ExportObservationsRouteData._fromState,
+);
+
+mixin $ExportObservationsRouteData on GoRouteData {
+  static ExportObservationsRouteData _fromState(GoRouterState state) =>
+      const ExportObservationsRouteData();
+
+  @override
+  String get location => GoRouteData.$location('/settings/export-observations');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $businessPeriodsRouteData => GoRouteData.$route(
+  path: '/settings/business-periods',
+  hasOverriddenOnExit: false,
+  factory: $BusinessPeriodsRouteData._fromState,
+);
+
+mixin $BusinessPeriodsRouteData on GoRouteData {
+  static BusinessPeriodsRouteData _fromState(GoRouterState state) =>
+      const BusinessPeriodsRouteData();
+
+  @override
+  String get location => GoRouteData.$location('/settings/business-periods');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $businessPeriodDetailRouteData => GoRouteData.$route(
+  path: '/settings/business-periods/detail',
+  hasOverriddenOnExit: false,
+  factory: $BusinessPeriodDetailRouteData._fromState,
+);
+
+mixin $BusinessPeriodDetailRouteData on GoRouteData {
+  static BusinessPeriodDetailRouteData _fromState(GoRouterState state) =>
+      BusinessPeriodDetailRouteData($extra: state.extra as BusinessPeriod?);
+
+  BusinessPeriodDetailRouteData get _self =>
+      this as BusinessPeriodDetailRouteData;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/settings/business-periods/detail');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
 }
 
 RouteBase get $settingsPiyuoRouteData => GoRouteData.$route(
@@ -387,18 +477,18 @@ mixin $UploadLogDetailRouteData on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $recentPayloadsRouteData => GoRouteData.$route(
-  path: '/recent-payloads',
+RouteBase get $payloadsRouteData => GoRouteData.$route(
+  path: '/payloads',
   hasOverriddenOnExit: false,
-  factory: $RecentPayloadsRouteData._fromState,
+  factory: $PayloadsRouteData._fromState,
 );
 
-mixin $RecentPayloadsRouteData on GoRouteData {
-  static RecentPayloadsRouteData _fromState(GoRouterState state) =>
-      const RecentPayloadsRouteData();
+mixin $PayloadsRouteData on GoRouteData {
+  static PayloadsRouteData _fromState(GoRouterState state) =>
+      const PayloadsRouteData();
 
   @override
-  String get location => GoRouteData.$location('/recent-payloads');
+  String get location => GoRouteData.$location('/payloads');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -414,23 +504,24 @@ mixin $RecentPayloadsRouteData on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $recentPayloadHourRouteData => GoRouteData.$route(
-  path: '/recent-payloads/hour/:slotMs',
+RouteBase get $metricDetailRouteData => GoRouteData.$route(
+  path: '/metric-detail/:areaId/:metric',
   hasOverriddenOnExit: false,
-  factory: $RecentPayloadHourRouteData._fromState,
+  factory: $MetricDetailRouteData._fromState,
 );
 
-mixin $RecentPayloadHourRouteData on GoRouteData {
-  static RecentPayloadHourRouteData _fromState(GoRouterState state) =>
-      RecentPayloadHourRouteData(
-        slotMs: int.parse(state.pathParameters['slotMs']!),
+mixin $MetricDetailRouteData on GoRouteData {
+  static MetricDetailRouteData _fromState(GoRouterState state) =>
+      MetricDetailRouteData(
+        areaId: int.parse(state.pathParameters['areaId']!),
+        metric: state.pathParameters['metric']!,
       );
 
-  RecentPayloadHourRouteData get _self => this as RecentPayloadHourRouteData;
+  MetricDetailRouteData get _self => this as MetricDetailRouteData;
 
   @override
   String get location => GoRouteData.$location(
-    '/recent-payloads/hour/${Uri.encodeComponent(_self.slotMs.toString())}',
+    '/metric-detail/${Uri.encodeComponent(_self.areaId.toString())}/${Uri.encodeComponent(_self.metric)}',
   );
 
   @override
@@ -448,7 +539,7 @@ mixin $RecentPayloadHourRouteData on GoRouteData {
 }
 
 RouteBase get $recentPayloadDetailRouteData => GoRouteData.$route(
-  path: '/recent-payloads/payload/:payloadId',
+  path: '/payloads/payload/:payloadId',
   hasOverriddenOnExit: false,
   factory: $RecentPayloadDetailRouteData._fromState,
 );
@@ -464,7 +555,7 @@ mixin $RecentPayloadDetailRouteData on GoRouteData {
 
   @override
   String get location => GoRouteData.$location(
-    '/recent-payloads/payload/${Uri.encodeComponent(_self.payloadId)}',
+    '/payloads/payload/${Uri.encodeComponent(_self.payloadId)}',
   );
 
   @override
