@@ -155,6 +155,7 @@
   "metrics_counting_missing": "Hilang",
   "metrics_counting_window": "Statistik bagi setiap tempoh 5 minit",
   "observation_screen_count": "Bilangan",
+  "observation_screen_no_data": "Tiada data",
   "observation_screen_observed": "Diperhatikan",
   "observation_screen_observed_count": "Bilangan diperhatikan",
   "observation_screen_observed_time": "Masa pemerhatian",

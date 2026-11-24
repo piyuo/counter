@@ -155,6 +155,7 @@
   "metrics_counting_missing": "Faltante",
   "metrics_counting_window": "Estadísticas de cada período de 5 minutos",
   "observation_screen_count": "Conteo",
+  "observation_screen_no_data": "Sin datos",
   "observation_screen_observed": "Observado",
   "observation_screen_observed_count": "Conteo observado",
   "observation_screen_observed_time": "Tiempo observado",

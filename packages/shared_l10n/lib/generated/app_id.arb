@@ -155,6 +155,7 @@
   "metrics_counting_missing": "Hilang",
   "metrics_counting_window": "Statistik untuk setiap periode 5 menit",
   "observation_screen_count": "Jumlah",
+  "observation_screen_no_data": "Tidak ada data",
   "observation_screen_observed": "Teramati",
   "observation_screen_observed_count": "Jumlah teramati",
   "observation_screen_observed_time": "Waktu pengamatan",

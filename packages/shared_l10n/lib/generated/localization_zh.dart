@@ -520,6 +520,9 @@ class LocalizationZh extends Localization {
   String get observation_screen_count => '數量';
 
   @override
+  String get observation_screen_no_data => '無資料';
+
+  @override
   String get observation_screen_observed => '觀測';
 
   @override
@@ -1492,6 +1495,9 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get observation_screen_count => '数量';
+
+  @override
+  String get observation_screen_no_data => '无数据';
 
   @override
   String get observation_screen_observed => '观测';

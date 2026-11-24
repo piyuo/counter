@@ -545,6 +545,9 @@ class LocalizationFa extends Localization {
   String get observation_screen_count => 'تعداد';
 
   @override
+  String get observation_screen_no_data => 'داده‌ای وجود ندارد';
+
+  @override
   String get observation_screen_observed => 'مشاهده‌شده';
 
   @override

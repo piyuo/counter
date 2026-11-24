@@ -155,6 +155,7 @@
   "metrics_counting_missing": "Ontbrekend",
   "metrics_counting_window": "Statistieken voor elke periode van 5 minuten",
   "observation_screen_count": "Aantal",
+  "observation_screen_no_data": "Geen gegevens",
   "observation_screen_observed": "Waargenomen",
   "observation_screen_observed_count": "Waargenomen aantal",
   "observation_screen_observed_time": "Waargenomen tijd",

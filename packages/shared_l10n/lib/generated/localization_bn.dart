@@ -543,6 +543,9 @@ class LocalizationBn extends Localization {
   String get observation_screen_count => 'গণনা';
 
   @override
+  String get observation_screen_no_data => 'কোনো ডেটা নেই';
+
+  @override
   String get observation_screen_observed => 'পর্যবেক্ষিত';
 
   @override

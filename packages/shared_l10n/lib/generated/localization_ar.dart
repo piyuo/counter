@@ -540,6 +540,9 @@ class LocalizationAr extends Localization {
   String get observation_screen_count => 'العدد';
 
   @override
+  String get observation_screen_no_data => 'لا توجد بيانات';
+
+  @override
   String get observation_screen_observed => 'مرصود';
 
   @override

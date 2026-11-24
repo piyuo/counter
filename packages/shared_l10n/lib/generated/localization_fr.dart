@@ -552,6 +552,9 @@ class LocalizationFr extends Localization {
   String get observation_screen_count => 'Nombre';
 
   @override
+  String get observation_screen_no_data => 'Aucune donnée';
+
+  @override
   String get observation_screen_observed => 'Observé';
 
   @override

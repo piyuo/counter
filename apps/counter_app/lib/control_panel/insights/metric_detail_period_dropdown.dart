@@ -1,16 +1,10 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import 'dashboard_formatter.dart';
 
 class MetricDetailPeriodDropdown extends StatelessWidget {
-  const MetricDetailPeriodDropdown({
-    super.key,
-    required this.value,
-    required this.customDate,
-    required this.onChanged,
-  });
+  const MetricDetailPeriodDropdown({super.key, required this.value, required this.customDate, required this.onChanged});
 
   final core_domain.TrafficPeriod value;
   final DateTime customDate;
@@ -18,9 +12,9 @@ class MetricDetailPeriodDropdown extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dateFormat = DateFormat.yMMMd(
-      Localizations.localeOf(context).toString(),
-    );
+    final materialLocalizations = MaterialLocalizations.of(context);
+
+    final formattedDate = materialLocalizations.formatMediumDate(customDate);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -35,10 +29,7 @@ class MetricDetailPeriodDropdown extends StatelessWidget {
           filled: true,
           fillColor: Colors.blue.shade700,
           contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
-          ),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
         ),
         items: [
           for (final period in core_domain.TrafficPeriod.values)
@@ -47,12 +38,8 @@ class MetricDetailPeriodDropdown extends StatelessWidget {
                 value: period,
                 alignment: Alignment.center,
                 child: Text(
-                  period == core_domain.TrafficPeriod.customDay
-                      ? (value == period
-                            ? dateFormat.format(customDate)
-                            : MaterialLocalizations.of(
-                                context,
-                              ).datePickerHelpText)
+                  period == core_domain.TrafficPeriod.customDay && value == period
+                      ? formattedDate
                       : formatTrafficPeriodLabel(context, period),
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.white),

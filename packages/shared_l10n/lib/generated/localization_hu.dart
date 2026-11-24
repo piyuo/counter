@@ -551,6 +551,9 @@ class LocalizationHu extends Localization {
   String get observation_screen_count => 'Darabszám';
 
   @override
+  String get observation_screen_no_data => 'Nincs adat';
+
+  @override
   String get observation_screen_observed => 'Megfigyelt';
 
   @override

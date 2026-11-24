@@ -106,7 +106,7 @@ PODS:
     - FlutterMacOS
   - PromisesObjC (2.4.1)
   - Sentry/HybridSDK (8.58.4)
-  - sentry_flutter (9.30.1):
+  - sentry_flutter (9.30.2):
     - Flutter
     - FlutterMacOS
     - Sentry/HybridSDK (= 8.58.4)
@@ -192,7 +192,7 @@ SPEC CHECKSUMS:
   package_info_plus: 12f1c5c2cfe8727ca46cbd0b26677728972d9a5b
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   Sentry: 5321d74bdd28d6f6f8beaa1ca06f1fdc746bff49
-  sentry_flutter: 781bc6b289ab7a51ca0707ba9de66ff4693d4e85
+  sentry_flutter: b60235af8a621bfbeb0861fa0ed229e6b29ad72f
   share_plus: 1fa619de8392a4398bfaf176d441853922614e89
   shared_preferences_foundation: 9a36184bb1299692bf7b972bd6c60ab373084504
   url_launcher_macos: 175a54c831f4375a6cf895875f716ee5af3888ce

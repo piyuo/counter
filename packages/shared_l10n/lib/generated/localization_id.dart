@@ -546,6 +546,9 @@ class LocalizationId extends Localization {
   String get observation_screen_count => 'Jumlah';
 
   @override
+  String get observation_screen_no_data => 'Tidak ada data';
+
+  @override
   String get observation_screen_observed => 'Teramati';
 
   @override

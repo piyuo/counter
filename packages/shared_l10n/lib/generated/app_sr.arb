@@ -155,6 +155,7 @@
   "metrics_counting_missing": "Nedostaje",
   "metrics_counting_window": "Statistika za svaki period od 5 minuta",
   "observation_screen_count": "Broj",
+  "observation_screen_no_data": "Nema podataka",
   "observation_screen_observed": "Uočeno",
   "observation_screen_observed_count": "Uočeni broj",
   "observation_screen_observed_time": "Vreme posmatranja",

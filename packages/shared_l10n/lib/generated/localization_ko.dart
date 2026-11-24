@@ -529,6 +529,9 @@ class LocalizationKo extends Localization {
   String get observation_screen_count => '수';
 
   @override
+  String get observation_screen_no_data => '데이터 없음';
+
+  @override
   String get observation_screen_observed => '관측';
 
   @override

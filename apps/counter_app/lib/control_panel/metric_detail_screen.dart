@@ -292,6 +292,16 @@ class _ObservationScreenState extends ConsumerState<MetricDetailScreen> {
                 ...businessPeriodTiles,
                 if (businessPeriodTiles.isNotEmpty)
                   const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: Divider(height: 1)),
+                if (observations == null || observations.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 16),
+                    child: Center(
+                      child: Text(
+                        context.l.observation_screen_no_data,
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Colors.white70),
+                      ),
+                    ),
+                  ),
                 ...buildObservationTiles(observations, appState.detectionType, timeFormat),
                 if (observations != null && observations.isNotEmpty)
                   feature_pip.PipPanel(

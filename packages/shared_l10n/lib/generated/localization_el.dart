@@ -549,6 +549,9 @@ class LocalizationEl extends Localization {
   String get observation_screen_count => 'Αριθμός';
 
   @override
+  String get observation_screen_no_data => 'Δεν υπάρχουν δεδομένα';
+
+  @override
   String get observation_screen_observed => 'Παρατηρούμενο';
 
   @override
