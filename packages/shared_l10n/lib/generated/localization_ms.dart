@@ -26,6 +26,32 @@ class LocalizationMs extends Localization {
       'Mengira bilangan orang atau kenderaan yang kedudukan pertama dikesan berada di dalam kawasan ini.\\n\\nMembantu memahami di mana penjejakan bermula.\\n\\n(Untuk pengguna lanjutan)';
 
   @override
+  String get business_periods_screen_add => 'ကာလထည့်ရန်';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'ဤလုပ်ငန်းအချိန်ကို ဖျက်မလား။';
+
+  @override
+  String get business_periods_screen_empty => 'လုပ်ငန်းအချိန်များ မရှိသေးပါ';
+
+  @override
+  String get business_periods_screen_end_time => 'ပြီးဆုံးချိန်';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'ပြီးဆုံးချိန်သည် စတင်ချိန်ထက် နောက်ကျရမည်';
+
+  @override
+  String get business_periods_screen_name => 'အမည်';
+
+  @override
+  String get business_periods_screen_start_time => 'စတင်ချိန်';
+
+  @override
+  String get business_periods_screen_title => 'လုပ်ငန်းအချိန်များ';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter menggunakan kamera dan AI pada peranti untuk mengira orang. Mula-mula, pastikan peranti anda serasi.';
 
@@ -404,6 +430,9 @@ class LocalizationMs extends Localization {
 
   @override
   String get insight_objects_unit => 'objek';
+
+  @override
+  String get insight_past_hour_label => 'Jam terakhir';
 
   @override
   String get insight_peak => 'Puncak';

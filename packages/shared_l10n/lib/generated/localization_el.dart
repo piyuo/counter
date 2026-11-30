@@ -26,6 +26,33 @@ class LocalizationEl extends Localization {
       'Μετρά άτομα ή οχήματα των οποίων η πρώτη ανιχνευμένη θέση ήταν μέσα σε αυτή την περιοχή.\\n\\nΧρήσιμο για την κατανόηση του σημείου όπου ξεκινά η παρακολούθηση.\\n\\n(Κυρίως για προχωρημένους χρήστες)';
 
   @override
+  String get business_periods_screen_add => 'Προσθήκη περιόδου';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Να διαγραφεί αυτή η επιχειρηματική περίοδος;';
+
+  @override
+  String get business_periods_screen_empty =>
+      'Δεν υπάρχουν ακόμη επιχειρηματικές περίοδοι';
+
+  @override
+  String get business_periods_screen_end_time => 'Ώρα λήξης';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Η ώρα λήξης πρέπει να είναι μετά την ώρα έναρξης';
+
+  @override
+  String get business_periods_screen_name => 'Όνομα';
+
+  @override
+  String get business_periods_screen_start_time => 'Ώρα έναρξης';
+
+  @override
+  String get business_periods_screen_title => 'Επιχειρηματικές περίοδοι';
+
+  @override
   String get camera_test_screen_help =>
       'Το Piyuo Counter χρησιμοποιεί την κάμερα και AI στη συσκευή για να μετρά ανθρώπους. Αρχικά, ας βεβαιωθούμε ότι η συσκευή σας είναι συμβατή.';
 
@@ -406,6 +433,9 @@ class LocalizationEl extends Localization {
 
   @override
   String get insight_objects_unit => 'αντικείμενα';
+
+  @override
+  String get insight_past_hour_label => 'Τελευταία ώρα';
 
   @override
   String get insight_peak => 'Μέγιστο';

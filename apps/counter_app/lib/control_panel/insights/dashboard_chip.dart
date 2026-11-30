@@ -3,6 +3,13 @@ import 'package:flutter/material.dart';
 class DashboardChip extends StatelessWidget {
   const DashboardChip({super.key, required this.label, this.textColor, this.backgroundColor, this.tooltip});
 
+  factory DashboardChip.colored({required String label, required Color color, String? tooltip}) => DashboardChip(
+    label: label,
+    tooltip: tooltip,
+    textColor: color.withValues(alpha: 0.9),
+    backgroundColor: color.withValues(alpha: 0.18),
+  );
+
   factory DashboardChip.yellow({required String label}) => DashboardChip(
     label: label,
     textColor: Colors.yellow.shade900.withValues(alpha: 0.9),
@@ -14,6 +21,9 @@ class DashboardChip extends StatelessWidget {
     textColor: Colors.blue.shade100.withValues(alpha: 0.9),
     backgroundColor: Colors.blue.withValues(alpha: 0.3),
   );
+
+  factory DashboardChip.green({required String label, String? tooltip}) =>
+      DashboardChip.colored(label: label, color: Colors.green, tooltip: tooltip);
 
   final String label;
   final String? tooltip;

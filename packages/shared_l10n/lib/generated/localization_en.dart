@@ -26,6 +26,32 @@ class LocalizationEn extends Localization {
       'Counts people or vehicles whose first detected position was inside this area.\\n\\nUseful for understanding where tracking begins.\\n\\n(Primarily intended for advanced users.)';
 
   @override
+  String get business_periods_screen_add => 'Add period';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Delete this business period?';
+
+  @override
+  String get business_periods_screen_empty => 'No business periods yet.';
+
+  @override
+  String get business_periods_screen_end_time => 'End time';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'End time must be after start time.';
+
+  @override
+  String get business_periods_screen_name => 'Name';
+
+  @override
+  String get business_periods_screen_start_time => 'Start time';
+
+  @override
+  String get business_periods_screen_title => 'Business periods';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter uses your camera and on-device AI to count people. First, let\'s make sure your device is compatible.';
 
@@ -403,6 +429,9 @@ class LocalizationEn extends Localization {
 
   @override
   String get insight_objects_unit => 'objects';
+
+  @override
+  String get insight_past_hour_label => 'Past hour';
 
   @override
   String get insight_peak => 'Peak';

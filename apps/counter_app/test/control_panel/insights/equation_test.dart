@@ -1,5 +1,5 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:counter_app/control_panel/insights/equation.dart';
+import 'package:counter_app/control_panel/insights/details/equation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_l10n/shared_l10n.dart';

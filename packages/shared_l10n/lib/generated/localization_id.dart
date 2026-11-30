@@ -26,6 +26,32 @@ class LocalizationId extends Localization {
       'Menghitung orang atau kendaraan yang posisi terdeteksi pertamanya berada di dalam area ini.\\n\\nBerguna untuk memahami di mana pelacakan dimulai.\\n\\n(Terutama untuk pengguna tingkat lanjut)';
 
   @override
+  String get business_periods_screen_add => 'Tambah periode';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Hapus periode bisnis ini?';
+
+  @override
+  String get business_periods_screen_empty => 'Belum ada periode bisnis';
+
+  @override
+  String get business_periods_screen_end_time => 'Waktu selesai';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Waktu selesai harus setelah waktu mulai';
+
+  @override
+  String get business_periods_screen_name => 'Nama';
+
+  @override
+  String get business_periods_screen_start_time => 'Waktu mulai';
+
+  @override
+  String get business_periods_screen_title => 'Periode bisnis';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter menggunakan kamera dan AI di perangkat untuk menghitung orang. Pertama, mari pastikan perangkat Anda kompatibel.';
 
@@ -405,6 +431,9 @@ class LocalizationId extends Localization {
 
   @override
   String get insight_objects_unit => 'objek';
+
+  @override
+  String get insight_past_hour_label => '1 jam terakhir';
 
   @override
   String get insight_peak => 'Puncak';

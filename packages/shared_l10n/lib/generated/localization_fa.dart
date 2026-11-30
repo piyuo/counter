@@ -26,6 +26,31 @@ class LocalizationFa extends Localization {
       'تعداد افراد یا وسایل نقلیه‌ای را که اولین موقعیت شناسایی‌شده آن‌ها داخل این ناحیه بوده است محاسبه می‌کند.\\n\\nبرای درک محل شروع ردیابی مفید است.\\n\\n(عمدتاً برای کاربران پیشرفته)';
 
   @override
+  String get business_periods_screen_add => 'افزودن دوره';
+
+  @override
+  String get business_periods_screen_delete_confirm => 'این دوره کاری حذف شود؟';
+
+  @override
+  String get business_periods_screen_empty => 'هنوز دوره کاری‌ای وجود ندارد';
+
+  @override
+  String get business_periods_screen_end_time => 'زمان پایان';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'زمان پایان باید بعد از زمان شروع باشد';
+
+  @override
+  String get business_periods_screen_name => 'نام';
+
+  @override
+  String get business_periods_screen_start_time => 'زمان شروع';
+
+  @override
+  String get business_periods_screen_title => 'دوره‌های کاری';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter از دوربین و هوش مصنوعی روی دستگاه برای شمارش افراد استفاده می‌کند. ابتدا مطمئن شویم دستگاه شما سازگار است.';
 
@@ -404,6 +429,9 @@ class LocalizationFa extends Localization {
 
   @override
   String get insight_objects_unit => 'اشیا';
+
+  @override
+  String get insight_past_hour_label => 'یک ساعت گذشته';
 
   @override
   String get insight_peak => 'اوج';

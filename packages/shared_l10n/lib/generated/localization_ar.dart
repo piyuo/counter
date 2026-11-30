@@ -26,6 +26,32 @@ class LocalizationAr extends Localization {
       'يحسب عدد الأشخاص أو المركبات التي كان أول موضع تم اكتشافه لها داخل هذه المنطقة.\\n\\nيفيد في فهم مكان بدء التتبع.\\n\\n(مخصص بشكل أساسي للمستخدمين المتقدمين)';
 
   @override
+  String get business_periods_screen_add => 'إضافة فترة';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'هل تريد حذف فترة العمل هذه؟';
+
+  @override
+  String get business_periods_screen_empty => 'لا توجد فترات عمل بعد';
+
+  @override
+  String get business_periods_screen_end_time => 'وقت الانتهاء';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'يجب أن يكون وقت الانتهاء بعد وقت البدء';
+
+  @override
+  String get business_periods_screen_name => 'الاسم';
+
+  @override
+  String get business_periods_screen_start_time => 'وقت البدء';
+
+  @override
+  String get business_periods_screen_title => 'فترات العمل';
+
+  @override
   String get camera_test_screen_help =>
       'يستخدم Piyuo Counter الكاميرا والذكاء الاصطناعي على الجهاز لعدّ الأشخاص. أولاً، لنتأكد من أن جهازك متوافق.';
 
@@ -402,6 +428,9 @@ class LocalizationAr extends Localization {
 
   @override
   String get insight_objects_unit => 'عناصر';
+
+  @override
+  String get insight_past_hour_label => 'آخر ساعة';
 
   @override
   String get insight_peak => 'الذروة';

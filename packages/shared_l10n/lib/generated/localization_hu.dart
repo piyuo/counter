@@ -26,6 +26,32 @@ class LocalizationHu extends Localization {
       'Megszámolja azokat az embereket vagy járműveket, amelyek első észlelt pozíciója ezen a területen belül volt.\\n\\nSegít megérteni, hol kezdődik a követés.\\n\\n(Elsősorban haladó felhasználóknak)';
 
   @override
+  String get business_periods_screen_add => 'Időszak hozzáadása';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Törli ezt az üzleti időszakot?';
+
+  @override
+  String get business_periods_screen_empty => 'Még nincsenek üzleti időszakok';
+
+  @override
+  String get business_periods_screen_end_time => 'Befejezési idő';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'A befejezési időnek a kezdési idő után kell lennie';
+
+  @override
+  String get business_periods_screen_name => 'Név';
+
+  @override
+  String get business_periods_screen_start_time => 'Kezdési idő';
+
+  @override
+  String get business_periods_screen_title => 'Üzleti időszakok';
+
+  @override
   String get camera_test_screen_help =>
       'A Piyuo Counter a kamerát és az eszközön futó AI-t használja emberek számolására. Először ellenőrizzük, hogy az eszköze kompatibilis-e.';
 
@@ -408,6 +434,9 @@ class LocalizationHu extends Localization {
 
   @override
   String get insight_objects_unit => 'objektum';
+
+  @override
+  String get insight_past_hour_label => 'Elmúlt óra';
 
   @override
   String get insight_peak => 'Csúcs';

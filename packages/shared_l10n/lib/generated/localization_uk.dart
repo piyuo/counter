@@ -26,6 +26,32 @@ class LocalizationUk extends Localization {
       'Підраховує людей або транспортні засоби, перша виявлена позиція яких була всередині цієї зони.\\n\\nДопомагає зрозуміти, де починається відстеження.\\n\\n(Переважно для досвідчених користувачів)';
 
   @override
+  String get business_periods_screen_add => 'Thêm khoảng thời gian';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Xóa khung giờ hoạt động này?';
+
+  @override
+  String get business_periods_screen_empty => 'Chưa có khung giờ hoạt động';
+
+  @override
+  String get business_periods_screen_end_time => 'Giờ kết thúc';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Giờ kết thúc phải sau giờ bắt đầu';
+
+  @override
+  String get business_periods_screen_name => 'Tên';
+
+  @override
+  String get business_periods_screen_start_time => 'Giờ bắt đầu';
+
+  @override
+  String get business_periods_screen_title => 'Khung giờ hoạt động';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter використовує камеру та ШІ на пристрої для підрахунку людей. Спочатку переконаймося, що ваш пристрій сумісний.';
 
@@ -404,6 +430,9 @@ class LocalizationUk extends Localization {
 
   @override
   String get insight_objects_unit => 'об’єкти';
+
+  @override
+  String get insight_past_hour_label => 'Остання година';
 
   @override
   String get insight_peak => 'Пік';

@@ -26,6 +26,31 @@ class LocalizationRu extends Localization {
       'Подсчитывает людей или транспортные средства, чья первая обнаруженная позиция находилась внутри этой области.\\n\\nПомогает понять, где начинается отслеживание.\\n\\n(В первую очередь для опытных пользователей)';
 
   @override
+  String get business_periods_screen_add => 'Dodaj period';
+
+  @override
+  String get business_periods_screen_delete_confirm => 'Obrisati ovaj period?';
+
+  @override
+  String get business_periods_screen_empty => 'Još nema radnog vremena';
+
+  @override
+  String get business_periods_screen_end_time => 'Vreme završetka';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Vreme završetka mora biti posle vremena početka';
+
+  @override
+  String get business_periods_screen_name => 'Ime';
+
+  @override
+  String get business_periods_screen_start_time => 'Vreme početka';
+
+  @override
+  String get business_periods_screen_title => 'Radno vreme';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter использует камеру и ИИ на устройстве для подсчёта людей. Сначала убедимся, что ваше устройство совместимо.';
 
@@ -404,6 +429,9 @@ class LocalizationRu extends Localization {
 
   @override
   String get insight_objects_unit => 'объекты';
+
+  @override
+  String get insight_past_hour_label => 'Последний час';
 
   @override
   String get insight_peak => 'Пик';

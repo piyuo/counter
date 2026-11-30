@@ -16,7 +16,10 @@ void main() {
     setUp(() => routes = controlPanelRouteMap());
 
     test('contains a route for the root path', () {
-      expect(routes.whereType<GoRoute>().map((r) => r.path), contains(core_domain.ControlPanelRoutes.root));
+      expect(
+        routes.whereType<GoRoute>().map((r) => r.path),
+        contains(core_domain.ControlPanelRoutes.root),
+      );
     });
 
     test('contains a route for device not supported', () {
@@ -27,20 +30,47 @@ void main() {
     });
 
     test('contains a route for about', () {
-      expect(routes.whereType<GoRoute>().map((r) => r.path), contains(AboutRouteData().location));
+      expect(
+        routes.whereType<GoRoute>().map((r) => r.path),
+        contains(AboutRouteData().location),
+      );
     });
 
     test('contains a route for settings piyuo', () {
-      expect(routes.whereType<GoRoute>().map((r) => r.path), contains(SettingsPiyuoRouteData().location));
+      expect(
+        routes.whereType<GoRoute>().map((r) => r.path),
+        contains(SettingsPiyuoRouteData().location),
+      );
     });
 
     test('contains a route for settings server', () {
-      expect(routes.whereType<GoRoute>().map((r) => r.path), contains(SettingsServerRouteData().location));
+      expect(
+        routes.whereType<GoRoute>().map((r) => r.path),
+        contains(SettingsServerRouteData().location),
+      );
+    });
+
+    test('contains a route for business periods', () {
+      expect(
+        routes.whereType<GoRoute>().map((r) => r.path),
+        contains(BusinessPeriodsRouteData().location),
+      );
+    });
+
+    test('contains a route for business period details', () {
+      expect(
+        routes.whereType<GoRoute>().map((r) => r.path),
+        contains(BusinessPeriodDetailRouteData().location),
+      );
     });
 
     test('every route has a non-null builder', () {
       for (final route in routes.whereType<GoRoute>()) {
-        expect(route.builder, isNotNull, reason: 'Route ${route.path} must have a builder');
+        expect(
+          route.builder,
+          isNotNull,
+          reason: 'Route ${route.path} must have a builder',
+        );
       }
     });
   });

@@ -49,6 +49,12 @@ class OpenSettings extends NavigationEvent {
   String? get path => '/settings';
 }
 
+class OpenBusinessPeriods extends NavigationEvent {
+  const OpenBusinessPeriods();
+  @override
+  String? get path => '/settings/business-periods';
+}
+
 class OpenInterestAreas extends NavigationEvent {
   const OpenInterestAreas();
   @override

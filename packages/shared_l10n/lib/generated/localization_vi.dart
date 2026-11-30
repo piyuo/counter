@@ -26,6 +26,30 @@ class LocalizationVi extends Localization {
       'Đếm số người hoặc phương tiện có vị trí được phát hiện đầu tiên nằm trong khu vực này.\\n\\nGiúp hiểu nơi việc theo dõi bắt đầu.\\n\\n(Chủ yếu dành cho người dùng nâng cao)';
 
   @override
+  String get business_periods_screen_add => '新增时段';
+
+  @override
+  String get business_periods_screen_delete_confirm => '删除此营业时段吗？';
+
+  @override
+  String get business_periods_screen_empty => '目前还没有营业时段';
+
+  @override
+  String get business_periods_screen_end_time => '结束时间';
+
+  @override
+  String get business_periods_screen_invalid_range => '结束时间必须晚于开始时间';
+
+  @override
+  String get business_periods_screen_name => '名称';
+
+  @override
+  String get business_periods_screen_start_time => '开始时间';
+
+  @override
+  String get business_periods_screen_title => '营业时段';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter sử dụng camera và AI trên thiết bị để đếm người. Trước tiên, hãy đảm bảo thiết bị của bạn tương thích.';
 
@@ -403,6 +427,9 @@ class LocalizationVi extends Localization {
 
   @override
   String get insight_objects_unit => 'đối tượng';
+
+  @override
+  String get insight_past_hour_label => 'Trong 1 giờ qua';
 
   @override
   String get insight_peak => 'Cao nhất';

@@ -11,6 +11,8 @@ List<RouteBase> get $appRoutes => [
   $startRouteData,
   $interestAreasRouteData,
   $settingsRouteData,
+  $businessPeriodsRouteData,
+  $businessPeriodDetailRouteData,
   $settingsPiyuoRouteData,
   $settingsServerRouteData,
   $settingsLocalRouteData,
@@ -136,6 +138,66 @@ mixin $SettingsRouteData on GoRouteData {
 
   @override
   void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $businessPeriodsRouteData => GoRouteData.$route(
+  path: '/settings/business-periods',
+  hasOverriddenOnExit: false,
+  factory: $BusinessPeriodsRouteData._fromState,
+);
+
+mixin $BusinessPeriodsRouteData on GoRouteData {
+  static BusinessPeriodsRouteData _fromState(GoRouterState state) =>
+      const BusinessPeriodsRouteData();
+
+  @override
+  String get location => GoRouteData.$location('/settings/business-periods');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $businessPeriodDetailRouteData => GoRouteData.$route(
+  path: '/settings/business-periods/detail',
+  hasOverriddenOnExit: false,
+  factory: $BusinessPeriodDetailRouteData._fromState,
+);
+
+mixin $BusinessPeriodDetailRouteData on GoRouteData {
+  static BusinessPeriodDetailRouteData _fromState(GoRouterState state) =>
+      BusinessPeriodDetailRouteData($extra: state.extra as BusinessPeriod?);
+
+  BusinessPeriodDetailRouteData get _self =>
+      this as BusinessPeriodDetailRouteData;
+
+  @override
+  String get location =>
+      GoRouteData.$location('/settings/business-periods/detail');
+
+  @override
+  void go(BuildContext context) => context.go(location, extra: _self.$extra);
+
+  @override
+  Future<T?> push<T>(BuildContext context) =>
+      context.push<T>(location, extra: _self.$extra);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location, extra: _self.$extra);
+
+  @override
+  void replace(BuildContext context) =>
+      context.replace(location, extra: _self.$extra);
 }
 
 RouteBase get $settingsPiyuoRouteData => GoRouteData.$route(

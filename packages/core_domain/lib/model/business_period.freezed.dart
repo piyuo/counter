@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BusinessPeriod {
 
- String get id; String get name;@Assert('startMinute >= 0 && startMinute < 1440') int get startMinute;@Assert('endMinute > startMinute && endMinute <= 1440') int get endMinute;
+ int get id; String get name;@Assert('startMinute >= 0 && startMinute < 1440') int get startMinute;@Assert('endMinute > startMinute && endMinute <= 1440') int get endMinute;
 /// Create a copy of BusinessPeriod
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $BusinessPeriodCopyWith<$Res>  {
   factory $BusinessPeriodCopyWith(BusinessPeriod value, $Res Function(BusinessPeriod) _then) = _$BusinessPeriodCopyWithImpl;
 @useResult
 $Res call({
- String id, String name,@Assert('startMinute >= 0 && startMinute < 1440') int startMinute,@Assert('endMinute > startMinute && endMinute <= 1440') int endMinute
+ int id, String name,@Assert('startMinute >= 0 && startMinute < 1440') int startMinute,@Assert('endMinute > startMinute && endMinute <= 1440') int endMinute
 });
 
 
@@ -74,7 +74,7 @@ class _$BusinessPeriodCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? startMinute = null,Object? endMinute = null,}) {
   return _then(BusinessPeriod(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,startMinute: null == startMinute ? _self.startMinute : startMinute // ignore: cast_nullable_to_non_nullable
 as int,endMinute: null == endMinute ? _self.endMinute : endMinute // ignore: cast_nullable_to_non_nullable
 as int,
@@ -159,7 +159,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name, @Assert('startMinute >= 0 && startMinute < 1440')  int startMinute, @Assert('endMinute > startMinute && endMinute <= 1440')  int endMinute)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String name, @Assert('startMinute >= 0 && startMinute < 1440')  int startMinute, @Assert('endMinute > startMinute && endMinute <= 1440')  int endMinute)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BusinessPeriod() when $default != null:
 return $default(_that.id,_that.name,_that.startMinute,_that.endMinute);case _:
@@ -180,7 +180,7 @@ return $default(_that.id,_that.name,_that.startMinute,_that.endMinute);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name, @Assert('startMinute >= 0 && startMinute < 1440')  int startMinute, @Assert('endMinute > startMinute && endMinute <= 1440')  int endMinute)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String name, @Assert('startMinute >= 0 && startMinute < 1440')  int startMinute, @Assert('endMinute > startMinute && endMinute <= 1440')  int endMinute)  $default,) {final _that = this;
 switch (_that) {
 case _BusinessPeriod():
 return $default(_that.id,_that.name,_that.startMinute,_that.endMinute);}
@@ -197,7 +197,7 @@ return $default(_that.id,_that.name,_that.startMinute,_that.endMinute);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name, @Assert('startMinute >= 0 && startMinute < 1440')  int startMinute, @Assert('endMinute > startMinute && endMinute <= 1440')  int endMinute)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String name, @Assert('startMinute >= 0 && startMinute < 1440')  int startMinute, @Assert('endMinute > startMinute && endMinute <= 1440')  int endMinute)?  $default,) {final _that = this;
 switch (_that) {
 case _BusinessPeriod() when $default != null:
 return $default(_that.id,_that.name,_that.startMinute,_that.endMinute);case _:
@@ -215,7 +215,7 @@ class _BusinessPeriod extends BusinessPeriod {
   const _BusinessPeriod({required this.id, required this.name, @Assert('startMinute >= 0 && startMinute < 1440') required this.startMinute, @Assert('endMinute > startMinute && endMinute <= 1440') required this.endMinute}): super._();
   factory _BusinessPeriod.fromJson(Map<String, dynamic> json) => _$BusinessPeriodFromJson(json);
 
-@override final  String id;
+@override final  int id;
 @override final  String name;
 @override@Assert('startMinute >= 0 && startMinute < 1440') final  int startMinute;
 @override@Assert('endMinute > startMinute && endMinute <= 1440') final  int endMinute;
@@ -255,7 +255,7 @@ abstract mixin class _$BusinessPeriodCopyWith<$Res> implements $BusinessPeriodCo
   factory _$BusinessPeriodCopyWith(_BusinessPeriod value, $Res Function(_BusinessPeriod) _then) = __$BusinessPeriodCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name,@Assert('startMinute >= 0 && startMinute < 1440') int startMinute,@Assert('endMinute > startMinute && endMinute <= 1440') int endMinute
+ int id, String name,@Assert('startMinute >= 0 && startMinute < 1440') int startMinute,@Assert('endMinute > startMinute && endMinute <= 1440') int endMinute
 });
 
 
@@ -275,7 +275,7 @@ class __$BusinessPeriodCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? startMinute = null,Object? endMinute = null,}) {
   return _then(_BusinessPeriod(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,startMinute: null == startMinute ? _self.startMinute : startMinute // ignore: cast_nullable_to_non_nullable
 as int,endMinute: null == endMinute ? _self.endMinute : endMinute // ignore: cast_nullable_to_non_nullable
 as int,

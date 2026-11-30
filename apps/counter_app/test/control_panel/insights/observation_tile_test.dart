@@ -1,14 +1,11 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:counter_app/control_panel/insights/observation_tile.dart';
+import 'package:counter_app/control_panel/insights/details/observation_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
-Widget _tileApp(
-  List<core_domain.Observation> observations, {
-  bool? showInProgressLabel,
-}) => MaterialApp(
+Widget _tileApp(List<core_domain.Observation> observations, {bool? showInProgressLabel}) => MaterialApp(
   localizationsDelegates: Localization.localizationsDelegates,
   supportedLocales: Localization.supportedLocales,
   home: Scaffold(
@@ -17,7 +14,6 @@ Widget _tileApp(
         initiallyExpanded: true,
         isExpanded: true,
         observations: observations,
-        expectedSeconds: 300,
         areaId: 1,
         metric: core_domain.DashboardMetric.appear,
         measurement: null,
@@ -29,9 +25,7 @@ Widget _tileApp(
 );
 
 void main() {
-  testWidgets('shows covered seconds only for non-empty observations', (
-    tester,
-  ) async {
+  testWidgets('shows covered seconds only for non-empty observations', (tester) async {
     final observations = [
       core_domain.Observation(
         year: 2026,
@@ -53,13 +47,7 @@ void main() {
         areas: const [],
         frameCount: 1,
       ),
-      core_domain.Observation.missing(
-        year: 2026,
-        month: 10,
-        day: 26,
-        hour: 10,
-        minute: 10,
-      ),
+      core_domain.Observation.missing(year: 2026, month: 10, day: 26, hour: 10, minute: 10),
     ];
 
     await tester.pumpWidget(_tileApp(observations));
@@ -81,9 +69,7 @@ void main() {
     expect(tester.getSize(coverageText).width, 58);
   });
 
-  testWidgets('hides the in-progress label for 12 observations', (
-    tester,
-  ) async {
+  testWidgets('hides the in-progress label for 12 observations', (tester) async {
     final observations = List.generate(
       12,
       (index) => core_domain.Observation(
@@ -104,9 +90,7 @@ void main() {
     expect(find.text('In progress'), findsNothing);
   });
 
-  testWidgets('allows completed short periods to hide the in-progress label', (
-    tester,
-  ) async {
+  testWidgets('allows completed short periods to hide the in-progress label', (tester) async {
     final observations = [
       core_domain.Observation(
         year: 2026,

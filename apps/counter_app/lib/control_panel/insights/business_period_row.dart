@@ -2,6 +2,7 @@
 
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/insights/dashboard_formatter.dart';
+import 'package:counter_app/control_panel/insights/details/observation_tile.dart';
 import 'package:counter_app/control_panel/insights/insight_comparison_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -10,6 +11,12 @@ import 'package:shared_l10n/shared_l10n.dart';
 import '../utils/format_compact_duration.dart';
 import 'dashboard_chip.dart';
 import 'insight_comparison_period_dropdown.dart';
+
+const businessPeriodTimeStyle = TextStyle(
+  fontSize: 13,
+  fontFeatures: [FontFeature.tabularFigures()],
+  color: Colors.grey,
+);
 
 class BusinessPeriodRow extends StatelessWidget {
   const BusinessPeriodRow({
@@ -32,7 +39,7 @@ class BusinessPeriodRow extends StatelessWidget {
     final timeRange = '${_formatMinute(context, period.startMinute)} - ${_formatMinute(context, period.endMinute)}';
     final value = periodData.primary;
     final isUpcoming = periodData.status == core_domain.BusinessPeriodStatus.notStarted;
-    final title = _periodLabel(context, period.id, period.name);
+    final title = period.name;
     final comparisonValue = periodData.comparisonValue;
     final hasComparison = periodData.comparisonValue != null;
     final comparisonLabel = formatTrafficPeriodLabel(context, comparisonPeriod);
@@ -50,14 +57,7 @@ class BusinessPeriodRow extends StatelessWidget {
               textAlign: TextAlign.end,
               TextSpan(
                 children: [
-                  TextSpan(
-                    text: comparisonParts.number,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: fontColor,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
+                  TextSpan(text: comparisonParts.number, style: observationTileTimeStyle),
                   if (comparisonParts.unit.isNotEmpty)
                     TextSpan(
                       text: ' ${comparisonParts.unit}',
@@ -108,7 +108,7 @@ class BusinessPeriodRow extends StatelessWidget {
                     if (periodData.status == core_domain.BusinessPeriodStatus.inProgress)
                       Padding(
                         padding: const EdgeInsets.only(left: 6),
-                        child: DashboardChip.blue(label: context.l.insight_period_in_progress),
+                        child: DashboardChip.green(label: context.l.insight_period_in_progress),
                       ),
                   ],
                 ),
@@ -129,19 +129,14 @@ class BusinessPeriodRow extends StatelessWidget {
           // Row 2: time range (left), comparison (right)
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(
-                child: Text(
-                  timeRange,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              SizedBox(width: 94, child: Text(timeRange, style: businessPeriodTimeStyle)),
+              const SizedBox(width: 8),
+              if (!hasComparison)
+                Expanded(
+                  child: Text('-', textAlign: TextAlign.end, style: theme.textTheme.bodySmall),
                 ),
-              ),
-
-              if (!hasComparison) Text('-', textAlign: TextAlign.end, style: theme.textTheme.bodySmall),
-              if (hasComparison) ...buildComparison(),
+              if (hasComparison) Expanded(child: Row(children: buildComparison())),
             ],
           ),
         ],
@@ -190,13 +185,6 @@ String _formatPeriodMetricValue(
     core_domain.DashboardMetric.dwellTimeMax => (number: formatCompactDuration(context, value.round()), unit: ''),
   };
 }
-
-String _periodLabel(BuildContext context, String id, String fallback) => switch (id) {
-  'breakfast' => context.l.insight_period_breakfast,
-  'lunch' => context.l.insight_period_lunch,
-  'dinner' => context.l.insight_period_dinner,
-  _ => fallback,
-};
 
 String _formatNumber(BuildContext context, double value) =>
     NumberFormat('0.#', Localizations.localeOf(context).toString()).format(value);

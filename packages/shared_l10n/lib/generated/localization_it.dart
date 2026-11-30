@@ -26,6 +26,30 @@ class LocalizationIt extends Localization {
       'Conta le persone o i veicoli la cui prima posizione rilevata era all\'interno di quest\'area.\\n\\nUtile per capire dove inizia il tracciamento.\\n\\n(Principalmente per utenti avanzati)';
 
   @override
+  String get business_periods_screen_add => '時間帯を追加';
+
+  @override
+  String get business_periods_screen_delete_confirm => 'この営業時間を削除しますか？';
+
+  @override
+  String get business_periods_screen_empty => '営業時間がまだありません';
+
+  @override
+  String get business_periods_screen_end_time => '終了時刻';
+
+  @override
+  String get business_periods_screen_invalid_range => '終了時刻は開始時刻より後にしてください';
+
+  @override
+  String get business_periods_screen_name => '名前';
+
+  @override
+  String get business_periods_screen_start_time => '開始時刻';
+
+  @override
+  String get business_periods_screen_title => '営業時間';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter utilizza la fotocamera e l\'IA sul dispositivo per contare le persone. Per prima cosa, verifichiamo che il dispositivo sia compatibile.';
 
@@ -404,6 +428,9 @@ class LocalizationIt extends Localization {
 
   @override
   String get insight_objects_unit => 'oggetti';
+
+  @override
+  String get insight_past_hour_label => 'Ultima ora';
 
   @override
   String get insight_peak => 'Picco';

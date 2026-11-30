@@ -26,6 +26,33 @@ class LocalizationNl extends Localization {
       'Telt mensen of voertuigen waarvan de eerste gedetecteerde positie zich binnen dit gebied bevond.\\n\\nHandig om te begrijpen waar de tracking begint.\\n\\n(Voornamelijk bedoeld voor gevorderde gebruikers)';
 
   @override
+  String get business_periods_screen_add => 'Dodaj okres';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Usunąć te godziny działalności?';
+
+  @override
+  String get business_periods_screen_empty =>
+      'Brak jeszcze godzin działalności';
+
+  @override
+  String get business_periods_screen_end_time => 'Godzina zakończenia';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Godzina zakończenia musi być późniejsza niż rozpoczęcia';
+
+  @override
+  String get business_periods_screen_name => 'Nazwa';
+
+  @override
+  String get business_periods_screen_start_time => 'Godzina rozpoczęcia';
+
+  @override
+  String get business_periods_screen_title => 'Godziny działalności';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter gebruikt uw camera en AI op het apparaat om mensen te tellen. Laten we eerst controleren of uw apparaat compatibel is.';
 
@@ -403,6 +430,9 @@ class LocalizationNl extends Localization {
 
   @override
   String get insight_objects_unit => 'objecten';
+
+  @override
+  String get insight_past_hour_label => 'Afgelopen uur';
 
   @override
   String get insight_peak => 'Piek';

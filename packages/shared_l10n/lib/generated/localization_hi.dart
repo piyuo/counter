@@ -26,6 +26,33 @@ class LocalizationHi extends Localization {
       'उन लोगों या वाहनों की संख्या गिनता है जिनकी पहली पहचान की गई स्थिति इस क्षेत्र के भीतर थी।\\n\\nयह समझने में मदद करता है कि ट्रैकिंग कहाँ से शुरू होती है।\\n\\n(मुख्य रूप से उन्नत उपयोगकर्ताओं के लिए)';
 
   @override
+  String get business_periods_screen_add => 'अवधि जोड़ें';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'क्या यह व्यावसायिक अवधि हटानी है?';
+
+  @override
+  String get business_periods_screen_empty =>
+      'अभी तक कोई व्यावसायिक अवधि नहीं है';
+
+  @override
+  String get business_periods_screen_end_time => 'समाप्ति का समय';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'समाप्ति का समय शुरू होने के समय के बाद होना चाहिए';
+
+  @override
+  String get business_periods_screen_name => 'नाम';
+
+  @override
+  String get business_periods_screen_start_time => 'शुरू होने का समय';
+
+  @override
+  String get business_periods_screen_title => 'व्यावसायिक अवधि';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter आपके कैमरे और डिवाइस पर चलने वाले AI का उपयोग लोगों की गिनती के लिए करता है। पहले यह सुनिश्चित करें कि आपका डिवाइस संगत है।';
 
@@ -407,6 +434,9 @@ class LocalizationHi extends Localization {
 
   @override
   String get insight_objects_unit => 'वस्तुएँ';
+
+  @override
+  String get insight_past_hour_label => 'पिछला घंटा';
 
   @override
   String get insight_peak => 'अधिकतम';

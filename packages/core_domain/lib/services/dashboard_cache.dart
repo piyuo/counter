@@ -160,7 +160,7 @@ class _SnapshotKey {
       for (final area in customAreas)
         if (area.enabled && area.id != kGlobalAreaId) (area.id, area.name),
     ];
-    final periodConfiguration = <(String, String, int, int)>[
+    final periodConfiguration = <(int, String, int, int)>[
       for (final period in businessPeriods) (period.id, period.name, period.startMinute, period.endMinute),
     ];
     final periodTimeState = <(BusinessPeriodStatus, int)>[];
@@ -186,7 +186,7 @@ class _SnapshotKey {
   final ObservationSeries comparisonSeries;
   final int currentSlotEnd;
   final List<(int, String)> areaConfiguration;
-  final List<(String, String, int, int)> periodConfiguration;
+  final List<(int, String, int, int)> periodConfiguration;
   final List<(BusinessPeriodStatus, int)> periodTimeState;
 
   bool matches(_SnapshotKey other) {

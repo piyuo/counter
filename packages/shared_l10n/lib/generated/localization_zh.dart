@@ -26,6 +26,30 @@ class LocalizationZh extends Localization {
       '統計首次偵測位置位於此區域內的人員或車輛數量。\\n\\n可協助了解追蹤目標最初出現的位置。\\n\\n（主要提供進階使用者使用）';
 
   @override
+  String get business_periods_screen_add => '新增時段';
+
+  @override
+  String get business_periods_screen_delete_confirm => '要刪除此營業時段嗎？';
+
+  @override
+  String get business_periods_screen_empty => '目前沒有營業時段';
+
+  @override
+  String get business_periods_screen_end_time => '結束時間';
+
+  @override
+  String get business_periods_screen_invalid_range => '結束時間必須晚於開始時間';
+
+  @override
+  String get business_periods_screen_name => '名稱';
+
+  @override
+  String get business_periods_screen_start_time => '開始時間';
+
+  @override
+  String get business_periods_screen_title => '營業時段';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter 使用您的相機與裝置端 AI 來計數人員。首先，讓我們確認您的裝置相容。';
 
@@ -385,6 +409,9 @@ class LocalizationZh extends Localization {
 
   @override
   String get insight_objects_unit => '物件';
+
+  @override
+  String get insight_past_hour_label => '過去一小時';
 
   @override
   String get insight_peak => '最高值';
@@ -1003,6 +1030,30 @@ class LocalizationZhCn extends LocalizationZh {
       '统计首次检测位置位于此区域内的人员或车辆数量。\\n\\n有助于了解跟踪从何处开始。\\n\\n（主要供高级用户使用）';
 
   @override
+  String get business_periods_screen_add => '新增时段';
+
+  @override
+  String get business_periods_screen_delete_confirm => '删除此营业时段吗？';
+
+  @override
+  String get business_periods_screen_empty => '暂无营业时段。';
+
+  @override
+  String get business_periods_screen_end_time => '结束时间';
+
+  @override
+  String get business_periods_screen_invalid_range => '结束时间必须晚于开始时间';
+
+  @override
+  String get business_periods_screen_name => '名称';
+
+  @override
+  String get business_periods_screen_start_time => '开始时间';
+
+  @override
+  String get business_periods_screen_title => '营业时段';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter 使用您的摄像头和设备端 AI 来统计人数。首先，请确认您的设备兼容。';
 
@@ -1362,6 +1413,9 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get insight_objects_unit => '物体';
+
+  @override
+  String get insight_past_hour_label => '过去一小时';
 
   @override
   String get insight_peak => '峰值';

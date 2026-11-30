@@ -1,6 +1,8 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_runtime/insight/observation_series_helpers.dart';
+import 'package:counter_app/control_panel/insights/business_period_row.dart';
 import 'package:counter_app/control_panel/insights/dashboard_formatter.dart';
+import 'package:counter_app/control_panel/insights/primary_metric.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,12 +10,13 @@ import 'package:intl/intl.dart';
 import 'package:liquid_glass_widgets/widgets/feedback/glass_progress_indicator.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
-import 'insights/breakdown_row.dart';
-import 'insights/equation.dart';
-import 'insights/metric_detail_period_dropdown.dart';
-import 'insights/observation_tile.dart';
-import 'utils/dashboard_utils.dart';
-import 'utils/format_compact_duration.dart';
+import '../../business_period_util.dart';
+import '../../utils/dashboard_utils.dart';
+import '../../utils/format_compact_duration.dart';
+import '../metric_detail_period_dropdown.dart';
+import 'breakdown_row.dart';
+import 'equation.dart';
+import 'observation_tile.dart';
 
 class MetricDetailScreen extends ConsumerStatefulWidget {
   const MetricDetailScreen({required this.areaId, required this.metric, super.key});
@@ -22,14 +25,14 @@ class MetricDetailScreen extends ConsumerStatefulWidget {
   final core_domain.DashboardMetric metric;
 
   @override
-  ConsumerState<MetricDetailScreen> createState() => _ObservationScreenState();
+  ConsumerState<MetricDetailScreen> createState() => _MetricDetailScreenState();
 }
 
-class _ObservationScreenState extends ConsumerState<MetricDetailScreen> {
+class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
   core_domain.TrafficPeriod _trafficPeriod = core_domain.TrafficPeriod.today;
   DateTime _customDate = DateUtils.dateOnly(DateTime.now());
   final Map<int, bool> _expandedHours = {};
-  final Map<String, bool> _expandedBusinessPeriods = {};
+  final Map<int, bool> _expandedBusinessPeriods = {};
   late Future<core_domain.ObservationSeries?> _observationsFuture;
   (core_domain.TrafficPeriod, DateTime)? _loadedKey;
 
@@ -133,7 +136,6 @@ class _ObservationScreenState extends ConsumerState<MetricDetailScreen> {
             setState(() => _expandedHours[hour] = expanded);
           },
           observations: byHour[hour]!,
-          expectedSeconds: 3600, // observations only hour data
           areaId: widget.areaId,
           metric: widget.metric,
           measurement: hourlySummaries[hour]!.measurement,
@@ -185,7 +187,6 @@ class _ObservationScreenState extends ConsumerState<MetricDetailScreen> {
       isExpanded: _expandedBusinessPeriods[period.id],
       onExpansionChanged: (expanded) => setState(() => _expandedBusinessPeriods[period.id] = expanded),
       observations: group.observations,
-      expectedSeconds: expectedSeconds,
       areaId: widget.areaId,
       metric: widget.metric,
       measurement: core_domain.calculateInsightMetricFromObservationsInRange(
@@ -199,36 +200,14 @@ class _ObservationScreenState extends ConsumerState<MetricDetailScreen> {
       timeFormat: timeFormat,
       detectionType: detectionType,
       showInProgressLabel: isInProgress,
-      titleBuilder: (_) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
+      titleBuilder: (_) => Wrap(
         children: [
-          Text(_businessPeriodLabel(context, period)),
-          Text(
-            _businessPeriodTimeRange(period, timeFormat),
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-          ),
+          Text(period.name, style: observationTileTitleStyle),
+          const SizedBox(width: 6),
+          Text(formatBusinessPeriod(context, period), style: businessPeriodTimeStyle),
         ],
       ),
     );
-  }
-
-  String _businessPeriodLabel(BuildContext context, core_domain.BusinessPeriod period) => switch (period.id) {
-    'breakfast' => context.l.insight_period_breakfast,
-    'lunch' => context.l.insight_period_lunch,
-    'dinner' => context.l.insight_period_dinner,
-    _ => period.name,
-  };
-
-  String _businessPeriodTimeRange(core_domain.BusinessPeriod period, DateFormat timeFormat) {
-    String formatMinute(int minute) {
-      if (minute == 1440) return '24:00';
-      return timeFormat.format(DateTime(2000, 1, 1, minute ~/ 60, minute % 60));
-    }
-
-    return '${formatMinute(period.startMinute)} – ${formatMinute(period.endMinute)}';
   }
 
   @override
@@ -291,7 +270,7 @@ class _ObservationScreenState extends ConsumerState<MetricDetailScreen> {
                 MetricDetailPeriodDropdown(value: _trafficPeriod, customDate: _customDate, onChanged: _selectPeriod),
                 ...businessPeriodTiles,
                 if (businessPeriodTiles.isNotEmpty)
-                  const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: Divider(height: 1)),
+                  const Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, 16), child: Divider(height: 1)),
                 if (observations == null || observations.isEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 16),
@@ -371,26 +350,19 @@ class _PrimaryMetricDetailState extends ConsumerState<_PrimaryMetricDetail> {
         ),
         if (recentHourObservations != null && recentHourObservations.isNotEmpty)
           ObservationTile(
+            colorOngoing: Colors.green,
             initiallyExpanded: true,
             isExpanded: _isRecentHourExpanded,
             onExpansionChanged: (expanded) => setState(() => _isRecentHourExpanded = expanded),
             observations: recentHourObservations.items,
-            expectedSeconds: 3600, // observations only content recent hour
             areaId: widget.areaId,
             metric: widget.metric,
             measurement: primaryMeasure,
             timeFormat: DateFormat.Hm(Localizations.localeOf(context).toString()),
             detectionType: detectionType,
             minTileHeight: 32,
-            titleBuilder: (_) => const SizedBox.shrink(),
-            trailingBuilder: (timeText) => Text(
-              timeText,
-              style: const TextStyle(
-                fontWeight: FontWeight.w700,
-                fontSize: 32,
-                fontFeatures: [FontFeature.tabularFigures()],
-              ),
-            ),
+            titleBuilder: (_) => Text(context.l.insight_past_hour_label, style: observationTileTitleStyle),
+            trailingBuilder: (timeText) => Text(timeText, style: primaryMetricStyle),
           ),
       ],
     );

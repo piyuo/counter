@@ -224,6 +224,18 @@ sealed class Observation with _$Observation {
 
   int get missingSeconds => expectedSeconds - coveredSeconds;
 
+  /// Whether this five-minute observation's wall-clock interval contains now.
+  ///
+  /// The start is inclusive and the end is exclusive. Other granularity's do
+  /// not represent five-minute slots and return false.
+  bool get isOngoing {
+    if (granularity != ObservationGranularity.minutes5) return false;
+
+    final now = DateTime.now();
+    final start = dateTime;
+    return !now.isBefore(start) && now.isBefore(start.add(const Duration(minutes: 5)));
+  }
+
   /// String form of the business date. The format depends on [granularity]:
   ///
   /// - minutes5, hour, day: `2026-08-26`

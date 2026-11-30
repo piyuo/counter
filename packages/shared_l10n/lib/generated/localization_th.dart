@@ -26,6 +26,32 @@ class LocalizationTh extends Localization {
       'นับจำนวนคนหรือยานพาหนะที่ตรวจพบตำแหน่งแรกอยู่ภายในพื้นที่นี้\\n\\nช่วยให้เข้าใจว่าการติดตามเริ่มต้นจากจุดใด\\n\\n(เหมาะสำหรับผู้ใช้ขั้นสูง)';
 
   @override
+  String get business_periods_screen_add => 'Dönem ekle';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Bu işletme dönemi silinsin mi?';
+
+  @override
+  String get business_periods_screen_empty => 'Henüz işletme dönemi yok';
+
+  @override
+  String get business_periods_screen_end_time => 'Bitiş saati';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Bitiş saati başlangıç saatinden sonra olmalıdır';
+
+  @override
+  String get business_periods_screen_name => 'Ad';
+
+  @override
+  String get business_periods_screen_start_time => 'Başlangıç saati';
+
+  @override
+  String get business_periods_screen_title => 'İşletme dönemleri';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter ใช้กล้องและ AI บนอุปกรณ์เพื่อนับจำนวนคน ก่อนอื่นมาตรวจสอบว่าอุปกรณ์ของคุณรองรับหรือไม่';
 
@@ -405,6 +431,9 @@ class LocalizationTh extends Localization {
 
   @override
   String get insight_objects_unit => 'วัตถุ';
+
+  @override
+  String get insight_past_hour_label => '1 ชั่วโมงที่ผ่านมา';
 
   @override
   String get insight_peak => 'สูงสุด';

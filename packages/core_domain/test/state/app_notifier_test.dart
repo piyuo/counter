@@ -13,15 +13,18 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('AppNotifier', () {
-    test('setBusinessDataServer() persists business server details and stores token in runtime+secure state', () async {
-      const businessServer = BusinessPiyuoServer(
-        url: 'https://piyuo.com/api/v1',
-        projectName: 'Store One',
-        projectId: 'project-id',
-        assignedId: 'assigned-id',
-        assignedName: 'Counter Device',
+    test('saveBusinessPeriods persists the configured periods', () async {
+      const periods = [
+        BusinessPeriod(
+          id: 0,
+          name: 'Morning',
+          startMinute: 480,
+          endMinute: 600,
+        ),
+      ];
+      final repo = _FakeAppStateRepository(
+        const AppState(deviceId: 'device-id'),
       );
-      final repo = _FakeAppStateRepository(const AppState(deviceId: 'device-id'));
       final tokenService = _FakeTokenGeneratorService('unused-token');
       final authStorage = _FakeAuthStorageService();
       final hardwareService = _FakeHardwareCapabilityService();
@@ -30,7 +33,45 @@ void main() {
           appStateRepositoryProvider.overrideWith((ref) => repo),
           tokenGeneratorServiceProvider.overrideWith((ref) => tokenService),
           authStorageServiceProvider.overrideWith((ref) => authStorage),
-          hardwareCapabilityServiceProvider.overrideWith((ref) => hardwareService),
+          hardwareCapabilityServiceProvider.overrideWith(
+            (ref) => hardwareService,
+          ),
+          usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await container.read(appProvider.notifier).saveBusinessPeriods(periods);
+
+      expect(
+        (await container.read(appProvider.future)).businessPeriods,
+        periods,
+      );
+      expect(repo.savedStates.single.businessPeriods, periods);
+    });
+
+    test('setBusinessDataServer() persists business server details and stores token in runtime+secure state', () async {
+      const businessServer = BusinessPiyuoServer(
+        url: 'https://piyuo.com/api/v1',
+        projectName: 'Store One',
+        projectId: 'project-id',
+        assignedId: 'assigned-id',
+        assignedName: 'Counter Device',
+      );
+      final repo = _FakeAppStateRepository(
+        const AppState(deviceId: 'device-id'),
+      );
+      final tokenService = _FakeTokenGeneratorService('unused-token');
+      final authStorage = _FakeAuthStorageService();
+      final hardwareService = _FakeHardwareCapabilityService();
+      final container = ProviderContainer(
+        overrides: [
+          appStateRepositoryProvider.overrideWith((ref) => repo),
+          tokenGeneratorServiceProvider.overrideWith((ref) => tokenService),
+          authStorageServiceProvider.overrideWith((ref) => authStorage),
+          hardwareCapabilityServiceProvider.overrideWith(
+            (ref) => hardwareService,
+          ),
           usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
         ],
       );
@@ -44,14 +85,21 @@ void main() {
 
       expect(appState.currentDataServer, businessServer);
       expect(runtimeState.bearerToken, 'secure-token');
-      expect(authStorage.store[getKeyFromDataServerSelection(DataServerSelection.businessPiyuo)], 'secure-token');
+      expect(
+        authStorage.store[getKeyFromDataServerSelection(
+          DataServerSelection.businessPiyuo,
+        )],
+        'secure-token',
+      );
       expect(repo.saveCalls, 1);
       expect(tokenService.callCount, 0);
     });
 
     test('selectPersonalCustomServer() stores a custom personal server URL for reuse later', () async {
       const customUrl = 'https://example.com/counter';
-      final repo = _FakeAppStateRepository(const AppState(deviceId: 'device-id'));
+      final repo = _FakeAppStateRepository(
+        const AppState(deviceId: 'device-id'),
+      );
       final tokenService = _FakeTokenGeneratorService('unused-token');
       final authStorage = _FakeAuthStorageService();
       final hardwareService = _FakeHardwareCapabilityService();
@@ -60,7 +108,9 @@ void main() {
           appStateRepositoryProvider.overrideWith((ref) => repo),
           tokenGeneratorServiceProvider.overrideWith((ref) => tokenService),
           authStorageServiceProvider.overrideWith((ref) => authStorage),
-          hardwareCapabilityServiceProvider.overrideWith((ref) => hardwareService),
+          hardwareCapabilityServiceProvider.overrideWith(
+            (ref) => hardwareService,
+          ),
           usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
         ],
       );
@@ -71,7 +121,10 @@ void main() {
       await notifier.selectPersonalCustomServer(customUrl, 'custom-token');
       final state = await container.read(appProvider.future);
 
-      expect(state.currentDataServer, const DataServer.personalCustom(url: customUrl));
+      expect(
+        state.currentDataServer,
+        const DataServer.personalCustom(url: customUrl),
+      );
       expect(repo.saveCalls, 1);
       expect(tokenService.callCount, 0);
     });
@@ -93,7 +146,9 @@ void main() {
           appStateRepositoryProvider.overrideWith((ref) => repo),
           tokenGeneratorServiceProvider.overrideWith((ref) => tokenService),
           authStorageServiceProvider.overrideWith((ref) => authStorage),
-          hardwareCapabilityServiceProvider.overrideWith((ref) => hardwareService),
+          hardwareCapabilityServiceProvider.overrideWith(
+            (ref) => hardwareService,
+          ),
           usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
         ],
       );
@@ -109,36 +164,43 @@ void main() {
       expect(tokenService.callCount, 0);
     });
 
-    test('applyServerConfigOverrides() applies only non-null fields in one save', () async {
-      final repo = _FakeAppStateRepository(const AppState(deviceId: 'device-id'));
-      final tokenService = _FakeTokenGeneratorService('unused-token');
-      final hardwareService = _FakeHardwareCapabilityService();
-      final authStorage = _FakeAuthStorageService();
-      final container = ProviderContainer(
-        overrides: [
-          appStateRepositoryProvider.overrideWith((ref) => repo),
-          tokenGeneratorServiceProvider.overrideWith((ref) => tokenService),
-          hardwareCapabilityServiceProvider.overrideWith((ref) => hardwareService),
-          authStorageServiceProvider.overrideWith((ref) => authStorage),
-          usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
-        ],
-      );
-      addTearDown(container.dispose);
+    test(
+      'applyServerConfigOverrides() applies only non-null fields in one save',
+      () async {
+        final repo = _FakeAppStateRepository(
+          const AppState(deviceId: 'device-id'),
+        );
+        final tokenService = _FakeTokenGeneratorService('unused-token');
+        final hardwareService = _FakeHardwareCapabilityService();
+        final authStorage = _FakeAuthStorageService();
+        final container = ProviderContainer(
+          overrides: [
+            appStateRepositoryProvider.overrideWith((ref) => repo),
+            tokenGeneratorServiceProvider.overrideWith((ref) => tokenService),
+            hardwareCapabilityServiceProvider.overrideWith(
+              (ref) => hardwareService,
+            ),
+            authStorageServiceProvider.overrideWith((ref) => authStorage),
+            usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
+          ],
+        );
+        addTearDown(container.dispose);
 
-      final notifier = container.read(appProvider.notifier);
+        final notifier = container.read(appProvider.notifier);
 
-      await notifier.applyServerConfigOverrides(
-        detectionType: DetectionType.vehicle,
-        deliveryConfig: const UploadConfig(wallClockCadenceMin: 15),
-      );
-      final state = await container.read(appProvider.future);
+        await notifier.applyServerConfigOverrides(
+          detectionType: DetectionType.vehicle,
+          deliveryConfig: const UploadConfig(wallClockCadenceMin: 15),
+        );
+        final state = await container.read(appProvider.future);
 
-      expect(state.detectionType, DetectionType.vehicle);
-      expect(state.uploadConfig.wallClockCadenceMin, 15);
-      expect(state.detectionParams, const DetectionParams());
-      expect(repo.saveCalls, 1);
-      expect(tokenService.callCount, 0);
-    });
+        expect(state.detectionType, DetectionType.vehicle);
+        expect(state.uploadConfig.wallClockCadenceMin, 15);
+        expect(state.detectionParams, const DetectionParams());
+        expect(repo.saveCalls, 1);
+        expect(tokenService.callCount, 0);
+      },
+    );
   });
 }
 

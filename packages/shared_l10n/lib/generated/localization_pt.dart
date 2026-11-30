@@ -26,6 +26,33 @@ class LocalizationPt extends Localization {
       'Conta pessoas ou veículos cuja primeira posição detectada estava dentro desta área.\\n\\nÚtil para entender onde o rastreamento começa.\\n\\n(Principalmente para usuários avançados)';
 
   @override
+  String get business_periods_screen_add => 'Adaugă perioadă';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Ștergeți această perioadă de activitate?';
+
+  @override
+  String get business_periods_screen_empty =>
+      'Nu există încă perioade de activitate';
+
+  @override
+  String get business_periods_screen_end_time => 'Ora de sfârșit';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Ora de sfârșit trebuie să fie după ora de început';
+
+  @override
+  String get business_periods_screen_name => 'Nume';
+
+  @override
+  String get business_periods_screen_start_time => 'Ora de început';
+
+  @override
+  String get business_periods_screen_title => 'Perioade de activitate';
+
+  @override
   String get camera_test_screen_help =>
       'O Piyuo Counter usa a câmera e a IA no dispositivo para contar pessoas. Primeiro, vamos verificar se o seu dispositivo é compatível.';
 
@@ -404,6 +431,9 @@ class LocalizationPt extends Localization {
 
   @override
   String get insight_objects_unit => 'objetos';
+
+  @override
+  String get insight_past_hour_label => 'Última hora';
 
   @override
   String get insight_peak => 'Pico';

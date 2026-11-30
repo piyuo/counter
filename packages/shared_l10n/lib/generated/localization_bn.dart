@@ -26,6 +26,32 @@ class LocalizationBn extends Localization {
       'যেসব মানুষ বা যানবাহনের প্রথম শনাক্ত অবস্থান এই এলাকার ভিতরে ছিল, তাদের সংখ্যা গণনা করে।\\n\\nট্র্যাকিং কোথা থেকে শুরু হয়েছে তা বুঝতে সহায়ক।\\n\\n(মূলত উন্নত ব্যবহারকারীদের জন্য)';
 
   @override
+  String get business_periods_screen_add => 'সময়কাল যোগ করুন';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'এই ব্যবসার সময়কাল মুছে ফেলবেন?';
+
+  @override
+  String get business_periods_screen_empty => 'এখনও কোনো ব্যবসার সময়কাল নেই';
+
+  @override
+  String get business_periods_screen_end_time => 'শেষ সময়';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'শেষের সময় শুরুর সময়ের পরে হতে হবে';
+
+  @override
+  String get business_periods_screen_name => 'নাম';
+
+  @override
+  String get business_periods_screen_start_time => 'শুরুর সময়';
+
+  @override
+  String get business_periods_screen_title => 'ব্যবসার সময়কাল';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter আপনার ক্যামেরা এবং ডিভাইসে চলা AI ব্যবহার করে মানুষ গণনা করে। প্রথমে নিশ্চিত করা যাক যে আপনার ডিভাইসটি সমর্থিত।';
 
@@ -404,6 +430,9 @@ class LocalizationBn extends Localization {
 
   @override
   String get insight_objects_unit => 'বস্তু';
+
+  @override
+  String get insight_past_hour_label => 'গত ১ ঘণ্টা';
 
   @override
   String get insight_peak => 'সর্বোচ্চ';

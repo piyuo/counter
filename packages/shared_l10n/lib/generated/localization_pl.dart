@@ -26,6 +26,33 @@ class LocalizationPl extends Localization {
       'Zlicza osoby lub pojazdy, których pierwsza wykryta pozycja znajdowała się w tym obszarze.\\n\\nPomaga zrozumieć, gdzie rozpoczyna się śledzenie.\\n\\n(Głównie dla zaawansowanych użytkowników)';
 
   @override
+  String get business_periods_screen_add => 'Adicionar período';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Excluir este período comercial?';
+
+  @override
+  String get business_periods_screen_empty =>
+      'Ainda não há períodos comerciais';
+
+  @override
+  String get business_periods_screen_end_time => 'Hora de término';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'A hora de término deve ser posterior à hora de início';
+
+  @override
+  String get business_periods_screen_name => 'Nome';
+
+  @override
+  String get business_periods_screen_start_time => 'Hora de início';
+
+  @override
+  String get business_periods_screen_title => 'Períodos comerciais';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter używa kamery i AI działającej na urządzeniu do liczenia osób. Najpierw sprawdźmy, czy Twoje urządzenie jest zgodne.';
 
@@ -405,6 +432,9 @@ class LocalizationPl extends Localization {
 
   @override
   String get insight_objects_unit => 'obiekty';
+
+  @override
+  String get insight_past_hour_label => 'Ostatnia godzina';
 
   @override
   String get insight_peak => 'Szczyt';

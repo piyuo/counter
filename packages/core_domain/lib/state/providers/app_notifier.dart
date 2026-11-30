@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:core_domain/app_flow/models/app_flow.dart';
 import 'package:core_domain/app_flow/models/app_flow_event.dart';
 import 'package:core_domain/app_flow/providers/app_flow_notifier.dart';
+import 'package:core_domain/model/business_period.dart';
 import 'package:core_domain/services/hardware_capability_service.dart';
 import 'package:core_domain/services/token_generator_service.dart';
 import 'package:core_domain/services/usage_service.dart';
@@ -34,6 +35,7 @@ abstract class AppController {
   Future<void> setDetectionType(DetectionType detectionType);
   Future<void> setDetectionParams(DetectionParams detectionParams);
   Future<void> saveInterestAreaDatas(List<InterestArea> areas);
+  Future<void> saveBusinessPeriods(List<BusinessPeriod> periods);
   Future<void> selectPersonalPiyuoServer();
   Future<void> selectPersonalCustomServer(String url, String token);
   Future<void> selectBusinessPiyuoServer(BusinessPiyuoServer server, String token);
@@ -249,6 +251,14 @@ class AppNotifier extends _$AppNotifier implements AppController {
   Future<void> saveInterestAreaDatas(List<InterestArea> areas) async {
     final current = await future;
     final updated = current.copyWith(interestAreas: areas);
+    state = AsyncData(updated);
+    await repo.save(updated);
+  }
+
+  @override
+  Future<void> saveBusinessPeriods(List<BusinessPeriod> periods) async {
+    final current = await future;
+    final updated = current.copyWith(businessPeriods: periods);
     state = AsyncData(updated);
     await repo.save(updated);
   }

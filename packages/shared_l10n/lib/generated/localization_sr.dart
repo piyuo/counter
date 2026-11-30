@@ -26,6 +26,32 @@ class LocalizationSr extends Localization {
       'Broji ljude ili vozila čija je prva otkrivena pozicija bila unutar ove oblasti.\\n\\nPomaže da se razume gde praćenje počinje.\\n\\n(Uglavnom namenjeno naprednim korisnicima)';
 
   @override
+  String get business_periods_screen_add => 'เพิ่มช่วงเวลา';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'ลบช่วงเวลาทำการนี้หรือไม่?';
+
+  @override
+  String get business_periods_screen_empty => 'ยังไม่มีช่วงเวลาทำการ';
+
+  @override
+  String get business_periods_screen_end_time => 'เวลาสิ้นสุด';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่มต้น';
+
+  @override
+  String get business_periods_screen_name => 'ชื่อ';
+
+  @override
+  String get business_periods_screen_start_time => 'เวลาเริ่มต้น';
+
+  @override
+  String get business_periods_screen_title => 'ช่วงเวลาทำการ';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter koristi kameru i AI na uređaju za brojanje ljudi. Hajde prvo da proverimo da li je vaš uređaj kompatibilan.';
 
@@ -405,6 +431,9 @@ class LocalizationSr extends Localization {
 
   @override
   String get insight_objects_unit => 'objekti';
+
+  @override
+  String get insight_past_hour_label => 'Poslednji sat';
 
   @override
   String get insight_peak => 'Maksimum';

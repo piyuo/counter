@@ -1,11 +1,18 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_l10n/shared_l10n.dart';
 
 import 'dashboard_chip.dart';
 import 'dashboard_formatter.dart';
 import 'insight_comparison_indicator.dart';
 import 'insight_comparison_period_dropdown.dart';
+
+const primaryMetricStyle = TextStyle(
+  fontSize: 28,
+  fontWeight: FontWeight.w700,
+  fontFeatures: [FontFeature.tabularFigures()],
+);
 
 class PrimaryMetric extends ConsumerWidget {
   const PrimaryMetric({
@@ -29,7 +36,6 @@ class PrimaryMetric extends ConsumerWidget {
     final appState = ref.watch(core_domain.appProvider).asData?.value;
     final detectionType = appState?.detectionType;
     final unit = formatDashboardMeasurementUnit(context, primaryMeasure, detectionType);
-    final statusColor = formatObservationStatusColor(context, observationStatus);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -37,12 +43,20 @@ class PrimaryMetric extends ConsumerWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            DashboardChip(
+            DashboardChip.colored(
               label: formatObservationStatusLabel(context, observationStatus),
               tooltip: formatObservationStatusTooltip(context, observationStatus),
-              textColor: statusColor.withValues(alpha: 0.9),
-              backgroundColor: statusColor.withValues(alpha: 0.18),
+              color: metricColor,
             ),
+            const SizedBox(width: 8),
+            if (observationStatus == core_domain.ObservationStatus.started)
+              DashboardChip.colored(
+                label: context.l.insight_past_hour_label,
+                tooltip: context.l.insight_past_hour_label,
+                color: metricColor,
+              ),
+            const SizedBox(width: 8),
+
             Expanded(
               child: Text.rich(
                 textAlign: TextAlign.end,
@@ -50,11 +64,7 @@ class PrimaryMetric extends ConsumerWidget {
                   children: [
                     TextSpan(
                       text: formatDashboardMeasurement(context, primaryMeasure),
-                      style: theme.textTheme.headlineMedium?.copyWith(
-                        color: metricColor,
-                        fontWeight: FontWeight.w700,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
+                      style: primaryMetricStyle.copyWith(color: metricColor),
                     ),
                     if (unit.isNotEmpty)
                       TextSpan(

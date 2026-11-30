@@ -70,6 +70,37 @@ void main() {
   });
 
   group('Observation derived metrics', () {
+    test('isOngoing is true for the current five-minute interval', () {
+      final now = DateTime.now();
+      final observation = _observation(
+        year: now.year,
+        month: now.month,
+        day: now.day,
+        hour: now.hour,
+        minute: now.minute - now.minute % 5,
+      );
+
+      expect(observation.isOngoing, isTrue);
+    });
+
+    test('isOngoing is false outside the interval and for other granularities', () {
+      final now = DateTime.now();
+      final past = _observation(year: 2000, month: 1, day: 1);
+      final future = _observation(year: 2100, month: 1, day: 1);
+      final hourly = _observation(
+        year: now.year,
+        granularity: ObservationGranularity.hour,
+        month: now.month,
+        day: now.day,
+        hour: now.hour,
+        minute: -1,
+      );
+
+      expect(past.isOngoing, isFalse);
+      expect(future.isOngoing, isFalse);
+      expect(hourly.isOngoing, isFalse);
+    });
+
     test('identifies weekends from the business-local date and payload', () {
       final friday = _observation(year: 2026, month: 8, day: 28);
       final saturday = _observation(year: 2026, month: 8, day: 29);

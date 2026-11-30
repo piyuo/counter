@@ -160,6 +160,12 @@ class SettingsScreen extends ConsumerWidget {
                       onTap: () {},
                     ),
                   ListTile(
+                    leading: const Icon(Icons.schedule),
+                    title: Text(context.l.business_periods_screen_title),
+                    trailing: const Icon(Icons.arrow_forward_ios),
+                    onTap: () => ref.push(const core_domain.OpenBusinessPeriods()),
+                  ),
+                  ListTile(
                     leading: const Icon(Icons.language),
                     title: Text(context.l.settings_screen_language_title),
                     subtitle: Text(currentLocalDisplayLabel),

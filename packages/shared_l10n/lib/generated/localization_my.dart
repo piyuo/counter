@@ -26,6 +26,32 @@ class LocalizationMy extends Localization {
       'ပထမဆုံးတွေ့ရှိသော တည်နေရာသည် ဤဧရိယာအတွင်းရှိ လူများ သို့မဟုတ် ယာဉ်များကို ရေတွက်သည်။\\n\\nTracking စတင်သည့်နေရာကို နားလည်ရန် အသုံးဝင်သည်။\\n\\n(အဆင့်မြင့်အသုံးပြုသူများအတွက်)';
 
   @override
+  String get business_periods_screen_add => 'Periode toevoegen';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Deze openingstijd verwijderen?';
+
+  @override
+  String get business_periods_screen_empty => 'Er zijn nog geen openingstijden';
+
+  @override
+  String get business_periods_screen_end_time => 'Eindtijd';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'De eindtijd moet na de starttijd liggen.';
+
+  @override
+  String get business_periods_screen_name => 'Naam';
+
+  @override
+  String get business_periods_screen_start_time => 'Starttijd';
+
+  @override
+  String get business_periods_screen_title => 'Openingstijden';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter သည် ကင်မရာနှင့် စက်ပေါ်ရှိ AI ကို အသုံးပြု၍ လူကို ရေတွက်သည်။ ဦးစွာ သင့်စက်သည် အသုံးပြုနိုင်ကြောင်း စစ်ဆေးကြပါစို့။';
 
@@ -406,6 +432,9 @@ class LocalizationMy extends Localization {
 
   @override
   String get insight_objects_unit => 'အရာဝတ္ထုများ';
+
+  @override
+  String get insight_past_hour_label => 'လွန်ခဲ့သော ၁ နာရီ';
 
   @override
   String get insight_peak => 'အမြင့်ဆုံး';

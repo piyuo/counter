@@ -26,6 +26,32 @@ class LocalizationHe extends Localization {
       'סופר אנשים או כלי רכב שהמיקום הראשון שזוהה עבורם היה בתוך אזור זה.\\n\\nמסייע להבין היכן מתחיל המעקב.\\n\\n(מיועד בעיקר למשתמשים מתקדמים)';
 
   @override
+  String get business_periods_screen_add => 'הוסף תקופה';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'למחוק את שעות הפעילות האלה?';
+
+  @override
+  String get business_periods_screen_empty => 'עדיין אין שעות פעילות';
+
+  @override
+  String get business_periods_screen_end_time => 'שעת סיום';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'שעת הסיום חייבת להיות אחרי שעת ההתחלה';
+
+  @override
+  String get business_periods_screen_name => 'שם';
+
+  @override
+  String get business_periods_screen_start_time => 'שעת התחלה';
+
+  @override
+  String get business_periods_screen_title => 'עסקים שעות';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter משתמש במצלמה וב-AI שפועל במכשיר כדי לספור אנשים. תחילה נוודא שהמכשיר שלך תואם.';
 
@@ -403,6 +429,9 @@ class LocalizationHe extends Localization {
 
   @override
   String get insight_objects_unit => 'עצמים';
+
+  @override
+  String get insight_past_hour_label => 'השעה האחרונה';
 
   @override
   String get insight_peak => 'שיא';

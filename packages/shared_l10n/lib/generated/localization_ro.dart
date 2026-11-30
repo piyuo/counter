@@ -26,6 +26,32 @@ class LocalizationRo extends Localization {
       'Numără persoanele sau vehiculele a căror primă poziție detectată a fost în această zonă.\\n\\nUtil pentru a înțelege unde începe urmărirea.\\n\\n(În principal pentru utilizatori avansați)';
 
   @override
+  String get business_periods_screen_add => 'Добавить период';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Удалить этот рабочий период?';
+
+  @override
+  String get business_periods_screen_empty => 'Рабочих периодов пока нет';
+
+  @override
+  String get business_periods_screen_end_time => 'Время окончания';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Время окончания должно быть позже времени начала';
+
+  @override
+  String get business_periods_screen_name => 'Название';
+
+  @override
+  String get business_periods_screen_start_time => 'Время начала';
+
+  @override
+  String get business_periods_screen_title => 'Рабочие периоды';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter folosește camera și AI-ul de pe dispozitiv pentru a număra persoane. Mai întâi, să verificăm dacă dispozitivul dvs. este compatibil.';
 
@@ -406,6 +432,9 @@ class LocalizationRo extends Localization {
 
   @override
   String get insight_objects_unit => 'obiecte';
+
+  @override
+  String get insight_past_hour_label => 'Ultima oră';
 
   @override
   String get insight_peak => 'Maxim';

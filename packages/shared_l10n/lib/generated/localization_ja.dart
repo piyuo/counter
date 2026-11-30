@@ -26,6 +26,30 @@ class LocalizationJa extends Localization {
       '最初に検出された位置がこのエリア内だった人や車両をカウントします。\\n\\nトラッキングがどこから始まったかを確認するのに役立ちます。\\n\\n（主に上級ユーザー向け）';
 
   @override
+  String get business_periods_screen_add => '기간 추가';
+
+  @override
+  String get business_periods_screen_delete_confirm => '이 영업 시간을 삭제할까요?';
+
+  @override
+  String get business_periods_screen_empty => '아직 영업 시간이 없습니다';
+
+  @override
+  String get business_periods_screen_end_time => '종료 시간';
+
+  @override
+  String get business_periods_screen_invalid_range => '종료 시간은 시작 시간보다 늦어야 합니다';
+
+  @override
+  String get business_periods_screen_name => '이름';
+
+  @override
+  String get business_periods_screen_start_time => '시작 시간';
+
+  @override
+  String get business_periods_screen_title => '영업 시간';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter はカメラとデバイス上のAIを使用して人をカウントします。まず、お使いの端末が対応しているか確認しましょう。';
 
@@ -395,6 +419,9 @@ class LocalizationJa extends Localization {
 
   @override
   String get insight_objects_unit => '物体';
+
+  @override
+  String get insight_past_hour_label => '過去1時間';
 
   @override
   String get insight_peak => '最大';

@@ -452,7 +452,7 @@ void main() {
 
   testWidgets('shows observed coverage for incomplete period values', (tester) async {
     const area = core_domain.InterestArea(id: 37, name: 'Entrance');
-    const period = core_domain.BusinessPeriod(id: 'morning', name: 'Morning', startMinute: 600, endMinute: 610);
+    const period = core_domain.BusinessPeriod(id: 1, name: 'Morning', startMinute: 600, endMinute: 610);
 
     core_domain.Observation observation(int minute, int coveredSeconds) => core_domain.Observation(
       year: 2026,

@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
-import '../utils/dashboard_utils.dart';
-import '../utils/format_compact_duration.dart';
+import '../../utils/dashboard_utils.dart';
+import '../../utils/format_compact_duration.dart';
 import 'breakdown_row.dart';
 import 'equation.dart';
 
@@ -15,12 +15,19 @@ const _timeColumnWidth = 112.0;
 const _observedColumnWidth = 58.0;
 const _columnSpacing = 8.0;
 
+const observationTileTitleStyle = TextStyle(
+  fontSize: 16,
+  fontWeight: FontWeight.w700,
+  fontFeatures: [FontFeature.tabularFigures()],
+);
+
+const observationTileTimeStyle = TextStyle(fontSize: 14, fontFeatures: [FontFeature.tabularFigures()]);
+
 class ObservationTile extends StatelessWidget {
   const ObservationTile({
     this.initiallyExpanded = false,
     required this.isExpanded,
     required this.observations,
-    required this.expectedSeconds,
     required this.areaId,
     required this.metric,
     required this.measurement,
@@ -32,13 +39,13 @@ class ObservationTile extends StatelessWidget {
     this.trailingBuilder,
     this.minTileHeight = 16,
     this.showInProgressLabel,
+    this.colorOngoing,
   });
 
   final bool initiallyExpanded;
   final bool? isExpanded;
   final ValueChanged<bool>? onExpansionChanged;
   final List<core_domain.Observation> observations;
-  final int expectedSeconds;
   final int areaId;
   final core_domain.DashboardMetric metric;
   final core_domain.DashboardMeasurement? measurement;
@@ -48,6 +55,7 @@ class ObservationTile extends StatelessWidget {
   final ObservationHeaderBuilder? trailingBuilder;
   final double minTileHeight;
   final bool? showInProgressLabel;
+  final Color? colorOngoing;
 
   @override
   Widget build(BuildContext context) {
@@ -70,14 +78,7 @@ class ObservationTile extends StatelessWidget {
           ? titleBuilder!('')
           : Wrap(
               children: [
-                Text(
-                  timeText,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    fontFeatures: [FontFeature.tabularFigures()],
-                  ),
-                ),
+                Text(timeText, style: observationTileTitleStyle),
                 const SizedBox(width: 4),
               ],
             ),
@@ -117,29 +118,44 @@ class ObservationTile extends StatelessWidget {
                   width: _timeColumnWidth,
                   child: Text(
                     '${timeFormat.format(observation.dateTime)} - ${timeFormat.format(observation.dateTime.add(const Duration(minutes: 5)))}',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                    style: observationTileTimeStyle.copyWith(
+                      color: colorOngoing != null
+                          ? observation.isOngoing
+                                ? colorOngoing
+                                : null
+                          : null,
+                    ),
                   ),
                 ),
                 const SizedBox(width: _columnSpacing),
                 SizedBox(
                   width: _observedColumnWidth,
-                  child: observation.isMissing
-                      ? null
-                      : Text(
-                          formatCompactSeconds(context, observation.coveredSeconds),
-                          textAlign: TextAlign.right,
-                          style: Theme.of(
-                            context,
-                          ).textTheme.bodyMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
-                        ),
+                  child: Text(
+                    observation.isMissing ? '-' : formatCompactSeconds(context, observation.coveredSeconds),
+                    textAlign: TextAlign.right,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                      color: colorOngoing != null
+                          ? observation.isOngoing
+                                ? colorOngoing
+                                : null
+                          : null,
+                    ),
+                  ),
                 ),
                 const SizedBox(width: _columnSpacing),
                 Expanded(
                   child: Text(
                     textAlign: TextAlign.right,
                     formatDashboardMetricValue(context, metric, getDashboardMetricValue(observation, areaId, metric)),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                      color: colorOngoing != null
+                          ? observation.isOngoing
+                                ? colorOngoing
+                                : null
+                          : null,
+                    ),
                   ),
                 ),
               ],
@@ -148,12 +164,7 @@ class ObservationTile extends StatelessWidget {
         if (showInProgressLabel ?? observations.length < 12)
           Padding(
             padding: const EdgeInsets.fromLTRB(52, 8, 16, 8),
-            child: Text(
-              context.l.insight_period_in_progress,
-              style: Theme.of(
-                context,
-              ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-            ),
+            child: Text(context.l.insight_period_in_progress, style: TextStyle(color: Colors.green)),
           ),
         const SizedBox(height: 8),
         Padding(padding: const EdgeInsets.fromLTRB(52, 0, 16, 0), child: const Divider(height: 1)),

@@ -180,6 +180,54 @@ abstract class Localization {
   /// **'Counts people or vehicles whose first detected position was inside this area.\\n\\nUseful for understanding where tracking begins.\\n\\n(Primarily intended for advanced users.)'**
   String get appear_help;
 
+  /// No description provided for @business_periods_screen_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add period'**
+  String get business_periods_screen_add;
+
+  /// No description provided for @business_periods_screen_delete_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this business period?'**
+  String get business_periods_screen_delete_confirm;
+
+  /// No description provided for @business_periods_screen_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No business periods yet.'**
+  String get business_periods_screen_empty;
+
+  /// No description provided for @business_periods_screen_end_time.
+  ///
+  /// In en, this message translates to:
+  /// **'End time'**
+  String get business_periods_screen_end_time;
+
+  /// No description provided for @business_periods_screen_invalid_range.
+  ///
+  /// In en, this message translates to:
+  /// **'End time must be after start time.'**
+  String get business_periods_screen_invalid_range;
+
+  /// No description provided for @business_periods_screen_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get business_periods_screen_name;
+
+  /// No description provided for @business_periods_screen_start_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get business_periods_screen_start_time;
+
+  /// No description provided for @business_periods_screen_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Business periods'**
+  String get business_periods_screen_title;
+
   /// No description provided for @camera_test_screen_help.
   ///
   /// In en, this message translates to:
@@ -827,6 +875,12 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'objects'**
   String get insight_objects_unit;
+
+  /// No description provided for @insight_past_hour_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Past hour'**
+  String get insight_past_hour_label;
 
   /// No description provided for @insight_peak.
   ///

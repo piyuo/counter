@@ -8,7 +8,7 @@ part of 'business_period.dart';
 
 _BusinessPeriod _$BusinessPeriodFromJson(Map<String, dynamic> json) =>
     _BusinessPeriod(
-      id: json['id'] as String,
+      id: (json['id'] as num).toInt(),
       name: json['name'] as String,
       startMinute: (json['startMinute'] as num).toInt(),
       endMinute: (json['endMinute'] as num).toInt(),

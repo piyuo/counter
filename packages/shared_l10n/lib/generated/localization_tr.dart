@@ -26,6 +26,32 @@ class LocalizationTr extends Localization {
       'İlk algılanan konumu bu alanın içinde olan kişi veya araçları sayar.\\n\\nTakibin nerede başladığını anlamaya yardımcı olur.\\n\\n(Temel olarak ileri düzey kullanıcılar içindir)';
 
   @override
+  String get business_periods_screen_add => 'Додати період';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Видалити цей період роботи?';
+
+  @override
+  String get business_periods_screen_empty => 'Періодів роботи ще немає';
+
+  @override
+  String get business_periods_screen_end_time => 'Час завершення';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Час завершення має бути пізніше за час початку';
+
+  @override
+  String get business_periods_screen_name => 'Назва';
+
+  @override
+  String get business_periods_screen_start_time => 'Час початку';
+
+  @override
+  String get business_periods_screen_title => 'Періоди роботи';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter, kameranızı ve cihaz üzerindeki yapay zekâyı kullanarak insanları sayar. Önce cihazınızın uyumlu olduğundan emin olalım.';
 
@@ -405,6 +431,9 @@ class LocalizationTr extends Localization {
 
   @override
   String get insight_objects_unit => 'nesne';
+
+  @override
+  String get insight_past_hour_label => 'Son 1 saat';
 
   @override
   String get insight_peak => 'En yüksek';

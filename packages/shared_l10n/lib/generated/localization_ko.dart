@@ -26,6 +26,32 @@ class LocalizationKo extends Localization {
       '처음 감지된 위치가 이 영역 안이었던 사람이나 차량의 수를 계산합니다.\\n\\n추적이 어디에서 시작되었는지 이해하는 데 도움이 됩니다.\\n\\n(고급 사용자를 위한 기능입니다.)';
 
   @override
+  String get business_periods_screen_add => 'Tambah tempoh';
+
+  @override
+  String get business_periods_screen_delete_confirm =>
+      'Padam tempoh perniagaan ini?';
+
+  @override
+  String get business_periods_screen_empty => 'Tiada tempoh perniagaan lagi';
+
+  @override
+  String get business_periods_screen_end_time => 'Waktu tamat';
+
+  @override
+  String get business_periods_screen_invalid_range =>
+      'Waktu tamat mestilah selepas waktu mula';
+
+  @override
+  String get business_periods_screen_name => 'Nama';
+
+  @override
+  String get business_periods_screen_start_time => 'Waktu mula';
+
+  @override
+  String get business_periods_screen_title => 'Tempoh perniagaan';
+
+  @override
   String get camera_test_screen_help =>
       'Piyuo Counter는 카메라와 기기 내 AI를 사용해 사람을 계산합니다. 먼저 기기가 호환되는지 확인해 보겠습니다.';
 
@@ -393,6 +419,9 @@ class LocalizationKo extends Localization {
 
   @override
   String get insight_objects_unit => '객체';
+
+  @override
+  String get insight_past_hour_label => '지난 1시간';
 
   @override
   String get insight_peak => '최대';
