@@ -1,8 +1,8 @@
 // TOC
 // 1. Observation derived date/time getters
 
-import 'package:core_domain/model/activity.dart';
-import 'package:core_domain/model/activity_payload.dart';
+import 'package:core_domain/model/area_activity.dart';
+import 'package:core_domain/model/area_activity_payload.dart';
 import 'package:core_domain/model/observation.dart';
 import 'package:core_domain/model/observation_granularity.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,7 +30,7 @@ Observation _observation({
   );
 }
 
-const _baseAreaMetrics = Activity(
+const _baseAreaMetrics = AreaActivity(
   areaId: 1,
   areaName: 'a',
   occupancySampleCount: 0,
@@ -148,7 +148,7 @@ void main() {
     });
 
     test('derives occupancy and dwell averages from stored totals', () {
-      const metrics = Activity(
+      const metrics = AreaActivity(
         areaId: 1,
         areaName: 'Area 1',
         occupancySampleCount: 2,
@@ -171,7 +171,7 @@ void main() {
     });
 
     test('converts area metrics to a payload with derived means', () {
-      const metrics = Activity(
+      const metrics = AreaActivity(
         areaId: 2,
         areaName: 'Lobby',
         passBy: 1,
@@ -219,7 +219,7 @@ void main() {
         confidenceSum: 1.5,
         confidenceSampleCount: 2,
         coveredSeconds: 1800,
-        areas: [Activity(areaId: 0, areaName: 'Global', occupancySampleCount: 1, occupancySum: 3)],
+        areas: [AreaActivity(areaId: 0, areaName: 'Global', occupancySampleCount: 1, occupancySum: 3)],
         frameCount: 10,
       );
 
@@ -230,7 +230,7 @@ void main() {
       expect(payload.confidenceRatio, 0.75);
       expect(payload.expectedSeconds, 3600);
       expect(payload.coverageRatio, 0.5);
-      expect(payload.areas.single, isA<ActivityPayload>());
+      expect(payload.areas.single, isA<AreaActivityPayload>());
       expect(payload.areas.single.occupancyMean, 3);
       expect(payload.frameCount, 10);
     });
@@ -291,11 +291,11 @@ void main() {
         presenceSampleCount: 2,
         presenceSumSeconds: 90,
       );
-      expect(Activity.fromJson(metrics.toJson()), metrics);
+      expect(AreaActivity.fromJson(metrics.toJson()), metrics);
     });
 
     test('keeps event counts and derives occupancy, dwell, and presence means', () {
-      const metrics = Activity(
+      const metrics = AreaActivity(
         areaId: 1,
         areaName: 'Area 1',
         passBy: 3,
@@ -337,14 +337,14 @@ void main() {
       final metrics = _baseAreaMetrics.copyWith(occupancyLast: 4);
 
       expect(metrics.occupancyLast, 4);
-      expect(Activity.fromJson(metrics.toJson()).occupancyLast, 4);
+      expect(AreaActivity.fromJson(metrics.toJson()).occupancyLast, 4);
     });
 
     test('legacy nullable occupancy snapshot defaults to zero', () {
       final legacyJson = _baseAreaMetrics.toJson()..['occupancyLast'] = null;
 
-      expect(Activity.fromJson(legacyJson).occupancyLast, 0);
-      expect(Activity.fromJson(legacyJson).occupancySampleCount, 0);
+      expect(AreaActivity.fromJson(legacyJson).occupancyLast, 0);
+      expect(AreaActivity.fromJson(legacyJson).occupancySampleCount, 0);
     });
 
     test('presence sum serializes as integer seconds', () {
@@ -353,7 +353,7 @@ void main() {
 
       expect(json['presenceSumSeconds'], 1);
       expect(json['presenceSumSeconds'], isA<int>());
-      expect(Activity.fromJson(json).presenceSumSeconds, 1);
+      expect(AreaActivity.fromJson(json).presenceSumSeconds, 1);
     });
 
     test('legacy JSON defaults absent presence and histogram fields', () {
@@ -362,7 +362,7 @@ void main() {
         ..remove('presenceSumSeconds')
         ..remove('presenceMeanSeconds')
         ..remove('dwellHistogram');
-      final legacy = Activity.fromJson(legacyJson);
+      final legacy = AreaActivity.fromJson(legacyJson);
       expect(legacy.presenceSampleCount, 0);
       expect(legacy.presenceSumSeconds, 0);
       expect(legacy.presenceMeanSeconds, 0);
@@ -429,7 +429,7 @@ void main() {
   });
 
   test('AreaMetrics serializes its event count as stagnant', () {
-    const metrics = Activity(
+    const metrics = AreaActivity(
       areaId: 0,
       areaName: 'Global',
       stagnant: 3,
@@ -449,7 +449,7 @@ void main() {
     expect(json.containsKey('stagnantSampleCount'), isFalse);
     expect(json.containsKey('stagnantSum'), isFalse);
     expect(json.containsKey('dwell'), isFalse);
-    expect(Activity.fromJson(json).stagnant, 3);
+    expect(AreaActivity.fromJson(json).stagnant, 3);
   });
 
   test('dateTime represents the observation local date and time', () {

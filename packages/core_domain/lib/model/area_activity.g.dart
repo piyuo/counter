@@ -1,12 +1,14 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'activity.dart';
+part of 'area_activity.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-_Activity _$ActivityFromJson(Map<String, dynamic> json) => _Activity(
+_AreaActivity _$AreaActivityFromJson(
+  Map<String, dynamic> json,
+) => _AreaActivity(
   areaId: (json['areaId'] as num).toInt(),
   areaName: json['areaName'] as String,
   passBy: json['passBy'] == null
@@ -42,24 +44,25 @@ _Activity _$ActivityFromJson(Map<String, dynamic> json) => _Activity(
   presenceSumSeconds: (json['presenceSumSeconds'] as num?)?.toInt() ?? 0,
 );
 
-Map<String, dynamic> _$ActivityToJson(_Activity instance) => <String, dynamic>{
-  'areaId': instance.areaId,
-  'areaName': instance.areaName,
-  'passBy': const RoundedDouble().toJson(instance.passBy),
-  'stagnant': const RoundedDouble().toJson(instance.stagnant),
-  'entry': const RoundedDouble().toJson(instance.entry),
-  'exit': const RoundedDouble().toJson(instance.exit),
-  'appear': const RoundedDouble().toJson(instance.appear),
-  'disappear': const RoundedDouble().toJson(instance.disappear),
-  'occupancySampleCount': instance.occupancySampleCount,
-  'occupancySum': instance.occupancySum,
-  'occupancySumSquares': instance.occupancySumSquares,
-  'occupancyMax': instance.occupancyMax,
-  'occupancyLast': instance.occupancyLast,
-  'dwellSampleCount': instance.dwellSampleCount,
-  'dwellSumSeconds': instance.dwellSumSeconds,
-  'dwellMaxSeconds': instance.dwellMaxSeconds,
-  'dwellHistogram': instance.dwellHistogram,
-  'presenceSampleCount': instance.presenceSampleCount,
-  'presenceSumSeconds': instance.presenceSumSeconds,
-};
+Map<String, dynamic> _$AreaActivityToJson(_AreaActivity instance) =>
+    <String, dynamic>{
+      'areaId': instance.areaId,
+      'areaName': instance.areaName,
+      'passBy': const RoundedDouble().toJson(instance.passBy),
+      'stagnant': const RoundedDouble().toJson(instance.stagnant),
+      'entry': const RoundedDouble().toJson(instance.entry),
+      'exit': const RoundedDouble().toJson(instance.exit),
+      'appear': const RoundedDouble().toJson(instance.appear),
+      'disappear': const RoundedDouble().toJson(instance.disappear),
+      'occupancySampleCount': instance.occupancySampleCount,
+      'occupancySum': instance.occupancySum,
+      'occupancySumSquares': instance.occupancySumSquares,
+      'occupancyMax': instance.occupancyMax,
+      'occupancyLast': instance.occupancyLast,
+      'dwellSampleCount': instance.dwellSampleCount,
+      'dwellSumSeconds': instance.dwellSumSeconds,
+      'dwellMaxSeconds': instance.dwellMaxSeconds,
+      'dwellHistogram': instance.dwellHistogram,
+      'presenceSampleCount': instance.presenceSampleCount,
+      'presenceSumSeconds': instance.presenceSumSeconds,
+    };

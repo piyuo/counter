@@ -124,7 +124,7 @@ final class ObservationNotifierProvider
 }
 
 String _$observationNotifierHash() =>
-    r'5d5b5b6a0783188502b08ce104a90b42f9561d71';
+    r'8b9a0103e6eb71b2d951ba807c9ac5fcb426a980';
 
 /// Riverpod notifier that orchestrates all counting and area-metric tracking.
 ///

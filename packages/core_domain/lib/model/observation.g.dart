@@ -24,7 +24,7 @@ _Observation _$ObservationFromJson(Map<String, dynamic> json) => _Observation(
   confidenceSampleCount: (json['confidenceSampleCount'] as num?)?.toInt() ?? 0,
   coveredSeconds: (json['coveredSeconds'] as num?)?.toInt() ?? 0,
   areas: (json['areas'] as List<dynamic>)
-      .map((e) => Activity.fromJson(e as Map<String, dynamic>))
+      .map((e) => AreaActivity.fromJson(e as Map<String, dynamic>))
       .toList(),
   frameCount: (json['frameCount'] as num).toInt(),
   weekendOverride: json['isWeekend'] as bool?,

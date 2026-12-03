@@ -13,7 +13,7 @@ Observation _fiveMinute({
   required int frameCount,
   int year = 2026,
   int hour = 10,
-  List<Activity> areas = const [],
+  List<AreaActivity> areas = const [],
 }) {
   return Observation(
     granularity: ObservationGranularity.minutes5,
@@ -86,7 +86,7 @@ void main() {
           day: day,
           minute: 0,
           frameCount: 1,
-          areas: [Activity(areaId: 1, areaName: 'Zone', passBy: passBy.toDouble())],
+          areas: [AreaActivity(areaId: 1, areaName: 'Zone', passBy: passBy.toDouble())],
         ),
       );
 

@@ -14,18 +14,22 @@ class Equation extends StatelessWidget {
     super.key,
   });
 
-  final double amount;
+  final double? amount;
   final int coveredSeconds;
   final core_domain.DashboardMetric metric;
   final core_domain.DetectionType? detectionType;
 
   @override
   Widget build(BuildContext context) {
-    final result = coveredSeconds <= 0 ? 0.0 : amount / coveredSeconds * 3600;
+    if (amount == null) {
+      return const SizedBox.shrink();
+    }
+
+    final result = coveredSeconds <= 0 || amount == 0 ? 0.0 : amount! / coveredSeconds * 3600;
     final coveredSecondsText = formatCompactSeconds(context, coveredSeconds);
     final expectedSecondsText = formatCompactSeconds(context, 3600);
 
-    final amountText = formatDashboardValue(context, amount);
+    final amountText = formatDashboardValue(context, amount!);
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       padding: const EdgeInsets.fromLTRB(5, 5, 5, 5),

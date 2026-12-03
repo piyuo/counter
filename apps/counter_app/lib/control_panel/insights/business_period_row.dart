@@ -2,7 +2,6 @@
 
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/insights/dashboard_formatter.dart';
-import 'package:counter_app/control_panel/insights/details/observation_tile.dart';
 import 'package:counter_app/control_panel/insights/insight_comparison_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -18,6 +17,13 @@ const businessPeriodTimeStyle = TextStyle(
   color: Colors.grey,
 );
 
+const _textIndicatorStyle = TextStyle(
+  fontSize: 13,
+  fontWeight: FontWeight.w600,
+  fontFeatures: [FontFeature.tabularFigures()],
+  color: Colors.grey,
+);
+
 class BusinessPeriodRow extends StatelessWidget {
   const BusinessPeriodRow({
     super.key,
@@ -25,65 +31,29 @@ class BusinessPeriodRow extends StatelessWidget {
     required this.metric,
     required this.comparisonPeriod,
     required this.onComparisonChanged,
+    required this.detectionType,
+    this.onComparisonIndicatorClick,
+    required this.showPercentOrLabel,
   });
 
   final core_domain.DashboardPeriodData periodData;
   final core_domain.DashboardMetric metric;
   final core_domain.TrafficPeriod comparisonPeriod;
   final ValueChanged<core_domain.TrafficPeriod> onComparisonChanged;
+  final core_domain.DetectionType? detectionType;
+  final VoidCallback? onComparisonIndicatorClick;
+  final bool showPercentOrLabel;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final period = periodData.period;
     final timeRange = '${_formatMinute(context, period.startMinute)} - ${_formatMinute(context, period.endMinute)}';
-    final value = periodData.primary;
-    final isUpcoming = periodData.status == core_domain.BusinessPeriodStatus.notStarted;
+    final primaryValue = periodData.primaryValue;
     final title = period.name;
     final comparisonValue = periodData.comparisonValue;
     final hasComparison = periodData.comparisonValue != null;
-    final comparisonLabel = formatTrafficPeriodLabel(context, comparisonPeriod);
-
-    List<Widget> buildComparison() {
-      if (value == null) {
-        final comparisonParts = _formatPeriodMetricParts(context, metric, comparisonValue!);
-        final fontColor = Colors.grey;
-        return [
-          const Spacer(),
-          Text(comparisonLabel, style: TextStyle(color: fontColor, fontSize: 12)),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text.rich(
-              textAlign: TextAlign.end,
-              TextSpan(
-                children: [
-                  TextSpan(text: comparisonParts.number, style: observationTileTimeStyle),
-                  if (comparisonParts.unit.isNotEmpty)
-                    TextSpan(
-                      text: ' ${comparisonParts.unit}',
-                      style: TextStyle(color: fontColor, fontSize: 12),
-                    ),
-                ],
-              ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-        ];
-      }
-      //has value
-      return [
-        Flexible(
-          child: InsightComparisonPeriodDropdown(value: comparisonPeriod, onChanged: onComparisonChanged, fontSize: 12),
-        ),
-        const SizedBox(width: 6),
-        InsightComparisonIndicator(
-          current: value.amount,
-          baseline: periodData.comparisonValue,
-          comparisonLabel: comparisonLabel,
-        ),
-      ];
-    }
+    final comparisonLabel = formatDashboardMetricValueUnit(context, metric, comparisonValue, detectionType);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
@@ -105,7 +75,7 @@ class BusinessPeriodRow extends StatelessWidget {
                         style: theme.textTheme.titleSmall,
                       ),
                     ),
-                    if (periodData.status == core_domain.BusinessPeriodStatus.inProgress)
+                    if (periodData.period.isInProgress(DateTime.now()))
                       Padding(
                         padding: const EdgeInsets.only(left: 6),
                         child: DashboardChip.green(label: context.l.insight_period_in_progress),
@@ -115,7 +85,7 @@ class BusinessPeriodRow extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                isUpcoming || value == null ? '—' : _formatPeriodMetricValue(context, metric, value),
+                primaryValue == null ? '—' : _formatPeriodMetricValue(context, metric, primaryValue),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.end,
@@ -131,12 +101,30 @@ class BusinessPeriodRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               SizedBox(width: 94, child: Text(timeRange, style: businessPeriodTimeStyle)),
-              const SizedBox(width: 8),
               if (!hasComparison)
                 Expanded(
                   child: Text('-', textAlign: TextAlign.end, style: theme.textTheme.bodySmall),
                 ),
-              if (hasComparison) Expanded(child: Row(children: buildComparison())),
+              if (hasComparison) ...[
+                SizedBox(
+                  width: 104,
+                  child: InsightComparisonPeriodDropdown(
+                    value: comparisonPeriod,
+                    onChanged: onComparisonChanged,
+                    fontSize: 12,
+                  ),
+                ),
+
+                Expanded(
+                  child: InsightComparisonIndicator(
+                    primaryValue: primaryValue,
+                    comparisonValue: periodData.comparisonValue,
+                    comparisonLabel: comparisonLabel,
+                    showPercentOrLabel: showPercentOrLabel,
+                    onClick: onComparisonIndicatorClick,
+                  ),
+                ),
+              ],
             ],
           ),
         ],
@@ -145,12 +133,8 @@ class BusinessPeriodRow extends StatelessWidget {
   }
 }
 
-String _formatPeriodMetricValue(
-  BuildContext context,
-  core_domain.DashboardMetric metric,
-  core_domain.DashboardMeasurement value,
-) {
-  final parts = _formatPeriodMetricParts(context, metric, value.amount);
+String _formatPeriodMetricValue(BuildContext context, core_domain.DashboardMetric metric, double value) {
+  final parts = _formatPeriodMetricParts(context, metric, value);
   return parts.unit.isEmpty ? parts.number : '${parts.number} ${parts.unit}';
 }
 

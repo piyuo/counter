@@ -33,7 +33,7 @@ final class AppNotifierProvider
   AppNotifier create() => AppNotifier();
 }
 
-String _$appNotifierHash() => r'a17a489d7a9cd9af742413c2be103466bf701f72';
+String _$appNotifierHash() => r'c2b7dbc929a736b54bc404a53cc5ea0b0a850482';
 
 abstract class _$AppNotifier extends $AsyncNotifier<AppState> {
   FutureOr<AppState> build();

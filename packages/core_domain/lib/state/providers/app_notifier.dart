@@ -258,7 +258,8 @@ class AppNotifier extends _$AppNotifier implements AppController {
   @override
   Future<void> saveBusinessPeriods(List<BusinessPeriod> periods) async {
     final current = await future;
-    final updated = current.copyWith(businessPeriods: periods);
+    final sortedPeriods = periods.toList()..sort((a, b) => a.startMinute.compareTo(b.startMinute));
+    final updated = current.copyWith(businessPeriods: sortedPeriods);
     state = AsyncData(updated);
     await repo.save(updated);
   }

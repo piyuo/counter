@@ -23,7 +23,7 @@ core_domain.ObservationPayload _payload({
   int expectedSeconds = 300,
   int coveredSeconds = 300,
   bool isWeekend = false,
-  List<core_domain.ActivityPayload> areas = const [],
+  List<core_domain.AreaActivityPayload> areas = const [],
 }) {
   final year = date ~/ 10000;
   final month = date ~/ 100 % 100;
@@ -55,7 +55,7 @@ core_domain.ObservationPayload _typicalPayload(int time) => _payload(
   time: time,
   coveredSeconds: 285,
   areas: [
-    const core_domain.ActivityPayload(
+    const core_domain.AreaActivityPayload(
       areaId: 1,
       areaName: '',
       passBy: 10,
@@ -199,7 +199,7 @@ void main() {
         confidenceRatio: 0.7924125,
         coveredSeconds: 10,
         areas: const [
-          core_domain.ActivityPayload(
+          core_domain.AreaActivityPayload(
             areaId: 0,
             areaName: '',
             passBy: 19,
@@ -251,7 +251,7 @@ void main() {
         frameCount: 10,
         confidenceRatio: 0.1,
         areas: const [
-          core_domain.ActivityPayload(
+          core_domain.AreaActivityPayload(
             areaId: 0,
             areaName: '',
             passBy: 18,

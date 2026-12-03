@@ -53,7 +53,7 @@ mixin _$Observation {
 ///
 /// One entry exists for each configured interest area, including the
 /// global area.
- List<Activity> get areas;/// Total number of frames processed during this observation.
+ List<AreaActivity> get areas;/// Total number of frames processed during this observation.
 ///
 /// Additive across child observations.
  int get frameCount;/// Optional override for normalized profiles whose calendar date does not
@@ -97,7 +97,7 @@ abstract mixin class $ObservationCopyWith<$Res>  {
   factory $ObservationCopyWith(Observation value, $Res Function(Observation) _then) = _$ObservationCopyWithImpl;
 @useResult
 $Res call({
- ObservationGranularity granularity, int year, int month, int day, int hour, int minute,@RoundedDouble() double confidenceSum, int confidenceSampleCount, int coveredSeconds, List<Activity> areas, int frameCount,@JsonKey(name: 'isWeekend', includeIfNull: false) bool? weekendOverride
+ ObservationGranularity granularity, int year, int month, int day, int hour, int minute,@RoundedDouble() double confidenceSum, int confidenceSampleCount, int coveredSeconds, List<AreaActivity> areas, int frameCount,@JsonKey(name: 'isWeekend', includeIfNull: false) bool? weekendOverride
 });
 
 
@@ -126,7 +126,7 @@ as int,confidenceSum: null == confidenceSum ? _self.confidenceSum : confidenceSu
 as double,confidenceSampleCount: null == confidenceSampleCount ? _self.confidenceSampleCount : confidenceSampleCount // ignore: cast_nullable_to_non_nullable
 as int,coveredSeconds: null == coveredSeconds ? _self.coveredSeconds : coveredSeconds // ignore: cast_nullable_to_non_nullable
 as int,areas: null == areas ? _self.areas : areas // ignore: cast_nullable_to_non_nullable
-as List<Activity>,frameCount: null == frameCount ? _self.frameCount : frameCount // ignore: cast_nullable_to_non_nullable
+as List<AreaActivity>,frameCount: null == frameCount ? _self.frameCount : frameCount // ignore: cast_nullable_to_non_nullable
 as int,weekendOverride: freezed == weekendOverride ? _self.weekendOverride : weekendOverride // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));
@@ -210,7 +210,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ObservationGranularity granularity,  int year,  int month,  int day,  int hour,  int minute, @RoundedDouble()  double confidenceSum,  int confidenceSampleCount,  int coveredSeconds,  List<Activity> areas,  int frameCount, @JsonKey(name: 'isWeekend', includeIfNull: false)  bool? weekendOverride)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ObservationGranularity granularity,  int year,  int month,  int day,  int hour,  int minute, @RoundedDouble()  double confidenceSum,  int confidenceSampleCount,  int coveredSeconds,  List<AreaActivity> areas,  int frameCount, @JsonKey(name: 'isWeekend', includeIfNull: false)  bool? weekendOverride)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Observation() when $default != null:
 return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_that.minute,_that.confidenceSum,_that.confidenceSampleCount,_that.coveredSeconds,_that.areas,_that.frameCount,_that.weekendOverride);case _:
@@ -231,7 +231,7 @@ return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ObservationGranularity granularity,  int year,  int month,  int day,  int hour,  int minute, @RoundedDouble()  double confidenceSum,  int confidenceSampleCount,  int coveredSeconds,  List<Activity> areas,  int frameCount, @JsonKey(name: 'isWeekend', includeIfNull: false)  bool? weekendOverride)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ObservationGranularity granularity,  int year,  int month,  int day,  int hour,  int minute, @RoundedDouble()  double confidenceSum,  int confidenceSampleCount,  int coveredSeconds,  List<AreaActivity> areas,  int frameCount, @JsonKey(name: 'isWeekend', includeIfNull: false)  bool? weekendOverride)  $default,) {final _that = this;
 switch (_that) {
 case _Observation():
 return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_that.minute,_that.confidenceSum,_that.confidenceSampleCount,_that.coveredSeconds,_that.areas,_that.frameCount,_that.weekendOverride);}
@@ -248,7 +248,7 @@ return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ObservationGranularity granularity,  int year,  int month,  int day,  int hour,  int minute, @RoundedDouble()  double confidenceSum,  int confidenceSampleCount,  int coveredSeconds,  List<Activity> areas,  int frameCount, @JsonKey(name: 'isWeekend', includeIfNull: false)  bool? weekendOverride)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ObservationGranularity granularity,  int year,  int month,  int day,  int hour,  int minute, @RoundedDouble()  double confidenceSum,  int confidenceSampleCount,  int coveredSeconds,  List<AreaActivity> areas,  int frameCount, @JsonKey(name: 'isWeekend', includeIfNull: false)  bool? weekendOverride)?  $default,) {final _that = this;
 switch (_that) {
 case _Observation() when $default != null:
 return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_that.minute,_that.confidenceSum,_that.confidenceSampleCount,_that.coveredSeconds,_that.areas,_that.frameCount,_that.weekendOverride);case _:
@@ -263,7 +263,7 @@ return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_t
 @JsonSerializable()
 
 class _Observation extends Observation {
-  const _Observation({this.granularity = ObservationGranularity.minutes5, required this.year, required this.month, required this.day, required this.hour, required this.minute, @RoundedDouble() this.confidenceSum = 0, this.confidenceSampleCount = 0, this.coveredSeconds = 0, required  List<Activity> areas, required this.frameCount, @JsonKey(name: 'isWeekend', includeIfNull: false) this.weekendOverride}): _areas = areas,super._();
+  const _Observation({this.granularity = ObservationGranularity.minutes5, required this.year, required this.month, required this.day, required this.hour, required this.minute, @RoundedDouble() this.confidenceSum = 0, this.confidenceSampleCount = 0, this.coveredSeconds = 0, required  List<AreaActivity> areas, required this.frameCount, @JsonKey(name: 'isWeekend', includeIfNull: false) this.weekendOverride}): _areas = areas,super._();
   factory _Observation.fromJson(Map<String, dynamic> json) => _$ObservationFromJson(json);
 
 /// Aggregation interval represented by this observation.
@@ -312,12 +312,12 @@ class _Observation extends Observation {
 ///
 /// One entry exists for each configured interest area, including the
 /// global area.
- final  List<Activity> _areas;
+ final  List<AreaActivity> _areas;
 /// Per-area analytics.
 ///
 /// One entry exists for each configured interest area, including the
 /// global area.
-@override List<Activity> get areas {
+@override List<AreaActivity> get areas {
   if (_areas is EqualUnmodifiableListView) return _areas;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_areas);
@@ -367,7 +367,7 @@ abstract mixin class _$ObservationCopyWith<$Res> implements $ObservationCopyWith
   factory _$ObservationCopyWith(_Observation value, $Res Function(_Observation) _then) = __$ObservationCopyWithImpl;
 @override @useResult
 $Res call({
- ObservationGranularity granularity, int year, int month, int day, int hour, int minute,@RoundedDouble() double confidenceSum, int confidenceSampleCount, int coveredSeconds, List<Activity> areas, int frameCount,@JsonKey(name: 'isWeekend', includeIfNull: false) bool? weekendOverride
+ ObservationGranularity granularity, int year, int month, int day, int hour, int minute,@RoundedDouble() double confidenceSum, int confidenceSampleCount, int coveredSeconds, List<AreaActivity> areas, int frameCount,@JsonKey(name: 'isWeekend', includeIfNull: false) bool? weekendOverride
 });
 
 
@@ -396,7 +396,7 @@ as int,confidenceSum: null == confidenceSum ? _self.confidenceSum : confidenceSu
 as double,confidenceSampleCount: null == confidenceSampleCount ? _self.confidenceSampleCount : confidenceSampleCount // ignore: cast_nullable_to_non_nullable
 as int,coveredSeconds: null == coveredSeconds ? _self.coveredSeconds : coveredSeconds // ignore: cast_nullable_to_non_nullable
 as int,areas: null == areas ? _self._areas : areas // ignore: cast_nullable_to_non_nullable
-as List<Activity>,frameCount: null == frameCount ? _self.frameCount : frameCount // ignore: cast_nullable_to_non_nullable
+as List<AreaActivity>,frameCount: null == frameCount ? _self.frameCount : frameCount // ignore: cast_nullable_to_non_nullable
 as int,weekendOverride: freezed == weekendOverride ? _self.weekendOverride : weekendOverride // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));

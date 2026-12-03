@@ -243,7 +243,7 @@ class _SummaryTile extends StatelessWidget {
 class _AreaListItem extends StatelessWidget {
   const _AreaListItem({required this.area});
 
-  final core_domain.ActivityPayload area;
+  final core_domain.AreaActivityPayload area;
 
   @override
   Widget build(BuildContext context) {

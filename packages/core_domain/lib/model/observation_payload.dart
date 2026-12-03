@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../utils/round_double.dart';
-import 'activity_payload.dart';
+import 'area_activity_payload.dart';
 
 part 'observation_payload.freezed.dart';
 part 'observation_payload.g.dart';
@@ -95,7 +95,7 @@ sealed class ObservationPayload with _$ObservationPayload {
     ///
     /// One entry exists for each configured interest area, including the
     /// global area.
-    required List<ActivityPayload> areas,
+    required List<AreaActivityPayload> areas,
 
     /// Total number of frames processed during this observation.
     ///

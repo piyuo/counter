@@ -39,7 +39,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../utils/round_double.dart';
-import 'activity.dart';
+import 'area_activity.dart';
 import 'observation_granularity.dart';
 import 'observation_payload.dart';
 
@@ -74,7 +74,7 @@ sealed class Observation with _$Observation {
     required int day,
     required int hour,
     required int minute,
-    List<Activity> areas = const [],
+    List<AreaActivity> areas = const [],
   }) {
     assert(minute >= 0 && minute <= 55 && minute % 5 == 0, 'minute must be 0, 5, ..., 55 but was $minute');
     return Observation(
@@ -149,7 +149,7 @@ sealed class Observation with _$Observation {
     ///
     /// One entry exists for each configured interest area, including the
     /// global area.
-    required List<Activity> areas,
+    required List<AreaActivity> areas,
 
     /// Total number of frames processed during this observation.
     ///

@@ -30,7 +30,6 @@ class ObservationTile extends StatelessWidget {
     required this.observations,
     required this.areaId,
     required this.metric,
-    required this.measurement,
     required this.timeFormat,
     super.key,
     this.onExpansionChanged,
@@ -48,7 +47,6 @@ class ObservationTile extends StatelessWidget {
   final List<core_domain.Observation> observations;
   final int areaId;
   final core_domain.DashboardMetric metric;
-  final core_domain.DashboardMeasurement? measurement;
   final DateFormat timeFormat;
   final core_domain.DetectionType? detectionType;
   final ObservationHeaderBuilder? titleBuilder;
@@ -59,12 +57,18 @@ class ObservationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double observedSum = core_domain.getMetricSum(areaId, metric, observations);
+    double? observedSubtotal = core_domain.aggregateObservationSubtotal(
+      observations: observations,
+      areaId: areaId,
+      metric: metric,
+    );
     int coveredSeconds = core_domain.getCoveredSeconds(observations);
     final hourStart = DateTime(2000, 1, 1, observations.first.hour);
     final timeText = '${timeFormat.format(hourStart)} – ${timeFormat.format(hourStart.add(const Duration(hours: 1)))}';
-    String trailingText = formatDashboardMetricHourlyTotal(context, metric, observedSum, coveredSeconds, detectionType);
-    final subtotalText = formatDashboardMetricValue(context, metric, observedSum);
+    String trailingText = observedSubtotal == null
+        ? '-'
+        : formatDashboardMetricHourlyTotal(context, metric, observedSubtotal, coveredSeconds, detectionType);
+    final subtotalText = formatDashboardMetricValue(context, metric, observedSubtotal);
     final columnHeadingStyle = Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600);
 
     return ExpansionTile(
@@ -176,7 +180,7 @@ class ObservationTile extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         // Equation showing the hourly rate calculation
-        Equation(amount: observedSum, coveredSeconds: coveredSeconds, metric: metric, detectionType: null),
+        Equation(amount: observedSubtotal, coveredSeconds: coveredSeconds, metric: metric, detectionType: null),
       ],
     );
   }

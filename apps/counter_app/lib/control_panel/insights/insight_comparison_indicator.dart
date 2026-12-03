@@ -1,18 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+const _comparisonIndicatorStyle = TextStyle(
+  fontSize: 13,
+  fontWeight: FontWeight.w600,
+  fontFeatures: [FontFeature.tabularFigures()],
+  color: Colors.grey,
+);
+
 class InsightComparisonIndicator extends StatelessWidget {
   const InsightComparisonIndicator({
     super.key,
-    required this.current,
-    required this.baseline,
+    required this.primaryValue,
+    required this.comparisonValue,
     required this.comparisonLabel,
+    required this.showPercentOrLabel,
+    this.onClick,
   });
 
-  final double? current;
-  final double? baseline;
-  final String comparisonLabel;
-
+  final double? primaryValue;
+  final double? comparisonValue;
+  final String? comparisonLabel;
+  final VoidCallback? onClick;
+  final bool showPercentOrLabel;
   static const double _iconSize = 15;
 
   @override
@@ -25,48 +35,76 @@ class InsightComparisonIndicator extends StatelessWidget {
     IconData? icon;
     var trendColor = neutral;
     var percent = '—';
-    final currentValue = current;
-    final baselineValue = baseline;
-    if (currentValue != null && baselineValue != null && baselineValue > 0) {
-      final difference = (currentValue - baselineValue) / baselineValue;
+    var label = '—';
+    bool hasPercent = false;
+    bool hasLabel = false;
+    TextStyle? percentStyle = _comparisonIndicatorStyle;
+    if (primaryValue != null && comparisonValue != null && comparisonValue! > 0) {
+      final difference = (primaryValue! - comparisonValue!) / comparisonValue!;
       if (difference > 0.005) {
         icon = Icons.trending_up;
         trendColor = isDark ? Colors.green.shade300 : Colors.green.shade700;
+        percentStyle = _comparisonIndicatorStyle.copyWith(color: trendColor);
       } else if (difference < -0.005) {
         icon = Icons.trending_down;
         trendColor = isDark ? Colors.deepOrange.shade300 : Colors.deepOrange.shade700;
+        percentStyle = _comparisonIndicatorStyle.copyWith(color: trendColor);
       } else {
         icon = Icons.trending_flat;
       }
       percent = _formatDifference(difference, locale);
+      hasPercent = true;
     }
 
-    final percentStyle = theme.textTheme.bodySmall?.copyWith(
-      color: trendColor,
-      fontWeight: FontWeight.w600,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
+    if (comparisonLabel != null) {
+      label = comparisonLabel!;
+      hasLabel = true;
+    }
+
+    var result = label;
+    bool isResultPercent = false;
+    if (showPercentOrLabel) {
+      if (hasPercent) {
+        result = percent;
+        isResultPercent = true;
+      } else if (hasLabel) {
+        result = label;
+        trendColor = neutral;
+        percentStyle = _comparisonIndicatorStyle.copyWith(color: trendColor);
+      }
+    } else {
+      if (hasLabel) {
+        result = label;
+        trendColor = neutral;
+        percentStyle = _comparisonIndicatorStyle.copyWith(color: trendColor);
+      }
+    }
 
     // Widest realistic text, used only to reserve a stable width.
     // Measured with the same style so the slot width matches the real text.
     final widest = '+${NumberFormat('0.0%', locale).format(9.999)}';
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        icon == null
-            ? const SizedBox(width: _iconSize, height: _iconSize)
-            : Icon(icon, size: _iconSize, color: trendColor),
-        Stack(
-          alignment: AlignmentDirectional.centerEnd,
-          children: [
-            ExcludeSemantics(
-              child: Opacity(opacity: 0, child: Text(widest, maxLines: 1, style: percentStyle)),
-            ),
-            Text(percent, maxLines: 1, style: percentStyle),
-          ],
-        ),
-      ],
+    return GestureDetector(
+      onTap: onClick,
+      behavior: HitTestBehavior.opaque,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          icon == null || !isResultPercent
+              ? const SizedBox(width: _iconSize, height: _iconSize)
+              : Icon(icon, size: _iconSize, color: trendColor),
+          Stack(
+            alignment: AlignmentDirectional.centerEnd,
+            children: [
+              ExcludeSemantics(
+                child: Opacity(opacity: 0, child: Text(widest, maxLines: 1, style: percentStyle)),
+              ),
+              Text(result, maxLines: 1, style: percentStyle),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

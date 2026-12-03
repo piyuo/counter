@@ -21,21 +21,25 @@ class PrimaryMetric extends ConsumerWidget {
     required this.comparisonPeriod,
     required this.onComparisonChanged,
     required this.observationStatus,
+    required this.showPercentOrLabel,
+    this.onComparisonIndicatorClick,
   });
 
   final core_domain.DashboardCardData data;
   final core_domain.TrafficPeriod comparisonPeriod;
   final ValueChanged<core_domain.TrafficPeriod> onComparisonChanged;
   final core_domain.ObservationStatus observationStatus;
+  final bool showPercentOrLabel;
+  final VoidCallback? onComparisonIndicatorClick;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final metricColor = formatObservationStatusColor(context, observationStatus);
-    final primaryMeasure = data.primary;
+    final primary = data.primaryValue;
     final appState = ref.watch(core_domain.appProvider).asData?.value;
     final detectionType = appState?.detectionType;
-    final unit = formatDashboardMeasurementUnit(context, primaryMeasure, detectionType);
+    final unit = primary == null ? '' : formatDashboardMetricUnit(context, data.metric, detectionType, primary);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +67,7 @@ class PrimaryMetric extends ConsumerWidget {
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: formatDashboardMeasurement(context, primaryMeasure),
+                      text: primary == null ? '—' : formatDashboardMetricValue(context, data.metric, primary),
                       style: primaryMetricStyle.copyWith(color: metricColor),
                     ),
                     if (unit.isNotEmpty)
@@ -87,9 +91,16 @@ class PrimaryMetric extends ConsumerWidget {
             ),
             const SizedBox(width: 6),
             InsightComparisonIndicator(
-              current: primaryMeasure?.amount,
-              baseline: data.comparisonValue,
-              comparisonLabel: formatTrafficPeriodLabel(context, comparisonPeriod),
+              primaryValue: primary,
+              comparisonValue: data.comparisonValue,
+              comparisonLabel: formatDashboardMetricValueUnit(
+                context,
+                data.metric,
+                data.comparisonValue,
+                detectionType,
+              ),
+              showPercentOrLabel: showPercentOrLabel,
+              onClick: onComparisonIndicatorClick,
             ),
           ],
         ),

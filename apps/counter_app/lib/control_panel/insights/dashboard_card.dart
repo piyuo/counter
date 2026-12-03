@@ -8,7 +8,7 @@ import 'package:shared_l10n/shared_l10n.dart';
 import 'insight_chart.dart';
 import 'primary_metric.dart';
 
-class DashboardCard extends ConsumerWidget {
+class DashboardCard extends ConsumerStatefulWidget {
   const DashboardCard({
     super.key,
     required this.areaId,
@@ -16,6 +16,7 @@ class DashboardCard extends ConsumerWidget {
     required this.comparisonPeriod,
     required this.onComparisonChanged,
     required this.observationStatus,
+    required this.detectionType,
   });
 
   final int areaId;
@@ -23,9 +24,29 @@ class DashboardCard extends ConsumerWidget {
   final core_domain.TrafficPeriod comparisonPeriod;
   final ValueChanged<core_domain.TrafficPeriod> onComparisonChanged;
   final core_domain.ObservationStatus observationStatus;
+  final core_domain.DetectionType? detectionType;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DashboardCard> createState() => _DashboardCardState();
+}
+
+class _DashboardCardState extends ConsumerState<DashboardCard> {
+  bool showPercentOrLabel = true;
+
+  void onComparisonIndicatorClick() {
+    setState(() {
+      showPercentOrLabel = !showPercentOrLabel;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final data = widget.data;
+    final areaId = widget.areaId;
+    final comparisonPeriod = widget.comparisonPeriod;
+    final onComparisonChanged = widget.onComparisonChanged;
+    final observationStatus = widget.observationStatus;
+    final detectionType = widget.detectionType;
     final theme = Theme.of(context);
     final title = formatMetricLabel(context, data.metric);
     final comparisonLabel = formatTrafficPeriodLabel(context, comparisonPeriod);
@@ -36,10 +57,10 @@ class DashboardCard extends ConsumerWidget {
       if (observationStatus != core_domain.ObservationStatus.started) {
         return context.l.insight_counting_paused_last_recorded;
       }
-      if (data.primary == null) {
+      if (data.primaryValue == null) {
         return '';
       }
-      return formatCoverSeconds(context, data.primary!.coveredSeconds);
+      return formatCoverSeconds(context, data.primaryCoveredSeconds);
     }
 
     return Card(
@@ -70,6 +91,8 @@ class DashboardCard extends ConsumerWidget {
               comparisonPeriod: comparisonPeriod,
               onComparisonChanged: onComparisonChanged,
               observationStatus: observationStatus,
+              showPercentOrLabel: showPercentOrLabel,
+              onComparisonIndicatorClick: onComparisonIndicatorClick,
             ),
             const SizedBox(height: 6),
             Divider(height: 1, color: theme.dividerColor.withValues(alpha: 0.45)),
@@ -80,6 +103,9 @@ class DashboardCard extends ConsumerWidget {
                 metric: data.metric,
                 comparisonPeriod: comparisonPeriod,
                 onComparisonChanged: onComparisonChanged,
+                detectionType: detectionType,
+                showPercentOrLabel: showPercentOrLabel,
+                onComparisonIndicatorClick: onComparisonIndicatorClick,
               ),
             const SizedBox(height: 8),
             InsightChart(

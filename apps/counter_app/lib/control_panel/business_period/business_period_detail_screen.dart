@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
-import 'business_period_format.dart';
+import '../business_period_format.dart';
 
 const _maxPeriods = 5;
 
@@ -20,19 +20,12 @@ class BusinessPeriodDetailScreen extends ConsumerWidget {
     final appState = ref.watch(core_domain.appProvider);
 
     return appState.when(
-      loading: () => feature_pip.PipScaffold(
-        builder: (_) => const Center(child: CircularProgressIndicator()),
-      ),
-      error: (error, stackTrace) => feature_pip.PipScaffold(
-        builder: (_) => Center(child: Text(error.toString())),
-      ),
+      loading: () => feature_pip.PipScaffold(builder: (_) => const Center(child: CircularProgressIndicator())),
+      error: (error, stackTrace) => feature_pip.PipScaffold(builder: (_) => Center(child: Text(error.toString()))),
       data: (state) {
         final currentPeriod = period == null
             ? null
-            : state.businessPeriods
-                      .where((item) => item.id == period!.id)
-                      .firstOrNull ??
-                  period;
+            : state.businessPeriods.where((item) => item.id == period!.id).firstOrNull ?? period;
         return _BusinessPeriodForm(
           key: ValueKey(currentPeriod?.id ?? 'new'),
           period: currentPeriod,
@@ -44,18 +37,13 @@ class BusinessPeriodDetailScreen extends ConsumerWidget {
 }
 
 class _BusinessPeriodForm extends ConsumerStatefulWidget {
-  const _BusinessPeriodForm({
-    required this.period,
-    required this.canAdd,
-    super.key,
-  });
+  const _BusinessPeriodForm({required this.period, required this.canAdd, super.key});
 
   final core_domain.BusinessPeriod? period;
   final bool canAdd;
 
   @override
-  ConsumerState<_BusinessPeriodForm> createState() =>
-      _BusinessPeriodFormState();
+  ConsumerState<_BusinessPeriodForm> createState() => _BusinessPeriodFormState();
 }
 
 class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
@@ -63,8 +51,7 @@ class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
   late int _startMinute;
   late int _endMinute;
 
-  bool get _isValid =>
-      _nameController.text.trim().isNotEmpty && _endMinute > _startMinute;
+  bool get _isValid => _nameController.text.trim().isNotEmpty && _endMinute > _startMinute;
 
   @override
   void initState() {
@@ -88,30 +75,19 @@ class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
   Future<void> _pickTime({required bool isStart}) async {
     final minute = isStart ? _startMinute : _endMinute;
     final initialMinute = minute == 1440 ? 23 * 60 + 55 : minute;
-    final initialTime = TimeOfDay(
-      hour: initialMinute ~/ 60,
-      minute: (initialMinute % 60) ~/ 5 * 5,
-    );
+    final initialTime = TimeOfDay(hour: initialMinute ~/ 60, minute: (initialMinute % 60) ~/ 5 * 5);
     final selectedMinute = await showDialog<int>(
       context: context,
       builder: (dialogContext) {
         var pickedTime = initialTime;
         var hasPickedTime = false;
         return AlertDialog(
-          title: Text(
-            MaterialLocalizations.of(dialogContext).timePickerDialHelpText,
-          ),
+          title: Text(MaterialLocalizations.of(dialogContext).timePickerDialHelpText),
           content: SizedBox(
             height: 216,
             child: CupertinoDatePicker(
               mode: CupertinoDatePickerMode.time,
-              initialDateTime: DateTime(
-                2000,
-                1,
-                1,
-                initialTime.hour,
-                initialTime.minute,
-              ),
+              initialDateTime: DateTime(2000, 1, 1, initialTime.hour, initialTime.minute),
               minuteInterval: 5,
               use24hFormat: MediaQuery.of(dialogContext).alwaysUse24HourFormat,
               onDateTimeChanged: (dateTime) {
@@ -123,18 +99,12 @@ class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: Text(
-                MaterialLocalizations.of(dialogContext).cancelButtonLabel,
-              ),
+              child: Text(MaterialLocalizations.of(dialogContext).cancelButtonLabel),
             ),
             TextButton(
-              onPressed: () => Navigator.pop(
-                dialogContext,
-                hasPickedTime ? pickedTime.hour * 60 + pickedTime.minute : null,
-              ),
-              child: Text(
-                MaterialLocalizations.of(dialogContext).okButtonLabel,
-              ),
+              onPressed: () =>
+                  Navigator.pop(dialogContext, hasPickedTime ? pickedTime.hour * 60 + pickedTime.minute : null),
+              child: Text(MaterialLocalizations.of(dialogContext).okButtonLabel),
             ),
           ],
         );
@@ -154,10 +124,7 @@ class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
   Future<void> _save() async {
     if (!_isValid) return;
 
-    final currentPeriods = ref
-        .read(core_domain.appProvider)
-        .requireValue
-        .businessPeriods;
+    final currentPeriods = ref.read(core_domain.appProvider).requireValue.businessPeriods;
     if (widget.period == null && currentPeriods.length >= _maxPeriods) return;
     final id = widget.period?.id ?? _nextAvailableId(currentPeriods);
     final updatedPeriod = core_domain.BusinessPeriod(
@@ -168,13 +135,9 @@ class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
     );
     final updatedPeriods = widget.period == null
         ? [...currentPeriods, updatedPeriod]
-        : currentPeriods
-              .map((item) => item.id == id ? updatedPeriod : item)
-              .toList();
+        : currentPeriods.map((item) => item.id == id ? updatedPeriod : item).toList();
 
-    await ref
-        .read(core_domain.appProvider.notifier)
-        .saveBusinessPeriods(updatedPeriods);
+    await ref.read(core_domain.appProvider.notifier).saveBusinessPeriods(updatedPeriods);
     if (mounted) context.pop();
   }
 
@@ -198,15 +161,10 @@ class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
     );
     if (confirmed != true || !mounted) return;
 
-    final currentPeriods = ref
-        .read(core_domain.appProvider)
-        .requireValue
-        .businessPeriods;
+    final currentPeriods = ref.read(core_domain.appProvider).requireValue.businessPeriods;
     await ref
         .read(core_domain.appProvider.notifier)
-        .saveBusinessPeriods(
-          currentPeriods.where((item) => item.id != widget.period!.id).toList(),
-        );
+        .saveBusinessPeriods(currentPeriods.where((item) => item.id != widget.period!.id).toList());
     if (mounted) context.pop();
   }
 
@@ -218,15 +176,12 @@ class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
     return feature_pip.PipScaffold(
       builder: (scrollController) => SingleChildScrollView(
         controller: scrollController,
-        padding: const EdgeInsets.symmetric(
-          vertical: feature_pip.kScrollContentAppbarPadding,
-        ),
+        padding: const EdgeInsets.symmetric(vertical: feature_pip.kScrollContentAppbarPadding),
         child: Column(
           children: [
             feature_pip.PipHeader(
               icon: Icons.schedule,
-              title:
-                  widget.period?.name ?? context.l.business_periods_screen_add,
+              title: widget.period?.name ?? context.l.business_periods_screen_add,
             ),
             feature_pip.PipPanel(
               padding: const EdgeInsets.all(16),
@@ -235,9 +190,7 @@ class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
                   TextField(
                     controller: _nameController,
                     textCapitalization: TextCapitalization.sentences,
-                    decoration: InputDecoration(
-                      labelText: context.l.business_periods_screen_name,
-                    ),
+                    decoration: InputDecoration(labelText: context.l.business_periods_screen_name),
                   ),
                   ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -256,22 +209,15 @@ class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
                       alignment: AlignmentDirectional.centerStart,
                       child: Text(
                         context.l.business_periods_screen_invalid_range,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
+                        style: TextStyle(color: Theme.of(context).colorScheme.error),
                       ),
                     ),
                   const SizedBox(height: 16),
                   SizedBox(
                     width: double.infinity,
                     child: FilledButton(
-                      onPressed:
-                          _isValid && (widget.period != null || widget.canAdd)
-                          ? _save
-                          : null,
-                      child: Text(
-                        MaterialLocalizations.of(context).saveButtonLabel,
-                      ),
+                      onPressed: _isValid && (widget.period != null || widget.canAdd) ? _save : null,
+                      child: Text(MaterialLocalizations.of(context).saveButtonLabel),
                     ),
                   ),
                   if (isEditing) ...[
@@ -281,12 +227,8 @@ class _BusinessPeriodFormState extends ConsumerState<_BusinessPeriodForm> {
                       child: TextButton.icon(
                         onPressed: _delete,
                         icon: const Icon(Icons.delete_outline),
-                        label: Text(
-                          MaterialLocalizations.of(context).deleteButtonTooltip,
-                        ),
-                        style: TextButton.styleFrom(
-                          foregroundColor: Theme.of(context).colorScheme.error,
-                        ),
+                        label: Text(MaterialLocalizations.of(context).deleteButtonTooltip),
+                        style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
                       ),
                     ),
                   ],
@@ -309,5 +251,4 @@ int _nextAvailableId(List<core_domain.BusinessPeriod> periods) {
   return id;
 }
 
-String _formatMinute(BuildContext context, int minute) =>
-    formatBusinessPeriodMinute(context, minute);
+String _formatMinute(BuildContext context, int minute) => formatBusinessPeriodMinute(context, minute);

@@ -571,9 +571,11 @@ void main() {
       monthSummary: null,
       yearSummary: null,
     );
+    final liveObservation = _observation(now, hour: 11, minute: 35, frameCount: 0, coveredSeconds: 300);
     final container = ProviderContainer(
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
+        observation.observationProvider.overrideWith(() => _FakeObservationNotifier(liveObservation)),
         insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
       ],
     );
@@ -972,9 +974,11 @@ void main() {
       yearSummary: null,
       pendingDaySummaries: {'2026-10-25': delayedYesterday},
     );
+    final liveObservation = _observation(now, hour: 11, minute: 35, frameCount: 0, coveredSeconds: 300);
     final container = ProviderContainer(
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
+        observation.observationProvider.overrideWith(() => _FakeObservationNotifier(liveObservation)),
         insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
       ],
     );

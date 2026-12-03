@@ -13,42 +13,51 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('AppNotifier', () {
-    test('saveBusinessPeriods persists the configured periods', () async {
-      const periods = [
-        BusinessPeriod(
+    test(
+      'saveBusinessPeriods sorts and persists periods by start minute',
+      () async {
+        const laterPeriod = BusinessPeriod(
+          id: 1,
+          name: 'Afternoon',
+          startMinute: 720,
+          endMinute: 840,
+        );
+        const earlierPeriod = BusinessPeriod(
           id: 0,
           name: 'Morning',
           startMinute: 480,
           endMinute: 600,
-        ),
-      ];
-      final repo = _FakeAppStateRepository(
-        const AppState(deviceId: 'device-id'),
-      );
-      final tokenService = _FakeTokenGeneratorService('unused-token');
-      final authStorage = _FakeAuthStorageService();
-      final hardwareService = _FakeHardwareCapabilityService();
-      final container = ProviderContainer(
-        overrides: [
-          appStateRepositoryProvider.overrideWith((ref) => repo),
-          tokenGeneratorServiceProvider.overrideWith((ref) => tokenService),
-          authStorageServiceProvider.overrideWith((ref) => authStorage),
-          hardwareCapabilityServiceProvider.overrideWith(
-            (ref) => hardwareService,
-          ),
-          usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
-        ],
-      );
-      addTearDown(container.dispose);
+        );
+        const periods = [laterPeriod, earlierPeriod];
+        const sortedPeriods = [earlierPeriod, laterPeriod];
+        final repo = _FakeAppStateRepository(
+          const AppState(deviceId: 'device-id'),
+        );
+        final tokenService = _FakeTokenGeneratorService('unused-token');
+        final authStorage = _FakeAuthStorageService();
+        final hardwareService = _FakeHardwareCapabilityService();
+        final container = ProviderContainer(
+          overrides: [
+            appStateRepositoryProvider.overrideWith((ref) => repo),
+            tokenGeneratorServiceProvider.overrideWith((ref) => tokenService),
+            authStorageServiceProvider.overrideWith((ref) => authStorage),
+            hardwareCapabilityServiceProvider.overrideWith(
+              (ref) => hardwareService,
+            ),
+            usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
+          ],
+        );
+        addTearDown(container.dispose);
 
-      await container.read(appProvider.notifier).saveBusinessPeriods(periods);
+        await container.read(appProvider.notifier).saveBusinessPeriods(periods);
 
-      expect(
-        (await container.read(appProvider.future)).businessPeriods,
-        periods,
-      );
-      expect(repo.savedStates.single.businessPeriods, periods);
-    });
+        expect(
+          (await container.read(appProvider.future)).businessPeriods,
+          sortedPeriods,
+        );
+        expect(repo.savedStates.single.businessPeriods, sortedPeriods);
+      },
+    );
 
     test('setBusinessDataServer() persists business server details and stores token in runtime+secure state', () async {
       const businessServer = BusinessPiyuoServer(

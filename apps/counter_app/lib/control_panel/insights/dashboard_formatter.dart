@@ -68,6 +68,9 @@ String formatDashboardMetricSum(
   }
 }
 
+double hourlyRate(double eventCount, int coveredSeconds) =>
+    coveredSeconds <= 0 ? 0 : eventCount / coveredSeconds * 3600;
+
 String formatDashboardMetricHourlyTotal(
   BuildContext context,
   core_domain.DashboardMetric metric,
@@ -82,7 +85,7 @@ String formatDashboardMetricHourlyTotal(
     case core_domain.DashboardMetric.exit:
     case core_domain.DashboardMetric.appear:
     case core_domain.DashboardMetric.disappear:
-      final rate = core_domain.hourlyRate(amount, coveredSeconds);
+      final rate = hourlyRate(amount, coveredSeconds);
       return formatDashboardMetricValueUnit(context, metric, rate, detectionType);
     case core_domain.DashboardMetric.occupancyMean:
     case core_domain.DashboardMetric.occupancyMax:
@@ -177,24 +180,6 @@ String formatDetectionType(BuildContext context, core_domain.DetectionType? dete
     core_domain.DetectionType.vehicle =>
       value > 1 ? context.l.detection_type_vehicles : context.l.detection_type_vehicle,
   };
-}
-
-String formatDashboardMeasurement(BuildContext context, core_domain.DashboardMeasurement? measurement) {
-  if (measurement == null) {
-    return '—';
-  }
-  return formatDashboardMetricValue(context, measurement.metric, measurement.amount);
-}
-
-String formatDashboardMeasurementUnit(
-  BuildContext context,
-  core_domain.DashboardMeasurement? measurement,
-  core_domain.DetectionType? detectionType,
-) {
-  if (measurement == null) {
-    return '';
-  }
-  return formatDashboardMetricUnit(context, measurement.metric, detectionType, measurement.amount);
 }
 
 Color formatObservationStatusColor(BuildContext context, core_domain.ObservationStatus status) => switch (status) {

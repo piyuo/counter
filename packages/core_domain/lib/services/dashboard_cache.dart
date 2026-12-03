@@ -58,29 +58,33 @@ List<DashboardAreaData> _buildInsightAreas(InsightState insightState, InsightDas
           areaId: area.areaId,
           name: area.name,
           isGlobal: area.isGlobal,
-          cards: List.unmodifiable([
-            for (final card in area.cards)
-              DashboardCardData(
-                metric: card.metric,
-                primary: calculateInsightPrimaryMetric(
-                  insightState.recentHourTotal,
-                  area.areaId,
-                  card.metric,
-                  expectedSeconds: 3600,
-                ),
-                recentHourObservations: insightState.recentHourObservations,
-                comparisonValue: calculateInsightPrimaryMetric(
-                  insightState.comparisonRecentHourTotal,
-                  area.areaId,
-                  card.metric,
-                  expectedSeconds: 3600,
-                )?.amount,
-                periods: card.periods,
-                chartPoints: card.chartPoints,
-              ),
-          ]),
+          cards: List.unmodifiable([for (final card in area.cards) _buildInsightCard(insightState, area.areaId, card)]),
         ),
     ]);
+
+DashboardCardData _buildInsightCard(InsightState insightState, int areaId, InsightCardSnapshot card) {
+  final primaryValue = insightState.recentHourTotal == null
+      ? null
+      : aggregateObservationMetric(observations: [insightState.recentHourTotal!], areaId: areaId, metric: card.metric);
+  final primaryCoveredSeconds = insightState.recentHourTotal?.coveredSeconds ?? 0;
+
+  final comparisonValue = insightState.comparisonRecentHourTotal == null
+      ? null
+      : aggregateObservationMetric(
+          observations: [insightState.comparisonRecentHourTotal!],
+          areaId: areaId,
+          metric: card.metric,
+        );
+  return DashboardCardData(
+    metric: card.metric,
+    primaryValue: primaryValue,
+    primaryCoveredSeconds: primaryCoveredSeconds,
+    recentHourObservations: insightState.recentHourObservations,
+    comparisonValue: comparisonValue,
+    periods: card.periods,
+    chartPoints: card.chartPoints,
+  );
+}
 
 Map<(int, DashboardMetric), List<DashboardChartPoint>> _chartPointsFromSnapshot(InsightDashboardSnapshot snapshot) => {
   for (final area in snapshot.areas)
@@ -143,10 +147,9 @@ class _SnapshotKey {
     required this.comparisonPeriod,
     required this.todaySeries,
     required this.comparisonSeries,
-    required this.currentSlotEnd,
+    required this.completedHourCount,
     required this.areaConfiguration,
     required this.periodConfiguration,
-    required this.periodTimeState,
   });
 
   factory _SnapshotKey.fromInputs({
@@ -155,7 +158,6 @@ class _SnapshotKey {
     required List<BusinessPeriod> businessPeriods,
     required DateTime now,
   }) {
-    final currentSlotEnd = (now.hour * 60 + now.minute) ~/ 5 * 5;
     final areaConfiguration = <(int, String)>[
       for (final area in customAreas)
         if (area.enabled && area.id != kGlobalAreaId) (area.id, area.name),
@@ -163,20 +165,14 @@ class _SnapshotKey {
     final periodConfiguration = <(int, String, int, int)>[
       for (final period in businessPeriods) (period.id, period.name, period.startMinute, period.endMinute),
     ];
-    final periodTimeState = <(BusinessPeriodStatus, int)>[];
-    for (final period in businessPeriods) {
-      final periodState = insightPeriodState(period, now);
-      periodTimeState.add((periodState.status, periodState.endMinute));
-    }
     return _SnapshotKey(
       businessDate: dashboard.businessDate,
       comparisonPeriod: dashboard.comparisonPeriod,
       todaySeries: dashboard.todaySeries ?? ObservationSeries.empty,
       comparisonSeries: dashboard.comparisonSeries ?? ObservationSeries.empty,
-      currentSlotEnd: currentSlotEnd,
+      completedHourCount: now.hour,
       areaConfiguration: areaConfiguration,
       periodConfiguration: periodConfiguration,
-      periodTimeState: periodTimeState,
     );
   }
 
@@ -184,22 +180,20 @@ class _SnapshotKey {
   final TrafficPeriod comparisonPeriod;
   final ObservationSeries todaySeries;
   final ObservationSeries comparisonSeries;
-  final int currentSlotEnd;
+  final int completedHourCount;
   final List<(int, String)> areaConfiguration;
   final List<(int, String, int, int)> periodConfiguration;
-  final List<(BusinessPeriodStatus, int)> periodTimeState;
 
   bool matches(_SnapshotKey other) {
     if (businessDate != other.businessDate ||
         comparisonPeriod != other.comparisonPeriod ||
         !identical(todaySeries, other.todaySeries) ||
         !identical(comparisonSeries, other.comparisonSeries) ||
-        currentSlotEnd != other.currentSlotEnd) {
+        completedHourCount != other.completedHourCount) {
       return false;
     }
     return _sameValues(areaConfiguration, other.areaConfiguration) &&
-        _sameValues(periodConfiguration, other.periodConfiguration) &&
-        _sameValues(periodTimeState, other.periodTimeState);
+        _sameValues(periodConfiguration, other.periodConfiguration);
   }
 }
 

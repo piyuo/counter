@@ -1,14 +1,14 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'activity_payload.dart';
+part of 'area_activity_payload.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-_ActivityPayload _$ActivityPayloadFromJson(
+_AreaActivityPayload _$AreaActivityPayloadFromJson(
   Map<String, dynamic> json,
-) => _ActivityPayload(
+) => _AreaActivityPayload(
   areaId: (json['areaId'] as num).toInt(),
   areaName: json['areaName'] as String,
   passBy: (json['passBy'] as num?)?.toInt() ?? 0,
@@ -44,8 +44,8 @@ _ActivityPayload _$ActivityPayloadFromJson(
       : const RoundedDouble().fromJson(json['presenceMeanSeconds']),
 );
 
-Map<String, dynamic> _$ActivityPayloadToJson(
-  _ActivityPayload instance,
+Map<String, dynamic> _$AreaActivityPayloadToJson(
+  _AreaActivityPayload instance,
 ) => <String, dynamic>{
   'areaId': instance.areaId,
   'areaName': instance.areaName,

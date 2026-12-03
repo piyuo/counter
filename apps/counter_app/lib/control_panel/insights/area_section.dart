@@ -11,6 +11,7 @@ class AreaSection extends StatefulWidget {
     required this.comparisonPeriod,
     required this.onComparisonChanged,
     required this.observationStatus,
+    required this.detectionType,
     super.key,
   });
 
@@ -18,6 +19,7 @@ class AreaSection extends StatefulWidget {
   final core_domain.TrafficPeriod comparisonPeriod;
   final ValueChanged<core_domain.TrafficPeriod> onComparisonChanged;
   final core_domain.ObservationStatus observationStatus;
+  final core_domain.DetectionType? detectionType;
 
   @override
   State<AreaSection> createState() => _AreaSectionState();
@@ -70,6 +72,7 @@ class _AreaSectionState extends State<AreaSection> {
               comparisonPeriod: widget.comparisonPeriod,
               onComparisonChanged: widget.onComparisonChanged,
               observationStatus: widget.observationStatus,
+              detectionType: widget.detectionType,
             ),
           ),
         ],

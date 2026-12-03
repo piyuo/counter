@@ -1,8 +1,10 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_domain/model/observation_series.dart';
 import 'package:counter_app/control_panel/insights/area_section.dart';
+import 'package:counter_app/control_panel/insights/dashboard_card.dart';
 import 'package:counter_app/control_panel/insights/dashboard_formatter.dart';
 import 'package:counter_app/control_panel/insights/insight_chart.dart';
+import 'package:counter_app/control_panel/insights/insight_comparison_indicator.dart';
 import 'package:counter_app/control_panel/insights/insight_comparison_period_dropdown.dart';
 import 'package:counter_app/control_panel/insights/primary_metric.dart';
 import 'package:flutter/foundation.dart';
@@ -38,15 +40,15 @@ core_domain.DashboardCardData _chartCard({
   double? todayValue = 340,
   double? comparisonValue = 310,
   double? liveRate,
+  List<core_domain.DashboardPeriodData> periods = const [],
   List<core_domain.DashboardChartPoint>? chartPoints,
 }) => core_domain.DashboardCardData(
   metric: metric,
-  primary: liveRate == null
-      ? null
-      : core_domain.DashboardMeasurement(amount: liveRate, metric: metric, expectedSeconds: 3600, coveredSeconds: 2400),
+  primaryValue: liveRate,
+  primaryCoveredSeconds: liveRate == null ? 0 : 2400,
   recentHourObservations: null,
   comparisonValue: null,
-  periods: const [],
+  periods: periods,
   chartPoints:
       chartPoints ??
       [
@@ -94,6 +96,78 @@ Widget _chartApp(
 String _normalizeSemanticText(String value) => value.replaceAll('\u202f', ' ').replaceAll('\u00a0', ' ');
 
 void main() {
+  testWidgets('comparison indicator invokes onClick when tapped', (tester) async {
+    var clicked = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: InsightComparisonIndicator(
+            primaryValue: 20,
+            comparisonValue: 10,
+            comparisonLabel: 'Yesterday',
+            showPercentOrLabel: true,
+            onClick: () => clicked = true,
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.byType(InsightComparisonIndicator));
+    expect(clicked, isTrue);
+  });
+
+  testWidgets('forwards comparison indicator clicks from the main and period rows', (tester) async {
+    var clickCount = 0;
+    final areaData = core_domain.DashboardAreaData(
+      areaId: core_domain.kGlobalAreaId,
+      name: null,
+      isGlobal: true,
+      cards: [
+        _chartCard(
+          periods: [
+            core_domain.DashboardPeriodData(
+              period: const core_domain.BusinessPeriod(id: 1, name: 'Morning', startMinute: 540, endMinute: 600),
+              primaryValue: 20,
+              comparisonValue: 10,
+            ),
+          ],
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: Localization.localizationsDelegates,
+        supportedLocales: Localization.supportedLocales,
+        home: Scaffold(
+          body: _withAppState(
+            DashboardCard(
+              areaId: core_domain.kGlobalAreaId,
+              data: areaData.cards.single,
+              comparisonPeriod: core_domain.TrafficPeriod.yesterday,
+              onComparisonChanged: (_) {},
+              observationStatus: core_domain.ObservationStatus.stopped,
+              detectionType: core_domain.DetectionType.people,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final indicators = find.byType(InsightComparisonIndicator);
+    expect(indicators, findsNWidgets(2));
+    expect(find.text('+100%'), findsOneWidget);
+    await tester.tap(indicators.first);
+    await tester.pump();
+    expect(find.text('+100%'), findsNothing);
+    await tester.tap(indicators.last);
+    await tester.pump();
+
+    expect(clickCount, 2);
+    expect(find.text('+100%'), findsOneWidget);
+  });
+
   testWidgets('overlapping hourly series show labels and selectable values', (tester) async {
     await tester.pumpWidget(_chartApp(_chartCard()));
     await tester.pumpAndSettle();
@@ -423,7 +497,8 @@ void main() {
   testWidgets('shows placeholders for missing hourly values', (tester) async {
     final card = core_domain.DashboardCardData(
       metric: core_domain.DashboardMetric.passBy,
-      primary: null,
+      primaryValue: null,
+      primaryCoveredSeconds: 0,
       recentHourObservations: null,
       comparisonValue: null,
       periods: const [],
@@ -461,7 +536,7 @@ void main() {
       hour: 10,
       minute: minute,
       coveredSeconds: coveredSeconds,
-      areas: const [core_domain.Activity(areaId: 37, areaName: 'Entrance', passBy: 10)],
+      areas: const [core_domain.AreaActivity(areaId: 37, areaName: 'Entrance', passBy: 10)],
       frameCount: 1,
     );
 
@@ -496,6 +571,7 @@ void main() {
                 comparisonPeriod: core_domain.TrafficPeriod.yesterday,
                 onComparisonChanged: (_) {},
                 observationStatus: observationStatus,
+                detectionType: core_domain.DetectionType.people,
               ),
             ),
           ),
@@ -554,6 +630,7 @@ void main() {
                 comparisonPeriod: selectedPeriod,
                 onComparisonChanged: (period) => setState(() => selectedPeriod = period),
                 observationStatus: core_domain.ObservationStatus.stopped,
+                detectionType: core_domain.DetectionType.people,
               ),
             ),
           ),
@@ -620,12 +697,14 @@ void main() {
                     comparisonPeriod: core_domain.TrafficPeriod.yesterday,
                     onComparisonChanged: (_) {},
                     observationStatus: core_domain.ObservationStatus.stopped,
+                    detectionType: core_domain.DetectionType.people,
                   ),
                   AreaSection(
                     areaData: areas.last,
                     comparisonPeriod: core_domain.TrafficPeriod.yesterday,
                     onComparisonChanged: (_) {},
                     observationStatus: core_domain.ObservationStatus.stopped,
+                    detectionType: core_domain.DetectionType.people,
                   ),
                 ],
               ),
@@ -729,6 +808,7 @@ void main() {
                   comparisonPeriod: core_domain.TrafficPeriod.yesterday,
                   onComparisonChanged: (_) {},
                   observationStatus: core_domain.ObservationStatus.stopped,
+                  detectionType: core_domain.DetectionType.people,
                 ),
               ),
             ),
@@ -773,6 +853,7 @@ void main() {
                   comparisonPeriod: core_domain.TrafficPeriod.yesterday,
                   onComparisonChanged: (_) {},
                   observationStatus: core_domain.ObservationStatus.stopped,
+                  detectionType: core_domain.DetectionType.people,
                 ),
               ),
             ),

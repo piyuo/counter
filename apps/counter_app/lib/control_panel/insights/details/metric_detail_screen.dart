@@ -111,21 +111,6 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
       byHour.putIfAbsent(observation.hour, () => []).add(observation);
     }
     final sortedHours = byHour.keys.toList()..sort();
-    final hourlySummaries = {
-      for (final hour in sortedHours)
-        hour: (
-          subtotal: getDashboardMetricAggregateValue(byHour[hour]!, widget.areaId, widget.metric),
-          coveredSeconds: getDashboardCoveredSeconds(byHour[hour]!),
-          measurement: core_domain.calculateInsightMetricFromObservationsInRange(
-            series: observations,
-            startMinute: hour * 60,
-            endMinute: (hour + 1) * 60,
-            areaId: widget.areaId,
-            metric: widget.metric,
-            expectedSeconds: 3600,
-          ),
-        ),
-    };
     final result = <ObservationTile>[];
     for (final hour in sortedHours) {
       result.add(
@@ -138,7 +123,6 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
           observations: byHour[hour]!,
           areaId: widget.areaId,
           metric: widget.metric,
-          measurement: hourlySummaries[hour]!.measurement,
           timeFormat: timeFormat,
           detectionType: detectionType,
         ),
@@ -166,37 +150,26 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
       for (var index = 0; index < groups.length; index++)
         _buildBusinessPeriodTile(
           groups[index],
-          observations,
           detectionType,
           timeFormat,
-          isCurrentDateSelection && groups[index].period.statusAt(now) == core_domain.BusinessPeriodStatus.inProgress,
+          isCurrentDateSelection && groups[index].period.isInProgress(now),
         ),
     ];
   }
 
   ObservationTile _buildBusinessPeriodTile(
     DashboardBusinessPeriodGroup group,
-    core_domain.ObservationSeries series,
     core_domain.DetectionType detectionType,
     DateFormat timeFormat,
     bool isInProgress,
   ) {
     final period = group.period;
-    final expectedSeconds = (period.endMinute - period.startMinute) * 60;
     return ObservationTile(
       isExpanded: _expandedBusinessPeriods[period.id],
       onExpansionChanged: (expanded) => setState(() => _expandedBusinessPeriods[period.id] = expanded),
       observations: group.observations,
       areaId: widget.areaId,
       metric: widget.metric,
-      measurement: core_domain.calculateInsightMetricFromObservationsInRange(
-        series: series,
-        startMinute: period.startMinute,
-        endMinute: period.endMinute,
-        areaId: widget.areaId,
-        metric: widget.metric,
-        expectedSeconds: expectedSeconds,
-      ),
       timeFormat: timeFormat,
       detectionType: detectionType,
       showInProgressLabel: isInProgress,
@@ -335,12 +308,12 @@ class _PrimaryMetricDetailState extends ConsumerState<_PrimaryMetricDetail> {
     final appState = ref.watch(core_domain.appProvider).asData?.value;
     final detectionType = appState?.detectionType;
     final card = ref.read(core_domain.dashboardServiceProvider).findCard(widget.areaId, widget.metric);
-    final primaryMeasure = card?.primary;
-    if (primaryMeasure == null || card == null) return const SizedBox.shrink();
+    final primary = card?.primaryValue;
+    if (primary == null || card == null) return const SizedBox.shrink();
 
     final theme = Theme.of(context);
     final recentHourObservations = card.recentHourObservations;
-    final metricHelp = formatMetricHelp(context, primaryMeasure.metric);
+    final metricHelp = formatMetricHelp(context, card.metric);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -357,7 +330,6 @@ class _PrimaryMetricDetailState extends ConsumerState<_PrimaryMetricDetail> {
             observations: recentHourObservations.items,
             areaId: widget.areaId,
             metric: widget.metric,
-            measurement: primaryMeasure,
             timeFormat: DateFormat.Hm(Localizations.localeOf(context).toString()),
             detectionType: detectionType,
             minTileHeight: 32,

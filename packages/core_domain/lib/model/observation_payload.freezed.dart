@@ -71,7 +71,7 @@ mixin _$ObservationPayload {
 ///
 /// One entry exists for each configured interest area, including the
 /// global area.
- List<ActivityPayload> get areas;/// Total number of frames processed during this observation.
+ List<AreaActivityPayload> get areas;/// Total number of frames processed during this observation.
 ///
 /// Additive across child observations.
  int get frameCount;
@@ -112,7 +112,7 @@ abstract mixin class $ObservationPayloadCopyWith<$Res>  {
   factory $ObservationPayloadCopyWith(ObservationPayload value, $Res Function(ObservationPayload) _then) = _$ObservationPayloadCopyWithImpl;
 @useResult
 $Res call({
- String granularity, int year, int month, int day, int hour, int minute, int id, String businessDate, bool isWeekend,@RoundedDouble() double confidenceRatio, int expectedSeconds, int coveredSeconds,@RoundedDouble() double coverageRatio, List<ActivityPayload> areas, int frameCount
+ String granularity, int year, int month, int day, int hour, int minute, int id, String businessDate, bool isWeekend,@RoundedDouble() double confidenceRatio, int expectedSeconds, int coveredSeconds,@RoundedDouble() double coverageRatio, List<AreaActivityPayload> areas, int frameCount
 });
 
 
@@ -145,7 +145,7 @@ as double,expectedSeconds: null == expectedSeconds ? _self.expectedSeconds : exp
 as int,coveredSeconds: null == coveredSeconds ? _self.coveredSeconds : coveredSeconds // ignore: cast_nullable_to_non_nullable
 as int,coverageRatio: null == coverageRatio ? _self.coverageRatio : coverageRatio // ignore: cast_nullable_to_non_nullable
 as double,areas: null == areas ? _self.areas : areas // ignore: cast_nullable_to_non_nullable
-as List<ActivityPayload>,frameCount: null == frameCount ? _self.frameCount : frameCount // ignore: cast_nullable_to_non_nullable
+as List<AreaActivityPayload>,frameCount: null == frameCount ? _self.frameCount : frameCount // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -228,7 +228,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String granularity,  int year,  int month,  int day,  int hour,  int minute,  int id,  String businessDate,  bool isWeekend, @RoundedDouble()  double confidenceRatio,  int expectedSeconds,  int coveredSeconds, @RoundedDouble()  double coverageRatio,  List<ActivityPayload> areas,  int frameCount)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String granularity,  int year,  int month,  int day,  int hour,  int minute,  int id,  String businessDate,  bool isWeekend, @RoundedDouble()  double confidenceRatio,  int expectedSeconds,  int coveredSeconds, @RoundedDouble()  double coverageRatio,  List<AreaActivityPayload> areas,  int frameCount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ObservationPayload() when $default != null:
 return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_that.minute,_that.id,_that.businessDate,_that.isWeekend,_that.confidenceRatio,_that.expectedSeconds,_that.coveredSeconds,_that.coverageRatio,_that.areas,_that.frameCount);case _:
@@ -249,7 +249,7 @@ return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String granularity,  int year,  int month,  int day,  int hour,  int minute,  int id,  String businessDate,  bool isWeekend, @RoundedDouble()  double confidenceRatio,  int expectedSeconds,  int coveredSeconds, @RoundedDouble()  double coverageRatio,  List<ActivityPayload> areas,  int frameCount)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String granularity,  int year,  int month,  int day,  int hour,  int minute,  int id,  String businessDate,  bool isWeekend, @RoundedDouble()  double confidenceRatio,  int expectedSeconds,  int coveredSeconds, @RoundedDouble()  double coverageRatio,  List<AreaActivityPayload> areas,  int frameCount)  $default,) {final _that = this;
 switch (_that) {
 case _ObservationPayload():
 return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_that.minute,_that.id,_that.businessDate,_that.isWeekend,_that.confidenceRatio,_that.expectedSeconds,_that.coveredSeconds,_that.coverageRatio,_that.areas,_that.frameCount);}
@@ -266,7 +266,7 @@ return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String granularity,  int year,  int month,  int day,  int hour,  int minute,  int id,  String businessDate,  bool isWeekend, @RoundedDouble()  double confidenceRatio,  int expectedSeconds,  int coveredSeconds, @RoundedDouble()  double coverageRatio,  List<ActivityPayload> areas,  int frameCount)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String granularity,  int year,  int month,  int day,  int hour,  int minute,  int id,  String businessDate,  bool isWeekend, @RoundedDouble()  double confidenceRatio,  int expectedSeconds,  int coveredSeconds, @RoundedDouble()  double coverageRatio,  List<AreaActivityPayload> areas,  int frameCount)?  $default,) {final _that = this;
 switch (_that) {
 case _ObservationPayload() when $default != null:
 return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_that.minute,_that.id,_that.businessDate,_that.isWeekend,_that.confidenceRatio,_that.expectedSeconds,_that.coveredSeconds,_that.coverageRatio,_that.areas,_that.frameCount);case _:
@@ -281,7 +281,7 @@ return $default(_that.granularity,_that.year,_that.month,_that.day,_that.hour,_t
 @JsonSerializable()
 
 class _ObservationPayload extends ObservationPayload {
-  const _ObservationPayload({this.granularity = '', required this.year, required this.month, required this.day, required this.hour, required this.minute, required this.id, this.businessDate = '', this.isWeekend = false, @RoundedDouble() this.confidenceRatio = 0, this.expectedSeconds = 0, this.coveredSeconds = 0, @RoundedDouble() this.coverageRatio = 0, required  List<ActivityPayload> areas, required this.frameCount}): _areas = areas,super._();
+  const _ObservationPayload({this.granularity = '', required this.year, required this.month, required this.day, required this.hour, required this.minute, required this.id, this.businessDate = '', this.isWeekend = false, @RoundedDouble() this.confidenceRatio = 0, this.expectedSeconds = 0, this.coveredSeconds = 0, @RoundedDouble() this.coverageRatio = 0, required  List<AreaActivityPayload> areas, required this.frameCount}): _areas = areas,super._();
   factory _ObservationPayload.fromJson(Map<String, dynamic> json) => _$ObservationPayloadFromJson(json);
 
 /// Aggregation interval represented by this observation.
@@ -352,12 +352,12 @@ class _ObservationPayload extends ObservationPayload {
 ///
 /// One entry exists for each configured interest area, including the
 /// global area.
- final  List<ActivityPayload> _areas;
+ final  List<AreaActivityPayload> _areas;
 /// Per-area analytics.
 ///
 /// One entry exists for each configured interest area, including the
 /// global area.
-@override List<ActivityPayload> get areas {
+@override List<AreaActivityPayload> get areas {
   if (_areas is EqualUnmodifiableListView) return _areas;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_areas);
@@ -403,7 +403,7 @@ abstract mixin class _$ObservationPayloadCopyWith<$Res> implements $ObservationP
   factory _$ObservationPayloadCopyWith(_ObservationPayload value, $Res Function(_ObservationPayload) _then) = __$ObservationPayloadCopyWithImpl;
 @override @useResult
 $Res call({
- String granularity, int year, int month, int day, int hour, int minute, int id, String businessDate, bool isWeekend,@RoundedDouble() double confidenceRatio, int expectedSeconds, int coveredSeconds,@RoundedDouble() double coverageRatio, List<ActivityPayload> areas, int frameCount
+ String granularity, int year, int month, int day, int hour, int minute, int id, String businessDate, bool isWeekend,@RoundedDouble() double confidenceRatio, int expectedSeconds, int coveredSeconds,@RoundedDouble() double coverageRatio, List<AreaActivityPayload> areas, int frameCount
 });
 
 
@@ -436,7 +436,7 @@ as double,expectedSeconds: null == expectedSeconds ? _self.expectedSeconds : exp
 as int,coveredSeconds: null == coveredSeconds ? _self.coveredSeconds : coveredSeconds // ignore: cast_nullable_to_non_nullable
 as int,coverageRatio: null == coverageRatio ? _self.coverageRatio : coverageRatio // ignore: cast_nullable_to_non_nullable
 as double,areas: null == areas ? _self._areas : areas // ignore: cast_nullable_to_non_nullable
-as List<ActivityPayload>,frameCount: null == frameCount ? _self.frameCount : frameCount // ignore: cast_nullable_to_non_nullable
+as List<AreaActivityPayload>,frameCount: null == frameCount ? _self.frameCount : frameCount // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

@@ -39,13 +39,14 @@ class InsightDisplay extends ConsumerWidget {
     if (appState.hasError) {
       return _DashboardMessage(icon: Icons.error_outline, message: context.l.insight_error);
     }
+
     if (dashboardView.businessDateIsEmpty) {
       return const Padding(
         padding: EdgeInsets.all(16),
         child: Center(child: CircularProgressIndicator()),
       );
     }
-
+    final detectionType = appState.asData?.value.detectionType;
     final areaDatas = ref.watch(core_domain.dashboardStateProvider).areas;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,6 +58,7 @@ class InsightDisplay extends ConsumerWidget {
             comparisonPeriod: dashboardView.comparisonPeriod,
             onComparisonChanged: onComparisonChanged,
             observationStatus: observationStatus,
+            detectionType: detectionType,
           ),
       ],
     );

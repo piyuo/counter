@@ -33,6 +33,36 @@ bool isHourlyRate(DashboardMetric metric) => switch (metric) {
   DashboardMetric.dwellTimeMax => false,
 };
 
+abstract class DashboardKpi {
+  const DashboardKpi({required this.metric});
+
+  final DashboardMetric metric;
+
+  double get value;
+}
+
+// passBy, stagnant, entry, exit,appear,disappear
+class DashboardKpiHourly extends DashboardKpi {
+  const DashboardKpiHourly({required super.metric, required this.eventCount, required this.coveredSeconds});
+
+  final int eventCount;
+  final int coveredSeconds;
+
+  @override
+  double get value => eventCount / coveredSeconds * 3600; // count per second then scaled to per hour
+}
+
+// occupancyMean, dwellTimeMean
+class DashboardKpiMean extends DashboardKpi {
+  const DashboardKpiMean({required super.metric, required this.sum, required this.sampleCount});
+
+  final int sum;
+  final int sampleCount;
+
+  @override
+  double get value => sum / sampleCount;
+}
+
 class DashboardMeasurement {
   const DashboardMeasurement({
     required this.amount,
@@ -45,41 +75,15 @@ class DashboardMeasurement {
   final DashboardMetric metric;
   final int expectedSeconds;
   final int coveredSeconds;
-  double get coverage => expectedSeconds == 0 ? 0 : coveredSeconds / expectedSeconds;
-}
-
-class DashboardPeriodData {
-  const DashboardPeriodData({
-    required this.period,
-    required this.status,
-    required this.primary,
-    required this.comparisonValue,
-  });
-
-  final BusinessPeriod period;
-  final BusinessPeriodStatus status;
-  final DashboardMeasurement? primary;
-  final double? comparisonValue;
+  //  double get coverage => expectedSeconds == 0 ? 0 : coveredSeconds / expectedSeconds;
 }
 
 class DashboardChartPoint {
-  const DashboardChartPoint({
-    required this.minuteOfDay,
-    this.todayValue,
-    this.comparisonValue,
-    this.todayCoveredSeconds = 0,
-    this.comparisonCoveredSeconds = 0,
-    this.todayCoverage = 0,
-    this.comparisonCoverage = 0,
-  });
+  const DashboardChartPoint({required this.minuteOfDay, this.todayValue, this.comparisonValue});
 
   final int minuteOfDay;
   final double? todayValue;
   final double? comparisonValue;
-  final int todayCoveredSeconds;
-  final int comparisonCoveredSeconds;
-  final double todayCoverage;
-  final double comparisonCoverage;
 }
 
 class DashboardAreaData {
@@ -93,24 +97,45 @@ class DashboardAreaData {
   DashboardCardData card(DashboardMetric metric) => cards.firstWhere((card) => card.metric == metric);
 }
 
+class DashboardPeriodData {
+  const DashboardPeriodData({required this.period, required this.primaryValue, required this.comparisonValue});
+  final BusinessPeriod period;
+  final double? primaryValue;
+  final double? comparisonValue;
+}
+
+/// check aggregateObservationMetric() to see how value is calculated for this metric.
+/// all value should share same unit, for example , pass-by use hourly rate, so primaryValue/comparisonValue/ periods/chartPoints should all use hourly rate so user can compare with them
 class DashboardCardData {
   const DashboardCardData({
     required this.metric,
-    required this.primary,
+    required this.primaryValue,
+    required this.primaryCoveredSeconds,
     required this.comparisonValue,
     required this.periods,
     required this.chartPoints,
     required this.recentHourObservations,
   });
 
+  /// The metric associated with this card.
   final DashboardMetric metric;
-  final DashboardMeasurement? primary;
+
+  /// The primary value for this metric.
+  final double? primaryValue;
+
+  /// The number of seconds covered for the primary value.
+  final int primaryCoveredSeconds;
+
+  /// The comparison value for this metric.
+  final double? comparisonValue;
 
   /// let user double check the recent hour observations.
   final ObservationSeries? recentHourObservations;
 
-  final double? comparisonValue;
+  /// The list of period data for this card.
   final List<DashboardPeriodData> periods;
+
+  /// The list of chart points for this card.
   final List<DashboardChartPoint> chartPoints;
 }
 

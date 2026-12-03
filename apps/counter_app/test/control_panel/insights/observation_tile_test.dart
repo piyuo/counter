@@ -16,7 +16,6 @@ Widget _tileApp(List<core_domain.Observation> observations, {bool? showInProgres
         observations: observations,
         areaId: 1,
         metric: core_domain.DashboardMetric.appear,
-        measurement: null,
         timeFormat: DateFormat('HH:mm'),
         showInProgressLabel: showInProgressLabel,
       ),

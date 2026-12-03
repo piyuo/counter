@@ -3,10 +3,10 @@
 // 2. averageFiveMinuteProfiles — Average time-of-day profiles
 // 3. Private helpers
 
-import 'package:core_domain/model/activity_payload.dart';
+import 'package:core_domain/model/area_activity_payload.dart';
 import 'package:core_domain/model/observation_granularity.dart';
 
-import '../model/activity.dart';
+import '../model/area_activity.dart';
 import '../model/observation.dart';
 import '../model/observation_series.dart';
 
@@ -121,8 +121,8 @@ Observation _averageFiveMinuteSlot(List<Observation> contributors) {
   );
 }
 
-List<Activity> _averageAreas(List<Observation> contributors) {
-  final areaMetricsById = <int, List<Activity>>{};
+List<AreaActivity> _averageAreas(List<Observation> contributors) {
+  final areaMetricsById = <int, List<AreaActivity>>{};
   for (final observation in contributors) {
     for (final metrics in observation.areas) {
       areaMetricsById.putIfAbsent(metrics.areaId, () => []).add(metrics);
@@ -133,7 +133,7 @@ List<Activity> _averageAreas(List<Observation> contributors) {
   return [for (final areaId in areaIds) _averageAreaMetrics(areaMetricsById[areaId]!)];
 }
 
-Activity _averageAreaMetrics(List<Activity> contributors) {
+AreaActivity _averageAreaMetrics(List<AreaActivity> contributors) {
   for (final area in contributors) {
     _validateAreaMetrics(area);
   }
@@ -154,7 +154,7 @@ Activity _averageAreaMetrics(List<Activity> contributors) {
   final presenceSampleCount = _averageInt(contributors.map((area) => area.presenceSampleCount));
   final presenceSumSeconds = _averageInt(contributors.map((area) => area.presenceSumSeconds));
 
-  return Activity(
+  return AreaActivity(
     areaId: first.areaId,
     areaName: first.areaName,
     passBy: _averageDouble(contributors.map((area) => area.passBy)),
@@ -179,8 +179,8 @@ Activity _averageAreaMetrics(List<Activity> contributors) {
   );
 }
 
-List<Activity> _aggregateAreas(List<Observation> observations) {
-  final areasById = <int, Activity>{};
+List<AreaActivity> _aggregateAreas(List<Observation> observations) {
+  final areasById = <int, AreaActivity>{};
   for (final observation in observations) {
     for (final area in observation.areas) {
       areasById[area.areaId] = _combineAreaMetrics(areasById[area.areaId], area);
@@ -191,7 +191,7 @@ List<Activity> _aggregateAreas(List<Observation> observations) {
   return areas;
 }
 
-Activity _combineAreaMetrics(Activity? previous, Activity current) {
+AreaActivity _combineAreaMetrics(AreaActivity? previous, AreaActivity current) {
   _validateAreaMetrics(current);
   if (previous != null) _validateAreaMetrics(previous);
 
@@ -202,7 +202,7 @@ Activity _combineAreaMetrics(Activity? previous, Activity current) {
   final presenceTrackCount = (previous?.presenceSampleCount ?? 0) + current.presenceSampleCount;
   final presenceSumSeconds = (previous?.presenceSumSeconds ?? 0) + current.presenceSumSeconds;
 
-  return Activity(
+  return AreaActivity(
     areaId: current.areaId,
     areaName: previous?.areaName ?? current.areaName,
     passBy: (previous?.passBy ?? 0) + current.passBy,
@@ -228,7 +228,7 @@ Activity _combineAreaMetrics(Activity? previous, Activity current) {
   );
 }
 
-void _validateAreaMetrics(Activity metrics) {
+void _validateAreaMetrics(AreaActivity metrics) {
   if (metrics.dwellHistogram.length != kDwellBucketCount) {
     throw ArgumentError.value(metrics.dwellHistogram, 'dwellHistogram', 'must contain $kDwellBucketCount buckets');
   }
@@ -242,7 +242,7 @@ void _validateAreaMetrics(Activity metrics) {
   }
 }
 
-int _combinedOccupancyMax(Activity? previous, Activity current) {
+int _combinedOccupancyMax(AreaActivity? previous, AreaActivity current) {
   final previousHasSamples = (previous?.occupancySampleCount ?? 0) > 0;
   final currentHasSamples = current.occupancySampleCount > 0;
   if (!currentHasSamples) return previousHasSamples ? previous!.occupancyMax : 0;
@@ -250,7 +250,7 @@ int _combinedOccupancyMax(Activity? previous, Activity current) {
   return _max(previous!.occupancyMax, current.occupancyMax);
 }
 
-List<int> _averageDwellHistogram(List<Activity> contributors, int averagedSampleCount) {
+List<int> _averageDwellHistogram(List<AreaActivity> contributors, int averagedSampleCount) {
   final exactBucketCounts = List<double>.generate(
     kDwellBucketCount,
     (index) => _averageDouble(contributors.map((area) => area.dwellHistogram[index].toDouble())),

@@ -26,7 +26,7 @@ _ObservationPayload _$ObservationPayloadFromJson(Map<String, dynamic> json) =>
           ? 0
           : const RoundedDouble().fromJson(json['coverageRatio']),
       areas: (json['areas'] as List<dynamic>)
-          .map((e) => ActivityPayload.fromJson(e as Map<String, dynamic>))
+          .map((e) => AreaActivityPayload.fromJson(e as Map<String, dynamic>))
           .toList(),
       frameCount: (json['frameCount'] as num).toInt(),
     );

@@ -113,31 +113,23 @@ DashboardPeriodData _buildPeriod({
   required ObservationSeries comparison,
   required DateTime now,
 }) {
-  final periodState = insightPeriodState(period, now);
-  final status = periodState.status;
-  final endMinute = periodState.endMinute;
-  if (status == BusinessPeriodStatus.notStarted || endMinute <= period.startMinute) {
-    return DashboardPeriodData(period: period, status: status, primary: null, comparisonValue: null);
-  }
-
-  final expectedSeconds = (endMinute - period.startMinute) * 60;
-  final primary = calculateInsightMetricFromObservationsInRange(
+  final primaryValue = aggregateObservationMetricInRange(
     series: today,
     startMinute: period.startMinute,
-    endMinute: endMinute,
+    endMinute: period.endMinute,
     areaId: areaId,
     metric: metric,
-    expectedSeconds: expectedSeconds,
+    expectedSeconds: period.expectedSeconds,
   );
-  final comparisonValue = calculateInsightMetricFromObservationsInRange(
+  final comparisonValue = aggregateObservationMetricInRange(
     series: comparison,
     startMinute: period.startMinute,
-    endMinute: endMinute,
+    endMinute: period.endMinute,
     areaId: areaId,
     metric: metric,
-    expectedSeconds: expectedSeconds,
-  )?.amount;
-  return DashboardPeriodData(period: period, status: status, primary: primary, comparisonValue: comparisonValue);
+    expectedSeconds: period.expectedSeconds,
+  );
+  return DashboardPeriodData(period: period, primaryValue: primaryValue, comparisonValue: comparisonValue);
 }
 
 List<DashboardChartPoint> _buildChartPoints(
@@ -150,25 +142,15 @@ List<DashboardChartPoint> _buildChartPoints(
   final points = <DashboardChartPoint>[];
   for (var hour = 0; hour < 24; hour++) {
     final todayValue = hour < completedHourCount
-        ? calculateInsightHourlyChartValue(series: today, areaId: areaId, metric: metric, hour: hour)
+        ? aggregateObservationMetricInHour(series: today, areaId: areaId, metric: metric, hour: hour)
         : null;
-    final comparisonValue = calculateInsightHourlyChartValue(
+    final comparisonValue = aggregateObservationMetricInHour(
       series: comparison,
       areaId: areaId,
       metric: metric,
       hour: hour,
     );
-    points.add(
-      DashboardChartPoint(
-        minuteOfDay: hour * 60,
-        todayValue: todayValue?.amount,
-        comparisonValue: comparisonValue?.amount,
-        todayCoveredSeconds: todayValue?.coveredSeconds ?? 0,
-        comparisonCoveredSeconds: comparisonValue?.coveredSeconds ?? 0,
-        todayCoverage: todayValue?.coverage ?? 0,
-        comparisonCoverage: comparisonValue?.coverage ?? 0,
-      ),
-    );
+    points.add(DashboardChartPoint(minuteOfDay: hour * 60, todayValue: todayValue, comparisonValue: comparisonValue));
   }
   return List.unmodifiable(points);
 }
@@ -194,15 +176,4 @@ class InsightCardSnapshot {
   final DashboardMetric metric;
   final List<DashboardPeriodData> periods;
   final List<DashboardChartPoint> chartPoints;
-}
-
-({BusinessPeriodStatus status, int endMinute}) insightPeriodState(BusinessPeriod period, DateTime now) {
-  final status = period.statusAt(now);
-  final currentSlotEnd = (now.hour * 60 + now.minute) ~/ 5 * 5;
-  final endMinute = switch (status) {
-    BusinessPeriodStatus.notStarted => period.startMinute,
-    BusinessPeriodStatus.inProgress => period.endMinute < currentSlotEnd ? period.endMinute : currentSlotEnd,
-    BusinessPeriodStatus.completed => period.endMinute,
-  };
-  return (status: status, endMinute: endMinute);
 }

@@ -1,8 +1,3 @@
-// TOC
-// 1. InsightChart
-// 2. Hourly bar painter
-// 3. Legend item
-
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -17,15 +12,14 @@ import 'dashboard_formatter.dart';
 
 class _ChartColors {
   static const today = Color(0xFF3B82F6);
-  static const comparisonColor = Color(0xFFC4B5FD);
   static const comparisonOpacity = 0.9;
   static const liveDark = Color(0xFF4ADE80);
   static const liveLight = Color(0xFF15803D);
   static const todayLabelDark = Color(0xFF93C5FD);
   static const todayLabelLight = Color(0xFF1D4ED8);
-  static const comparisonLabelDark = Color(0xFFC4B5FD);
-  static const comparisonLabelLight = Color(0xFF6D28D9);
-
+  static const comparisonColor = Color(0xFF94A3B8);
+  static const comparisonLabelDark = Color(0xFFCBD5E1);
+  static const comparisonLabelLight = Color(0xFF475569);
   static Color live(Brightness brightness) => brightness == Brightness.dark ? liveDark : liveLight;
 
   static Color todayLabel(Brightness brightness) => brightness == Brightness.dark ? todayLabelDark : todayLabelLight;
@@ -147,14 +141,14 @@ class _InsightChartState extends State<InsightChart> {
     if (!widget.showLiveMarker || !dashboardMetricUsesHourlyRate(data.metric)) {
       return null;
     }
-    final primary = data.primary;
-    if (primary == null || !primary.amount.isFinite || primary.amount < 0) return null;
+    final primary = data.primaryValue;
+    if (primary == null || !primary.isFinite || primary < 0) return null;
     return _LiveRateMarkerData(
       hour: hour,
-      rate: primary.amount,
-      metric: primary.metric,
-      expectedSeconds: primary.expectedSeconds,
-      coveredSeconds: primary.coveredSeconds,
+      rate: primary,
+      metric: data.metric,
+      expectedSeconds: 3600,
+      coveredSeconds: data.primaryCoveredSeconds,
     );
   }
 
@@ -203,15 +197,7 @@ class _InsightChartState extends State<InsightChart> {
                         );
                         final liveLabel = markerData == null
                             ? null
-                            : formatDashboardMeasurement(
-                                context,
-                                core_domain.DashboardMeasurement(
-                                  amount: markerData.rate,
-                                  metric: markerData.metric,
-                                  expectedSeconds: markerData.expectedSeconds,
-                                  coveredSeconds: markerData.coveredSeconds,
-                                ),
-                              );
+                            : formatDashboardMetricValue(context, markerData.metric, markerData.rate);
                         return Semantics(
                           label: context.l.insight_chart_hourly_breakdown,
                           value: _selectedHour == null ? null : _hourRange(_selectedHour!, locale.toString()),
@@ -437,9 +423,9 @@ class _HourDetails extends StatelessWidget {
         children: [
           Text(_hourRange(hour, locale.toString()), style: Theme.of(context).textTheme.labelMedium),
           Text(localization.insight_today_chart(todayValue), style: style),
-          Text(formatCoverSeconds(context, point.todayCoveredSeconds), style: style),
+          //Text(formatCoverSeconds(context, point.todayCoveredSeconds), style: style),
           Text('$comparisonLabel: $comparisonValue', style: style),
-          Text(formatCoverSeconds(context, point.comparisonCoveredSeconds), style: style),
+          //Text(formatCoverSeconds(context, point.comparisonCoveredSeconds), style: style),
           if (difference != null) Text(difference, style: style),
         ],
       ),
@@ -448,12 +434,11 @@ class _HourDetails extends StatelessWidget {
 }
 
 class _BarExtreme {
-  const _BarExtreme({required this.hour, required this.value, required this.isToday, required this.coverage});
+  const _BarExtreme({required this.hour, required this.value, required this.isToday});
 
   final int hour;
   final double value;
   final bool isToday;
-  final double coverage;
 }
 
 List<_BarExtreme> _findExtremes(List<core_domain.DashboardChartPoint> points) {
@@ -462,12 +447,12 @@ List<_BarExtreme> _findExtremes(List<core_domain.DashboardChartPoint> points) {
     final hour = point.minuteOfDay ~/ 60;
     if (hour < 0 || hour >= 24) continue;
     for (final candidate in [
-      (value: point.todayValue, isToday: true, coverage: point.todayCoverage),
-      (value: point.comparisonValue, isToday: false, coverage: point.comparisonCoverage),
+      (value: point.todayValue, isToday: true),
+      (value: point.comparisonValue, isToday: false),
     ]) {
       final value = candidate.value;
       if (value == null || !value.isFinite || value < 0) continue;
-      candidates.add(_BarExtreme(hour: hour, value: value, isToday: candidate.isToday, coverage: candidate.coverage));
+      candidates.add(_BarExtreme(hour: hour, value: value, isToday: candidate.isToday));
     }
   }
   if (candidates.isEmpty) return const [];
@@ -573,7 +558,8 @@ class _HourlyBarsPainter extends CustomPainter {
         maxY: safeMaxY,
         value: point.comparisonValue,
         widthFactor: 0.82,
-        color: _ChartColors.comparisonColor.withValues(alpha: point.comparisonCoverage),
+        color: _ChartColors.comparisonColor,
+        //color: _ChartColors.comparisonColor.withValues(alpha: point.comparisonCoverage),
       );
       _drawBar(
         canvas,
@@ -583,7 +569,8 @@ class _HourlyBarsPainter extends CustomPainter {
         maxY: safeMaxY,
         value: point.todayValue,
         widthFactor: 0.52,
-        color: _ChartColors.today.withValues(alpha: point.todayCoverage),
+        //color: _ChartColors.today.withValues(alpha: point.todayCoverage),
+        color: _ChartColors.today,
       );
     }
     onPaint?.call();
