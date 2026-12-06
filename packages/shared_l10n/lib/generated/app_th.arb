@@ -165,6 +165,7 @@
   "metrics_counting_window": "สถิติสำหรับทุกช่วงเวลา 5 นาที",
   "observation_screen_count": "จำนวน",
   "observation_screen_no_data": "ไม่มีข้อมูล",
+  "observation_screen_no_observations": "ไม่มีการสังเกต",
   "observation_screen_observed": "ที่สังเกต",
   "observation_screen_observed_count": "จำนวนที่สังเกตได้",
   "observation_screen_observed_time": "เวลาที่สังเกต",

@@ -165,6 +165,7 @@
   "metrics_counting_window": "إحصاءات لكل فترة مدتها 5 دقائق",
   "observation_screen_count": "العدد",
   "observation_screen_no_data": "لا توجد بيانات",
+  "observation_screen_no_observations": "لا توجد مشاهدات",
   "observation_screen_observed": "مرصود",
   "observation_screen_observed_count": "العدد المرصود",
   "observation_screen_observed_time": "وقت الرصد",

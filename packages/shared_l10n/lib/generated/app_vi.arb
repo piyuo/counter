@@ -165,6 +165,7 @@
   "metrics_counting_window": "Thống kê cho mỗi khoảng 5 phút",
   "observation_screen_count": "Số lượng",
   "observation_screen_no_data": "Không có dữ liệu",
+  "observation_screen_no_observations": "Không có quan sát",
   "observation_screen_observed": "Được quan sát",
   "observation_screen_observed_count": "Số lượng quan sát được",
   "observation_screen_observed_time": "Thời gian quan sát",

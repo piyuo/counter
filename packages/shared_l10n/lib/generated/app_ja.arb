@@ -165,6 +165,7 @@
   "metrics_counting_window": "5分ごとの統計データ",
   "observation_screen_count": "数",
   "observation_screen_no_data": "データなし",
+  "observation_screen_no_observations": "観測データなし",
   "observation_screen_observed": "観測",
   "observation_screen_observed_count": "観測数",
   "observation_screen_observed_time": "観測時間",

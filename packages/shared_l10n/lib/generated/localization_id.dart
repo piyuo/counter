@@ -578,6 +578,9 @@ class LocalizationId extends Localization {
   String get observation_screen_no_data => 'Tidak ada data';
 
   @override
+  String get observation_screen_no_observations => 'Tidak ada pengamatan';
+
+  @override
   String get observation_screen_observed => 'Teramati';
 
   @override

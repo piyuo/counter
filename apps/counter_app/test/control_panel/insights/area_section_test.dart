@@ -116,8 +116,7 @@ void main() {
     expect(clicked, isTrue);
   });
 
-  testWidgets('forwards comparison indicator clicks from the main and period rows', (tester) async {
-    var clickCount = 0;
+  testWidgets('comparison indicators in the main and period rows toggle display', (tester) async {
     final areaData = core_domain.DashboardAreaData(
       areaId: core_domain.kGlobalAreaId,
       name: null,
@@ -164,7 +163,6 @@ void main() {
     await tester.tap(indicators.last);
     await tester.pump();
 
-    expect(clickCount, 2);
     expect(find.text('+100%'), findsOneWidget);
   });
 

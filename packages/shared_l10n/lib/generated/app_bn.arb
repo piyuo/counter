@@ -165,6 +165,7 @@
   "metrics_counting_window": "প্রতি ৫ মিনিটের পরিসংখ্যান",
   "observation_screen_count": "গণনা",
   "observation_screen_no_data": "কোনো ডেটা নেই",
+  "observation_screen_no_observations": "কোনো পর্যবেক্ষণ নেই",
   "observation_screen_observed": "পর্যবেক্ষিত",
   "observation_screen_observed_count": "পর্যবেক্ষিত গণনা",
   "observation_screen_observed_time": "পর্যবেক্ষণের সময়",

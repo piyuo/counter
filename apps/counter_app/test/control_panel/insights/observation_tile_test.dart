@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
-Widget _tileApp(List<core_domain.Observation> observations, {bool? showInProgressLabel}) => MaterialApp(
+Widget _tileApp(List<core_domain.Observation> observations, {bool showInProgress = false}) => MaterialApp(
   localizationsDelegates: Localization.localizationsDelegates,
   supportedLocales: Localization.supportedLocales,
   home: Scaffold(
@@ -17,7 +17,7 @@ Widget _tileApp(List<core_domain.Observation> observations, {bool? showInProgres
         areaId: 1,
         metric: core_domain.DashboardMetric.appear,
         timeFormat: DateFormat('HH:mm'),
-        showInProgressLabel: showInProgressLabel,
+        showInProgress: showInProgress,
       ),
     ),
   ),
@@ -49,7 +49,7 @@ void main() {
       core_domain.Observation.missing(year: 2026, month: 10, day: 26, hour: 10, minute: 10),
     ];
 
-    await tester.pumpWidget(_tileApp(observations));
+    await tester.pumpWidget(_tileApp(observations, showInProgress: true));
     await tester.pumpAndSettle();
 
     final timeHeading = find.text('Time');
@@ -103,7 +103,7 @@ void main() {
       ),
     ];
 
-    await tester.pumpWidget(_tileApp(observations, showInProgressLabel: false));
+    await tester.pumpWidget(_tileApp(observations, showInProgress: false));
     await tester.pumpAndSettle();
 
     expect(find.text('In progress'), findsNothing);

@@ -1146,6 +1146,12 @@ abstract class Localization {
   /// **'No data'**
   String get observation_screen_no_data;
 
+  /// No description provided for @observation_screen_no_observations.
+  ///
+  /// In en, this message translates to:
+  /// **'No observations'**
+  String get observation_screen_no_observations;
+
   /// No description provided for @observation_screen_observed.
   ///
   /// In en, this message translates to:

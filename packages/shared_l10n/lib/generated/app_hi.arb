@@ -165,6 +165,7 @@
   "metrics_counting_window": "हर 5 मिनट की अवधि के आँकड़े",
   "observation_screen_count": "गणना",
   "observation_screen_no_data": "कोई डेटा नहीं",
+  "observation_screen_no_observations": "कोई अवलोकन नहीं",
   "observation_screen_observed": "अवलोकित",
   "observation_screen_observed_count": "अवलोकित संख्या",
   "observation_screen_observed_time": "अवलोकन समय",

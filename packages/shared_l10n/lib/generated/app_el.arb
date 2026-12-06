@@ -165,6 +165,7 @@
   "metrics_counting_window": "Στατιστικά για κάθε περίοδο 5 λεπτών",
   "observation_screen_count": "Αριθμός",
   "observation_screen_no_data": "Δεν υπάρχουν δεδομένα",
+  "observation_screen_no_observations": "Δεν υπάρχουν παρατηρήσεις",
   "observation_screen_observed": "Παρατηρούμενο",
   "observation_screen_observed_count": "Καταγεγραμμένος αριθμός",
   "observation_screen_observed_time": "Χρόνος παρατήρησης",

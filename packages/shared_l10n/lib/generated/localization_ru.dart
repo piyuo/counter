@@ -579,6 +579,9 @@ class LocalizationRu extends Localization {
   String get observation_screen_no_data => 'Нет данных';
 
   @override
+  String get observation_screen_no_observations => 'Нет наблюдений';
+
+  @override
   String get observation_screen_observed => 'Наблюдаемое';
 
   @override

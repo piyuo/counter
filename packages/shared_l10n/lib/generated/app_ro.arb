@@ -165,6 +165,7 @@
   "metrics_counting_window": "Statistici pentru fiecare perioadă de 5 minute",
   "observation_screen_count": "Număr",
   "observation_screen_no_data": "Nu există date",
+  "observation_screen_no_observations": "Nicio observație",
   "observation_screen_observed": "Observat",
   "observation_screen_observed_count": "Număr observat",
   "observation_screen_observed_time": "Timp observat",

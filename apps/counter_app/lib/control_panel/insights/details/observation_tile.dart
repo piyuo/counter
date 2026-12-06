@@ -37,7 +37,7 @@ class ObservationTile extends StatelessWidget {
     this.titleBuilder,
     this.trailingBuilder,
     this.minTileHeight = 16,
-    this.showInProgressLabel,
+    this.showInProgress = false,
     this.colorOngoing,
   });
 
@@ -52,7 +52,7 @@ class ObservationTile extends StatelessWidget {
   final ObservationHeaderBuilder? titleBuilder;
   final ObservationHeaderBuilder? trailingBuilder;
   final double minTileHeight;
-  final bool? showInProgressLabel;
+  final bool showInProgress;
   final Color? colorOngoing;
 
   @override
@@ -165,7 +165,7 @@ class ObservationTile extends StatelessWidget {
               ],
             ),
           ),
-        if (showInProgressLabel ?? observations.length < 12)
+        if (showInProgress)
           Padding(
             padding: const EdgeInsets.fromLTRB(52, 8, 16, 8),
             child: Text(context.l.insight_period_in_progress, style: TextStyle(color: Colors.green)),
@@ -180,7 +180,12 @@ class ObservationTile extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         // Equation showing the hourly rate calculation
-        Equation(amount: observedSubtotal, coveredSeconds: coveredSeconds, metric: metric, detectionType: null),
+        Equation(
+          amount: observedSubtotal,
+          coveredSeconds: coveredSeconds,
+          metric: metric,
+          detectionType: detectionType,
+        ),
       ],
     );
   }

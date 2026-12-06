@@ -62,7 +62,9 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
         break;
       case core_domain.TrafficPeriod.customDay:
         final date = DateUtils.dateOnly(customDate);
-        observations = await insight.getObservationsByDate(date);
+        observations = DateUtils.isSameDay(date, DateTime.now())
+            ? await insight.getObservationsFromToday()
+            : await insight.getObservationsByDate(date);
         break;
       case core_domain.TrafficPeriod.lastMonthAverage:
         observations = await insight.getObservationsFromLastMonth();
@@ -74,7 +76,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
     if (observations == null) {
       return null;
     }
-    return fillSeriesHours(observations, now: DateTime.now());
+    return observations;
   }
 
   Future<void> _selectPeriod(core_domain.TrafficPeriod period) async {
@@ -99,23 +101,30 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
     });
   }
 
-  List<ObservationTile> buildObservationTiles(
+  List<ObservationTile> buildHourlyObservations(
     core_domain.ObservationSeries? observations,
     core_domain.DetectionType detectionType,
     DateFormat timeFormat,
   ) {
     if (observations == null || observations.isEmpty) return [];
+    final now = DateTime.now();
+    final filledObservations = fillSeriesHours(observations, now: now);
 
     final byHour = <int, List<core_domain.Observation>>{};
-    for (final observation in observations) {
+    for (final observation in filledObservations) {
       byHour.putIfAbsent(observation.hour, () => []).add(observation);
     }
     final sortedHours = byHour.keys.toList()..sort();
     final result = <ObservationTile>[];
+    final observationDateTime = filledObservations.first.dateTime;
+
     for (final hour in sortedHours) {
+      final hourStart = DateTime(observationDateTime.year, observationDateTime.month, observationDateTime.day, hour);
+      final showInProgress = !now.isBefore(hourStart) && now.isBefore(hourStart.add(const Duration(hours: 1)));
+
       result.add(
         ObservationTile(
-          initiallyExpanded: hour == sortedHours.last,
+          initiallyExpanded: showInProgress,
           isExpanded: _expandedHours[hour],
           onExpansionChanged: (expanded) {
             setState(() => _expandedHours[hour] = expanded);
@@ -125,6 +134,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
           metric: widget.metric,
           timeFormat: timeFormat,
           detectionType: detectionType,
+          showInProgress: showInProgress,
         ),
       );
     }
@@ -132,16 +142,16 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
     return result;
   }
 
-  List<ObservationTile> buildBusinessPeriodTiles(
+  List<ObservationTile> buildBusinessPeriodObservations(
     core_domain.ObservationSeries? observations,
     List<core_domain.BusinessPeriod> businessPeriods,
     core_domain.DetectionType detectionType,
     DateFormat timeFormat,
   ) {
     if (observations == null || observations.isEmpty) return [];
-
-    final groups = groupDashboardObservationsByBusinessPeriod(observations, businessPeriods);
     final now = DateTime.now();
+    final filledObservations = fillBusinessPeriods(observations, now: now, businessPeriods: businessPeriods);
+    final groups = groupDashboardObservationsByBusinessPeriod(filledObservations, businessPeriods);
     final isCurrentDateSelection =
         _trafficPeriod == core_domain.TrafficPeriod.today ||
         (_trafficPeriod == core_domain.TrafficPeriod.customDay && DateUtils.isSameDay(_customDate, now));
@@ -161,10 +171,11 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
     DashboardBusinessPeriodGroup group,
     core_domain.DetectionType detectionType,
     DateFormat timeFormat,
-    bool isInProgress,
+    bool showInProgress,
   ) {
     final period = group.period;
     return ObservationTile(
+      initiallyExpanded: showInProgress,
       isExpanded: _expandedBusinessPeriods[period.id],
       onExpansionChanged: (expanded) => setState(() => _expandedBusinessPeriods[period.id] = expanded),
       observations: group.observations,
@@ -172,7 +183,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
       metric: widget.metric,
       timeFormat: timeFormat,
       detectionType: detectionType,
-      showInProgressLabel: isInProgress,
+      showInProgress: showInProgress,
       titleBuilder: (_) => Wrap(
         children: [
           Text(period.name, style: observationTileTitleStyle),
@@ -201,6 +212,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
     final locale = Localizations.localeOf(context).toString();
     final timeFormat = DateFormat.Hm(locale);
     final metricLabel = formatMetricLabel(context, widget.metric);
+    final metricHelp = formatMetricHelp(context, widget.metric);
 
     return feature_pip.PipScaffold(
       title: metricLabel,
@@ -220,11 +232,16 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
             return Center(child: Text(context.l.insight_error));
           }
           final observations = snapshot.data;
+          final now = DateTime.now();
+          final isCurrentDateSelection =
+              _trafficPeriod == core_domain.TrafficPeriod.today ||
+              _trafficPeriod == core_domain.TrafficPeriod.liveToday ||
+              (_trafficPeriod == core_domain.TrafficPeriod.customDay && DateUtils.isSameDay(_customDate, now));
 
           final items = observations?.items ?? const <core_domain.Observation>[];
           final total = getDashboardMetricAggregateValue(items, widget.areaId, widget.metric) ?? 0;
           final totalCoveredSeconds = getDashboardCoveredSeconds(items);
-          final businessPeriodTiles = buildBusinessPeriodTiles(
+          final businessPeriodTiles = buildBusinessPeriodObservations(
             observations,
             appState.businessPeriods,
             appState.detectionType,
@@ -237,10 +254,18 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // explain realtime recent hour observation
-                _PrimaryMetricDetail(areaId: widget.areaId, metric: widget.metric),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: Text(metricHelp, style: Theme.of(context).textTheme.bodySmall),
+                ),
                 // select the period for the observations
                 MetricDetailPeriodDropdown(value: _trafficPeriod, customDate: _customDate, onChanged: _selectPeriod),
+                _PrimaryMetricDetail(
+                  areaId: widget.areaId,
+                  metric: widget.metric,
+                  observations: observations,
+                  useRealtime: isCurrentDateSelection,
+                ),
                 ...businessPeriodTiles,
                 if (businessPeriodTiles.isNotEmpty)
                   const Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, 16), child: Divider(height: 1)),
@@ -254,7 +279,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
                       ),
                     ),
                   ),
-                ...buildObservationTiles(observations, appState.detectionType, timeFormat),
+                ...buildHourlyObservations(observations, appState.detectionType, timeFormat),
                 if (observations != null && observations.isNotEmpty)
                   feature_pip.PipPanel(
                     padding: const EdgeInsets.symmetric(vertical: 8),
@@ -290,10 +315,17 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
 }
 
 class _PrimaryMetricDetail extends ConsumerStatefulWidget {
-  const _PrimaryMetricDetail({required this.areaId, required this.metric});
+  const _PrimaryMetricDetail({
+    required this.areaId,
+    required this.metric,
+    required this.observations,
+    required this.useRealtime,
+  });
 
   final int areaId;
   final core_domain.DashboardMetric metric;
+  final core_domain.ObservationSeries? observations;
+  final bool useRealtime;
 
   @override
   ConsumerState<_PrimaryMetricDetail> createState() => _PrimaryMetricDetailState();
@@ -304,38 +336,47 @@ class _PrimaryMetricDetailState extends ConsumerState<_PrimaryMetricDetail> {
 
   @override
   Widget build(BuildContext context) {
-    ref.watch(core_domain.dashboardStateProvider);
     final appState = ref.watch(core_domain.appProvider).asData?.value;
     final detectionType = appState?.detectionType;
-    final card = ref.read(core_domain.dashboardServiceProvider).findCard(widget.areaId, widget.metric);
-    final primary = card?.primaryValue;
-    if (primary == null || card == null) return const SizedBox.shrink();
+    final core_domain.ObservationSeries? recentHourObservations;
+    if (widget.useRealtime) {
+      ref.watch(core_domain.dashboardStateProvider);
+      recentHourObservations = ref
+          .read(core_domain.dashboardServiceProvider)
+          .findCard(widget.areaId, widget.metric)
+          ?.recentHourObservations;
+    } else {
+      final observations = widget.observations;
+      if (observations == null || observations.isEmpty) {
+        recentHourObservations = null;
+      } else {
+        final now = DateTime.now();
+        final windowEnd = now.hour * 60 + (now.minute ~/ 5 + 1) * 5;
+        final windowStart = (windowEnd - 60).clamp(0, 1440).toInt();
+        recentHourObservations = fillSlots(observations, observations.first.dateTime, windowStart, windowEnd);
+      }
+    }
+    if (recentHourObservations == null || recentHourObservations.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
-    final theme = Theme.of(context);
-    final recentHourObservations = card.recentHourObservations;
-    final metricHelp = formatMetricHelp(context, card.metric);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-          child: Text(metricHelp, style: theme.textTheme.bodySmall),
+        ObservationTile(
+          colorOngoing: widget.useRealtime ? Colors.green : null,
+          initiallyExpanded: true,
+          isExpanded: _isRecentHourExpanded,
+          onExpansionChanged: (expanded) => setState(() => _isRecentHourExpanded = expanded),
+          observations: recentHourObservations.items,
+          areaId: widget.areaId,
+          metric: widget.metric,
+          timeFormat: DateFormat.Hm(Localizations.localeOf(context).toString()),
+          detectionType: detectionType,
+          minTileHeight: 32,
+          titleBuilder: (_) => Text(context.l.insight_past_hour_label, style: observationTileTitleStyle),
+          trailingBuilder: (timeText) => Text(timeText, style: primaryMetricStyle),
         ),
-        if (recentHourObservations != null && recentHourObservations.isNotEmpty)
-          ObservationTile(
-            colorOngoing: Colors.green,
-            initiallyExpanded: true,
-            isExpanded: _isRecentHourExpanded,
-            onExpansionChanged: (expanded) => setState(() => _isRecentHourExpanded = expanded),
-            observations: recentHourObservations.items,
-            areaId: widget.areaId,
-            metric: widget.metric,
-            timeFormat: DateFormat.Hm(Localizations.localeOf(context).toString()),
-            detectionType: detectionType,
-            minTileHeight: 32,
-            titleBuilder: (_) => Text(context.l.insight_past_hour_label, style: observationTileTitleStyle),
-            trailingBuilder: (timeText) => Text(timeText, style: primaryMetricStyle),
-          ),
       ],
     );
   }

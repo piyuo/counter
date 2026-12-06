@@ -165,6 +165,7 @@
   "metrics_counting_window": "Her 5 dakikalık dönem için istatistikler",
   "observation_screen_count": "Sayı",
   "observation_screen_no_data": "Veri yok",
+  "observation_screen_no_observations": "Gözlem yok",
   "observation_screen_observed": "Gözlemlenen",
   "observation_screen_observed_count": "Gözlemlenen sayı",
   "observation_screen_observed_time": "Gözlem süresi",

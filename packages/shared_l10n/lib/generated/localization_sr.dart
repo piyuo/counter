@@ -578,6 +578,9 @@ class LocalizationSr extends Localization {
   String get observation_screen_no_data => 'Nema podataka';
 
   @override
+  String get observation_screen_no_observations => 'Nema posmatranja';
+
+  @override
   String get observation_screen_observed => 'Uočeno';
 
   @override

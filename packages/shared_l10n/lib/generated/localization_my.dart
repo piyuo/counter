@@ -579,6 +579,9 @@ class LocalizationMy extends Localization {
   String get observation_screen_no_data => 'ဒေတာမရှိပါ';
 
   @override
+  String get observation_screen_no_observations => 'စောင့်ကြည့်ချက် မရှိပါ';
+
+  @override
   String get observation_screen_observed => 'စောင့်ကြည့်ထားသော';
 
   @override

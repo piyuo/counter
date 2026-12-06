@@ -165,6 +165,7 @@
   "metrics_counting_window": "每 5 分鐘產生一次的統計資料",
   "observation_screen_count": "數量",
   "observation_screen_no_data": "無資料",
+  "observation_screen_no_observations": "無觀測資料",
   "observation_screen_observed": "觀測",
   "observation_screen_observed_count": "觀測數量",
   "observation_screen_observed_time": "觀測時間",

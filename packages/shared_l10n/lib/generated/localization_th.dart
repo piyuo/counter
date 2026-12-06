@@ -575,6 +575,9 @@ class LocalizationTh extends Localization {
   String get observation_screen_no_data => 'ไม่มีข้อมูล';
 
   @override
+  String get observation_screen_no_observations => 'ไม่มีการสังเกต';
+
+  @override
   String get observation_screen_observed => 'ที่สังเกต';
 
   @override

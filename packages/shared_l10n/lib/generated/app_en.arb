@@ -165,6 +165,7 @@
   "metrics_counting_window": "Statistics for Each 5-Minute Period",
   "observation_screen_count": "Count",
   "observation_screen_no_data": "No data",
+  "observation_screen_no_observations": "No observations",
   "observation_screen_observed": "Observed",
   "observation_screen_observed_count": "Observed count",
   "observation_screen_observed_time": "Observed time",

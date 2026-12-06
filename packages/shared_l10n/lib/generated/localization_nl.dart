@@ -580,6 +580,9 @@ class LocalizationNl extends Localization {
   String get observation_screen_no_data => 'Geen gegevens';
 
   @override
+  String get observation_screen_no_observations => 'Geen waarnemingen';
+
+  @override
   String get observation_screen_observed => 'Waargenomen';
 
   @override

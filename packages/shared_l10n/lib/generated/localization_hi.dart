@@ -580,6 +580,9 @@ class LocalizationHi extends Localization {
   String get observation_screen_no_data => 'कोई डेटा नहीं';
 
   @override
+  String get observation_screen_no_observations => 'कोई अवलोकन नहीं';
+
+  @override
   String get observation_screen_observed => 'अवलोकित';
 
   @override

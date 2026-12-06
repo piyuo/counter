@@ -9,8 +9,14 @@ import 'insight_comparison_indicator.dart';
 import 'insight_comparison_period_dropdown.dart';
 
 const primaryMetricStyle = TextStyle(
-  fontSize: 28,
+  fontSize: 27,
   fontWeight: FontWeight.w700,
+  fontFeatures: [FontFeature.tabularFigures()],
+);
+
+const primaryMetricUnitStyle = TextStyle(
+  fontSize: 17,
+  fontWeight: FontWeight.w600,
   fontFeatures: [FontFeature.tabularFigures()],
 );
 
@@ -34,7 +40,6 @@ class PrimaryMetric extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     final metricColor = formatObservationStatusColor(context, observationStatus);
     final primary = data.primaryValue;
     final appState = ref.watch(core_domain.appProvider).asData?.value;
@@ -47,20 +52,21 @@ class PrimaryMetric extends ConsumerWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
+            // live and past hour status chips
             DashboardChip.colored(
               label: formatObservationStatusLabel(context, observationStatus),
               tooltip: formatObservationStatusTooltip(context, observationStatus),
               color: metricColor,
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 4),
             if (observationStatus == core_domain.ObservationStatus.started)
               DashboardChip.colored(
                 label: context.l.insight_past_hour_label,
                 tooltip: context.l.insight_past_hour_label,
                 color: metricColor,
               ),
-            const SizedBox(width: 8),
 
+            // metric value and unit
             Expanded(
               child: Text.rich(
                 textAlign: TextAlign.end,
@@ -73,7 +79,7 @@ class PrimaryMetric extends ConsumerWidget {
                     if (unit.isNotEmpty)
                       TextSpan(
                         text: ' $unit',
-                        style: theme.textTheme.titleSmall?.copyWith(color: metricColor, fontWeight: FontWeight.w600),
+                        style: primaryMetricUnitStyle.copyWith(color: metricColor),
                       ),
                   ],
                 ),

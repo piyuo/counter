@@ -581,6 +581,9 @@ class LocalizationRo extends Localization {
   String get observation_screen_no_data => 'Nu există date';
 
   @override
+  String get observation_screen_no_observations => 'Nicio observație';
+
+  @override
   String get observation_screen_observed => 'Observat';
 
   @override

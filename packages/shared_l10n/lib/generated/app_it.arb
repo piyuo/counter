@@ -165,6 +165,7 @@
   "metrics_counting_window": "Statistiche per ogni periodo di 5 minuti",
   "observation_screen_count": "Conteggio",
   "observation_screen_no_data": "Nessun dato",
+  "observation_screen_no_observations": "Nessuna osservazione",
   "observation_screen_observed": "Osservato",
   "observation_screen_observed_count": "Conteggio osservato",
   "observation_screen_observed_time": "Tempo osservato",

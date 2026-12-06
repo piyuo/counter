@@ -575,6 +575,9 @@ class LocalizationBn extends Localization {
   String get observation_screen_no_data => 'কোনো ডেটা নেই';
 
   @override
+  String get observation_screen_no_observations => 'কোনো পর্যবেক্ষণ নেই';
+
+  @override
   String get observation_screen_observed => 'পর্যবেক্ষিত';
 
   @override

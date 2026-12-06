@@ -165,6 +165,7 @@
   "metrics_counting_window": "每 5 分钟生成一次的统计数据",
   "observation_screen_count": "数量",
   "observation_screen_no_data": "无数据",
+  "observation_screen_no_observations": "无观测数据",
   "observation_screen_observed": "观测",
   "observation_screen_observed_count": "观测数量",
   "observation_screen_observed_time": "观测时间",

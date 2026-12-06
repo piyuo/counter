@@ -583,6 +583,9 @@ class LocalizationDe extends Localization {
   String get observation_screen_no_data => 'Keine Daten';
 
   @override
+  String get observation_screen_no_observations => 'Keine Beobachtungen';
+
+  @override
   String get observation_screen_observed => 'Erfasst';
 
   @override

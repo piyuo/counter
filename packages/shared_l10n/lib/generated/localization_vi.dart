@@ -573,6 +573,9 @@ class LocalizationVi extends Localization {
   String get observation_screen_no_data => 'Không có dữ liệu';
 
   @override
+  String get observation_screen_no_observations => 'Không có quan sát';
+
+  @override
   String get observation_screen_observed => 'Được quan sát';
 
   @override

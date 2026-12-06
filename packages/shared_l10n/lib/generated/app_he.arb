@@ -165,6 +165,7 @@
   "metrics_counting_window": "סטטיסטיקות לכל פרק זמן של 5 דקות",
   "observation_screen_count": "ספירה",
   "observation_screen_no_data": "אין נתונים",
+  "observation_screen_no_observations": "אין תצפיות",
   "observation_screen_observed": "נצפה",
   "observation_screen_observed_count": "המספר שנצפה",
   "observation_screen_observed_time": "זמן התצפית",

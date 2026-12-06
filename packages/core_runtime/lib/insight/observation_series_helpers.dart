@@ -110,31 +110,63 @@ ObservationSeries fillHour(ObservationSeries series, int hour) {
   return fillSlots(series, date, startSlot, startSlot + 60);
 }
 
-/// Fills each represented hour in [series]. The business date is taken from
-/// the observations; hours with no observations are left out. Only slots
-/// before the current 5-minute slot are filled; existing current and future
-/// observations are retained. An empty [series] returns empty because it does
-/// not identify a business date.
+/// Fills every 5-minute slot in each hour represented by [series].
+///
+/// Only slots before [now]'s current 5-minute slot are filled; existing
+/// current and future observations are retained. An empty [series] returns
+/// empty because it does not identify a business date.
 ObservationSeries fillSeriesHours(ObservationSeries series, {required DateTime now}) {
   if (series.isEmpty) return series;
 
+  final hours = series.map((observation) => observation.hour).toSet().toList()..sort();
+  final slots = <int>{};
+  for (final hour in hours) {
+    for (var slot = hour * 60; slot < (hour + 1) * 60; slot += 5) {
+      slots.add(slot);
+    }
+  }
+  return _fillSelectedSlots(series, now, slots);
+}
+
+/// Fills every 5-minute slot in [businessPeriods].
+///
+/// Only slots before [now]'s current 5-minute slot are filled; existing
+/// current and future observations are retained. An empty [series] returns
+/// empty because it does not identify a business date.
+ObservationSeries fillBusinessPeriods(
+  ObservationSeries series, {
+  required DateTime now,
+  required List<core_domain.BusinessPeriod> businessPeriods,
+}) {
+  if (series.isEmpty) return series;
+
+  final slots = <int>{};
+  for (final period in businessPeriods) {
+    for (var slot = period.startMinute; slot < period.endMinute; slot += 5) {
+      slots.add(slot);
+    }
+  }
+  return _fillSelectedSlots(series, now, slots);
+}
+
+ObservationSeries _fillSelectedSlots(ObservationSeries series, DateTime now, Set<int> slots) {
   final firstObservation = series.first;
   final date = DateTime(firstObservation.year, firstObservation.month, firstObservation.day);
   final observationsBySlot = _observationsBySlot(series, date);
-  final hours = series.map((observation) => observation.hour).toSet().toList()..sort();
   final currentSlot = _currentSlotStart(now);
-  final observations = <core_domain.Observation>[];
-
-  for (final hour in hours) {
-    final startSlot = hour * 60;
-    final endSlot = startSlot + 60;
-    final fillEndSlot = currentSlot.clamp(startSlot, endSlot).toInt();
-    observations.addAll(_fillSlotObservations(observationsBySlot, date, startSlot, fillEndSlot));
-    observations.addAll(
-      observationsBySlot.values.where(
-        (observation) => observation.slotKey >= fillEndSlot && observation.slotKey < endSlot,
-      ),
-    );
+  final observations = series.toList();
+  for (final slot in slots.toList()..sort()) {
+    if (slot < currentSlot && observationsBySlot[slot] == null) {
+      observations.add(
+        core_domain.Observation.missing(
+          year: date.year,
+          month: date.month,
+          day: date.day,
+          hour: slot ~/ 60,
+          minute: slot % 60,
+        ),
+      );
+    }
   }
 
   return ObservationSeries.fromObservations(observations);

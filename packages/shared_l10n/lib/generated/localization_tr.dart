@@ -577,6 +577,9 @@ class LocalizationTr extends Localization {
   String get observation_screen_no_data => 'Veri yok';
 
   @override
+  String get observation_screen_no_observations => 'Gözlem yok';
+
+  @override
   String get observation_screen_observed => 'Gözlemlenen';
 
   @override

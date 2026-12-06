@@ -579,6 +579,9 @@ class LocalizationUk extends Localization {
   String get observation_screen_no_data => 'Немає даних';
 
   @override
+  String get observation_screen_no_observations => 'Немає спостережень';
+
+  @override
   String get observation_screen_observed => 'Зафіксоване';
 
   @override

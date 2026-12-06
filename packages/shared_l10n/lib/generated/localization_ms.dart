@@ -575,6 +575,9 @@ class LocalizationMs extends Localization {
   String get observation_screen_no_data => 'Tiada data';
 
   @override
+  String get observation_screen_no_observations => 'Tiada pemerhatian';
+
+  @override
   String get observation_screen_observed => 'Diperhatikan';
 
   @override

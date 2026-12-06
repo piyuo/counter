@@ -67,7 +67,6 @@ DashboardCardData _buildInsightCard(InsightState insightState, int areaId, Insig
       ? null
       : aggregateObservationMetric(observations: [insightState.recentHourTotal!], areaId: areaId, metric: card.metric);
   final primaryCoveredSeconds = insightState.recentHourTotal?.coveredSeconds ?? 0;
-
   final comparisonValue = insightState.comparisonRecentHourTotal == null
       ? null
       : aggregateObservationMetric(
