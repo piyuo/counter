@@ -62,6 +62,8 @@ List<DashboardAreaData> _buildInsightAreas(InsightState insightState, InsightDas
         ),
     ]);
 
+// Combines cached period/chart data with recent-hour values from the current state,
+// which can change without requiring the snapshot to be rebuilt.
 DashboardCardData _buildInsightCard(InsightState insightState, int areaId, InsightCardSnapshot card) {
   final primaryValue = insightState.recentHourTotal == null
       ? null

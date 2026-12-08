@@ -85,6 +85,8 @@ InsightAreaSnapshot _buildAreaSnapshot({
   );
 }
 
+// Builds the period aggregates and chart points that DashboardCache can reuse.
+// Recent-hour values are added later from the current InsightState.
 InsightCardSnapshot _buildCardSnapshot({
   required DashboardMetric metric,
   required int areaId,

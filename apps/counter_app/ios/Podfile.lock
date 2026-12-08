@@ -117,7 +117,7 @@ PODS:
   - sensors_plus (0.0.1):
     - Flutter
   - Sentry/HybridSDK (8.58.4)
-  - sentry_flutter (9.30.1):
+  - sentry_flutter (9.30.2):
     - Flutter
     - FlutterMacOS
     - Sentry/HybridSDK (= 8.58.4)
@@ -209,7 +209,7 @@ SPEC CHECKSUMS:
   GoogleAdsOnDeviceConversion: e3b71da24ff4cf01cf520756ac1c2b93c07b86ff
   GoogleAppMeasurement: d70df385587c4175fc0836c11e413d5cbcaa3c7b
   GoogleUtilities: 4e0c2ad9fa0d0d18b5c4df8bf57b461cba35b0bb
-  image_picker_ios: 4839114eaa8338ecff94cde6d0ae6022c30aa6fb
+  image_picker_ios: 3b5c3761ec7755e83b659fd65c7f03c9c7f25d6c
   liquid_glass_widgets: 377199b2f9d270bc0b65d23ddd3d83a1af275534
   nanopb: fad817b59e0457d11a5dfbde799381cd727c1275
   package_info_plus: c0502532a26c7662a62a356cebe2692ec5fe4ec4
@@ -217,7 +217,7 @@ SPEC CHECKSUMS:
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
   sensors_plus: c218c5335a0c9169ad70dfcb51b96cc395b3406a
   Sentry: 5321d74bdd28d6f6f8beaa1ca06f1fdc746bff49
-  sentry_flutter: 781bc6b289ab7a51ca0707ba9de66ff4693d4e85
+  sentry_flutter: b60235af8a621bfbeb0861fa0ed229e6b29ad72f
   share_plus: 796a4b55a883a34f4f1ff7bbd19436879a5055db
   shared_preferences_foundation: 9a36184bb1299692bf7b972bd6c60ab373084504
   url_launcher_ios: bb13df5870e8c4234ca12609d04010a21be43dfa

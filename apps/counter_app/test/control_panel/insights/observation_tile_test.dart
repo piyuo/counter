@@ -24,6 +24,30 @@ Widget _tileApp(List<core_domain.Observation> observations, {bool showInProgress
 );
 
 void main() {
+  testWidgets('renders a business period tile with no observations', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: Localization.localizationsDelegates,
+        supportedLocales: Localization.supportedLocales,
+        home: Scaffold(
+          body: ObservationTile(
+            isExpanded: false,
+            observations: const [],
+            areaId: 1,
+            metric: core_domain.DashboardMetric.appear,
+            timeFormat: DateFormat('HH:mm'),
+            titleBuilder: (_) => const Text('Breakfast'),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Breakfast'), findsOneWidget);
+    expect(find.text('-'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('shows covered seconds only for non-empty observations', (tester) async {
     final observations = [
       core_domain.Observation(

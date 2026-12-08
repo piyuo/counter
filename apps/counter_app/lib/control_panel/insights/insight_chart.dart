@@ -35,6 +35,7 @@ class InsightChart extends StatefulWidget {
     required this.metricLabel,
     required this.comparisonLabel,
     required this.height,
+    required this.detectionType,
     this.currentHour,
     this.showLiveMarker = true,
     @visibleForTesting this.onHourlyBarsPaint,
@@ -51,6 +52,7 @@ class InsightChart extends StatefulWidget {
   final VoidCallback? onHourlyBarsPaint;
   final VoidCallback? onExtremeLabelsPaint;
   final VoidCallback? onLiveMarkerPaint;
+  final core_domain.DetectionType? detectionType;
 
   @override
   State<InsightChart> createState() => _InsightChartState();
@@ -200,7 +202,9 @@ class _InsightChartState extends State<InsightChart> {
                             : formatDashboardMetricValue(context, markerData.metric, markerData.rate);
                         return Semantics(
                           label: context.l.insight_chart_hourly_breakdown,
-                          value: _selectedHour == null ? null : _hourRange(_selectedHour!, locale.toString()),
+                          value: _selectedHour == null
+                              ? null
+                              : formatTimeRange(context, _selectedHour! * 60, (_selectedHour! + 1) * 60),
                           hint: context.l.insight_chart_hourly_info,
                           child: GestureDetector(
                             key: const ValueKey('insight-hourly-plot'),
@@ -229,12 +233,7 @@ class _InsightChartState extends State<InsightChart> {
                                   Semantics(
                                     key: const ValueKey('insight-live-rate-marker'),
                                     label: context.l.insight_chart_live_rate,
-                                    value: _liveMarkerSemanticsValue(
-                                      markerData,
-                                      liveLabel!,
-                                      locale.toString(),
-                                      context.l,
-                                    ),
+                                    value: _liveMarkerSemanticsValue(context, markerData, liveLabel!),
                                     child: IgnorePointer(
                                       child: RepaintBoundary(
                                         child: CustomPaint(
@@ -264,7 +263,7 @@ class _InsightChartState extends State<InsightChart> {
                                           final period = extreme.isToday
                                               ? context.l.traffic_period_today
                                               : widget.comparisonLabel;
-                                          return '$value, ${_hourRange(extreme.hour, locale.toString())}, $period';
+                                          return '$value, ${formatTimeRange(context, extreme.hour * 60, (extreme.hour + 1) * 60)}, $period';
                                         })
                                         .join('; '),
                                     child: IgnorePointer(
@@ -343,6 +342,8 @@ class _InsightChartState extends State<InsightChart> {
             metric: data.metric,
             comparisonLabel: widget.comparisonLabel,
             locale: locale,
+            detectionType: widget.detectionType,
+            liveValue: _selectedHour == markerData?.hour ? markerData?.rate : null,
           ),
         const SizedBox(height: 2),
         Row(
@@ -398,6 +399,8 @@ class _HourDetails extends StatelessWidget {
     required this.metric,
     required this.comparisonLabel,
     required this.locale,
+    required this.detectionType,
+    this.liveValue,
   });
 
   final core_domain.DashboardChartPoint point;
@@ -405,15 +408,18 @@ class _HourDetails extends StatelessWidget {
   final core_domain.DashboardMetric metric;
   final String comparisonLabel;
   final Locale locale;
+  final core_domain.DetectionType? detectionType;
+  final double? liveValue;
 
   @override
   Widget build(BuildContext context) {
     final localization = context.l;
     final style = Theme.of(context).textTheme.bodySmall;
-    final todayValue = formatDashboardMetricValue(context, metric, point.todayValue);
-    final comparisonValue = formatDashboardMetricValue(context, metric, point.comparisonValue);
-    final difference = point.todayValue != null && point.comparisonValue != null && point.comparisonValue! > 0
-        ? _formatDifference(point.todayValue!, point.comparisonValue!, locale.toString())
+    final todayMetricValue = liveValue ?? point.todayValue;
+    final todayValue = formatDashboardMetricValueUnit(context, metric, todayMetricValue, detectionType);
+    final comparisonValue = formatDashboardMetricValueUnit(context, metric, point.comparisonValue, detectionType);
+    final difference = todayMetricValue != null && point.comparisonValue != null && point.comparisonValue! > 0
+        ? _formatDifference(todayMetricValue, point.comparisonValue!, locale.toString())
         : null;
 
     return Padding(
@@ -421,12 +427,17 @@ class _HourDetails extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(_hourRange(hour, locale.toString()), style: Theme.of(context).textTheme.labelMedium),
-          Text(localization.insight_today_chart(todayValue), style: style),
-          //Text(formatCoverSeconds(context, point.todayCoveredSeconds), style: style),
+          Text(formatTimeRange(context, hour * 60, (hour + 1) * 60), style: Theme.of(context).textTheme.labelMedium),
+          // live value and difference , if this hour is live
+          // today's value and difference
+          Row(
+            children: [
+              Text(localization.insight_today_chart(todayValue), style: style),
+              if (difference != null) Text(', ', style: style),
+              if (difference != null) Text(difference, style: style),
+            ],
+          ),
           Text('$comparisonLabel: $comparisonValue', style: style),
-          //Text(formatCoverSeconds(context, point.comparisonCoveredSeconds), style: style),
-          if (difference != null) Text(difference, style: style),
         ],
       ),
     );
@@ -803,14 +814,6 @@ class _LiveRateLegendItem extends StatelessWidget {
   );
 }
 
-String _hourRange(int hour, String locale) {
-  final base = DateTime(2026, 1, 1);
-  final formatter = DateFormat.jm(locale);
-  final start = formatter.format(DateTime(base.year, base.month, base.day, hour));
-  final end = formatter.format(DateTime(base.year, base.month, base.day, hour + 1));
-  return '$start - $end';
-}
-
 String _formatDifference(double todayValue, double comparisonValue, String locale) {
   final difference = (todayValue - comparisonValue) / comparisonValue;
   final formatted = NumberFormat.decimalPercentPattern(locale: locale, decimalDigits: 1).format(difference.abs());
@@ -827,8 +830,9 @@ double _niceChartScale(double value) {
   return (value / magnitude).ceilToDouble() * magnitude;
 }
 
-String _liveMarkerSemanticsValue(_LiveRateMarkerData marker, String rate, String locale, Localization localization) {
-  return '${_hourRange(marker.hour, locale)}, $rate ${localization.insight_per_hour}';
+String _liveMarkerSemanticsValue(BuildContext context, _LiveRateMarkerData marker, String rate) {
+  final timeRange = formatTimeRange(context, marker.hour * 60, (marker.hour + 1) * 60);
+  return '$timeRange, $rate ${context.l.insight_per_hour}';
 }
 
 class _LegendItem extends StatelessWidget {

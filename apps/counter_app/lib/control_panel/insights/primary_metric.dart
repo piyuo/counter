@@ -9,13 +9,13 @@ import 'insight_comparison_indicator.dart';
 import 'insight_comparison_period_dropdown.dart';
 
 const primaryMetricStyle = TextStyle(
-  fontSize: 27,
-  fontWeight: FontWeight.w700,
+  fontSize: 18,
+  fontWeight: FontWeight.w600,
   fontFeatures: [FontFeature.tabularFigures()],
 );
 
 const primaryMetricUnitStyle = TextStyle(
-  fontSize: 17,
+  fontSize: 14,
   fontWeight: FontWeight.w600,
   fontFeatures: [FontFeature.tabularFigures()],
 );

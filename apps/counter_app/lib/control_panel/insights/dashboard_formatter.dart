@@ -5,11 +5,19 @@ import 'package:shared_l10n/shared_l10n.dart';
 
 import '../utils/format_compact_duration.dart';
 
-NumberFormat getNumberFormatForDashboardMetric(
-  BuildContext context,
-  core_domain.DashboardMetric metric,
-  double? value,
-) {
+String formatMinute(BuildContext context, int minute) {
+  if (minute == 1440) return '24:00';
+  final time = TimeOfDay(hour: minute ~/ 60, minute: minute % 60);
+  return MaterialLocalizations.of(context).formatTimeOfDay(time, alwaysUse24HourFormat: true);
+}
+
+String formatTimeRange(BuildContext context, int startMinute, int endMinute) {
+  final start = formatMinute(context, startMinute);
+  final end = formatMinute(context, endMinute);
+  return '$start - $end';
+}
+
+NumberFormat getNumberFormatForDashboardMetric(BuildContext context, core_domain.DashboardMetric metric) {
   final locale = Localizations.localeOf(context).toString();
 
   final pattern = switch (metric) {
@@ -132,11 +140,8 @@ String formatDashboardMetricValueUnit(
   core_domain.DetectionType? detectionType,
 ) {
   if (amount == null) return '-';
-
   final formattedValue = formatDashboardMetricValue(context, metric, amount);
-
   final unit = formatDashboardMetricUnit(context, metric, detectionType, amount);
-
   return unit.isEmpty ? formattedValue : '$formattedValue $unit';
 }
 
@@ -148,7 +153,7 @@ String formatDashboardMetricValue(BuildContext context, core_domain.DashboardMet
     return formatCompactDuration(context, value.round());
   }
 
-  final numberFormat = getNumberFormatForDashboardMetric(context, metric, value);
+  final numberFormat = getNumberFormatForDashboardMetric(context, metric);
   final formatted = numberFormat.format(value);
   return formatted;
 }

@@ -12,8 +12,8 @@ import 'equation.dart';
 typedef ObservationHeaderBuilder = Widget Function(String value);
 
 const _timeColumnWidth = 112.0;
-const _observedColumnWidth = 58.0;
-const _columnSpacing = 8.0;
+const _observedColumnWidth = 68.0;
+const _columnSpacing = 6.0;
 
 const observationTileTitleStyle = TextStyle(
   fontSize: 16,
@@ -63,8 +63,7 @@ class ObservationTile extends StatelessWidget {
       metric: metric,
     );
     int coveredSeconds = core_domain.getCoveredSeconds(observations);
-    final hourStart = DateTime(2000, 1, 1, observations.first.hour);
-    final timeText = '${timeFormat.format(hourStart)} – ${timeFormat.format(hourStart.add(const Duration(hours: 1)))}';
+    final timeText = observations.isEmpty ? '' : _formatHourRange(observations.first.hour, timeFormat);
     String trailingText = observedSubtotal == null
         ? '-'
         : formatDashboardMetricHourlyTotal(context, metric, observedSubtotal, coveredSeconds, detectionType);
@@ -94,20 +93,26 @@ class ObservationTile extends StatelessWidget {
             children: [
               SizedBox(
                 width: _timeColumnWidth,
-                child: Text(context.l.observation_screen_time, style: columnHeadingStyle),
+                child: Text(context.l.observation_screen_time, style: columnHeadingStyle, maxLines: 1),
               ),
               const SizedBox(width: _columnSpacing),
               SizedBox(
                 width: _observedColumnWidth,
                 child: Text(
                   context.l.observation_screen_observed,
+                  maxLines: 1,
                   textAlign: TextAlign.right,
                   style: columnHeadingStyle,
                 ),
               ),
               const SizedBox(width: _columnSpacing),
               Expanded(
-                child: Text(context.l.observation_screen_count, textAlign: TextAlign.right, style: columnHeadingStyle),
+                child: Text(
+                  context.l.observation_screen_count,
+                  textAlign: TextAlign.right,
+                  style: columnHeadingStyle,
+                  maxLines: 1,
+                ),
               ),
             ],
           ),
@@ -176,7 +181,7 @@ class ObservationTile extends StatelessWidget {
         BreakdownRow(label: context.l.observation_screen_subtotal, value: subtotalText),
         BreakdownRow(
           label: context.l.observation_screen_observed_time,
-          value: formatCompactSeconds(context, coveredSeconds),
+          value: coveredSeconds > 0 ? formatCompactSeconds(context, coveredSeconds) : '-',
         ),
         const SizedBox(height: 8),
         // Equation showing the hourly rate calculation
@@ -188,5 +193,10 @@ class ObservationTile extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _formatHourRange(int hour, DateFormat timeFormat) {
+    final hourStart = DateTime(2000, 1, 1, hour);
+    return '${timeFormat.format(hourStart)} – ${timeFormat.format(hourStart.add(const Duration(hours: 1)))}';
   }
 }

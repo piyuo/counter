@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-const _comparisonIndicatorStyle = TextStyle(
+const _labelStyle = TextStyle(
+  fontSize: 11,
+  fontWeight: FontWeight.w600,
+  fontFeatures: [FontFeature.tabularFigures()],
+  color: Colors.grey,
+);
+
+const _percentStyle = TextStyle(
   fontSize: 13,
   fontWeight: FontWeight.w600,
   fontFeatures: [FontFeature.tabularFigures()],
@@ -38,17 +45,17 @@ class InsightComparisonIndicator extends StatelessWidget {
     var label = '—';
     bool hasPercent = false;
     bool hasLabel = false;
-    TextStyle? percentStyle = _comparisonIndicatorStyle;
+    TextStyle? percentStyle = _percentStyle;
     if (primaryValue != null && comparisonValue != null && comparisonValue! > 0) {
       final difference = (primaryValue! - comparisonValue!) / comparisonValue!;
       if (difference > 0.005) {
         icon = Icons.trending_up;
         trendColor = isDark ? Colors.green.shade300 : Colors.green.shade700;
-        percentStyle = _comparisonIndicatorStyle.copyWith(color: trendColor);
+        percentStyle = _percentStyle.copyWith(color: trendColor);
       } else if (difference < -0.005) {
         icon = Icons.trending_down;
         trendColor = isDark ? Colors.deepOrange.shade300 : Colors.deepOrange.shade700;
-        percentStyle = _comparisonIndicatorStyle.copyWith(color: trendColor);
+        percentStyle = _percentStyle.copyWith(color: trendColor);
       } else {
         icon = Icons.trending_flat;
       }
@@ -70,20 +77,19 @@ class InsightComparisonIndicator extends StatelessWidget {
       } else if (hasLabel) {
         result = label;
         trendColor = neutral;
-        percentStyle = _comparisonIndicatorStyle.copyWith(color: trendColor);
+        percentStyle = _labelStyle.copyWith(color: trendColor);
       }
     } else {
       if (hasLabel) {
         result = label;
         trendColor = neutral;
-        percentStyle = _comparisonIndicatorStyle.copyWith(color: trendColor);
+        percentStyle = _labelStyle.copyWith(color: trendColor);
       }
     }
 
     // Widest realistic text, used only to reserve a stable width.
     // Measured with the same style so the slot width matches the real text.
     final widest = '+${NumberFormat('0.0%', locale).format(9.999)}';
-
     return GestureDetector(
       onTap: onClick,
       behavior: HitTestBehavior.opaque,
@@ -91,9 +97,7 @@ class InsightComparisonIndicator extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          icon == null || !isResultPercent
-              ? const SizedBox(width: _iconSize, height: _iconSize)
-              : Icon(icon, size: _iconSize, color: trendColor),
+          icon == null || !isResultPercent ? const SizedBox.shrink() : Icon(icon, size: _iconSize, color: trendColor),
           Stack(
             alignment: AlignmentDirectional.centerEnd,
             children: [

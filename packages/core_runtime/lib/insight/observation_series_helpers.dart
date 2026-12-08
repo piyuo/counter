@@ -110,53 +110,45 @@ ObservationSeries fillHour(ObservationSeries series, int hour) {
   return fillSlots(series, date, startSlot, startSlot + 60);
 }
 
-/// Fills every 5-minute slot in each hour represented by [series].
-///
-/// Only slots before [now]'s current 5-minute slot are filled; existing
-/// current and future observations are retained. An empty [series] returns
-/// empty because it does not identify a business date.
 ObservationSeries fillSeriesHours(ObservationSeries series, {required DateTime now}) {
   if (series.isEmpty) return series;
 
-  final hours = series.map((observation) => observation.hour).toSet().toList()..sort();
-  final slots = <int>{};
-  for (final hour in hours) {
-    for (var slot = hour * 60; slot < (hour + 1) * 60; slot += 5) {
-      slots.add(slot);
-    }
-  }
-  return _fillSelectedSlots(series, now, slots);
+  final hours = series.map((o) => o.hour).toSet();
+  final slots = <int>{
+    for (final hour in hours)
+      for (var slot = hour * 60; slot < (hour + 1) * 60; slot += 5) slot,
+  };
+  return _fillSlotSet(series, _completedSlots(slots, now));
 }
 
-/// Fills every 5-minute slot in [businessPeriods].
-///
-/// Only slots before [now]'s current 5-minute slot are filled; existing
-/// current and future observations are retained. An empty [series] returns
-/// empty because it does not identify a business date.
 ObservationSeries fillBusinessPeriods(
   ObservationSeries series, {
   required DateTime now,
   required List<core_domain.BusinessPeriod> businessPeriods,
+  DateTime? dateWhenEmpty,
 }) {
-  if (series.isEmpty) return series;
-
-  final slots = <int>{};
-  for (final period in businessPeriods) {
-    for (var slot = period.startMinute; slot < period.endMinute; slot += 5) {
-      slots.add(slot);
-    }
-  }
-  return _fillSelectedSlots(series, now, slots);
+  final slots = <int>{
+    for (final period in businessPeriods)
+      for (var slot = period.startMinute; slot < period.endMinute; slot += 5) slot,
+  };
+  return _fillSlotSet(series, slots, dateWhenEmpty: dateWhenEmpty);
 }
 
-ObservationSeries _fillSelectedSlots(ObservationSeries series, DateTime now, Set<int> slots) {
-  final firstObservation = series.first;
-  final date = DateTime(firstObservation.year, firstObservation.month, firstObservation.day);
-  final observationsBySlot = _observationsBySlot(series, date);
+/// Keeps only slots that have fully elapsed as of [now].
+Set<int> _completedSlots(Set<int> slots, DateTime now) {
   final currentSlot = _currentSlotStart(now);
+  return slots.where((slot) => slot < currentSlot).toSet();
+}
+
+/// Fills every slot in [slots] that has no observation. No time logic here.
+ObservationSeries _fillSlotSet(ObservationSeries series, Set<int> slots, {DateTime? dateWhenEmpty}) {
+  final date = series.isEmpty ? dateWhenEmpty : DateTime(series.first.year, series.first.month, series.first.day);
+  if (date == null) return series;
+
+  final observationsBySlot = _observationsBySlot(series, date);
   final observations = series.toList();
   for (final slot in slots.toList()..sort()) {
-    if (slot < currentSlot && observationsBySlot[slot] == null) {
+    if (observationsBySlot[slot] == null) {
       observations.add(
         core_domain.Observation.missing(
           year: date.year,
@@ -168,7 +160,6 @@ ObservationSeries _fillSelectedSlots(ObservationSeries series, DateTime now, Set
       );
     }
   }
-
   return ObservationSeries.fromObservations(observations);
 }
 

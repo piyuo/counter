@@ -147,16 +147,23 @@ sealed class AreaActivity with _$AreaActivity {
     /// Number of occupancy samples in this observation.
     ///
     /// Occupancy is sampled once per frame, so this equals
-    /// [Observation.frameCount]. It is kept here for convenience so each area
-    /// can be read on its own.
+    /// [Observation.frameCount]. It is kept here for convenience
+    /// so each area can be read on its own.
     ///
-    /// Its sum and sample count are additive across child observations.
+    /// Additive across child observations.
     @Default(0) int occupancySampleCount,
 
     /// Sum of the object counts across all occupancy samples.
     ///
-    /// Example: samples of 2, 3, and 1 objects give a sum of 6 and a count
-    /// of 3.
+    /// Example: samples of 2, 3, and 1 objects give a sum of 6
+    /// and a sample count of 3.
+    ///
+    /// Dividing this sum by [occupancySampleCount] gives the
+    /// average number of objects simultaneously present in the
+    /// area during the observed period.
+    ///
+    /// This is a frame-weighted average, not a traffic rate
+    /// or a count of unique objects.
     ///
     /// Additive across child observations.
     @Default(0) int occupancySum,

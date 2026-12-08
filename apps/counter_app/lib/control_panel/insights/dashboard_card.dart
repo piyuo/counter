@@ -114,6 +114,7 @@ class _DashboardCardState extends ConsumerState<DashboardCard> {
               comparisonLabel: comparisonLabel,
               height: chartHeight.toDouble(),
               showLiveMarker: observationStatus == core_domain.ObservationStatus.started,
+              detectionType: detectionType,
             ),
           ],
         ),
