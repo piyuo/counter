@@ -5,10 +5,10 @@ import 'package:core_runtime/observation/interest_area_notifier.dart';
 import 'package:core_runtime/observation/observation_notifier.dart';
 import 'package:core_runtime/services/vision_observation_event_handler.dart';
 import 'package:fake_async/fake_async.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_vision/flutter_vision.dart' as vision;
+import 'package:material_ui/material_ui.dart';
 
 vision.TrackedObject buildTrack({required int trackId, required Offset center, required Offset initialCenter}) {
   return vision.TrackedObject.create(
@@ -439,7 +439,7 @@ void main() {
       async.flushMicrotasks();
 
       expect(closed.single.coveredSeconds, 290);
-      expect(container.read(observationProvider).liveObservation!.coveredSeconds, 0);
+      expect(container.read(observationProvider).liveObservation.coveredSeconds, 0);
     });
   });
 

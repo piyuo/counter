@@ -5,7 +5,7 @@
 // ============================================================================
 
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Convert vision coordinates to screen coordinates.
 /// When displayWidth/displayHeight/displayScale are provided, uses those instead of previewConstraints.

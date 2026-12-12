@@ -46,7 +46,7 @@ import 'package:counter_app/control_panel/upload_detail_screen.dart';
 import 'package:counter_app/control_panel/upload_logs_screen.dart';
 import 'package:counter_app/control_panel/url_screen.dart';
 import 'package:counter_app/control_panel/video_sources_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../control_panel/local_only_screen.dart';

@@ -11,6 +11,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_appkit:
+    git:
+      url: https://github.com/piyuo/flutter_appkit.git
+      ref: v3.9.0
   http: ^1.6.0
   shared_preferences: ^2.5.5
   uuid: ^4.6.0

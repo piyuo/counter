@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DashboardChip extends StatelessWidget {
   const DashboardChip({super.key, required this.label, this.textColor, this.backgroundColor, this.tooltip});

@@ -9,7 +9,7 @@
 
 import 'package:counter_app/monitor/dummy_screen.dart';
 import 'package:counter_app/monitor/vision_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 part 'monitor_route_data.g.dart';

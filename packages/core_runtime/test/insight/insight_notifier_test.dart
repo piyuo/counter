@@ -1013,7 +1013,7 @@ class _FakeObservationNotifier extends observation.ObservationNotifier {
       core_domain.ObservationState(liveObservation: _observation, status: core_domain.ObservationStatus.started);
 
   @override
-  core_domain.Observation liveObservation() => state.liveObservation!;
+  core_domain.Observation liveObservation() => state.liveObservation;
 
   void emit(core_domain.Observation next) =>
       state = core_domain.ObservationState(liveObservation: next, status: core_domain.ObservationStatus.started);

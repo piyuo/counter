@@ -1,7 +1,7 @@
 // TOC:
 //  - PipActionButton: standardized top-right action button for PipScaffold app bars
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PipActionButton extends StatelessWidget {
   const PipActionButton({

@@ -27,7 +27,7 @@ class NativeTelemetryService implements core_domain.TelemetryService {
   ///
   /// Return null to skip upload when no backend is configured.
   ///
-  /// [jitterSecResolver] returns the stable per-device upload jitter (0–180 s).
+  /// [_jitterSecResolver] returns the stable per-device upload jitter (0–180 s).
   /// Added to every wall-clock boundary to spread simultaneous uploads and
   /// prevent thundering herd. Defaults to zero jitter when omitted.
   ///
@@ -35,19 +35,16 @@ class NativeTelemetryService implements core_domain.TelemetryService {
   /// Defaults: [JsonPayloadSerializer], [HttpTelemetryTransport], and
   /// [ResponseWorker] (with [onServerConfigOverride] applied).
   NativeTelemetryService({
-    required Future<core_domain.UploadConfig> Function() uploadConfigResolver,
+    required this._uploadConfigResolver,
     required Future<core_domain.UploadSession?> Function() sessionResolver,
     core_domain.ServerConfigOverrideApplier? onServerConfigOverride,
     required core_domain.TelemetryQueue queue,
     core_domain.PayloadSerializer? serializer,
     core_domain.TelemetryTransport? transport,
     core_domain.ResponseWorker? responseWorker,
-    Future<int> Function() jitterSecResolver = _zeroJitter,
-    DateTime Function() nowProvider = DateTime.now,
-  }) : _uploadConfigResolver = uploadConfigResolver,
-       _jitterSecResolver = jitterSecResolver,
-       _nowProvider = nowProvider,
-       _worker = core_domain.UploadWorker(
+    this._jitterSecResolver = _zeroJitter,
+    this._nowProvider = DateTime.now,
+  }) : _worker = core_domain.UploadWorker(
          queue: queue,
          serializer: serializer ?? const JsonPayloadSerializer(),
          transport: transport ?? HttpTelemetryTransport(),
@@ -126,6 +123,7 @@ class NativeTelemetryService implements core_domain.TelemetryService {
   /// When the scheduler is active this cancels the old timer and schedules a
   /// new one from the latest cadence. When inactive it still notifies listeners
   /// so UI can refresh the derived next-upload label immediately.
+  @override
   void refreshSchedule() {
     if (_schedulerActive) {
       unawaited(_scheduleNextUpload());

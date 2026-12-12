@@ -3,7 +3,7 @@
 // - glass theme: liquid glass styling for light and dark variants
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 class AppTheme extends StatelessWidget {

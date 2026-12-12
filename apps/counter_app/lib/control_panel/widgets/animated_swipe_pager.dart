@@ -3,9 +3,8 @@
 // Contents:
 // - AnimatedSwipePager
 
-import 'package:flutter/gestures.dart'
-    show PointerScrollEvent, PointerSignalEvent;
-import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart' show PointerScrollEvent, PointerSignalEvent;
+import 'package:material_ui/material_ui.dart';
 
 class AnimatedSwipePager extends StatefulWidget {
   const AnimatedSwipePager({
@@ -28,8 +27,7 @@ class AnimatedSwipePager extends StatefulWidget {
   State<AnimatedSwipePager> createState() => _AnimatedSwipePagerState();
 }
 
-class _AnimatedSwipePagerState extends State<AnimatedSwipePager>
-    with SingleTickerProviderStateMixin {
+class _AnimatedSwipePagerState extends State<AnimatedSwipePager> with SingleTickerProviderStateMixin {
   late int _selectedPage;
   double _dragOffset = 0;
   double _pageWidth = 1;
@@ -43,16 +41,15 @@ class _AnimatedSwipePagerState extends State<AnimatedSwipePager>
   void initState() {
     super.initState();
     _selectedPage = widget.initialPage.clamp(0, widget.itemCount - 1);
-    _settleController =
-        AnimationController(vsync: this, duration: widget.animationDuration)
-          ..addStatusListener((status) {
-            if (status == AnimationStatus.completed && mounted) {
-              setState(() {
-                _isSettling = false;
-                _dragOffset = 0;
-              });
-            }
+    _settleController = AnimationController(vsync: this, duration: widget.animationDuration)
+      ..addStatusListener((status) {
+        if (status == AnimationStatus.completed && mounted) {
+          setState(() {
+            _isSettling = false;
+            _dragOffset = 0;
           });
+        }
+      });
   }
 
   @override
@@ -83,8 +80,9 @@ class _AnimatedSwipePagerState extends State<AnimatedSwipePager>
       }
       final selectedPage = _selectedPage;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _selectedPage == selectedPage)
+        if (mounted && _selectedPage == selectedPage) {
           widget.onPageChanged?.call(selectedPage);
+        }
       });
     }
   }
@@ -120,18 +118,14 @@ class _AnimatedSwipePagerState extends State<AnimatedSwipePager>
     var pageDelta = 0;
     if (crossedDistance) {
       pageDelta = _dragOffset < 0 ? 1 : -1;
-      if (_selectedPage + pageDelta < 0 ||
-          _selectedPage + pageDelta >= widget.itemCount) {
+      if (_selectedPage + pageDelta < 0 || _selectedPage + pageDelta >= widget.itemCount) {
         pageDelta = 0;
       }
     }
 
     final startOffset = _dragOffset;
     if (pageDelta != 0) {
-      _settleToPage(
-        pageDelta,
-        startOffset + (pageDelta > 0 ? _pageWidth : -_pageWidth),
-      );
+      _settleToPage(pageDelta, startOffset + (pageDelta > 0 ? _pageWidth : -_pageWidth));
       return;
     }
     setState(() {
@@ -188,12 +182,8 @@ class _AnimatedSwipePagerState extends State<AnimatedSwipePager>
       final previousPage = _selectedPage - 1;
       final nextPage = _selectedPage + 1;
       final currentChild = widget.itemBuilder(context, _selectedPage);
-      final previousChild = previousPage >= 0
-          ? widget.itemBuilder(context, previousPage)
-          : null;
-      final nextChild = nextPage < widget.itemCount
-          ? widget.itemBuilder(context, nextPage)
-          : null;
+      final previousChild = previousPage >= 0 ? widget.itemBuilder(context, previousPage) : null;
+      final nextChild = nextPage < widget.itemCount ? widget.itemBuilder(context, nextPage) : null;
 
       return Listener(
         behavior: HitTestBehavior.opaque,
@@ -201,8 +191,7 @@ class _AnimatedSwipePagerState extends State<AnimatedSwipePager>
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onHorizontalDragStart: (_) => _prepareForDrag(),
-          onHorizontalDragUpdate: (details) =>
-              _applyDragDelta(details.delta.dx),
+          onHorizontalDragUpdate: (details) => _applyDragDelta(details.delta.dx),
           onHorizontalDragEnd: (_) => _finishDrag(),
           onHorizontalDragCancel: _handleDragCancel,
           child: AnimatedSize(
@@ -212,9 +201,7 @@ class _AnimatedSwipePagerState extends State<AnimatedSwipePager>
             child: AnimatedBuilder(
               animation: _settleController,
               builder: (context, child) {
-                final offset = _isSettling
-                    ? _settleStartOffset * (1 - _settleController.value)
-                    : _dragOffset;
+                final offset = _isSettling ? _settleStartOffset * (1 - _settleController.value) : _dragOffset;
                 final adjacentChild = offset < 0 ? nextChild : previousChild;
                 return SizedBox(
                   width: constraints.maxWidth,
@@ -223,16 +210,10 @@ class _AnimatedSwipePagerState extends State<AnimatedSwipePager>
                       alignment: Alignment.topLeft,
                       clipBehavior: Clip.hardEdge,
                       children: [
-                        Transform.translate(
-                          offset: Offset(offset, 0),
-                          child: currentChild,
-                        ),
+                        Transform.translate(offset: Offset(offset, 0), child: currentChild),
                         if (offset != 0 && adjacentChild != null)
                           Transform.translate(
-                            offset: Offset(
-                              offset + (offset < 0 ? _pageWidth : -_pageWidth),
-                              0,
-                            ),
+                            offset: Offset(offset + (offset < 0 ? _pageWidth : -_pageWidth), 0),
                             child: adjacentChild,
                           ),
                       ],

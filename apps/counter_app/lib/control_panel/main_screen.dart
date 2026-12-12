@@ -8,7 +8,7 @@ import 'package:counter_app/control_panel/insights/insight_display.dart';
 import 'package:counter_app/control_panel/utils/video_source_name.dart';
 import 'package:counter_app/control_panel/widgets/clickable_url.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_vision/flutter_vision.dart' as vision;
 import 'package:shared_l10n/shared_l10n.dart';

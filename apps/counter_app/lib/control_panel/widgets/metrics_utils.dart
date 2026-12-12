@@ -3,7 +3,7 @@ import 'package:counter_app/control_panel/widgets/metric_activity.dart';
 import 'package:counter_app/control_panel/widgets/metric_hero.dart';
 import 'package:counter_app/control_panel/widgets/metric_statistics.dart';
 import 'package:counter_app/control_panel/widgets/metrics_cards.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 List<MetricCardData> mapVisionMetricsToCardData(

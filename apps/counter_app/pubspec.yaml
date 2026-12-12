@@ -24,18 +24,18 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_vision:
-    path: ../../../flutter-vision
+    path: ../../../flutter_vision
   flutter_appkit:
     git:
-      url: https://github.com/piyuo/flutter-appkit.git
-      ref: v3.8.2
+      url: https://github.com/piyuo/flutter_appkit.git
+      ref: v3.9.0
   universal_platform: ^1.1.0
   path: ^1.9.0
   protobuf: ^6.0.0
   sliding_up_panel: ^2.0.0+1
   path_provider: ^2.1.6
   uuid: ^4.6.0
-  intl: ^0.20.2
+  intl: ^0.20.3
   sensors_plus: ^7.1.0
   package_info_plus: ^10.2.1
   fl_chart: ^1.3.0
@@ -46,16 +46,18 @@ dependencies:
   shared_preferences_android: 2.4.28
   flutter_native_splash: ^2.4.8
   url_launcher: ^6.3.2
-  universal_io: ^2.2.2
-  flutter_riverpod: ^3.4.2 # block by analyzer
-  riverpod_annotation: ^4.0.6 # block by analyzer
+  universal_io: ^2.3.1
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
   toastification: ^3.2.0
   go_router: ^18.0.0
-  liquid_glass_widgets: ^1.2.3
-  firebase_core: ^4.14.0
+  liquid_glass_widgets: ^1.28.0
+  firebase_core: ^4.15.2
   primer_progress_bar: ^0.5.0
-  firebase_analytics: ^12.6.0
+  firebase_analytics: ^12.6.1
   auto_size_text: ^3.0.0
+  material_ui: ^1.13.0
+  cupertino_ui: ^1.1.8
 
 dev_dependencies:
   flutter_test:
@@ -63,7 +65,7 @@ dev_dependencies:
   mockito: ^5.8.1
   flutter_lints: ^6.0.0
   analyzer: ^13.3.0
-  riverpod_generator: ^4.0.8 # block by analyzer
+  riverpod_generator: ^4.0.10
   build_runner: ^2.16.0
   go_router_builder: ^4.2.1
   freezed: ^4.0.1

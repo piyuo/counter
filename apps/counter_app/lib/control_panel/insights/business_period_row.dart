@@ -3,7 +3,7 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/insights/dashboard_formatter.dart';
 import 'package:counter_app/control_panel/insights/insight_comparison_indicator.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 import 'dashboard_chip.dart';

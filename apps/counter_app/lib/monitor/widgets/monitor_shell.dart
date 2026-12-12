@@ -1,5 +1,5 @@
 import 'package:counter_app/router/monitor_router_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class MonitorShell extends ConsumerWidget {

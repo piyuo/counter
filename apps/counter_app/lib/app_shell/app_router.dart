@@ -3,7 +3,7 @@ import 'package:counter_app/control_panel/device_not_supported_screen.dart';
 import 'package:counter_app/control_panel/widgets/control_panel_shell.dart';
 import 'package:counter_app/monitor/widgets/monitor_shell.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_vision/flutter_vision.dart' as vision;
 

@@ -6,7 +6,7 @@
 import 'dart:math' as math;
 
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'area_viewport.dart';
 

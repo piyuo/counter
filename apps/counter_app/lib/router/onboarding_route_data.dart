@@ -33,7 +33,7 @@ import 'package:counter_app/onboarding/personal_custom_screen.dart';
 import 'package:counter_app/onboarding/personal_custom_success_screen.dart';
 import 'package:counter_app/onboarding/personal_piyuo_screen.dart';
 import 'package:counter_app/onboarding/subscription_screen.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import 'cupertino_route_data.dart';

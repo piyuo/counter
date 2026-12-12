@@ -15,16 +15,16 @@ dependencies:
     sdk: flutter
   flutter_appkit:
     git:
-      url: https://github.com/piyuo/flutter-appkit.git
-      ref: v3.8.2
+      url: https://github.com/piyuo/flutter_appkit.git
+      ref: v3.9.0
   flutter_vision:
-    path: ../../../flutter-vision
+    path: ../../../flutter_vision
   camera: ^0.12.1
   camera_macos: ^0.1.1
   camera_windows: ^0.2.6+5
   json_annotation: ^4.12.0
-  flutter_riverpod: ^3.4.2 # block by analyzer
-  riverpod_annotation: ^4.0.6 # block by analyzer
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
   universal_platform: ^1.1.0
   shared_preferences: ^2.5.5
   cryptography: ^2.9.0
@@ -37,17 +37,18 @@ dependencies:
   path: ^1.9.1
   path_provider: ^2.1.6
   feature_usage: any
-  firebase_core: ^4.14.0
-  firebase_analytics: ^12.5.0
+  firebase_core: ^4.15.2
+  firebase_analytics: ^12.6.1
   collection: ^1.19.1
   intl: ^0.20.3
+  material_ui: ^1.13.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
   mockito: ^5.8.1
   flutter_lints: ^6.0.0
   analyzer: ^13.3.0
-  riverpod_generator: ^4.0.8 # block by analyzer
+  riverpod_generator: ^4.0.10
   freezed: ^4.0.1
   drift_dev: ^2.33.0
   json_serializable: ^6.14.1

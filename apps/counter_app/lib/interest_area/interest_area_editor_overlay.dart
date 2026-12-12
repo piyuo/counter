@@ -8,8 +8,8 @@
 
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_runtime/core_runtime.dart' as core_runtime;
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 import 'area_occupancy_overlay.dart';
@@ -192,7 +192,7 @@ class _InterestAreaEditorOverlayState extends ConsumerState<InterestAreaEditorOv
   Widget build(BuildContext context) {
     // Whether the editor is shown is decided by the parent (from the notifier's isEditing).
     final areaState = ref.watch(core_runtime.interestAreaProvider);
-    final observation = ref.watch(core_runtime.observationProvider).liveObservation!;
+    final observation = ref.watch(core_runtime.observationProvider).liveObservation;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -218,7 +218,7 @@ class _InterestAreaEditorOverlayState extends ConsumerState<InterestAreaEditorOv
                 ),
               ),
               AreaOccupancyOverlay(viewport: _viewport, areas: areaState.areas, observation: observation),
-              if (_buildLabelEditor(areaState.areas) case final labelEditor?) labelEditor,
+              ?_buildLabelEditor(areaState.areas),
             ],
           ),
         );

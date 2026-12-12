@@ -7,7 +7,7 @@
 //  - Last upload failed    → red row with time, error code, detail, client-error badge,
 //                              and either a next-retry time or a next-cadence hint.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 class UploadLogsDisplay extends StatelessWidget {

@@ -3,9 +3,9 @@ import 'package:core_runtime/core_runtime.dart' as core_runtime;
 import 'package:counter_app/interest_area/area_viewport.dart';
 import 'package:counter_app/interest_area/interest_area_editor_overlay.dart';
 import 'package:counter_app/interest_area/interest_area_viewer_overlay.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_vision/flutter_vision.dart' as vision;
+import 'package:material_ui/material_ui.dart';
 
 // No local state, so this no longer needs to be a ConsumerStatefulWidget.
 class VisionScreen extends ConsumerWidget {
@@ -16,7 +16,7 @@ class VisionScreen extends ConsumerWidget {
     final appRuntimeState = ref.watch(core_domain.appRuntimeProvider);
     final showSplash = !appRuntimeState.isVisionRunning;
     final isEditingAreas = ref.watch(core_runtime.interestAreaProvider.select((state) => state.isEditing));
-    final observation = ref.watch(core_runtime.observationProvider).liveObservation!;
+    final observation = ref.watch(core_runtime.observationProvider).liveObservation;
 
     return Stack(
       children: [

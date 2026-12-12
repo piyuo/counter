@@ -8,7 +8,7 @@ import 'package:counter_app/control_panel/insights/insight_comparison_indicator.
 import 'package:counter_app/control_panel/insights/insight_comparison_period_dropdown.dart';
 import 'package:counter_app/control_panel/insights/primary_metric.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_l10n/generated/localization_de.dart';

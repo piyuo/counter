@@ -6,7 +6,7 @@ import 'dart:math' as math;
 
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/utils/format_percent.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:liquid_glass_widgets/widgets/feedback/glass_progress_indicator.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 

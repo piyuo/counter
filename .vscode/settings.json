@@ -63,6 +63,7 @@
         "libcli",
         "libsample",
         "libui",
+        "lldb",
         "module",
         "msix",
         "msstore",

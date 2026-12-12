@@ -36,7 +36,7 @@ dart format <paths>   # format changed Dart files
 - Add generated-code annotations to source files, then use `melos run build`; do not hand-edit `*.g.dart`, `*.freezed.dart`, or other generated outputs.
 - Route definitions and generated route data belong in `apps/counter_app/lib/router/`; follow the local router README before changing route structure.
 - The app package lists `.env` as a bundled asset. Never put secrets in it: app assets are extractable. Keep credentials local and out of commits.
-- The app depends on `../flutter-vision`, outside this checkout. Do not replace that path dependency or vendor a second copy without approval.
+- The app depends on `../flutter_vision`, outside this checkout. Do not replace that path dependency or vendor a second copy without approval.
 
 ## Tests
 

@@ -1,7 +1,7 @@
 // TOC:
 //  - SelectionCheckbox: reusable iOS-like adaptive checkbox
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SelectionCheckbox extends StatelessWidget {
   const SelectionCheckbox({

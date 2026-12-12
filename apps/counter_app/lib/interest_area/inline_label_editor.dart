@@ -4,7 +4,7 @@
 // needs the Future.microtask dispose workarounds. Losing focus (tapping
 // elsewhere) or submitting commits exactly once.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class InlineLabelEditor extends StatefulWidget {
   const InlineLabelEditor({required this.color, required this.initialText, required this.onCommit, super.key});
