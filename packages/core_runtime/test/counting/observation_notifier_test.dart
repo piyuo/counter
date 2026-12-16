@@ -85,8 +85,6 @@ vision.VisionHandle _testVisionHandle() {
     width: 1,
     height: 1,
     fps: 1,
-    outputSize: 0,
-    outputPtr: nullPointer,
     ySize: 0,
     uSize: 0,
     vSize: 0,

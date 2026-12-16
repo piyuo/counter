@@ -178,21 +178,19 @@ packages:
     source: hosted
     version: "0.12.2"
   camera_android_camerax:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: camera_android_camerax
-      sha256: "5fc27a4825281bbd42120041900542bcb6c1c33a2668c22620c372c6a45713cb"
-      url: "https://pub.dev"
-    source: hosted
+      path: "../flutter_vision_camera_camerax/packages/camera/camera_android_camerax"
+      relative: true
+    source: path
     version: "0.7.6+4"
   camera_avfoundation:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: camera_avfoundation
-      sha256: "971f7b4938ae761797dd667c078af92f1b6a1bb7760774c0cbcf9c9d4a14bdf1"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.11.1"
+      path: "../flutter_vision_camera_avfoundation/packages/camera/camera_avfoundation"
+      relative: true
+    source: path
+    version: "0.10.1"
   camera_macos:
     dependency: transitive
     description:

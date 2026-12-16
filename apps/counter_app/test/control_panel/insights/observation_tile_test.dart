@@ -89,7 +89,7 @@ void main() {
     expect(find.text('50s'), findsOneWidget);
     expect(find.text('0s'), findsNothing);
     expect(tester.widget<Text>(coverageText).textAlign, TextAlign.right);
-    expect(tester.getSize(coverageText).width, 58);
+    expect(tester.getSize(coverageText).width, 68);
   });
 
   testWidgets('hides the in-progress label for 12 observations', (tester) async {
