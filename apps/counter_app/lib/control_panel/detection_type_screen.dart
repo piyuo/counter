@@ -1,8 +1,8 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/widgets/selection_checkbox.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 class DetectionTypeScreen extends ConsumerWidget {
@@ -52,7 +52,7 @@ class DetectionTypeScreen extends ConsumerWidget {
                 children: [
                   feature_pip.PipHeader(
                     icon: Icons.gps_fixed,
-                    title: context.l.settings_screen_detection_type,
+                    title: context.l.main_screen_target,
                     subtitle: context.l.detection_type_screen_subtitle,
                   ),
                   feature_pip.PipPanel(

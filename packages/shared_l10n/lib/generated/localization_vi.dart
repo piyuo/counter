@@ -537,7 +537,7 @@ class LocalizationVi extends Localization {
   String get main_screen_interest_area_empty => 'Thêm';
 
   @override
-  String get main_screen_interest_areas => 'Khu vực Quan tâm';
+  String get main_screen_interest_areas => 'Khu vực';
 
   @override
   String get main_screen_server_none =>
@@ -548,6 +548,9 @@ class LocalizationVi extends Localization {
 
   @override
   String get main_screen_settings => 'Cài đặt';
+
+  @override
+  String get main_screen_target => 'Đối tượng';
 
   @override
   String get main_screen_upload_logs => 'Tải nhật ký lên';
@@ -859,9 +862,6 @@ class LocalizationVi extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Máy chủ dữ liệu';
-
-  @override
-  String get settings_screen_detection_type => 'Mục tiêu phát hiện';
 
   @override
   String get settings_screen_language_title => 'Ngôn ngữ';

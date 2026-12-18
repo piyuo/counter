@@ -511,7 +511,7 @@ class LocalizationZh extends Localization {
   String get main_screen_interest_area_empty => '新增';
 
   @override
-  String get main_screen_interest_areas => '感興趣區域';
+  String get main_screen_interest_areas => '區域';
 
   @override
   String get main_screen_server_none => '資料僅儲存在此裝置上';
@@ -521,6 +521,9 @@ class LocalizationZh extends Localization {
 
   @override
   String get main_screen_settings => '設定';
+
+  @override
+  String get main_screen_target => '計數對象';
 
   @override
   String get main_screen_upload_logs => '上傳記錄';
@@ -813,9 +816,6 @@ class LocalizationZh extends Localization {
 
   @override
   String get settings_screen_data_server_label => '資料伺服器';
-
-  @override
-  String get settings_screen_detection_type => '偵測目標';
 
   @override
   String get settings_screen_language_title => '語言';
@@ -1555,7 +1555,7 @@ class LocalizationZhCn extends LocalizationZh {
   String get main_screen_interest_area_empty => '添加';
 
   @override
-  String get main_screen_interest_areas => '感兴趣区域';
+  String get main_screen_interest_areas => '区域';
 
   @override
   String get main_screen_server_none => '数据仅保存在此设备上';
@@ -1565,6 +1565,9 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get main_screen_settings => '设置';
+
+  @override
+  String get main_screen_target => '计数对象';
 
   @override
   String get main_screen_upload_logs => '上传日志';
@@ -1857,9 +1860,6 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get settings_screen_data_server_label => '数据服务器';
-
-  @override
-  String get settings_screen_detection_type => '检测目标';
 
   @override
   String get settings_screen_language_title => '语言';

@@ -540,7 +540,7 @@ class LocalizationBn extends Localization {
   String get main_screen_interest_area_empty => 'যোগ করুন';
 
   @override
-  String get main_screen_interest_areas => 'আগ্রহের এলাকাসমূহ';
+  String get main_screen_interest_areas => 'এলাকা';
 
   @override
   String get main_screen_server_none => 'ডেটা শুধু এই ডিভাইসেই সংরক্ষিত থাকবে';
@@ -550,6 +550,9 @@ class LocalizationBn extends Localization {
 
   @override
   String get main_screen_settings => 'সেটিংস';
+
+  @override
+  String get main_screen_target => 'বস্তু';
 
   @override
   String get main_screen_upload_logs => 'লগ আপলোড করুন';
@@ -860,9 +863,6 @@ class LocalizationBn extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'ডেটা সার্ভার';
-
-  @override
-  String get settings_screen_detection_type => 'শনাক্তকরণের লক্ষ্য';
 
   @override
   String get settings_screen_language_title => 'ভাষা';

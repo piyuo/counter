@@ -1068,7 +1068,7 @@ abstract class Localization {
   /// No description provided for @main_screen_interest_areas.
   ///
   /// In en, this message translates to:
-  /// **'Interest Areas'**
+  /// **'Areas'**
   String get main_screen_interest_areas;
 
   /// No description provided for @main_screen_server_none.
@@ -1089,6 +1089,12 @@ abstract class Localization {
   /// **'Settings'**
   String get main_screen_settings;
 
+  /// No description provided for @main_screen_target.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get main_screen_target;
+
   /// No description provided for @main_screen_upload_logs.
   ///
   /// In en, this message translates to:
@@ -1098,7 +1104,7 @@ abstract class Localization {
   /// No description provided for @main_screen_video_sources.
   ///
   /// In en, this message translates to:
-  /// **'Video Sources'**
+  /// **'Video Source'**
   String get main_screen_video_sources;
 
   /// No description provided for @metric_events.
@@ -1652,12 +1658,6 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Data Server'**
   String get settings_screen_data_server_label;
-
-  /// No description provided for @settings_screen_detection_type.
-  ///
-  /// In en, this message translates to:
-  /// **'Detection Target'**
-  String get settings_screen_detection_type;
 
   /// No description provided for @settings_screen_language_title.
   ///

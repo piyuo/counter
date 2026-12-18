@@ -539,7 +539,7 @@ class LocalizationTh extends Localization {
   String get main_screen_interest_area_empty => 'เพิ่ม';
 
   @override
-  String get main_screen_interest_areas => 'พื้นที่สนใจ';
+  String get main_screen_interest_areas => 'พื้นที่';
 
   @override
   String get main_screen_server_none =>
@@ -550,6 +550,9 @@ class LocalizationTh extends Localization {
 
   @override
   String get main_screen_settings => 'การตั้งค่า';
+
+  @override
+  String get main_screen_target => 'ประเภท';
 
   @override
   String get main_screen_upload_logs => 'อัปโหลดบันทึก';
@@ -858,9 +861,6 @@ class LocalizationTh extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'เซิร์ฟเวอร์ข้อมูล';
-
-  @override
-  String get settings_screen_detection_type => 'เป้าหมายการตรวจจับ';
 
   @override
   String get settings_screen_language_title => 'ภาษา';

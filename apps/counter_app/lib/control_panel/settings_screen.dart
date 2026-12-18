@@ -1,9 +1,9 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/widgets/selection_checkbox.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart' as shared_l10n;
 
 class SettingsScreen extends ConsumerWidget {
@@ -108,27 +108,6 @@ class SettingsScreen extends ConsumerWidget {
             feature_pip.PipPanel(
               child: Column(
                 children: [
-                  ListTile(
-                    leading: Icon(
-                      appState.detectionType == core_domain.DetectionType.people
-                          ? Icons.directions_walk
-                          : Icons.directions_car,
-                    ),
-                    title: Text(context.l.settings_screen_detection_type),
-                    subtitle: Text(
-                      appState.detectionType == core_domain.DetectionType.people
-                          ? context.l.detection_type_people
-                          : context.l.detection_type_vehicle,
-                      style: TextStyle(fontSize: 12, color: Colors.grey.shade300),
-                    ),
-                    trailing: Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [SizedBox(width: 10), Icon(Icons.arrow_forward_ios)],
-                    ),
-                    onTap: () {
-                      ref.push(const core_domain.OpenTarget());
-                    },
-                  ),
                   ListTile(
                     leading: const Icon(Icons.tune),
                     title: Text(context.l.detection_screen_title),

@@ -537,7 +537,7 @@ class LocalizationAr extends Localization {
   String get main_screen_interest_area_empty => 'إضافة';
 
   @override
-  String get main_screen_interest_areas => 'مناطق الاهتمام';
+  String get main_screen_interest_areas => 'المناطق';
 
   @override
   String get main_screen_server_none => 'تُحفظ البيانات على هذا الجهاز فقط';
@@ -549,10 +549,13 @@ class LocalizationAr extends Localization {
   String get main_screen_settings => 'الإعدادات';
 
   @override
+  String get main_screen_target => 'العنصر';
+
+  @override
   String get main_screen_upload_logs => 'رفع السجلات';
 
   @override
-  String get main_screen_video_sources => 'مصادر الفيديو';
+  String get main_screen_video_sources => 'مصدر الفيديو';
 
   @override
   String get metric_events => 'أحداث';
@@ -851,9 +854,6 @@ class LocalizationAr extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'خادم البيانات';
-
-  @override
-  String get settings_screen_detection_type => 'هدف الكشف';
 
   @override
   String get settings_screen_language_title => 'اللغة';

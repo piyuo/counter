@@ -540,7 +540,7 @@ class LocalizationTr extends Localization {
   String get main_screen_interest_area_empty => 'Ekle';
 
   @override
-  String get main_screen_interest_areas => 'İlgi Alanları';
+  String get main_screen_interest_areas => 'Alanlar';
 
   @override
   String get main_screen_server_none => 'Veriler yalnızca bu cihazda saklanır';
@@ -553,10 +553,13 @@ class LocalizationTr extends Localization {
   String get main_screen_settings => 'Ayarlar';
 
   @override
+  String get main_screen_target => 'Tür';
+
+  @override
   String get main_screen_upload_logs => 'Bağlantı günlüklerini yükle';
 
   @override
-  String get main_screen_video_sources => 'Video kaynakları';
+  String get main_screen_video_sources => 'Video kaynağı';
 
   @override
   String get metric_events => 'Olaylar';
@@ -859,9 +862,6 @@ class LocalizationTr extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Veri Sunucusu';
-
-  @override
-  String get settings_screen_detection_type => 'Algılama Hedefi';
 
   @override
   String get settings_screen_language_title => 'Dil';

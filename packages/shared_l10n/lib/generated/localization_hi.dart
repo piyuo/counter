@@ -543,7 +543,7 @@ class LocalizationHi extends Localization {
   String get main_screen_interest_area_empty => 'जोड़ें';
 
   @override
-  String get main_screen_interest_areas => 'रुचि क्षेत्र';
+  String get main_screen_interest_areas => 'क्षेत्र';
 
   @override
   String get main_screen_server_none =>
@@ -554,6 +554,9 @@ class LocalizationHi extends Localization {
 
   @override
   String get main_screen_settings => 'सेटिंग्स';
+
+  @override
+  String get main_screen_target => 'प्रकार';
 
   @override
   String get main_screen_upload_logs => 'लॉग अपलोड करें';
@@ -860,9 +863,6 @@ class LocalizationHi extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'डेटा सर्वर';
-
-  @override
-  String get settings_screen_detection_type => 'पहचान लक्ष्य';
 
   @override
   String get settings_screen_language_title => 'भाषा';

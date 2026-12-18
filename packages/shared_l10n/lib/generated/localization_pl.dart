@@ -541,7 +541,7 @@ class LocalizationPl extends Localization {
   String get main_screen_interest_area_empty => 'Dodaj';
 
   @override
-  String get main_screen_interest_areas => 'Obszary Zainteresowania';
+  String get main_screen_interest_areas => 'Obszary';
 
   @override
   String get main_screen_server_none =>
@@ -554,10 +554,13 @@ class LocalizationPl extends Localization {
   String get main_screen_settings => 'Ustawienia';
 
   @override
+  String get main_screen_target => 'Obiekt';
+
+  @override
   String get main_screen_upload_logs => 'Prześlij logi';
 
   @override
-  String get main_screen_video_sources => 'Źródła wideo';
+  String get main_screen_video_sources => 'Źródło wideo';
 
   @override
   String get metric_events => 'Zdarzenia';
@@ -866,9 +869,6 @@ class LocalizationPl extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Serwer danych';
-
-  @override
-  String get settings_screen_detection_type => 'Cel wykrywania';
 
   @override
   String get settings_screen_language_title => 'Język';

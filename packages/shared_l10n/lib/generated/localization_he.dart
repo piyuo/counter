@@ -536,7 +536,7 @@ class LocalizationHe extends Localization {
   String get main_screen_interest_area_empty => 'הוסף';
 
   @override
-  String get main_screen_interest_areas => 'אזורי עניין';
+  String get main_screen_interest_areas => 'אזורים';
 
   @override
   String get main_screen_server_none => 'הנתונים נשמרים במכשיר זה בלבד';
@@ -548,10 +548,13 @@ class LocalizationHe extends Localization {
   String get main_screen_settings => 'הגדרות';
 
   @override
+  String get main_screen_target => 'פריט';
+
+  @override
   String get main_screen_upload_logs => 'העלאת יומנים';
 
   @override
-  String get main_screen_video_sources => 'מקורות וידאו';
+  String get main_screen_video_sources => 'מקור וידאו';
 
   @override
   String get metric_events => 'אירועים';
@@ -850,9 +853,6 @@ class LocalizationHe extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'שרת נתונים';
-
-  @override
-  String get settings_screen_detection_type => 'יעד הזיהוי';
 
   @override
   String get settings_screen_language_title => 'שפה';

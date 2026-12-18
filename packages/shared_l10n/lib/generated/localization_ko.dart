@@ -522,7 +522,7 @@ class LocalizationKo extends Localization {
   String get main_screen_interest_area_empty => '추가';
 
   @override
-  String get main_screen_interest_areas => '관심 영역';
+  String get main_screen_interest_areas => '영역';
 
   @override
   String get main_screen_server_none => '데이터는 이 기기에만 저장됩니다';
@@ -532,6 +532,9 @@ class LocalizationKo extends Localization {
 
   @override
   String get main_screen_settings => '설정';
+
+  @override
+  String get main_screen_target => '대상';
 
   @override
   String get main_screen_upload_logs => '로그 업로드';
@@ -831,9 +834,6 @@ class LocalizationKo extends Localization {
 
   @override
   String get settings_screen_data_server_label => '데이터 서버';
-
-  @override
-  String get settings_screen_detection_type => '감지 대상';
 
   @override
   String get settings_screen_language_title => '언어';

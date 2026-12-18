@@ -543,7 +543,7 @@ class LocalizationRo extends Localization {
   String get main_screen_interest_area_empty => 'Adaugă';
 
   @override
-  String get main_screen_interest_areas => 'Zone de Interes';
+  String get main_screen_interest_areas => 'Zone';
 
   @override
   String get main_screen_server_none =>
@@ -557,10 +557,13 @@ class LocalizationRo extends Localization {
   String get main_screen_settings => 'Setări';
 
   @override
+  String get main_screen_target => 'Obiect';
+
+  @override
   String get main_screen_upload_logs => 'Încarcă jurnalele';
 
   @override
-  String get main_screen_video_sources => 'Surse video';
+  String get main_screen_video_sources => 'Sursă video';
 
   @override
   String get metric_events => 'Evenimente';
@@ -870,9 +873,6 @@ class LocalizationRo extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Server de date';
-
-  @override
-  String get settings_screen_detection_type => 'Țintă detectare';
 
   @override
   String get settings_screen_language_title => 'Limbă';

@@ -542,7 +542,7 @@ class LocalizationMy extends Localization {
   String get main_screen_interest_area_empty => 'ထည့်ရန်';
 
   @override
-  String get main_screen_interest_areas => 'စိတ်ဝင်စားသော ဧရိယာများ';
+  String get main_screen_interest_areas => 'ဧရိယာများ';
 
   @override
   String get main_screen_server_none => 'ဒေတာကို ဤစက်တွင်သာ သိမ်းဆည်းထားမည်';
@@ -555,10 +555,13 @@ class LocalizationMy extends Localization {
   String get main_screen_settings => 'ဆက်တင်များ';
 
   @override
+  String get main_screen_target => 'ရေတွက်မည့်အရာ';
+
+  @override
   String get main_screen_upload_logs => 'မှတ်တမ်းများ အပ်လုဒ်လုပ်ရန်';
 
   @override
-  String get main_screen_video_sources => 'ဗီဒီယိုရင်းမြစ်များ';
+  String get main_screen_video_sources => 'ဗီဒီယိုရင်းမြစ်';
 
   @override
   String get metric_events => 'ဖြစ်ရပ်များ';
@@ -865,9 +868,6 @@ class LocalizationMy extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'ဒေတာဆာဗာ';
-
-  @override
-  String get settings_screen_detection_type => 'စစ်ဆေးမည့်အရာ';
 
   @override
   String get settings_screen_language_title => 'ဘာသာစကား';

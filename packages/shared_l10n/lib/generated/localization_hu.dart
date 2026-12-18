@@ -545,7 +545,7 @@ class LocalizationHu extends Localization {
   String get main_screen_interest_area_empty => 'Hozzáadás';
 
   @override
-  String get main_screen_interest_areas => 'Érdeklődési Területek';
+  String get main_screen_interest_areas => 'Területek';
 
   @override
   String get main_screen_server_none =>
@@ -559,10 +559,13 @@ class LocalizationHu extends Localization {
   String get main_screen_settings => 'Beállítások';
 
   @override
+  String get main_screen_target => 'Típus';
+
+  @override
   String get main_screen_upload_logs => 'Naplók feltöltése';
 
   @override
-  String get main_screen_video_sources => 'Videóforrások';
+  String get main_screen_video_sources => 'Videóforrás';
 
   @override
   String get metric_events => 'Események';
@@ -871,9 +874,6 @@ class LocalizationHu extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Adatszerver';
-
-  @override
-  String get settings_screen_detection_type => 'Észlelési cél';
 
   @override
   String get settings_screen_language_title => 'Nyelv';

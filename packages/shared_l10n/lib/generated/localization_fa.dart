@@ -539,7 +539,7 @@ class LocalizationFa extends Localization {
   String get main_screen_interest_area_empty => 'افزودن';
 
   @override
-  String get main_screen_interest_areas => 'نواحی مورد علاقه';
+  String get main_screen_interest_areas => 'ناحیه‌ها';
 
   @override
   String get main_screen_server_none =>
@@ -553,10 +553,13 @@ class LocalizationFa extends Localization {
   String get main_screen_settings => 'تنظیمات';
 
   @override
+  String get main_screen_target => 'مورد';
+
+  @override
   String get main_screen_upload_logs => 'بارگذاری گزارش‌ها';
 
   @override
-  String get main_screen_video_sources => 'منابع ویدیو';
+  String get main_screen_video_sources => 'منبع ویدیو';
 
   @override
   String get metric_events => 'رویدادها';
@@ -859,9 +862,6 @@ class LocalizationFa extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'سرور داده';
-
-  @override
-  String get settings_screen_detection_type => 'هدف تشخیص';
 
   @override
   String get settings_screen_language_title => 'زبان';

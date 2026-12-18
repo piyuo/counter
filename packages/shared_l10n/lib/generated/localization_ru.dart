@@ -542,7 +542,7 @@ class LocalizationRu extends Localization {
   String get main_screen_interest_area_empty => 'Добавить';
 
   @override
-  String get main_screen_interest_areas => 'Области интереса';
+  String get main_screen_interest_areas => 'Зоны';
 
   @override
   String get main_screen_server_none =>
@@ -555,10 +555,13 @@ class LocalizationRu extends Localization {
   String get main_screen_settings => 'Настройки';
 
   @override
+  String get main_screen_target => 'Объект';
+
+  @override
   String get main_screen_upload_logs => 'Загрузить журналы';
 
   @override
-  String get main_screen_video_sources => 'Источники видео';
+  String get main_screen_video_sources => 'Источник видео';
 
   @override
   String get metric_events => 'События';
@@ -866,9 +869,6 @@ class LocalizationRu extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Сервер данных';
-
-  @override
-  String get settings_screen_detection_type => 'Цель обнаружения';
 
   @override
   String get settings_screen_language_title => 'Язык';

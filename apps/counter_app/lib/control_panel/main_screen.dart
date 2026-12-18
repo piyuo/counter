@@ -77,6 +77,29 @@ class MainScreen extends ConsumerWidget {
                 child: Column(
                   children: [
                     ListTile(
+                      leading: Icon(
+                        appState.detectionType == core_domain.DetectionType.people
+                            ? Icons.directions_walk
+                            : Icons.directions_car,
+                      ),
+                      title: Text(context.l.main_screen_target),
+                      trailing: Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            appState.detectionType == core_domain.DetectionType.people
+                                ? context.l.detection_type_people
+                                : context.l.detection_type_vehicle,
+                          ),
+                          SizedBox(width: 10),
+                          Icon(Icons.arrow_forward_ios),
+                        ],
+                      ),
+                      onTap: () {
+                        ref.push(const core_domain.OpenTarget());
+                      },
+                    ),
+                    ListTile(
                       leading: Icon(Icons.video_camera_back),
                       title: Text(context.l.main_screen_video_sources),
                       trailing: Wrap(
@@ -113,15 +136,7 @@ class MainScreen extends ConsumerWidget {
                       title: Text(context.l.main_screen_settings),
                       trailing: Wrap(
                         crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          Text(
-                            appState.detectionType == core_domain.DetectionType.people
-                                ? context.l.detection_type_people
-                                : context.l.detection_type_vehicle,
-                          ),
-                          SizedBox(width: 10),
-                          Icon(Icons.arrow_forward_ios),
-                        ],
+                        children: [SizedBox(width: 10), Icon(Icons.arrow_forward_ios)],
                       ),
                       onTap: () {
                         ref.push(const core_domain.OpenSettings());

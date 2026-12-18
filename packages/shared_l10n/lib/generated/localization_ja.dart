@@ -522,7 +522,7 @@ class LocalizationJa extends Localization {
   String get main_screen_interest_area_empty => '追加';
 
   @override
-  String get main_screen_interest_areas => '関心エリア';
+  String get main_screen_interest_areas => 'エリア';
 
   @override
   String get main_screen_server_none => 'データはこの端末にのみ保存されます';
@@ -532,6 +532,9 @@ class LocalizationJa extends Localization {
 
   @override
   String get main_screen_settings => '設定';
+
+  @override
+  String get main_screen_target => '対象';
 
   @override
   String get main_screen_upload_logs => 'ログをアップロード';
@@ -829,9 +832,6 @@ class LocalizationJa extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'データサーバー';
-
-  @override
-  String get settings_screen_detection_type => '検出対象';
 
   @override
   String get settings_screen_language_title => '言語';

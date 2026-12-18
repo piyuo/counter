@@ -545,7 +545,7 @@ class LocalizationEl extends Localization {
   String get main_screen_interest_area_empty => 'Προσθήκη';
 
   @override
-  String get main_screen_interest_areas => 'Περιοχές Ενδιαφέροντος';
+  String get main_screen_interest_areas => 'Περιοχές';
 
   @override
   String get main_screen_server_none =>
@@ -559,10 +559,13 @@ class LocalizationEl extends Localization {
   String get main_screen_settings => 'Ρυθμίσεις';
 
   @override
+  String get main_screen_target => 'Αντικείμενο';
+
+  @override
   String get main_screen_upload_logs => 'Μεταφόρτωση αρχείων καταγραφής';
 
   @override
-  String get main_screen_video_sources => 'Πηγές βίντεο';
+  String get main_screen_video_sources => 'Πηγή βίντεο';
 
   @override
   String get metric_events => 'Συμβάντα';
@@ -872,9 +875,6 @@ class LocalizationEl extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Διακομιστής δεδομένων';
-
-  @override
-  String get settings_screen_detection_type => 'Στόχος ανίχνευσης';
 
   @override
   String get settings_screen_language_title => 'Γλώσσα';

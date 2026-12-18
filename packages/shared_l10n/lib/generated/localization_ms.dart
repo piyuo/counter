@@ -540,7 +540,7 @@ class LocalizationMs extends Localization {
   String get main_screen_interest_area_empty => 'Tambah';
 
   @override
-  String get main_screen_interest_areas => 'Kawasan Minat';
+  String get main_screen_interest_areas => 'Kawasan';
 
   @override
   String get main_screen_server_none => 'Data disimpan pada peranti ini sahaja';
@@ -550,6 +550,9 @@ class LocalizationMs extends Localization {
 
   @override
   String get main_screen_settings => 'Tetapan';
+
+  @override
+  String get main_screen_target => 'Objek';
 
   @override
   String get main_screen_upload_logs => 'Muat Naik Log';
@@ -861,9 +864,6 @@ class LocalizationMs extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Pelayan Data';
-
-  @override
-  String get settings_screen_detection_type => 'Sasaran Pengesanan';
 
   @override
   String get settings_screen_language_title => 'Bahasa';

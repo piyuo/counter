@@ -542,7 +542,7 @@ class LocalizationUk extends Localization {
   String get main_screen_interest_area_empty => 'Додати';
 
   @override
-  String get main_screen_interest_areas => 'Області інтересу';
+  String get main_screen_interest_areas => 'Зони';
 
   @override
   String get main_screen_server_none =>
@@ -555,10 +555,13 @@ class LocalizationUk extends Localization {
   String get main_screen_settings => 'Налаштування';
 
   @override
+  String get main_screen_target => 'Об\'єкт';
+
+  @override
   String get main_screen_upload_logs => 'Завантажити журнали';
 
   @override
-  String get main_screen_video_sources => 'Джерела відео';
+  String get main_screen_video_sources => 'Джерело відео';
 
   @override
   String get metric_events => 'Події';
@@ -865,9 +868,6 @@ class LocalizationUk extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Сервер даних';
-
-  @override
-  String get settings_screen_detection_type => 'Ціль виявлення';
 
   @override
   String get settings_screen_language_title => 'Мова';

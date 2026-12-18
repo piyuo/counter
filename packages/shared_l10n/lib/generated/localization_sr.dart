@@ -541,7 +541,7 @@ class LocalizationSr extends Localization {
   String get main_screen_interest_area_empty => 'Dodaj';
 
   @override
-  String get main_screen_interest_areas => 'Oblasti interesovanja';
+  String get main_screen_interest_areas => 'Oblasti';
 
   @override
   String get main_screen_server_none => 'Podaci se čuvaju samo na ovom uređaju';
@@ -554,10 +554,13 @@ class LocalizationSr extends Localization {
   String get main_screen_settings => 'Podešavanja';
 
   @override
+  String get main_screen_target => 'Objekat';
+
+  @override
   String get main_screen_upload_logs => 'Otpremi zapisnike';
 
   @override
-  String get main_screen_video_sources => 'Izvori videa';
+  String get main_screen_video_sources => 'Izvor videa';
 
   @override
   String get metric_events => 'Događaji';
@@ -865,9 +868,6 @@ class LocalizationSr extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Server podataka';
-
-  @override
-  String get settings_screen_detection_type => 'Cilj detekcije';
 
   @override
   String get settings_screen_language_title => 'Jezik';

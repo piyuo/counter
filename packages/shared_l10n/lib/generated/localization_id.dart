@@ -542,7 +542,7 @@ class LocalizationId extends Localization {
   String get main_screen_interest_area_empty => 'Tambah';
 
   @override
-  String get main_screen_interest_areas => 'Area Minat';
+  String get main_screen_interest_areas => 'Area';
 
   @override
   String get main_screen_server_none => 'Data hanya disimpan di perangkat ini';
@@ -552,6 +552,9 @@ class LocalizationId extends Localization {
 
   @override
   String get main_screen_settings => 'Pengaturan';
+
+  @override
+  String get main_screen_target => 'Objek';
 
   @override
   String get main_screen_upload_logs => 'Unggah Log';
@@ -864,9 +867,6 @@ class LocalizationId extends Localization {
 
   @override
   String get settings_screen_data_server_label => 'Server Data';
-
-  @override
-  String get settings_screen_detection_type => 'Target Deteksi';
 
   @override
   String get settings_screen_language_title => 'Bahasa';
