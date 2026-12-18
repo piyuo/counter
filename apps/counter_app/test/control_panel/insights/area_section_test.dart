@@ -427,7 +427,7 @@ void main() {
   );
 
   testWidgets(
-    'live updates repaint only the marker unless the shared scale expands',
+    'live updates repaint the bars and labels only when the scale changes',
     (tester) async {
       final points = _chartCard().chartPoints;
       var barsPaintCount = 0;
@@ -468,8 +468,8 @@ void main() {
       previousMarkerPaintCount = markerPaintCount;
 
       await pumpRate(250);
-      expect(barsPaintCount, previousBarsPaintCount);
-      expect(labelsPaintCount, previousLabelsPaintCount);
+      expect(barsPaintCount, greaterThan(previousBarsPaintCount));
+      expect(labelsPaintCount, greaterThan(previousLabelsPaintCount));
       expect(markerPaintCount, greaterThan(previousMarkerPaintCount));
       previousBarsPaintCount = barsPaintCount;
       previousLabelsPaintCount = labelsPaintCount;
@@ -481,6 +481,49 @@ void main() {
       expect(markerPaintCount, greaterThan(previousMarkerPaintCount));
     },
   );
+
+  testWidgets('hourly columns recover as the startup live rate falls', (
+    tester,
+  ) async {
+    final points = _chartCard(
+      todayValue: 800,
+      comparisonValue: null,
+    ).chartPoints;
+    final bars = find.byKey(const ValueKey('insight-hourly-bars'));
+
+    Future<double> barHeight(double? rate, {bool showLiveMarker = true}) async {
+      await tester.pumpWidget(
+        _chartApp(
+          _chartCard(chartPoints: points, liveRate: rate),
+          currentHour: 13,
+          showLiveMarker: showLiveMarker,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final canvas = TestRecordingCanvas();
+      tester
+          .widget<CustomPaint>(bars)
+          .painter!
+          .paint(canvas, tester.getSize(bars));
+      final drawBar = canvas.invocations.singleWhere(
+        (call) => call.invocation.memberName == #drawRRect,
+      );
+      return (drawBar.invocation.positionalArguments.first as RRect).height;
+    }
+
+    final historicalHeight = await barHeight(null);
+    final startupHeight = await barHeight(36000);
+    final recoveredHeight = await barHeight(1200);
+    expect(startupHeight, lessThan(recoveredHeight));
+    expect(recoveredHeight, lessThan(historicalHeight));
+    expect(await barHeight(800), closeTo(historicalHeight, 0.01));
+
+    await barHeight(36000);
+    expect(
+      await barHeight(36000, showLiveMarker: false),
+      closeTo(historicalHeight, 0.01),
+    );
+  });
 
   testWidgets(
     'empty hourly chart keeps all 24 positions and a fixed timeline',

@@ -74,9 +74,9 @@ class _InsightChartState extends State<InsightChart> {
   Brightness? _positionedBrightness;
   bool _hasToday = false;
   bool _hasComparison = false;
-  double _maxY = 1;
+  double _historicalMaxY = 1;
 
-  void _updateChartSnapshot(BuildContext context, core_domain.DashboardCardData data) {
+  void _updateChartSnapshot(core_domain.DashboardCardData data) {
     if (identical(_cachedPoints, data.chartPoints) && _cachedMetric == data.metric) return;
 
     _cachedPoints = data.chartPoints;
@@ -93,11 +93,12 @@ class _InsightChartState extends State<InsightChart> {
         .whereType<double>()
         .where((value) => value.isFinite && value >= 0)
         .fold<double>(0, math.max);
-    _maxY = _niceChartScale(maxValue <= 0 ? 1 : maxValue * 1.15);
+    _historicalMaxY = _niceChartScale(maxValue <= 0 ? 1 : maxValue * 1.15);
   }
 
   List<_PositionedExtremeLabel> _extremeLabelsFor({
     required Size size,
+    required double maxY,
     required String locale,
     required ui.TextDirection textDirection,
     required TextScaler textScaler,
@@ -106,7 +107,7 @@ class _InsightChartState extends State<InsightChart> {
   }) {
     if (identical(_positionedExtremes, _extremes) &&
         _positionedSize == size &&
-        _positionedMaxY == _maxY &&
+        _positionedMaxY == maxY &&
         _positionedLocale == locale &&
         _positionedTextDirection == textDirection &&
         _positionedTextScaler == textScaler &&
@@ -117,7 +118,7 @@ class _InsightChartState extends State<InsightChart> {
 
     _positionedExtremes = _extremes;
     _positionedSize = size;
-    _positionedMaxY = _maxY;
+    _positionedMaxY = maxY;
     _positionedLocale = locale;
     _positionedTextDirection = textDirection;
     _positionedTextScaler = textScaler;
@@ -127,7 +128,7 @@ class _InsightChartState extends State<InsightChart> {
       context,
       extremes: _extremes,
       size: size,
-      maxY: _maxY,
+      maxY: maxY,
       metric: widget.data.metric,
       locale: locale,
       textDirection: textDirection,
@@ -159,12 +160,12 @@ class _InsightChartState extends State<InsightChart> {
     final data = widget.data;
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context);
-    _updateChartSnapshot(context, data);
+    _updateChartSnapshot(data);
     final hour = (widget.currentHour ?? DateTime.now().hour).clamp(0, 23);
     final markerData = _liveMarkerFor(data, hour);
-    if (markerData != null && markerData.rate >= _maxY) {
-      _maxY = _niceChartScale(markerData.rate * 1.15);
-    }
+    final maxY = markerData != null && markerData.rate >= _historicalMaxY
+        ? _niceChartScale(markerData.rate * 1.15)
+        : _historicalMaxY;
     final liveMarkerColor = _ChartColors.live(theme.brightness);
 
     return Column(
@@ -191,6 +192,7 @@ class _InsightChartState extends State<InsightChart> {
                         final labelStyle = theme.textTheme.labelSmall ?? const TextStyle(fontSize: 11);
                         final extremeLabels = _extremeLabelsFor(
                           size: Size(plotConstraints.maxWidth, plotConstraints.maxHeight),
+                          maxY: maxY,
                           locale: locale.toString(),
                           textDirection: textDirection,
                           textScaler: textScaler,
@@ -221,7 +223,7 @@ class _InsightChartState extends State<InsightChart> {
                                     key: const ValueKey('insight-hourly-bars'),
                                     painter: _HourlyBarsPainter(
                                       points: data.chartPoints,
-                                      maxY: _maxY,
+                                      maxY: maxY,
                                       selectedHour: _selectedHour,
                                       dividerColor: theme.dividerColor,
                                       onPaint: widget.onHourlyBarsPaint,
@@ -240,7 +242,7 @@ class _InsightChartState extends State<InsightChart> {
                                           key: const ValueKey('insight-live-rate-paint'),
                                           painter: _LiveRateMarkerPainter(
                                             marker: markerData,
-                                            maxY: _maxY,
+                                            maxY: maxY,
                                             color: liveMarkerColor,
                                             label: liveLabel,
                                             labelStyle: labelStyle,
