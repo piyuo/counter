@@ -50,7 +50,7 @@ class _AreaSectionState extends State<AreaSection> {
                     areaName,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                    style: theme.textTheme.titleSmall,
                   ),
                 ),
                 _PageIndicator(

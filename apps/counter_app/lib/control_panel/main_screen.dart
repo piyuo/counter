@@ -6,11 +6,10 @@ import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_runtime/core_runtime.dart' as core_runtime;
 import 'package:counter_app/control_panel/insights/insight_display.dart';
 import 'package:counter_app/control_panel/utils/video_source_name.dart';
-import 'package:counter_app/control_panel/widgets/clickable_url.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_vision/flutter_vision.dart' as vision;
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 import 'package:universal_platform/universal_platform.dart';
 
@@ -58,25 +57,16 @@ class MainScreen extends ConsumerWidget {
           child: Column(
             children: [
               // Header with app icon, name, and description
-              feature_pip.PipPanel(
-                backgroundColor: Colors.black45,
-                padding: const EdgeInsets.all(10),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(0, 6, 0, 0),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Image(image: AssetImage('assets/icon/icon.png'), width: 64, height: 64),
+                    const Image(image: AssetImage('assets/icon/icon.png'), width: 24, height: 24),
                     const SizedBox(width: 8),
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Text(
-                            'Piyuo Counter',
-                            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 22),
-                          ),
-                          Text(serverTitle, style: TextStyle(color: Colors.grey, fontSize: 12)),
-                          ClickableUrl(text: serverSubTitle),
-                        ],
-                      ),
+                    Text(
+                      'Piyuo Counter',
+                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 19),
                     ),
                   ],
                 ),

@@ -4,10 +4,10 @@ import 'package:counter_app/control_panel/insights/business_period_row.dart';
 import 'package:counter_app/control_panel/insights/dashboard_formatter.dart';
 import 'package:counter_app/control_panel/insights/primary_metric.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:liquid_glass_widgets/widgets/feedback/glass_progress_indicator.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 import '../../business_period_util.dart';
@@ -382,7 +382,7 @@ class _PrimaryMetricDetailState extends ConsumerState<_PrimaryMetricDetail> {
       detectionType: detectionType,
       minTileHeight: 32,
       titleBuilder: (_) => Text(context.l.insight_past_hour_label, style: observationTileTitleStyle),
-      trailingBuilder: (timeText) => Text(timeText, style: primaryMetricStyle),
+      trailingBuilder: (timeText) => Text(timeText, style: primaryMetricStyleSmall),
     );
   }
 }

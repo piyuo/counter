@@ -1,6 +1,6 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 import 'dashboard_chip.dart';
@@ -8,7 +8,13 @@ import 'dashboard_formatter.dart';
 import 'insight_comparison_indicator.dart';
 import 'insight_comparison_period_dropdown.dart';
 
-const primaryMetricStyle = TextStyle(
+const primaryMetricStyleBig = TextStyle(
+  fontSize: 26,
+  fontWeight: FontWeight.w600,
+  fontFeatures: [FontFeature.tabularFigures()],
+);
+
+const primaryMetricStyleSmall = TextStyle(
   fontSize: 18,
   fontWeight: FontWeight.w600,
   fontFeatures: [FontFeature.tabularFigures()],
@@ -45,6 +51,9 @@ class PrimaryMetric extends ConsumerWidget {
     final appState = ref.watch(core_domain.appProvider).asData?.value;
     final detectionType = appState?.detectionType;
     final unit = primary == null ? '' : formatDashboardMetricUnit(context, data.metric, detectionType, primary);
+    TextStyle primaryMetricStyle = core_domain.isHourlyRate(data.metric)
+        ? primaryMetricStyleBig
+        : primaryMetricStyleSmall;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
