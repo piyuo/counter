@@ -80,7 +80,16 @@ class LocalizationJa extends Localization {
   String get cta_screen_custom => '自分のサーバーを使用';
 
   @override
+  String get cta_screen_custom_destination => '自分のサーバー';
+
+  @override
+  String get cta_screen_custom_destination_help => 'データを自分のサーバーに送信します。';
+
+  @override
   String get cta_screen_custom_help => '交通データを自分のバックエンドまたはデータベースへ直接送信します。';
+
+  @override
+  String get cta_screen_destination_intro => 'トラフィックデータの保存先を選択してください。';
 
   @override
   String get cta_screen_footer =>
@@ -96,6 +105,9 @@ class LocalizationJa extends Localization {
   String get cta_screen_local => 'この端末のみ';
 
   @override
+  String get cta_screen_local_destination_help => 'すべてのトラフィックデータをこの端末に保存します。';
+
+  @override
   String get cta_screen_local_help => '交通データはこの端末のみに保存されます。データはアップロードされません。';
 
   @override
@@ -107,6 +119,9 @@ class LocalizationJa extends Localization {
 
   @override
   String get cta_screen_premium => 'プレミアム';
+
+  @override
+  String get cta_screen_settings_reminder => '設定画面からいつでも変更できます。';
 
   @override
   String get cta_screen_title =>
@@ -730,6 +745,9 @@ class LocalizationJa extends Localization {
   String get payloads_screen_title => '最近のペイロード';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'APIドキュメント';
+
+  @override
   String get personal_custom_screen_build_server =>
       '独自サーバーの設定でお困りですか？\\nAPIドキュメントとサーバーのサンプルをご覧ください。';
 
@@ -738,6 +756,17 @@ class LocalizationJa extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => '最初からやり直す';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      '問題ありません。Piyuo Counterはデータの送信を引き続き試みます。';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'サーバーの準備がまだできていませんか？';
+
+  @override
+  String get personal_custom_screen_url_description => '交通データはこのURLに送信されます。';
 
   @override
   String get personal_custom_success_screen_help => '下の Start をタップして計測を開始します。';

@@ -80,8 +80,19 @@ class LocalizationVi extends Localization {
   String get cta_screen_custom => 'Dùng máy chủ của bạn';
 
   @override
+  String get cta_screen_custom_destination => 'Máy chủ của bạn';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Gửi dữ liệu đến máy chủ của bạn.';
+
+  @override
   String get cta_screen_custom_help =>
       'Gửi dữ liệu lưu lượng trực tiếp đến backend hoặc cơ sở dữ liệu của bạn.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Chọn nơi lưu dữ liệu lưu lượng truy cập.';
 
   @override
   String get cta_screen_footer =>
@@ -98,6 +109,10 @@ class LocalizationVi extends Localization {
   String get cta_screen_local => 'Chỉ trên thiết bị này';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Lưu tất cả dữ liệu lưu lượng truy cập trên thiết bị này.';
+
+  @override
   String get cta_screen_local_help =>
       'Chỉ lưu dữ liệu lưu lượng trên thiết bị này. Không có dữ liệu nào được tải lên.';
 
@@ -110,6 +125,10 @@ class LocalizationVi extends Localization {
 
   @override
   String get cta_screen_premium => 'Cao cấp';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt.';
 
   @override
   String get cta_screen_title =>
@@ -751,6 +770,9 @@ class LocalizationVi extends Localization {
   String get payloads_screen_title => 'Tải dữ liệu gần đây';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'Tài liệu API';
+
+  @override
   String get personal_custom_screen_build_server =>
       'Cần trợ giúp thiết lập máy chủ của riêng bạn?\\nXem tài liệu API và ví dụ máy chủ của chúng tôi.';
 
@@ -759,6 +781,18 @@ class LocalizationVi extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Bắt đầu lại';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Không sao. Piyuo Counter sẽ tiếp tục thử gửi dữ liệu của bạn.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Máy chủ chưa sẵn sàng?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Dữ liệu lưu lượng sẽ được gửi đến URL này.';
 
   @override
   String get personal_custom_success_screen_help =>

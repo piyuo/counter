@@ -279,16 +279,34 @@ abstract class Localization {
   /// **'Use Your Own Server'**
   String get cta_screen_custom;
 
+  /// No description provided for @cta_screen_custom_destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Own Server'**
+  String get cta_screen_custom_destination;
+
+  /// No description provided for @cta_screen_custom_destination_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Send data to your own server.'**
+  String get cta_screen_custom_destination_help;
+
   /// No description provided for @cta_screen_custom_help.
   ///
   /// In en, this message translates to:
   /// **'Send traffic data directly to your own backend or database.'**
   String get cta_screen_custom_help;
 
+  /// No description provided for @cta_screen_destination_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where to store your traffic data.'**
+  String get cta_screen_destination_intro;
+
   /// No description provided for @cta_screen_footer.
   ///
   /// In en, this message translates to:
-  /// **'By continuing, you agree to the Terms of Service and Privacy Policy and Data Processing Agreement.'**
+  /// **'By continuing, you agree to the Terms of Service, Privacy Policy, and Data Processing Agreement.'**
   String get cta_screen_footer;
 
   /// No description provided for @cta_screen_invitation.
@@ -308,6 +326,12 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Local Device Only'**
   String get cta_screen_local;
+
+  /// No description provided for @cta_screen_local_destination_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep all traffic data on this device.'**
+  String get cta_screen_local_destination_help;
 
   /// No description provided for @cta_screen_local_help.
   ///
@@ -332,6 +356,12 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Premium'**
   String get cta_screen_premium;
+
+  /// No description provided for @cta_screen_settings_reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this anytime in Settings.'**
+  String get cta_screen_settings_reminder;
 
   /// No description provided for @cta_screen_title.
   ///
@@ -1467,6 +1497,12 @@ abstract class Localization {
   /// **'Recent Payloads'**
   String get payloads_screen_title;
 
+  /// No description provided for @personal_custom_screen_api_documentation_action.
+  ///
+  /// In en, this message translates to:
+  /// **'API Documentation'**
+  String get personal_custom_screen_api_documentation_action;
+
   /// No description provided for @personal_custom_screen_build_server.
   ///
   /// In en, this message translates to:
@@ -1484,6 +1520,24 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Start Over'**
   String get personal_custom_screen_reset_action;
+
+  /// No description provided for @personal_custom_screen_server_not_ready_message.
+  ///
+  /// In en, this message translates to:
+  /// **'No problem. Piyuo Counter will keep trying to send your data.'**
+  String get personal_custom_screen_server_not_ready_message;
+
+  /// No description provided for @personal_custom_screen_server_not_ready_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Server not ready yet?'**
+  String get personal_custom_screen_server_not_ready_title;
+
+  /// No description provided for @personal_custom_screen_url_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic data will be sent to this URL.'**
+  String get personal_custom_screen_url_description;
 
   /// No description provided for @personal_custom_success_screen_help.
   ///

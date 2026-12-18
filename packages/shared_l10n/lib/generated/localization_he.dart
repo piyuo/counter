@@ -82,8 +82,18 @@ class LocalizationHe extends Localization {
   String get cta_screen_custom => 'השתמש בשרת שלך';
 
   @override
+  String get cta_screen_custom_destination => 'השרת שלך';
+
+  @override
+  String get cta_screen_custom_destination_help => 'שלח נתונים לשרת שלך.';
+
+  @override
   String get cta_screen_custom_help =>
       'שלח נתוני תנועה ישירות לשרת או למסד הנתונים שלך.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'בחר היכן לשמור את נתוני התנועה שלך.';
 
   @override
   String get cta_screen_footer =>
@@ -100,6 +110,10 @@ class LocalizationHe extends Localization {
   String get cta_screen_local => 'במכשיר זה בלבד';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'שמור את כל נתוני התנועה במכשיר הזה.';
+
+  @override
   String get cta_screen_local_help =>
       'שמור את נתוני התנועה רק במכשיר זה. שום דבר לא מועלה.';
 
@@ -112,6 +126,9 @@ class LocalizationHe extends Localization {
 
   @override
   String get cta_screen_premium => 'פרימיום';
+
+  @override
+  String get cta_screen_settings_reminder => 'אפשר לשנות זאת בכל עת בהגדרות.';
 
   @override
   String get cta_screen_title =>
@@ -746,6 +763,9 @@ class LocalizationHe extends Localization {
   String get payloads_screen_title => 'מטענים אחרונים';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'תיעוד API';
+
+  @override
   String get personal_custom_screen_build_server =>
       'זקוק לעזרה בהגדרת השרת שלך?\\nעיין בתיעוד ה-API ובדוגמאות השרת שלנו.';
 
@@ -754,6 +774,18 @@ class LocalizationHe extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'התחל מחדש';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'אין בעיה. Piyuo Counter ימשיך לנסות לשלוח את הנתונים שלך.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'השרת עדיין לא מוכן?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'נתוני התנועה יישלחו לכתובת URL זו.';
 
   @override
   String get personal_custom_success_screen_help =>

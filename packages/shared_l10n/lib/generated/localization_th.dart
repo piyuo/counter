@@ -82,8 +82,19 @@ class LocalizationTh extends Localization {
   String get cta_screen_custom => 'ใช้เซิร์ฟเวอร์ของคุณเอง';
 
   @override
+  String get cta_screen_custom_destination => 'เซิร์ฟเวอร์ของคุณเอง';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'ส่งข้อมูลไปยังเซิร์ฟเวอร์ของคุณเอง';
+
+  @override
   String get cta_screen_custom_help =>
       'ส่งข้อมูลการสัญจรไปยังระบบหลังบ้านหรือฐานข้อมูลของคุณโดยตรง.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'เลือกตำแหน่งจัดเก็บข้อมูลการสัญจรของคุณ';
 
   @override
   String get cta_screen_footer =>
@@ -100,6 +111,10 @@ class LocalizationTh extends Localization {
   String get cta_screen_local => 'เฉพาะอุปกรณ์นี้';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'เก็บข้อมูลการสัญจรทั้งหมดไว้ในอุปกรณ์นี้';
+
+  @override
   String get cta_screen_local_help =>
       'จัดเก็บข้อมูลการสัญจรไว้เฉพาะบนอุปกรณ์นี้เท่านั้น ไม่มีการอัปโหลดข้อมูล';
 
@@ -112,6 +127,10 @@ class LocalizationTh extends Localization {
 
   @override
   String get cta_screen_premium => 'พรีเมียม';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า';
 
   @override
   String get cta_screen_title =>
@@ -749,6 +768,9 @@ class LocalizationTh extends Localization {
   String get payloads_screen_title => 'เพย์โหลดล่าสุด';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'เอกสาร API';
+
+  @override
   String get personal_custom_screen_build_server =>
       'ต้องการความช่วยเหลือในการตั้งค่าเซิร์ฟเวอร์ของคุณ?\\nดูเอกสาร API และตัวอย่างเซิร์ฟเวอร์ของเรา';
 
@@ -757,6 +779,18 @@ class LocalizationTh extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'เริ่มใหม่';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'ไม่มีปัญหา Piyuo Counter จะพยายามส่งข้อมูลของคุณต่อไป';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'เซิร์ฟเวอร์ยังไม่พร้อมใช่ไหม';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'ข้อมูลการสัญจรจะถูกส่งไปยัง URL นี้';
 
   @override
   String get personal_custom_success_screen_help =>

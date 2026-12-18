@@ -1,5 +1,5 @@
 // TOC:
-//  - HttpUrlValidatorService: validates URL format and reachability via HTTP HEAD request
+//  - HttpUrlValidatorService: validates supported URL formats without a network request
 
 import 'dart:async';
 

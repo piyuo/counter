@@ -83,8 +83,19 @@ class LocalizationPt extends Localization {
   String get cta_screen_custom => 'Usar seu próprio servidor';
 
   @override
+  String get cta_screen_custom_destination => 'Seu próprio servidor';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Envie dados para seu próprio servidor.';
+
+  @override
   String get cta_screen_custom_help =>
       'Envie os dados de tráfego diretamente para seu backend ou banco de dados.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Escolha onde armazenar seus dados de tráfego.';
 
   @override
   String get cta_screen_footer =>
@@ -101,6 +112,10 @@ class LocalizationPt extends Localization {
   String get cta_screen_local => 'Apenas neste dispositivo';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Mantenha todos os dados de tráfego neste dispositivo.';
+
+  @override
   String get cta_screen_local_help =>
       'Armazene os dados de tráfego apenas neste dispositivo. Nada é enviado.';
 
@@ -113,6 +128,10 @@ class LocalizationPt extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Você pode alterar isso a qualquer momento em Configurações.';
 
   @override
   String get cta_screen_title =>
@@ -759,6 +778,10 @@ class LocalizationPt extends Localization {
   String get payloads_screen_title => 'Payloads recentes';
 
   @override
+  String get personal_custom_screen_api_documentation_action =>
+      'Documentação da API';
+
+  @override
   String get personal_custom_screen_build_server =>
       'Precisa de ajuda para configurar seu próprio servidor?\\nVeja nossa documentação da API e exemplos de servidor.';
 
@@ -767,6 +790,18 @@ class LocalizationPt extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Começar novamente';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Sem problema. O Piyuo Counter continuará tentando enviar seus dados.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'O servidor ainda não está pronto?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Os dados de tráfego serão enviados para este URL.';
 
   @override
   String get personal_custom_success_screen_help =>

@@ -82,8 +82,19 @@ class LocalizationSr extends Localization {
   String get cta_screen_custom => 'Koristi svoj server';
 
   @override
+  String get cta_screen_custom_destination => 'Vaš sopstveni server';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Šaljite podatke na sopstveni server.';
+
+  @override
   String get cta_screen_custom_help =>
       'Šaljite podatke o saobraćaju direktno na svoj backend ili bazu podataka.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Izaberite gde ćete čuvati podatke o posetiocima.';
 
   @override
   String get cta_screen_footer =>
@@ -100,6 +111,10 @@ class LocalizationSr extends Localization {
   String get cta_screen_local => 'Samo na ovom uređaju';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Čuvajte sve podatke o posetiocima na ovom uređaju.';
+
+  @override
   String get cta_screen_local_help =>
       'Čuvajte podatke o saobraćaju samo na ovom uređaju. Ništa se ne otprema.';
 
@@ -112,6 +127,10 @@ class LocalizationSr extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Ovo možete promeniti u podešavanjima u bilo kom trenutku.';
 
   @override
   String get cta_screen_title =>
@@ -756,6 +775,10 @@ class LocalizationSr extends Localization {
   String get payloads_screen_title => 'Nedavni payloadi';
 
   @override
+  String get personal_custom_screen_api_documentation_action =>
+      'API dokumentacija';
+
+  @override
   String get personal_custom_screen_build_server =>
       'Treba vam pomoć pri podešavanju sopstvenog servera?\\nPogledajte našu API dokumentaciju i primere servera.';
 
@@ -764,6 +787,18 @@ class LocalizationSr extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Počni ispočetka';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Nema problema. Piyuo Counter će nastaviti da pokušava da pošalje vaše podatke.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Server još nije spreman?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Podaci o saobraćaju biće poslati na ovaj URL.';
 
   @override
   String get personal_custom_success_screen_help =>

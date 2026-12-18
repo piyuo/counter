@@ -84,8 +84,19 @@ class LocalizationHu extends Localization {
   String get cta_screen_custom => 'Saját szerver használata';
 
   @override
+  String get cta_screen_custom_destination => 'Saját szerver';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Küldje az adatokat a saját szerverére.';
+
+  @override
   String get cta_screen_custom_help =>
       'Küldje a forgalmi adatokat közvetlenül saját backendjébe vagy adatbázisába.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Válassza ki, hol tárolja a forgalmi adatokat.';
 
   @override
   String get cta_screen_footer =>
@@ -102,6 +113,10 @@ class LocalizationHu extends Localization {
   String get cta_screen_local => 'Csak ezen az eszközön';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Minden forgalmi adatot ezen az eszközön tároljon.';
+
+  @override
   String get cta_screen_local_help =>
       'A forgalmi adatokat csak ezen az eszközön tárolja. Semmi sem kerül feltöltésre.';
 
@@ -114,6 +129,10 @@ class LocalizationHu extends Localization {
 
   @override
   String get cta_screen_premium => 'Prémium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Ezt bármikor módosíthatja a Beállításokban.';
 
   @override
   String get cta_screen_title =>
@@ -762,6 +781,10 @@ class LocalizationHu extends Localization {
   String get payloads_screen_title => 'Legutóbbi payloadok';
 
   @override
+  String get personal_custom_screen_api_documentation_action =>
+      'API-dokumentáció';
+
+  @override
   String get personal_custom_screen_build_server =>
       'Segítségre van szüksége saját szerverének beállításához?\\nTekintse meg API-dokumentációnkat és szerverpéldáinkat.';
 
@@ -771,6 +794,18 @@ class LocalizationHu extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Újrakezdés';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Semmi gond. A Piyuo Counter továbbra is megpróbálja elküldeni az adatait.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Még nincs kész a szerver?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'A forgalmi adatok erre az URL-re lesznek elküldve.';
 
   @override
   String get personal_custom_success_screen_help =>

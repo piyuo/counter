@@ -82,8 +82,19 @@ class LocalizationAr extends Localization {
   String get cta_screen_custom => 'استخدام خادمك الخاص';
 
   @override
+  String get cta_screen_custom_destination => 'خادمك الخاص';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'أرسل البيانات إلى خادمك الخاص.';
+
+  @override
   String get cta_screen_custom_help =>
       'أرسل بيانات الحركة مباشرة إلى الخادم الخلفي أو قاعدة البيانات الخاصة بك.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'اختر مكان تخزين بيانات حركة المرور.';
 
   @override
   String get cta_screen_footer =>
@@ -100,6 +111,10 @@ class LocalizationAr extends Localization {
   String get cta_screen_local => 'على هذا الجهاز فقط';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'احتفظ بجميع بيانات حركة المرور على هذا الجهاز.';
+
+  @override
   String get cta_screen_local_help =>
       'احفظ بيانات الحركة على هذا الجهاز فقط. لن يتم رفع أي بيانات.';
 
@@ -112,6 +127,10 @@ class LocalizationAr extends Localization {
 
   @override
   String get cta_screen_premium => 'بريميوم';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'يمكنك تغيير ذلك في أي وقت من الإعدادات.';
 
   @override
   String get cta_screen_title =>
@@ -745,6 +764,9 @@ class LocalizationAr extends Localization {
   String get payloads_screen_title => 'الحمولات الأخيرة';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'وثائق API';
+
+  @override
   String get personal_custom_screen_build_server =>
       'هل تحتاج إلى مساعدة لإعداد خادمك؟\\nاطلع على وثائق API وأمثلة الخوادم.';
 
@@ -753,6 +775,18 @@ class LocalizationAr extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'البدء من جديد';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'لا مشكلة. سيواصل Piyuo Counter محاولة إرسال بياناتك.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'هل الخادم غير جاهز بعد؟';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'ستُرسل بيانات الحركة إلى هذا الرابط.';
 
   @override
   String get personal_custom_success_screen_help =>

@@ -30,6 +30,7 @@ class PipScaffold extends ConsumerStatefulWidget {
     this.previousPageTitle,
     this.backgroundColor,
     this.appBarBackgroundColor,
+    this.showAppBar = true,
     this.leading,
     this.automaticallyImplyLeading = true,
     super.key,
@@ -62,6 +63,8 @@ class PipScaffold extends ConsumerStatefulWidget {
   final Color? backgroundColor;
 
   final Color? appBarBackgroundColor;
+
+  final bool showAppBar;
 
   /// An explicit leading widget. When provided, [automaticallyImplyLeading]
   /// is ignored.
@@ -115,18 +118,20 @@ class _PipScaffoldState extends ConsumerState<PipScaffold> {
           bottomNavigationBar: widget.bottomNavigationBar,
           backgroundColor: Colors.transparent,
           extendBodyBehindAppBar: true,
-          appBar: PipAppBar(
-            leading: widget.leading,
-            automaticallyImplyLeading: widget.automaticallyImplyLeading,
-            title:
-                widget.titleWidget ??
-                (widget.title != null
-                    ? AutoSizeText(widget.title!, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18))
-                    : null),
-            onSearch: widget.onSearch,
-            actions: widget.action != null ? [widget.action!] : null,
-            backgroundColor: widget.appBarBackgroundColor,
-          ),
+          appBar: widget.showAppBar
+              ? PipAppBar(
+                  leading: widget.leading,
+                  automaticallyImplyLeading: widget.automaticallyImplyLeading,
+                  title:
+                      widget.titleWidget ??
+                      (widget.title != null
+                          ? AutoSizeText(widget.title!, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18))
+                          : null),
+                  onSearch: widget.onSearch,
+                  actions: widget.action != null ? [widget.action!] : null,
+                  backgroundColor: widget.appBarBackgroundColor,
+                )
+              : null,
           body: widget.builder(scrollController),
         );
 

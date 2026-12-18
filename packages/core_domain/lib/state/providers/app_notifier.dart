@@ -76,7 +76,6 @@ class AppNotifier extends _$AppNotifier implements AppController {
         deviceId: const Uuid().v4(),
         uploadJitterSec: jitter,
         personalPiyuoServer: PersonalPiyuoServer(url: '$_kPiyuoCloudUrl/$random'),
-        personalCustomServer: PersonalCustomServer(url: 'http://localhost:3000'),
       );
     }
     loadedState = await _prepareDefaultVideoSource(loadedState);

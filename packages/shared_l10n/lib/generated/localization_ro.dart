@@ -83,8 +83,19 @@ class LocalizationRo extends Localization {
   String get cta_screen_custom => 'Utilizați propriul server';
 
   @override
+  String get cta_screen_custom_destination => 'Serverul propriu';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Trimiteți date către propriul server.';
+
+  @override
   String get cta_screen_custom_help =>
       'Trimiteți datele de trafic direct către backendul sau baza dvs. de date.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Alegeți unde să stocați datele de trafic.';
 
   @override
   String get cta_screen_footer =>
@@ -101,6 +112,10 @@ class LocalizationRo extends Localization {
   String get cta_screen_local => 'Doar pe acest dispozitiv';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Păstrați toate datele de trafic pe acest dispozitiv.';
+
+  @override
   String get cta_screen_local_help =>
       'Stocați datele de trafic doar pe acest dispozitiv. Nimic nu este încărcat.';
 
@@ -113,6 +128,10 @@ class LocalizationRo extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Puteți schimba oricând această opțiune din Setări.';
 
   @override
   String get cta_screen_title =>
@@ -760,6 +779,10 @@ class LocalizationRo extends Localization {
   String get payloads_screen_title => 'Payload-uri recente';
 
   @override
+  String get personal_custom_screen_api_documentation_action =>
+      'Documentație API';
+
+  @override
   String get personal_custom_screen_build_server =>
       'Aveți nevoie de ajutor pentru configurarea propriului server?\\nConsultați documentația API și exemplele de server.';
 
@@ -768,6 +791,18 @@ class LocalizationRo extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Începeți din nou';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Nicio problemă. Piyuo Counter va continua să încerce să trimită datele.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Serverul nu este încă pregătit?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Datele de trafic vor fi trimise la acest URL.';
 
   @override
   String get personal_custom_success_screen_help =>

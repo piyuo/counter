@@ -83,8 +83,19 @@ class LocalizationTr extends Localization {
   String get cta_screen_custom => 'Kendi Sunucunuzu Kullanın';
 
   @override
+  String get cta_screen_custom_destination => 'Kendi sunucunuz';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Kendi sunucunuza veri gönderin.';
+
+  @override
   String get cta_screen_custom_help =>
       'Trafik verilerini doğrudan kendi arka ucunuza veya veritabanınıza gönderin.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Trafik verilerinizi nerede saklayacağınızı seçin.';
 
   @override
   String get cta_screen_footer =>
@@ -101,6 +112,10 @@ class LocalizationTr extends Localization {
   String get cta_screen_local => 'Yalnızca Bu Cihaz';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Tüm trafik verilerini bu cihazda saklayın.';
+
+  @override
   String get cta_screen_local_help =>
       'Yalnızca bu cihazda trafik verilerini saklayın. Hiçbir veri yüklenmez.';
 
@@ -113,6 +128,10 @@ class LocalizationTr extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Bunu istediğiniz zaman Ayarlar\'dan değiştirebilirsiniz.';
 
   @override
   String get cta_screen_title =>
@@ -752,6 +771,9 @@ class LocalizationTr extends Localization {
   String get payloads_screen_title => 'Son payload\'lar';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'API Belgeleri';
+
+  @override
   String get personal_custom_screen_build_server =>
       'Kendi sunucunuzu kurmak için yardıma mı ihtiyacınız var?\\nAPI belgelerimizi ve sunucu örneklerini inceleyin.';
 
@@ -760,6 +782,18 @@ class LocalizationTr extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Baştan Başla';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Sorun değil. Piyuo Counter verilerinizi göndermeyi denemeye devam edecek.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Sunucu henüz hazır değil mi?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Trafik verileri bu URL\'ye gönderilecek.';
 
   @override
   String get personal_custom_success_screen_help =>

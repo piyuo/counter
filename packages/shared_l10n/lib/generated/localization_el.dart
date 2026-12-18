@@ -85,8 +85,19 @@ class LocalizationEl extends Localization {
   String get cta_screen_custom => 'Χρήση του δικού σας διακομιστή';
 
   @override
+  String get cta_screen_custom_destination => 'Ο δικός σας διακομιστής';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Στείλτε δεδομένα στον δικό σας διακομιστή.';
+
+  @override
   String get cta_screen_custom_help =>
       'Στείλτε δεδομένα κίνησης απευθείας στο δικό σας backend ή βάση δεδομένων.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Επιλέξτε πού θα αποθηκεύονται τα δεδομένα επισκεψιμότητάς σας.';
 
   @override
   String get cta_screen_footer =>
@@ -103,6 +114,10 @@ class LocalizationEl extends Localization {
   String get cta_screen_local => 'Μόνο σε αυτή τη συσκευή';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Διατηρήστε όλα τα δεδομένα επισκεψιμότητας σε αυτήν τη συσκευή.';
+
+  @override
   String get cta_screen_local_help =>
       'Αποθηκεύστε τα δεδομένα κίνησης μόνο σε αυτή τη συσκευή. Δεν μεταφορτώνεται τίποτα.';
 
@@ -115,6 +130,10 @@ class LocalizationEl extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Μπορείτε να το αλλάξετε ανά πάσα στιγμή στις Ρυθμίσεις.';
 
   @override
   String get cta_screen_title =>
@@ -761,6 +780,10 @@ class LocalizationEl extends Localization {
   String get payloads_screen_title => 'Πρόσφατα φορτία';
 
   @override
+  String get personal_custom_screen_api_documentation_action =>
+      'Τεκμηρίωση API';
+
+  @override
   String get personal_custom_screen_build_server =>
       'Χρειάζεστε βοήθεια για να ρυθμίσετε τον δικό σας διακομιστή;\\nΔείτε την τεκμηρίωση API και παραδείγματα διακομιστών.';
 
@@ -769,6 +792,18 @@ class LocalizationEl extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Ξεκινήστε από την αρχή';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Κανένα πρόβλημα. Το Piyuo Counter θα συνεχίσει να προσπαθεί να στείλει τα δεδομένα σας.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Δεν είναι ακόμη έτοιμος ο διακομιστής;';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Τα δεδομένα κίνησης θα σταλούν σε αυτό το URL.';
 
   @override
   String get personal_custom_success_screen_help =>

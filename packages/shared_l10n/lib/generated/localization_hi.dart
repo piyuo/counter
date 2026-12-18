@@ -84,8 +84,18 @@ class LocalizationHi extends Localization {
   String get cta_screen_custom => 'अपना सर्वर उपयोग करें';
 
   @override
+  String get cta_screen_custom_destination => 'आपका अपना सर्वर';
+
+  @override
+  String get cta_screen_custom_destination_help => 'अपने सर्वर पर डेटा भेजें।';
+
+  @override
   String get cta_screen_custom_help =>
       'ट्रैफ़िक डेटा सीधे अपने बैकएंड या डेटाबेस पर भेजें.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'चुनें कि आपका ट्रैफ़िक डेटा कहाँ सहेजा जाए।';
 
   @override
   String get cta_screen_footer =>
@@ -102,6 +112,10 @@ class LocalizationHi extends Localization {
   String get cta_screen_local => 'केवल इस डिवाइस पर';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'ट्रैफ़िक का सारा डेटा इसी डिवाइस पर रखें।';
+
+  @override
   String get cta_screen_local_help =>
       'ट्रैफ़िक डेटा केवल इस डिवाइस पर संग्रहीत करें। कोई डेटा अपलोड नहीं किया जाता।';
 
@@ -114,6 +128,10 @@ class LocalizationHi extends Localization {
 
   @override
   String get cta_screen_premium => 'प्रीमियम';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'आप इसे सेटिंग्स में कभी भी बदल सकते हैं।';
 
   @override
   String get cta_screen_title =>
@@ -754,6 +772,9 @@ class LocalizationHi extends Localization {
   String get payloads_screen_title => 'हाल के पेलोड';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'API दस्तावेज़';
+
+  @override
   String get personal_custom_screen_build_server =>
       'क्या अपना सर्वर सेट करने में सहायता चाहिए?\\nहमारा API दस्तावेज़ और सर्वर उदाहरण देखें।';
 
@@ -762,6 +783,18 @@ class LocalizationHi extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'फिर से शुरू करें';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'कोई बात नहीं। Piyuo Counter आपका डेटा भेजने की कोशिश करता रहेगा।';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'सर्वर अभी तैयार नहीं है?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'ट्रैफ़िक डेटा इस URL पर भेजा जाएगा。';
 
   @override
   String get personal_custom_success_screen_help =>

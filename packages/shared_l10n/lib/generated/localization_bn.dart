@@ -82,8 +82,19 @@ class LocalizationBn extends Localization {
   String get cta_screen_custom => 'নিজের সার্ভার ব্যবহার করুন';
 
   @override
+  String get cta_screen_custom_destination => 'আপনার নিজস্ব সার্ভার';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'আপনার নিজস্ব সার্ভারে ডেটা পাঠান。';
+
+  @override
   String get cta_screen_custom_help =>
       'ট্রাফিক ডেটা সরাসরি আপনার নিজস্ব ব্যাকএন্ড বা ডাটাবেসে পাঠান。';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'আপনার ট্রাফিক ডেটা কোথায় সংরক্ষণ করবেন তা বেছে নিন।';
 
   @override
   String get cta_screen_footer =>
@@ -100,6 +111,10 @@ class LocalizationBn extends Localization {
   String get cta_screen_local => 'শুধু এই ডিভাইসে';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'এই ডিভাইসেই সব ট্রাফিক ডেটা রাখুন。';
+
+  @override
   String get cta_screen_local_help =>
       'শুধু এই ডিভাইসে ট্রাফিক ডেটা সংরক্ষণ করুন। কোনো তথ্য আপলোড করা হবে না।';
 
@@ -112,6 +127,10 @@ class LocalizationBn extends Localization {
 
   @override
   String get cta_screen_premium => 'প্রিমিয়াম';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'যেকোনো সময় সেটিংসে এটি পরিবর্তন করতে পারেন。';
 
   @override
   String get cta_screen_title =>
@@ -752,6 +771,10 @@ class LocalizationBn extends Localization {
   String get payloads_screen_title => 'সাম্প্রতিক পেলোড';
 
   @override
+  String get personal_custom_screen_api_documentation_action =>
+      'API ডকুমেন্টেশন';
+
+  @override
   String get personal_custom_screen_build_server =>
       'নিজের সার্ভার সেটআপে সাহায্য দরকার?\\nআমাদের API ডকুমেন্টেশন এবং সার্ভারের উদাহরণ দেখুন।';
 
@@ -760,6 +783,18 @@ class LocalizationBn extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'আবার শুরু করুন';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'কোনো সমস্যা নেই। Piyuo Counter আপনার ডেটা পাঠানোর চেষ্টা চালিয়ে যাবে।';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'সার্ভার কি এখনও প্রস্তুত নয়?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'ট্রাফিক ডেটা এই URL-এ পাঠানো হবে。';
 
   @override
   String get personal_custom_success_screen_help =>

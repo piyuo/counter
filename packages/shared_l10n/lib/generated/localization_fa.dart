@@ -82,8 +82,19 @@ class LocalizationFa extends Localization {
   String get cta_screen_custom => 'استفاده از سرور خود';
 
   @override
+  String get cta_screen_custom_destination => 'سرور خودتان';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'داده‌ها را به سرور خودتان بفرستید.';
+
+  @override
   String get cta_screen_custom_help =>
       'داده‌های تردد را مستقیماً به بک‌اند یا پایگاه داده خود ارسال کنید.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'محل ذخیره داده‌های تردد خود را انتخاب کنید。';
 
   @override
   String get cta_screen_footer =>
@@ -100,6 +111,10 @@ class LocalizationFa extends Localization {
   String get cta_screen_local => 'فقط روی این دستگاه';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'همه داده‌های تردد را در این دستگاه نگه دارید。';
+
+  @override
   String get cta_screen_local_help =>
       'داده‌های تردد را فقط روی این دستگاه ذخیره کنید. هیچ داده‌ای بارگذاری نمی‌شود.';
 
@@ -112,6 +127,10 @@ class LocalizationFa extends Localization {
 
   @override
   String get cta_screen_premium => 'پریمیوم';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'هر زمان می‌توانید این مورد را در تنظیمات تغییر دهید。';
 
   @override
   String get cta_screen_title =>
@@ -752,6 +771,9 @@ class LocalizationFa extends Localization {
   String get payloads_screen_title => 'بسته‌های اخیر';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'مستندات API';
+
+  @override
   String get personal_custom_screen_build_server =>
       'برای راه‌اندازی سرور خود به کمک نیاز دارید؟\\nمستندات API و نمونه‌های سرور ما را ببینید.';
 
@@ -760,6 +782,18 @@ class LocalizationFa extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'شروع دوباره';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'مشکلی نیست. Piyuo Counter همچنان برای ارسال داده‌های شما تلاش می‌کند.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'سرور هنوز آماده نیست؟';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'داده‌های تردد به این نشانی ارسال می‌شوند.';
 
   @override
   String get personal_custom_success_screen_help =>

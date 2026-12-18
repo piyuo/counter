@@ -82,12 +82,23 @@ class LocalizationEn extends Localization {
   String get cta_screen_custom => 'Use Your Own Server';
 
   @override
+  String get cta_screen_custom_destination => 'Your Own Server';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Send data to your own server.';
+
+  @override
   String get cta_screen_custom_help =>
       'Send traffic data directly to your own backend or database.';
 
   @override
+  String get cta_screen_destination_intro =>
+      'Choose where to store your traffic data.';
+
+  @override
   String get cta_screen_footer =>
-      'By continuing, you agree to the Terms of Service and Privacy Policy and Data Processing Agreement.';
+      'By continuing, you agree to the Terms of Service, Privacy Policy, and Data Processing Agreement.';
 
   @override
   String get cta_screen_invitation => 'Use an Invitation Code';
@@ -98,6 +109,10 @@ class LocalizationEn extends Localization {
 
   @override
   String get cta_screen_local => 'Local Device Only';
+
+  @override
+  String get cta_screen_local_destination_help =>
+      'Keep all traffic data on this device.';
 
   @override
   String get cta_screen_local_help =>
@@ -112,6 +127,10 @@ class LocalizationEn extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'You can change this anytime in Settings.';
 
   @override
   String get cta_screen_title =>
@@ -747,6 +766,10 @@ class LocalizationEn extends Localization {
   String get payloads_screen_title => 'Recent Payloads';
 
   @override
+  String get personal_custom_screen_api_documentation_action =>
+      'API Documentation';
+
+  @override
   String get personal_custom_screen_build_server =>
       'Need help setting up your own server?\\nSee our API documentation and server examples.';
 
@@ -755,6 +778,18 @@ class LocalizationEn extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Start Over';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'No problem. Piyuo Counter will keep trying to send your data.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Server not ready yet?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Traffic data will be sent to this URL.';
 
   @override
   String get personal_custom_success_screen_help =>

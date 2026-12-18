@@ -30,6 +30,7 @@ class OnboardingScaffold extends ConsumerWidget {
     this.isLoading = false,
     this.nextButtonAction = NextButtonAction.next,
     this.automaticallyImplyLeading = true,
+    this.showAppBar = true,
     this.title,
     this.popEnabled = true,
     super.key,
@@ -62,6 +63,8 @@ class OnboardingScaffold extends ConsumerWidget {
   /// Defaults to true.
   final bool automaticallyImplyLeading;
 
+  final bool showAppBar;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final baseTheme = Theme.of(context);
@@ -79,25 +82,18 @@ class OnboardingScaffold extends ConsumerWidget {
         surfaceTintColor: _onboardingBackgroundColor,
       ),
       textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: _primaryColor)),
-      textTheme: baseTheme.textTheme.apply(
-        bodyColor: colorScheme.onSurface,
-        displayColor: colorScheme.onSurface,
-      ).copyWith(
-        titleLarge: baseTheme.textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.bold,
-          fontSize: 24,
-          color: colorScheme.onSurface,
-        ),
-        bodyMedium: baseTheme.textTheme.bodyMedium?.copyWith(
-          fontSize: 16,
-          color: colorScheme.onSurfaceVariant,
-        ),
-        bodySmall: baseTheme.textTheme.bodySmall?.copyWith(
-          fontSize: 14,
-          color: colorScheme.onSurfaceVariant,
-        ),
-        labelLarge: TextStyle(fontSize: 18.0, color: Colors.blue),
-      ),
+      textTheme: baseTheme.textTheme
+          .apply(bodyColor: colorScheme.onSurface, displayColor: colorScheme.onSurface)
+          .copyWith(
+            titleLarge: baseTheme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+              fontSize: 24,
+              color: colorScheme.onSurface,
+            ),
+            bodyMedium: baseTheme.textTheme.bodyMedium?.copyWith(fontSize: 16, color: colorScheme.onSurfaceVariant),
+            bodySmall: baseTheme.textTheme.bodySmall?.copyWith(fontSize: 14, color: colorScheme.onSurfaceVariant),
+            labelLarge: TextStyle(fontSize: 18.0, color: Colors.blue),
+          ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(backgroundColor: _primaryColor, foregroundColor: Colors.white),
       ),
@@ -119,6 +115,7 @@ class OnboardingScaffold extends ConsumerWidget {
       data: introTheme,
       child: feature_pip.PipScaffold(
         appBarBackgroundColor: introTheme.appBarTheme.backgroundColor ?? introTheme.colorScheme.surface,
+        showAppBar: showAppBar,
         automaticallyImplyLeading: automaticallyImplyLeading,
         leading: effectiveLeading,
         action: showSkipIntro
@@ -153,7 +150,14 @@ class OnboardingScaffold extends ConsumerWidget {
                   ],
                 ),
                 child: SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(0, feature_pip.kScrollContentAppbarPadding, 0, 0),
+                  padding: EdgeInsets.fromLTRB(
+                    0,
+                    showAppBar
+                        ? feature_pip.kScrollContentAppbarPadding
+                        : MediaQuery.paddingOf(innerContext).top + 8,
+                    0,
+                    0,
+                  ),
                   controller: scrollController,
                   child: Column(
                     children: [

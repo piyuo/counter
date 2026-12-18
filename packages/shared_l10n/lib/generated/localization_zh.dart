@@ -78,7 +78,16 @@ class LocalizationZh extends Localization {
   String get cta_screen_custom => '使用自己的伺服器';
 
   @override
+  String get cta_screen_custom_destination => '您自己的伺服器';
+
+  @override
+  String get cta_screen_custom_destination_help => '將資料傳送至您自己的伺服器。';
+
+  @override
   String get cta_screen_custom_help => '將流量資料直接傳送到您自己的後端或資料庫。';
+
+  @override
+  String get cta_screen_destination_intro => '選擇流量資料的儲存位置。';
 
   @override
   String get cta_screen_footer => '繼續操作即表示您同意服務條款、隱私權政策及資料處理協議。';
@@ -93,6 +102,9 @@ class LocalizationZh extends Localization {
   String get cta_screen_local => '僅限本機';
 
   @override
+  String get cta_screen_local_destination_help => '將所有流量資料保存在此裝置上。';
+
+  @override
   String get cta_screen_local_help => '僅將流量資料儲存在此裝置上。不會上傳任何資料。';
 
   @override
@@ -103,6 +115,9 @@ class LocalizationZh extends Localization {
 
   @override
   String get cta_screen_premium => '進階版';
+
+  @override
+  String get cta_screen_settings_reminder => '之後可隨時在「設定」中更改。';
 
   @override
   String get cta_screen_title =>
@@ -718,6 +733,9 @@ class LocalizationZh extends Localization {
   String get payloads_screen_title => '最近資料';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'API 文件';
+
+  @override
   String get personal_custom_screen_build_server =>
       '需要協助設定自己的伺服器嗎？\\n請參閱我們的 API 文件與伺服器範例。';
 
@@ -726,6 +744,16 @@ class LocalizationZh extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => '重新開始';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      '沒問題。Piyuo Counter 會持續嘗試傳送您的資料。';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title => '伺服器還沒準備好？';
+
+  @override
+  String get personal_custom_screen_url_description => '流量資料會傳送至此網址。';
 
   @override
   String get personal_custom_success_screen_help => '點選下方的 Start 開始計數。';
@@ -1094,7 +1122,16 @@ class LocalizationZhCn extends LocalizationZh {
   String get cta_screen_custom => '使用自己的服务器';
 
   @override
+  String get cta_screen_custom_destination => '您自己的服务器';
+
+  @override
+  String get cta_screen_custom_destination_help => '将数据发送到您自己的服务器。';
+
+  @override
   String get cta_screen_custom_help => '将流量数据直接发送到您自己的后端或数据库。';
+
+  @override
+  String get cta_screen_destination_intro => '选择流量数据的存储位置。';
 
   @override
   String get cta_screen_footer => '继续操作即表示您同意服务条款、隐私政策及数据处理协议。';
@@ -1109,6 +1146,9 @@ class LocalizationZhCn extends LocalizationZh {
   String get cta_screen_local => '仅限本机';
 
   @override
+  String get cta_screen_local_destination_help => '在此设备上保存所有流量数据。';
+
+  @override
   String get cta_screen_local_help => '仅将流量数据保存在此设备上。不会上传任何数据。';
 
   @override
@@ -1119,6 +1159,9 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get cta_screen_premium => '高级版';
+
+  @override
+  String get cta_screen_settings_reminder => '您可以随时在设置中更改。';
 
   @override
   String get cta_screen_title =>
@@ -1734,6 +1777,9 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_title => '最近数据';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'API 文档';
+
+  @override
   String get personal_custom_screen_build_server =>
       '需要帮助设置自己的服务器吗？\\n请查看我们的 API 文档和服务器示例。';
 
@@ -1742,6 +1788,16 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get personal_custom_screen_reset_action => '重新开始';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      '没问题。Piyuo Counter 会继续尝试发送您的数据。';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title => '服务器还没准备好吗？';
+
+  @override
+  String get personal_custom_screen_url_description => '流量数据将发送到此 URL。';
 
   @override
   String get personal_custom_success_screen_help => '点击下方的 Start 开始计数。';

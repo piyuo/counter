@@ -83,8 +83,19 @@ class LocalizationNl extends Localization {
   String get cta_screen_custom => 'Eigen server gebruiken';
 
   @override
+  String get cta_screen_custom_destination => 'Je eigen server';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Stuur gegevens naar je eigen server.';
+
+  @override
   String get cta_screen_custom_help =>
       'Verstuur verkeersgegevens rechtstreeks naar uw eigen backend of database.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Kies waar je je bezoekersgegevens wilt opslaan.';
 
   @override
   String get cta_screen_footer =>
@@ -101,6 +112,10 @@ class LocalizationNl extends Localization {
   String get cta_screen_local => 'Alleen op dit apparaat';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Bewaar alle bezoekersgegevens op dit apparaat.';
+
+  @override
   String get cta_screen_local_help =>
       'Sla verkeersgegevens alleen op dit apparaat op. Er wordt niets geüpload.';
 
@@ -113,6 +128,10 @@ class LocalizationNl extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Je kunt dit altijd wijzigen in Instellingen.';
 
   @override
   String get cta_screen_title =>
@@ -758,6 +777,10 @@ class LocalizationNl extends Localization {
   String get payloads_screen_title => 'Recente payloads';
 
   @override
+  String get personal_custom_screen_api_documentation_action =>
+      'API-documentatie';
+
+  @override
   String get personal_custom_screen_build_server =>
       'Hulp nodig bij het instellen van uw eigen server?\\nBekijk onze API-documentatie en servervoorbeelden.';
 
@@ -766,6 +789,18 @@ class LocalizationNl extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Opnieuw beginnen';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Geen probleem. Piyuo Counter blijft proberen uw gegevens te verzenden.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Is de server nog niet klaar?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Verkeersgegevens worden naar deze URL verzonden.';
 
   @override
   String get personal_custom_success_screen_help =>

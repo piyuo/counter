@@ -83,8 +83,19 @@ class LocalizationMy extends Localization {
   String get cta_screen_custom => 'သင့်ကိုယ်ပိုင် ဆာဗာ အသုံးပြုရန်';
 
   @override
+  String get cta_screen_custom_destination => 'သင့်ကိုယ်ပိုင်ဆာဗာ';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'ဒေတာကို သင့်ကိုယ်ပိုင်ဆာဗာသို့ ပို့ပါ။';
+
+  @override
   String get cta_screen_custom_help =>
       'သွားလာမှုဒေတာကို သင့် Backend သို့မဟုတ် Database သို့ တိုက်ရိုက်ပို့ပါ။';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'သင့်အသွားအလာဒေတာကို သိမ်းဆည်းမည့်နေရာကို ရွေးပါ。';
 
   @override
   String get cta_screen_footer =>
@@ -101,6 +112,10 @@ class LocalizationMy extends Localization {
   String get cta_screen_local => 'ဤစက်တွင်သာ';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'အသွားအလာဒေတာအားလုံးကို ဤစက်တွင် သိမ်းဆည်းပါ。';
+
+  @override
   String get cta_screen_local_help =>
       'သွားလာမှုဒေတာကို ဤစက်တွင်သာ သိမ်းဆည်းပါ။ မည်သည့်ဒေတာမျှ မတင်ပို့ပါ။';
 
@@ -113,6 +128,10 @@ class LocalizationMy extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'ဤအရာကို ဆက်တင်များတွင် အချိန်မရွေး ပြောင်းနိုင်သည်。';
 
   @override
   String get cta_screen_title =>
@@ -757,6 +776,9 @@ class LocalizationMy extends Localization {
   String get payloads_screen_title => 'လတ်တလော Payload များ';
 
   @override
+  String get personal_custom_screen_api_documentation_action => 'API စာတမ်း';
+
+  @override
   String get personal_custom_screen_build_server =>
       'သင့်ကိုယ်ပိုင် ဆာဗာကို စနစ်တကျ ပြင်ဆင်ရာတွင် အကူအညီလိုပါသလား?\\nကျွန်ုပ်တို့၏ API စာတမ်းနှင့် ဆာဗာနမူနာများကို ကြည့်ပါ။';
 
@@ -765,6 +787,18 @@ class LocalizationMy extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'အစမှ ပြန်စပါ';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'ပြဿနာမရှိပါ။ Piyuo Counter သည် သင့်ဒေတာကို ပို့ရန် ဆက်လက်ကြိုးစားပါမည်。';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'ဆာဗာ အဆင်သင့်မဖြစ်သေးဘူးလား။';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'လမ်းကြောင်းဒေတာကို ဤ URL သို့ ပေးပို့ပါမည်。';
 
   @override
   String get personal_custom_success_screen_help =>

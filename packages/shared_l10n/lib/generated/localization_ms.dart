@@ -82,8 +82,19 @@ class LocalizationMs extends Localization {
   String get cta_screen_custom => 'Gunakan Pelayan Sendiri';
 
   @override
+  String get cta_screen_custom_destination => 'Pelayan anda sendiri';
+
+  @override
+  String get cta_screen_custom_destination_help =>
+      'Hantar data ke pelayan anda sendiri.';
+
+  @override
   String get cta_screen_custom_help =>
       'Hantar data trafik terus ke backend atau pangkalan data anda.';
+
+  @override
+  String get cta_screen_destination_intro =>
+      'Pilih tempat untuk menyimpan data trafik anda.';
 
   @override
   String get cta_screen_footer =>
@@ -100,6 +111,10 @@ class LocalizationMs extends Localization {
   String get cta_screen_local => 'Peranti Ini Sahaja';
 
   @override
+  String get cta_screen_local_destination_help =>
+      'Simpan semua data trafik pada peranti ini.';
+
+  @override
   String get cta_screen_local_help =>
       'Simpan data trafik hanya pada peranti ini. Tiada data dimuat naik.';
 
@@ -112,6 +127,10 @@ class LocalizationMs extends Localization {
 
   @override
   String get cta_screen_premium => 'Premium';
+
+  @override
+  String get cta_screen_settings_reminder =>
+      'Anda boleh mengubahnya pada bila-bila masa dalam Tetapan.';
 
   @override
   String get cta_screen_title =>
@@ -753,6 +772,10 @@ class LocalizationMs extends Localization {
   String get payloads_screen_title => 'Payload terkini';
 
   @override
+  String get personal_custom_screen_api_documentation_action =>
+      'Dokumentasi API';
+
+  @override
   String get personal_custom_screen_build_server =>
       'Perlu bantuan menyediakan pelayan anda sendiri?\\nLihat dokumentasi API dan contoh pelayan kami.';
 
@@ -761,6 +784,18 @@ class LocalizationMs extends Localization {
 
   @override
   String get personal_custom_screen_reset_action => 'Mula Semula';
+
+  @override
+  String get personal_custom_screen_server_not_ready_message =>
+      'Tiada masalah. Piyuo Counter akan terus cuba menghantar data anda.';
+
+  @override
+  String get personal_custom_screen_server_not_ready_title =>
+      'Pelayan belum bersedia?';
+
+  @override
+  String get personal_custom_screen_url_description =>
+      'Data trafik akan dihantar ke URL ini.';
 
   @override
   String get personal_custom_success_screen_help =>

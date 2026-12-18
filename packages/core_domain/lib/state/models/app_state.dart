@@ -48,8 +48,7 @@ sealed class AppState with _$AppState {
     // will be assign when first boot, 'https://piyuo.com/api/v1/$random'
     @Default(null) PersonalPiyuoServer? personalPiyuoServer,
 
-    /// personal subscription plan, use their own backend, setup by user.
-    /// will be assign when first boot,'http://localhost:3000'
+    /// personal subscription plan, use their own backend, configured by the user.
     @Default(null) PersonalCustomServer? personalCustomServer,
 
     /// business subscription plan, use piyuo.com backend, setup by invitation.
