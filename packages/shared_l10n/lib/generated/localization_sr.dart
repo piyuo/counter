@@ -650,25 +650,36 @@ class LocalizationSr extends Localization {
   String get onboarding_cta_title => 'Gde treba slati vaše podatke?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Besplatno za korišćenje. Nalog nije potreban.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter користи камеру твог уређаја и уграђену AI да одмах препозна људе и возила.\\nЗахваљујући технологији детекције и праћења, аутоматски броји проток пешака и возила — све се обрађује директно на твом уређају.';
+      'Razumite kretanje ljudi i vozila na prvi pogled.\\nPregledajte saobraćaj po satima, pronađite najprometnije periode i uporedite obrasce kroz vreme.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Сва AI обрада се одвија локално на твом уређају. Ниједан видео, слика, лице или идентитет се не шаље.\\nДеле се само анонимни сажеци на сваких 5 минута, укључујући статистику бројања, попуњености, улазака, излазака и времена задржавања.';
+      'Istovremeno merite prolazni saobraćaj i zadržavanje, ulaske i izlaske, broj prisutnih i trajanje boravka.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Само покрени апликацију и остави је да ради. Piyuo Counter аутоматски и непрекидно прикупља и чува податке о саобраћају.\\nСажеци података се чувају на сваких 5 минута и шаљу сваког сата на Piyuo Cloud или твој сопствени сервер.';
+      'Samo usmerite kameru i počnite brojanje.\\nAI automatski prepoznaje i prati ljude i vozila u realnom vremenu direktno na vašem uređaju.';
 
   @override
-  String get onboarding_intro_title1 => 'AI brojanje saobraćaja';
+  String get onboarding_intro_text4 =>
+      'Koristite slanje podataka za automatsko deljenje statistike saobraćaja sa Piyuo Cloud-om ili sopstvenim serverom radi detaljnije analize.\\nDele se samo anonimni statistički podaci. Video-snimci i slike nikada ne napuštaju vaš uređaj.';
 
   @override
-  String get onboarding_intro_title2 => 'Privatnost na prvom mestu';
+  String get onboarding_intro_title1 => 'Uvid u saobraćaj u realnom vremenu';
 
   @override
-  String get onboarding_intro_title3 => 'Radi automatski 24/7';
+  String get onboarding_intro_title2 => 'Više od samog brojanja';
+
+  @override
+  String get onboarding_intro_title3 => 'Pokreće ga AI na uređaju';
+
+  @override
+  String get onboarding_intro_title4 => 'Van uređaja dalje';
 
   @override
   String get onboarding_next_action => 'Sledeće';

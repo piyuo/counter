@@ -653,25 +653,36 @@ class LocalizationPt extends Localization {
   String get onboarding_cta_title => 'Para onde seus dados devem ir?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Grátis. Não é necessária uma conta.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'O Piyuo Counter usa a câmera do seu aparelho e uma IA integrada para identificar pessoas e veículos em tempo real.\\nCom tecnologia de detecção e rastreamento, ele conta automaticamente o fluxo de pedestres e veículos — tudo processado direto no seu aparelho.';
+      'Entenda de relance o fluxo de pessoas e veículos.\\nVeja o movimento por hora, descubra os períodos mais movimentados e compare os padrões ao longo do tempo.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Todo o processamento de IA acontece localmente no seu aparelho. Nenhum vídeo, imagem, rosto ou identidade é enviado.\\nApenas resumos anônimos a cada 5 minutos são compartilhados, incluindo estatísticas de contagem, ocupação, entradas, saídas e tempo de permanência.';
+      'Meça ao mesmo tempo o fluxo de passagem e a permanência, as entradas e saídas, quantas pessoas estão presentes e por quanto tempo ficam.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Basta iniciar o app e deixá-lo funcionando. O Piyuo Counter coleta e armazena os dados de tráfego automaticamente e sem parar.\\nOs resumos de dados são salvos a cada 5 minutos e enviados a cada hora para o Piyuo Cloud ou para o seu próprio servidor.';
+      'Basta apontar a câmera e começar a contar.\\nA IA detecta e acompanha automaticamente pessoas e veículos em tempo real diretamente no seu aparelho.';
 
   @override
-  String get onboarding_intro_title1 => 'Contagem de tráfego com IA';
+  String get onboarding_intro_text4 =>
+      'Use o envio de dados para compartilhar automaticamente estatísticas de tráfego com o Piyuo Cloud ou seu próprio servidor e analisá-las em mais detalhes.\\nSomente estatísticas anônimas são compartilhadas. Seus vídeos e imagens nunca saem do aparelho.';
 
   @override
-  String get onboarding_intro_title2 => 'Privacidade desde o início';
+  String get onboarding_intro_title1 => 'Informações de tráfego em tempo real';
 
   @override
-  String get onboarding_intro_title3 => 'Funciona automaticamente 24/7';
+  String get onboarding_intro_title2 => 'Muito além de contar';
+
+  @override
+  String get onboarding_intro_title3 => 'Com IA no dispositivo';
+
+  @override
+  String get onboarding_intro_title4 => 'Além do seu dispositivo';
 
   @override
   String get onboarding_next_action => 'Seguinte';

@@ -630,25 +630,34 @@ class LocalizationJa extends Localization {
   String get onboarding_cta_title => 'データの送信先を選んでください';
 
   @override
-  String get onboarding_intro_text1 =>
-      'Piyuo Counterは端末のカメラと内蔵AIで、人や車をその場で見分けます。\\n検出・追跡技術により、歩行者と車両の通行量を自動でカウント — すべてお使いの端末だけで完結します。';
+  String get onboarding_free_no_account => '無料で利用できます。アカウント登録は不要です。';
 
   @override
-  String get onboarding_intro_text2 =>
-      'AIのすべての処理は端末内で完結します。動画、画像、顔、個人情報がアップロードされることはありません。\\n5分ごとの匿名の集計データのみ共有されます。内容はカウント数、滞在人数、入場・退場数、滞在時間の統計です。';
+  String get onboarding_intro_text1 =>
+      '人と車の通行状況をひと目で把握できます。\\n時間ごとの交通量や混雑する時間帯を確認し、時間の経過によるパターンを比較できます.';
+
+  @override
+  String get onboarding_intro_text2 => '通過量や滞留、入場・退出、現在の人数、滞在時間を同時に計測できます。';
 
   @override
   String get onboarding_intro_text3 =>
-      'アプリを起動したままにしておくだけです。Piyuo Counterが交通データを自動で継続的に収集・保存します。\\n5分ごとにデータをまとめて保存し、1時間ごとにPiyuo Cloudまたはご自身のサーバーにアップロードします。';
+      'カメラを向けるだけで、すぐに計測を開始できます。\\nAIが端末上で人や車両をリアルタイムに自動検出して追跡します。';
 
   @override
-  String get onboarding_intro_title1 => 'AI交通カウント';
+  String get onboarding_intro_text4 =>
+      'データ送信を使うと、交通統計をPiyuo Cloudまたは自分のサーバーに自動共有して、より詳しく分析できます。\\n共有されるのは匿名の統計情報のみです。動画や画像が端末の外に送信されることはありません。';
 
   @override
-  String get onboarding_intro_title2 => 'プライバシーを最優先';
+  String get onboarding_intro_title1 => 'リアルタイム交通インサイト';
 
   @override
-  String get onboarding_intro_title3 => '24時間365日自動で動作';
+  String get onboarding_intro_title2 => '数えるだけではありません';
+
+  @override
+  String get onboarding_intro_title3 => '端末内AIで実現';
+
+  @override
+  String get onboarding_intro_title4 => '端末の先へ';
 
   @override
   String get onboarding_next_action => '次へ';

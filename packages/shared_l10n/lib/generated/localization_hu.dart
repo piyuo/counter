@@ -654,25 +654,37 @@ class LocalizationHu extends Localization {
   String get onboarding_cta_title => 'Hová kerüljenek az adatai?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Ingyen használható. Nincs szükség fiókra.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'A Piyuo Counter a készüléked kameráját és beépített AI-ját használja, hogy valós időben felismerje az embereket és járműveket.\\nFelismerési és követési technológiával automatikusan megszámolja a gyalogos- és járműforgalmat — mindez közvetlenül a készülékeden történik.';
+      'Egy pillantással átláthatod a gyalogos- és járműforgalmat.\\nLásd az óránkénti forgalmat, találd meg a forgalmas időszakokat, és hasonlítsd össze a mintákat az idő múlásával.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Minden AI-feldolgozás helyben, a készülékeden történik. Nem töltünk fel videót, képet, arcot vagy személyazonosságot.\\nCsak névtelen, 5 percenkénti összesítéseket osztunk meg, amelyek tartalmazzák a számlálást, foglaltságot, be- és kilépéseket, valamint a tartózkodási idő statisztikáit.';
+      'Mérd egyszerre az áthaladó forgalmat és a helyben maradást, a belépéseket és kilépéseket, a jelenlévők számát és a tartózkodási időt.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Csak indítsd el az alkalmazást, és hagyd futni. A Piyuo Counter folyamatosan és automatikusan gyűjti és tárolja a forgalmi adatokat.\\nAz adatösszesítők 5 percenként mentődnek, és óránként feltöltődnek a Piyuo Cloud-ra vagy a saját szerveredre.';
+      'Irányítsd a kamerát a megfelelő helyre, és kezdd el a számlálást.\\nAz AI automatikusan, valós időben ismeri fel és követi az embereket és járműveket közvetlenül a készülékeden.';
 
   @override
-  String get onboarding_intro_title1 => 'AI forgalomszámlálás';
+  String get onboarding_intro_text4 =>
+      'A Send Data segítségével automatikusan megoszthatod a forgalmi statisztikákat a Piyuo Clouddal vagy a saját szervereddel a részletesebb elemzéshez.\\nCsak névtelen statisztikák kerülnek megosztásra. A videók és képek soha nem hagyják el a készülékedet.';
 
   @override
-  String get onboarding_intro_title2 => 'Adatvédelem mindenekelőtt';
+  String get onboarding_intro_title1 => 'Valós idejű forgalmi betekintés';
 
   @override
-  String get onboarding_intro_title3 => 'Automatikusan működik éjjel-nappal';
+  String get onboarding_intro_title2 => 'Több mint számlálás';
+
+  @override
+  String get onboarding_intro_title3 =>
+      'Eszközön futó mesterséges intelligenciával';
+
+  @override
+  String get onboarding_intro_title4 => 'A készülékeden túl';
 
   @override
   String get onboarding_next_action => 'Következő';

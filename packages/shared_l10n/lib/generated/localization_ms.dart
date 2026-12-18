@@ -647,25 +647,36 @@ class LocalizationMs extends Localization {
   String get onboarding_cta_title => 'Ke manakah data anda hendak dihantar?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Percuma digunakan. Tiada akaun diperlukan.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter menggunakan kamera peranti anda dan AI terbina dalam untuk mengesan orang dan kenderaan secara langsung.\\nMelalui teknologi pengesanan dan penjejakan, ia secara automatik mengira aliran pejalan kaki dan kenderaan — semuanya diproses terus di peranti anda.';
+      'Fahami aliran orang dan kenderaan sepintas lalu.\\nLihat kadar trafik setiap jam, kenal pasti waktu sibuk dan bandingkan coraknya dari semasa ke semasa.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Semua pemprosesan AI berlaku secara tempatan di peranti anda. Tiada video, imej, wajah atau identiti dimuat naik.\\nHanya ringkasan tanpa nama setiap 5 minit dikongsi, termasuk statistik kiraan, penghunian, kemasukan, keluar, dan masa tinggal.';
+      'Ukur aliran lalu lintas dan orang yang berhenti lama, jumlah masuk dan keluar, bilangan orang yang berada di lokasi serta tempoh mereka berada di situ secara serentak.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Cukup mulakan aplikasi dan biarkan ia berjalan. Piyuo Counter secara automatik terus mengumpul dan menyimpan data trafik.\\nRingkasan data disimpan setiap 5 minit dan dimuat naik setiap jam ke Piyuo Cloud atau pelayan anda sendiri.';
+      'Halakan kamera dan mula mengira.\\nAI mengesan dan menjejak orang serta kenderaan secara automatik dalam masa nyata terus pada peranti anda.';
 
   @override
-  String get onboarding_intro_title1 => 'Pengiraan Trafik AI';
+  String get onboarding_intro_text4 =>
+      'Gunakan Hantar Data untuk berkongsi statistik trafik secara automatik dengan Piyuo Cloud atau pelayan anda sendiri bagi analisis yang lebih mendalam.\\nHanya statistik tanpa nama dikongsi. Video dan imej anda tidak akan meninggalkan peranti.';
 
   @override
-  String get onboarding_intro_title2 => 'Direka untuk Privasi';
+  String get onboarding_intro_title1 => 'Wawasan Trafik Masa Nyata';
 
   @override
-  String get onboarding_intro_title3 => 'Berjalan Automatik 24/7';
+  String get onboarding_intro_title2 => 'Lebih Daripada Sekadar Mengira';
+
+  @override
+  String get onboarding_intro_title3 => 'Dikuasakan AI Pada Peranti';
+
+  @override
+  String get onboarding_intro_title4 => 'Melangkaui Peranti Anda';
 
   @override
   String get onboarding_next_action => 'Seterusnya';

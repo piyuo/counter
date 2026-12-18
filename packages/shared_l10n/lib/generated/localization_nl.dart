@@ -651,25 +651,36 @@ class LocalizationNl extends Localization {
   String get onboarding_cta_title => 'Waar moeten uw gegevens naartoe?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Gratis te gebruiken. Geen account nodig.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter gebruikt de camera van je toestel en ingebouwde AI om mensen en voertuigen direct te herkennen.\\nMet detectie- en trackingtechnologie telt de app automatisch het aantal voetgangers en voertuigen — alles wordt verwerkt op je eigen toestel.';
+      'Krijg direct inzicht in het verkeer van mensen en voertuigen.\\nBekijk uurtarieven, ontdek drukke momenten en vergelijk verkeerspatronen door de tijd heen.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Alle AI-verwerking gebeurt lokaal op je toestel. Er worden geen video\'s, afbeeldingen, gezichten of identiteiten geüpload.\\nAlleen anonieme samenvattingen van 5 minuten worden gedeeld, met statistieken over aantallen, bezetting, in- en uitgangen en verblijfsduur.';
+      'Meet tegelijk passerend verkeer en langdurig verblijf, in- en uitgangen, het aantal aanwezigen en hoelang ze blijven.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Start gewoon de app en laat hem draaien. Piyuo Counter verzamelt en bewaart automatisch en continu verkeersgegevens.\\nGegevenssamenvattingen worden elke 5 minuten opgeslagen en elk uur geüpload naar Piyuo Cloud of je eigen server.';
+      'Richt je camera en begin met tellen.\\nAI herkent en volgt mensen en voertuigen automatisch in realtime op je apparaat.';
 
   @override
-  String get onboarding_intro_title1 => 'AI-verkeerstelling';
+  String get onboarding_intro_text4 =>
+      'Gebruik Gegevens verzenden om verkeersstatistieken automatisch te delen met Piyuo Cloud of je eigen server voor diepgaandere analyse.\\nAlleen anonieme statistieken worden gedeeld. Je video\'s en afbeeldingen verlaten je apparaat nooit.';
 
   @override
-  String get onboarding_intro_title2 => 'Privacy vanaf het begin';
+  String get onboarding_intro_title1 => 'Realtime verkeersinzichten';
 
   @override
-  String get onboarding_intro_title3 => 'Draait automatisch 24/7';
+  String get onboarding_intro_title2 => 'Meer dan alleen tellen';
+
+  @override
+  String get onboarding_intro_title3 => 'Aangedreven door AI op je apparaat';
+
+  @override
+  String get onboarding_intro_title4 => 'Verder dan je apparaat';
 
   @override
   String get onboarding_next_action => 'Volgende';

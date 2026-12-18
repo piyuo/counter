@@ -642,25 +642,35 @@ class LocalizationAr extends Localization {
   String get onboarding_cta_title => 'إلى أين يجب إرسال بياناتك؟';
 
   @override
+  String get onboarding_free_no_account => 'مجاني للاستخدام. لا حاجة إلى حساب.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter يستخدم كاميرا جهازك والذكاء الاصطناعي المدمج لرصد الأشخاص والمركبات لحظة بلحظة.\\nبفضل تقنية الرصد والتتبع، يحسب تلقائيًا عدد المارة والمركبات — كل ذلك يتم مباشرة على جهازك.';
+      'افهم حركة الأشخاص والمركبات بنظرة سريعة.\\nاطّلع على معدلات الحركة كل ساعة واكتشف أوقات الذروة وقارن الأنماط مع مرور الوقت.';
 
   @override
   String get onboarding_intro_text2 =>
-      'جميع عمليات الذكاء الاصطناعي تتم محليًا على جهازك. لا يتم رفع أي فيديو أو صور أو وجوه أو هويات.\\nيتم مشاركة ملخصات مجهولة كل 5 دقائق فقط، تشمل الأعداد ونسبة الإشغال وعدد الدخول والخروج ومدة البقاء.';
+      'قِس حركة المرور العابرة والبقاء والدخول والخروج وعدد الموجودين ومدة بقائهم في الوقت نفسه.';
 
   @override
   String get onboarding_intro_text3 =>
-      'فقط شغّل التطبيق واتركه يعمل. يقوم Piyuo Counter بجمع وحفظ بيانات المرور تلقائيًا وباستمرار.\\nيتم حفظ ملخصات البيانات كل 5 دقائق ورفعها كل ساعة إلى Piyuo Cloud أو إلى خادمك الخاص.';
+      'وجّه الكاميرا وابدأ العد.\\nيكتشف الذكاء الاصطناعي الأشخاص والمركبات ويتتبعهم تلقائيًا في الوقت الفعلي مباشرة على جهازك.';
 
   @override
-  String get onboarding_intro_title1 => 'عدّ الحركة بالذكاء الاصطناعي';
+  String get onboarding_intro_text4 =>
+      'استخدم ميزة إرسال البيانات لمشاركة إحصاءات الحركة تلقائيًا مع Piyuo Cloud أو خادمك لتحليل أعمق.\\nتتم مشاركة الإحصاءات المجهولة فقط. لا تغادر مقاطع الفيديو والصور جهازك أبدًا.';
 
   @override
-  String get onboarding_intro_title2 => 'الخصوصية أولاً';
+  String get onboarding_intro_title1 => 'رؤى حركة المرور الفورية';
 
   @override
-  String get onboarding_intro_title3 => 'يعمل تلقائيًا على مدار الساعة';
+  String get onboarding_intro_title2 => 'أكثر من مجرد عدّ';
+
+  @override
+  String get onboarding_intro_title3 => 'مدعوم بالذكاء الاصطناعي على الجهاز';
+
+  @override
+  String get onboarding_intro_title4 => 'تجاوز حدود جهازك';
 
   @override
   String get onboarding_next_action => 'التالي';

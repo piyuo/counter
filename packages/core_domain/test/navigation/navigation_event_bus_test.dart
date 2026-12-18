@@ -165,6 +165,10 @@ void main() {
       expect(const OpenOnboarding2(), isA<NavigationEvent>());
     });
 
+    test('OpenOnboarding3 is an AppNavigationEvent', () {
+      expect(const OpenOnboarding3(), isA<NavigationEvent>());
+    });
+
     test('OpenOnboardingInvitation is an AppNavigationEvent', () {
       expect(const OpenOnboardingInvitation(token: 'abc'), isA<NavigationEvent>());
     });

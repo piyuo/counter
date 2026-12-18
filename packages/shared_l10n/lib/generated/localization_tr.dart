@@ -648,25 +648,35 @@ class LocalizationTr extends Localization {
   String get onboarding_cta_title => 'Verileriniz nereye gönderilsin?';
 
   @override
+  String get onboarding_free_no_account => 'Ücretsiz kullanım. Hesap gerekmez.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter, cihazının kamerasını ve yerleşik yapay zekayı kullanarak insanları ve araçları anında tanır.\\nAlgılama ve izleme teknolojisiyle yaya ve araç trafiğini otomatik olarak sayar — hepsi doğrudan cihazında işlenir.';
+      'İnsan ve araç trafiğini bir bakışta anlayın.\\nSaatlik trafik yoğunluğunu görün, yoğun dönemleri keşfedin ve zaman içindeki örüntüleri karşılaştırın.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Tüm yapay zeka işlemleri cihazında yerel olarak gerçekleşir. Hiçbir video, görüntü, yüz veya kimlik yüklenmez.\\nYalnızca 5 dakikalık anonim özetler paylaşılır; bunlara sayım, doluluk, giriş, çıkış ve kalış süresi istatistikleri dahildir.';
+      'Aynı anda geçiş trafiğini ve oyalanmayı, giriş çıkış sayılarını, içerideki kişi sayısını ve kalış süresini ölçün.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Uygulamayı başlatıp çalışır durumda bırakman yeterli. Piyuo Counter trafik verilerini otomatik olarak sürekli toplar ve kaydeder.\\nVeri özetleri her 5 dakikada bir kaydedilir ve her saat Piyuo Cloud\'a veya kendi sunucuna yüklenir.';
+      'Kameranızı yöneltip saymaya başlayın.\\nYapay zekâ insanları ve araçları doğrudan cihazınızda gerçek zamanlı olarak otomatik algılar ve takip eder.';
 
   @override
-  String get onboarding_intro_title1 => 'Yapay Zekâ ile Trafik Sayımı';
+  String get onboarding_intro_text4 =>
+      'Derinlemesine analiz için trafik istatistiklerini Piyuo Cloud veya kendi sunucunuzla otomatik olarak paylaşmak üzere Veri Gönder özelliğini kullanın.\\nYalnızca anonim istatistikler paylaşılır. Videolarınız ve görselleriniz cihazınızdan hiçbir zaman ayrılmaz.';
 
   @override
-  String get onboarding_intro_title2 => 'Gizlilik Önceliklidir';
+  String get onboarding_intro_title1 => 'Gerçek Zamanlı Trafik Analizleri';
 
   @override
-  String get onboarding_intro_title3 => '7/24 Otomatik Çalışır';
+  String get onboarding_intro_title2 => 'Saymaktan Daha Fazlası';
+
+  @override
+  String get onboarding_intro_title3 => 'Cihaz Üzerinde Yapay Zekâ ile';
+
+  @override
+  String get onboarding_intro_title4 => 'Cihazınızın Ötesine';
 
   @override
   String get onboarding_next_action => 'İleri';

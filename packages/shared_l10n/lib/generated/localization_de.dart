@@ -655,25 +655,36 @@ class LocalizationDe extends Localization {
   String get onboarding_cta_title => 'Wohin sollen Ihre Daten gesendet werden?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Kostenlos nutzbar. Kein Konto erforderlich.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter erkennt mit der Kamera und KI direkt auf deinem Gerät Personen und Fahrzeuge in Echtzeit.\\nDurch Erkennungs- und Tracking-Technologie zählt die App automatisch Fußgänger- und Fahrzeugverkehr — alles läuft direkt auf deinem Gerät.';
+      'Erfasse Personen- und Fahrzeugverkehr auf einen Blick.\\nSieh dir die stündlichen Verkehrsraten an, erkenne Stoßzeiten und vergleiche Muster im Zeitverlauf.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Die gesamte KI-Verarbeitung erfolgt lokal auf deinem Gerät. Es werden keine Videos, Bilder, Gesichter oder Identitäten hochgeladen.\\nEs werden nur anonyme 5-Minuten-Zusammenfassungen geteilt, mit Zählungen, Auslastung, Ein- und Ausgängen sowie Verweildauer-Statistiken.';
+      'Miss gleichzeitig Durchgangsverkehr und Verweilen sowie Eintritte, Austritte, die Zahl der Anwesenden und ihre Aufenthaltsdauer.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Starte einfach die App und lass sie laufen. Piyuo Counter sammelt und speichert automatisch fortlaufend Verkehrsdaten.\\nDatenzusammenfassungen werden alle 5 Minuten gespeichert und stündlich zu Piyuo Cloud oder deinem eigenen Server hochgeladen.';
+      'Richte einfach deine Kamera aus und starte die Zählung.\\nKI erkennt und verfolgt Personen und Fahrzeuge automatisch in Echtzeit direkt auf deinem Gerät.';
 
   @override
-  String get onboarding_intro_title1 => 'KI-Verkehrszählung';
+  String get onboarding_intro_text4 =>
+      'Nutze „Daten senden“, um Verkehrsstatistiken automatisch mit Piyuo Cloud oder deinem eigenen Server zu teilen und genauer auszuwerten.\\nEs werden nur anonyme Statistiken geteilt. Videos und Bilder verlassen dein Gerät niemals.';
 
   @override
-  String get onboarding_intro_title2 => 'Datenschutz an erster Stelle';
+  String get onboarding_intro_title1 => 'Echtzeit-Einblicke in den Verkehr';
 
   @override
-  String get onboarding_intro_title3 => 'Läuft automatisch rund um die Uhr';
+  String get onboarding_intro_title2 => 'Mehr als nur zählen';
+
+  @override
+  String get onboarding_intro_title3 => 'Mit KI direkt auf dem Gerät';
+
+  @override
+  String get onboarding_intro_title4 => 'Über dein Gerät hinaus';
 
   @override
   String get onboarding_next_action => 'Weiter';

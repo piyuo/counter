@@ -161,13 +161,13 @@ class _CameraTestScreenState extends ConsumerState<CameraTestScreen> {
         Navigator.pop(context);
       },
       child: OnboardingScaffold(
-        title: context.l.camera_test_screen_title,
+        title: testSuccessFPS == null ? context.l.camera_test_screen_title : null,
+        automaticallyImplyLeading: testSuccessFPS == null,
         nextButtonAction: NextButtonAction.next,
         onNextButtonPressed: testSuccessFPS == null ? null : stopAndGoToNext,
         popEnabled: !isTestStarting,
         builder: (context) => [
-          getLine1(),
-          const SizedBox(height: 12),
+          if (testSuccessFPS == null) ...[getLine1(), const SizedBox(height: 12)],
           getLine2(),
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 16, 8, 8),

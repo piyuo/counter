@@ -646,25 +646,36 @@ class LocalizationBn extends Localization {
   String get onboarding_cta_title => 'আপনার ডেটা কোথায় যাবে?';
 
   @override
+  String get onboarding_free_no_account =>
+      'বিনামূল্যে ব্যবহার করুন। কোনো অ্যাকাউন্টের প্রয়োজন নেই।';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter আপনার ক্যামেরা আর ডিভাইসের ভেতরের AI দিয়ে সঙ্গে সঙ্গে মানুষ আর গাড়ি শনাক্ত করে।\\nশনাক্তকরণ ও ট্র্যাকিং প্রযুক্তির মাধ্যমে, গাড়ি আর মানুষের চলাচল স্বয়ংক্রিয়ভাবে গোনা হয় — সবকিছু আপনার ডিভাইসেই।';
+      'মানুষ ও যানবাহনের চলাচল এক নজরে বুঝুন।\\nপ্রতি ঘণ্টার চলাচলের হার দেখুন, ব্যস্ত সময় খুঁজুন এবং সময়ের সঙ্গে ধরন তুলনা করুন।';
 
   @override
   String get onboarding_intro_text2 =>
-      'সব AI প্রসেসিং আপনার ডিভাইসেই স্থানীয়ভাবে হয়। কোনো ভিডিও, ছবি, মুখ, বা পরিচয় আপলোড করা হয় না।\\nশুধু প্রতি ৫ মিনিটে বেনামী সারাংশ শেয়ার করা হয়, যাতে থাকে গণনা, দখলের হার, প্রবেশ, প্রস্থান, আর অবস্থানের সময়ের পরিসংখ্যান।';
+      'একই সঙ্গে অতিক্রমের প্রবাহ, অবস্থান, প্রবেশ ও প্রস্থান, উপস্থিত মানুষের সংখ্যা এবং থাকার সময় মাপুন।';
 
   @override
   String get onboarding_intro_text3 =>
-      'শুধু অ্যাপটি চালু করুন আর চলতে দিন। Piyuo Counter নিজে থেকেই ক্রমাগত ট্রাফিক ডেটা সংগ্রহ করে জমা রাখে।\\nপ্রতি ৫ মিনিটে ডেটার সারাংশ সংরক্ষিত হয় আর প্রতি ঘণ্টায় Piyuo Cloud বা আপনার নিজের সার্ভারে আপলোড হয়।';
+      'ক্যামেরা তাক করেই গণনা শুরু করুন।\\nAI আপনার ডিভাইসেই রিয়েল-টাইমে মানুষ ও যানবাহন শনাক্ত করে এবং অনুসরণ করে।';
 
   @override
-  String get onboarding_intro_title1 => 'এআই ট্রাফিক গণনা';
+  String get onboarding_intro_text4 =>
+      'গভীর বিশ্লেষণের জন্য Send Data ব্যবহার করে স্বয়ংক্রিয়ভাবে ট্রাফিকের পরিসংখ্যান Piyuo Cloud বা আপনার নিজের সার্ভারে পাঠান।\\nশুধু বেনামি পরিসংখ্যানই শেয়ার করা হয়। আপনার ভিডিও ও ছবি কখনোই ডিভাইস ছেড়ে যায় না।';
 
   @override
-  String get onboarding_intro_title2 => 'গোপনীয়তা সবার আগে';
+  String get onboarding_intro_title1 => 'রিয়েল-টাইম চলাচল বিশ্লেষণ';
 
   @override
-  String get onboarding_intro_title3 => '২৪/৭ স্বয়ংক্রিয়ভাবে কাজ করে';
+  String get onboarding_intro_title2 => 'শুধু গণনার চেয়েও বেশি';
+
+  @override
+  String get onboarding_intro_title3 => 'ডিভাইসেই AI প্রযুক্তিতে চলে';
+
+  @override
+  String get onboarding_intro_title4 => 'আপনার ডিভাইসের বাইরেও';
 
   @override
   String get onboarding_next_action => 'পরবর্তী';

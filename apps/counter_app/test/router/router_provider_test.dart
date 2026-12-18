@@ -100,6 +100,10 @@ GoRouter _buildTestRouter() {
                 builder: (_, _) => const SizedBox(),
                 routes: [
                   GoRoute(
+                    path: '3',
+                    builder: (_, _) => const SizedBox(),
+                  ),
+                  GoRoute(
                     path: 'system',
                     builder: (_, _) => const SizedBox(),
                     routes: [
@@ -174,6 +178,8 @@ StreamSubscription<core_domain.NavigationAction> _subscribeRouter(
         core_domain.OnboardingRoutes.onboardingIntroPrivacy,
       core_domain.OpenOnboarding2() =>
         core_domain.OnboardingRoutes.onboardingIntroCollect,
+      core_domain.OpenOnboarding3() =>
+        core_domain.OnboardingRoutes.onboardingIntroExplore,
       core_domain.OpenOnboardingCameraTest() =>
         core_domain.OnboardingRoutes.cameraTest,
       core_domain.OpenOnboardingCTA() => core_domain.OnboardingRoutes.cta,
@@ -710,6 +716,32 @@ void main() {
         expect(
           router.state.uri.path,
           core_domain.OnboardingRoutes.onboardingIntroCollect,
+        );
+      },
+    );
+
+    testWidgets(
+      'OpenOnboarding3 causes navigation to /onboarding/intro_privacy/intro_collect/intro_explore',
+      (tester) async {
+        final container = _makeContainer();
+        addTearDown(container.dispose);
+
+        final bus = container.read(core_domain.navigationEventBusProvider);
+        final router = _buildTestRouter();
+        final sub = _subscribeRouter(bus, router);
+        addTearDown(() async {
+          await sub.cancel();
+          router.dispose();
+        });
+
+        await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+
+        bus.push(const core_domain.OpenOnboarding3());
+        await tester.pumpAndSettle();
+
+        expect(
+          router.state.uri.path,
+          core_domain.OnboardingRoutes.onboardingIntroExplore,
         );
       },
     );

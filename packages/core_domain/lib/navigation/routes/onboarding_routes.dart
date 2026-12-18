@@ -12,6 +12,7 @@ class OnboardingRoutes {
   static const String onboarding = '/onboarding';
   static const String onboardingIntroPrivacy = '/onboarding/intro_privacy';
   static const String onboardingIntroCollect = '/onboarding/intro_privacy/intro_collect';
+  static const String onboardingIntroExplore = '/onboarding/intro_privacy/intro_collect/intro_explore';
   static const String cameraTest = '/onboarding/intro_privacy/intro_collect/camera_test';
   static const String cta = '/cta';
   static const String ctaInvitation = '/cta/cta_invitation';

@@ -24,6 +24,11 @@ RouteBase get $onboardingRouteData => GoRouteData.$route(
           factory: $OnboardingIntroCollectRouteData._fromState,
           routes: [
             GoRouteData.$route(
+              path: 'intro_explore',
+              hasOverriddenOnExit: false,
+              factory: $OnboardingIntroExploreRouteData._fromState,
+            ),
+            GoRouteData.$route(
               path: 'camera_test',
               hasOverriddenOnExit: false,
               factory: $CameraTestRouteData._fromState,
@@ -84,6 +89,29 @@ mixin $OnboardingIntroCollectRouteData on GoRouteData {
   @override
   String get location =>
       GoRouteData.$location('/onboarding/intro_privacy/intro_collect');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $OnboardingIntroExploreRouteData on GoRouteData {
+  static OnboardingIntroExploreRouteData _fromState(GoRouterState state) =>
+      const OnboardingIntroExploreRouteData();
+
+  @override
+  String get location => GoRouteData.$location(
+    '/onboarding/intro_privacy/intro_collect/intro_explore',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

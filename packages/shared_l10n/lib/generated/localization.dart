@@ -1275,41 +1275,59 @@ abstract class Localization {
   /// **'Where should your data go?'**
   String get onboarding_cta_title;
 
+  /// No description provided for @onboarding_free_no_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to use. No account required.'**
+  String get onboarding_free_no_account;
+
   /// No description provided for @onboarding_intro_text1.
   ///
   /// In en, this message translates to:
-  /// **'Piyuo Counter uses your camera and on-device AI to spot people and vehicles in real time.\\nUsing detection and tracking technology, it automatically counts foot traffic and vehicle traffic — all processed right on your device.'**
+  /// **'Understand people and vehicle traffic at a glance.\\nSee hourly traffic rates, discover busy periods, and compare traffic patterns over time.'**
   String get onboarding_intro_text1;
 
   /// No description provided for @onboarding_intro_text2.
   ///
   /// In en, this message translates to:
-  /// **'All AI processing happens locally on your device. No video, images, faces, or identities are uploaded.\\nOnly anonymous 5-minute summaries are shared, including counts, occupancy, entries, exits, and dwell time statistics.'**
+  /// **'Measure Pass-by Traffic, Lingering Traffic, entries, exits, how many are present, and how long they stay — all at the same time.'**
   String get onboarding_intro_text2;
 
   /// No description provided for @onboarding_intro_text3.
   ///
   /// In en, this message translates to:
-  /// **'Just start the app and leave it running. Piyuo Counter continuously collects and stores traffic data automatically.\\nData summaries are saved every 5 minutes and uploaded hourly to Piyuo Cloud or your own server.'**
+  /// **'Simply point your camera and start counting.\\nAI automatically detects and tracks people and vehicles in real time, directly on your device.'**
   String get onboarding_intro_text3;
+
+  /// No description provided for @onboarding_intro_text4.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Send Data to automatically share traffic statistics with Piyuo Cloud or your own server for deeper analysis.\\nOnly anonymous statistics are shared. Your video and images never leave your device.'**
+  String get onboarding_intro_text4;
 
   /// No description provided for @onboarding_intro_title1.
   ///
   /// In en, this message translates to:
-  /// **'AI Traffic Counting'**
+  /// **'Real-Time Traffic Insights'**
   String get onboarding_intro_title1;
 
   /// No description provided for @onboarding_intro_title2.
   ///
   /// In en, this message translates to:
-  /// **'Privacy-First by Design'**
+  /// **'More Than Just Counting'**
   String get onboarding_intro_title2;
 
   /// No description provided for @onboarding_intro_title3.
   ///
   /// In en, this message translates to:
-  /// **'Runs Automatically 24/7'**
+  /// **'Powered by On-Device AI'**
   String get onboarding_intro_title3;
+
+  /// No description provided for @onboarding_intro_title4.
+  ///
+  /// In en, this message translates to:
+  /// **'Go Beyond Your Device'**
+  String get onboarding_intro_title4;
 
   /// No description provided for @onboarding_next_action.
   ///

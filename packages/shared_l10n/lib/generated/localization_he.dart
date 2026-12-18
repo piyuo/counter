@@ -644,25 +644,35 @@ class LocalizationHe extends Localization {
   String get onboarding_cta_title => 'לאן יישלחו הנתונים שלך?';
 
   @override
+  String get onboarding_free_no_account => 'חינם לשימוש. אין צורך בחשבון.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter משתמש במצלמה של המכשיר שלך ובבינה מלאכותית מובנית כדי לזהות אנשים ורכבים בזמן אמת.\\nבזכות טכנולוגיית זיהוי ומעקב, הוא סופר אוטומטית תנועת הולכי רגל ורכבים — הכול קורה ישירות במכשיר שלך.';
+      'הבינו במבט אחד את תנועת האנשים והרכבים.\\nראו את היקפי התנועה בכל שעה, זהו שעות עמוסות והשוו דפוסים לאורך זמן.';
 
   @override
   String get onboarding_intro_text2 =>
-      'כל עיבוד ה-AI מתבצע מקומית במכשיר שלך. שום וידאו, תמונות, פרצופים או זהויות לא מועלים.\\nרק סיכומים אנונימיים כל 5 דקות משותפים, כולל ספירות, תפוסה, כניסות, יציאות וזמן שהייה.';
+      'מדדו במקביל תנועה חולפת ושהייה, כניסות ויציאות, מספר הנוכחים ומשך השהייה שלהם.';
 
   @override
   String get onboarding_intro_text3 =>
-      'פשוט הפעל את האפליקציה והשאר אותה פועלת. Piyuo Counter אוסף ושומר נתוני תנועה באופן רציף ואוטומטי.\\nסיכומי הנתונים נשמרים כל 5 דקות ומועלים כל שעה ל-Piyuo Cloud או לשרת שלך.';
+      'פשוט כוונו את המצלמה והתחילו לספור.\\nהבינה המלאכותית מזהה ועוקבת אחר אנשים וכלי רכב בזמן אמת ישירות במכשיר שלכם.';
 
   @override
-  String get onboarding_intro_title1 => 'ספירת תנועה באמצעות AI';
+  String get onboarding_intro_text4 =>
+      'השתמשו באפשרות שליחת הנתונים כדי לשתף אוטומטית נתוני תנועה עם Piyuo Cloud או עם השרת שלכם לניתוח מעמיק יותר.\\nמשותפים רק נתונים סטטיסטיים אנונימיים. הסרטונים והתמונות שלכם לעולם אינם עוזבים את המכשיר.';
 
   @override
-  String get onboarding_intro_title2 => 'פרטיות תחילה';
+  String get onboarding_intro_title1 => 'תובנות תנועה בזמן אמת';
 
   @override
-  String get onboarding_intro_title3 => 'פועל אוטומטית 24/7';
+  String get onboarding_intro_title2 => 'יותר מסתם ספירה';
+
+  @override
+  String get onboarding_intro_title3 => 'מופעל באמצעות בינה מלאכותית במכשיר';
+
+  @override
+  String get onboarding_intro_title4 => 'מעבר למכשיר שלך';
 
   @override
   String get onboarding_next_action => 'הבא';

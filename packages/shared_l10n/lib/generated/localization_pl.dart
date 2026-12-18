@@ -650,25 +650,36 @@ class LocalizationPl extends Localization {
   String get onboarding_cta_title => 'Dokąd mają trafiać Twoje dane?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Bezpłatne użytkowanie. Konto nie jest wymagane.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter korzysta z kamery Twojego urządzenia i wbudowanej AI, by na bieżąco rozpoznawać ludzi i pojazdy.\\nDzięki technologii detekcji i śledzenia automatycznie liczy ruch pieszych i pojazdów — wszystko dzieje się bezpośrednio na Twoim urządzeniu.';
+      'Zobacz od razu ruch pieszy i pojazdów.\\nSprawdź natężenie ruchu w każdej godzinie, znajdź ruchliwe pory i porównuj wzorce w czasie.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Całe przetwarzanie AI odbywa się lokalnie na Twoim urządzeniu. Żadne wideo, zdjęcia, twarze ani tożsamości nie są przesyłane.\\nUdostępniane są tylko anonimowe podsumowania co 5 minut, zawierające statystyki liczby osób, obłożenia, wejść, wyjść i czasu przebywania.';
+      'Mierz jednocześnie ruch tranzytowy i pozostawanie, wejścia i wyjścia, liczbę osób na miejscu oraz czas ich pobytu.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Wystarczy uruchomić aplikację i zostawić ją włączoną. Piyuo Counter automatycznie i nieprzerwanie zbiera oraz zapisuje dane o ruchu.\\nPodsumowania danych są zapisywane co 5 minut i przesyłane co godzinę do Piyuo Cloud lub Twojego własnego serwera.';
+      'Wystarczy skierować kamerę i rozpocząć zliczanie.\\nAI automatycznie wykrywa i śledzi ludzi oraz pojazdy w czasie rzeczywistym bezpośrednio na urządzeniu.';
 
   @override
-  String get onboarding_intro_title1 => 'Zliczanie ruchu przez AI';
+  String get onboarding_intro_text4 =>
+      'Użyj funkcji wysyłania danych, aby automatycznie udostępniać statystyki ruchu w Piyuo Cloud lub na własnym serwerze i dokładniej je analizować.\\nUdostępniane są wyłącznie anonimowe statystyki. Filmy i obrazy nigdy nie opuszczają urządzenia.';
 
   @override
-  String get onboarding_intro_title2 => 'Prywatność przede wszystkim';
+  String get onboarding_intro_title1 => 'Analiza ruchu w czasie rzeczywistym';
 
   @override
-  String get onboarding_intro_title3 => 'Działa automatycznie 24/7';
+  String get onboarding_intro_title2 => 'Więcej niż samo liczenie';
+
+  @override
+  String get onboarding_intro_title3 => 'Dzięki AI działającej na urządzeniu';
+
+  @override
+  String get onboarding_intro_title4 => 'Poza urządzeniem';
 
   @override
   String get onboarding_next_action => 'Dalej';

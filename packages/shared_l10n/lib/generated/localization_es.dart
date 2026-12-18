@@ -653,25 +653,36 @@ class LocalizationEs extends Localization {
   String get onboarding_cta_title => '¿A dónde deben ir tus datos?';
 
   @override
+  String get onboarding_free_no_account => 'Gratis. No necesitas una cuenta.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter usa la cámara de tu dispositivo y una IA integrada para detectar personas y vehículos en tiempo real.\\nCon tecnología de detección y seguimiento, cuenta automáticamente el flujo de personas y vehículos — todo se procesa en tu propio dispositivo.';
+      'Comprende de un vistazo el flujo de personas y vehículos.\\nConsulta las tasas por hora, descubre los momentos de mayor actividad y compara los patrones a lo largo del tiempo.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Todo el procesamiento de IA ocurre localmente en tu dispositivo. No se sube ningún video, imagen, rostro ni identidad.\\nSolo se comparten resúmenes anónimos cada 5 minutos, con estadísticas de conteo, ocupación, entradas, salidas y tiempo de permanencia.';
+      'Mide a la vez el tráfico de paso y la permanencia, las entradas y salidas, cuántas personas hay y cuánto tiempo se quedan.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Solo inicia la app y déjala funcionando. Piyuo Counter recopila y guarda automáticamente los datos de tráfico de forma continua.\\nLos resúmenes de datos se guardan cada 5 minutos y se suben cada hora a Piyuo Cloud o a tu propio servidor.';
+      'Solo apunta con la cámara y empieza a contar.\\nLa IA detecta y sigue automáticamente a personas y vehículos en tiempo real directamente en tu dispositivo.';
 
   @override
-  String get onboarding_intro_title1 => 'Conteo de tráfico con IA';
+  String get onboarding_intro_text4 =>
+      'Usa Enviar datos para compartir automáticamente estadísticas de tráfico con Piyuo Cloud o con tu propio servidor y analizarlas en profundidad.\\nSolo se comparten estadísticas anónimas. Tus vídeos e imágenes nunca salen de tu dispositivo.';
 
   @override
-  String get onboarding_intro_title2 => 'Privacidad desde el diseño';
+  String get onboarding_intro_title1 =>
+      'Información del tráfico en tiempo real';
 
   @override
-  String get onboarding_intro_title3 => 'Funciona automáticamente 24/7';
+  String get onboarding_intro_title2 => 'Mucho más que contar';
+
+  @override
+  String get onboarding_intro_title3 => 'Con IA en el dispositivo';
+
+  @override
+  String get onboarding_intro_title4 => 'Más allá de tu dispositivo';
 
   @override
   String get onboarding_next_action => 'Siguiente';

@@ -652,25 +652,37 @@ class LocalizationRo extends Localization {
   String get onboarding_cta_title => 'Unde ar trebui trimise datele dvs.?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Utilizare gratuită. Nu este necesar un cont.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter folosește camera telefonului tău și o IA integrată pentru a recunoaște oameni și vehicule pe loc.\\nCu tehnologie de detectare și urmărire, numără automat fluxul de pietoni și vehicule — totul se procesează chiar pe telefonul tău.';
+      'Înțelege dintr-o privire traficul pietonal și al vehiculelor.\\nVezi valorile orare, descoperă perioadele aglomerate și compară tiparele în timp.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Toată procesarea IA are loc local, pe telefonul tău. Nu se încarcă niciun videoclip, imagine, față sau identitate.\\nSe partajează doar rezumate anonime la fiecare 5 minute, cu statistici despre numărători, ocupare, intrări, ieșiri și timp de ședere.';
+      'Măsoară simultan traficul de trecere și staționarea, intrările și ieșirile, numărul persoanelor prezente și durata șederii.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Este suficient să pornești aplicația și să o lași să ruleze. Piyuo Counter colectează și salvează automat datele de trafic în mod continuu.\\nRezumatele de date sunt salvate la fiecare 5 minute și încărcate în fiecare oră pe Piyuo Cloud sau pe serverul tău propriu.';
+      'Îndreaptă camera și începe numărătoarea.\\nIA detectează și urmărește automat persoane și vehicule în timp real direct pe dispozitivul tău.';
 
   @override
-  String get onboarding_intro_title1 => 'Numărare trafic cu AI';
+  String get onboarding_intro_text4 =>
+      'Folosește trimiterea datelor pentru a partaja automat statisticile de trafic cu Piyuo Cloud sau cu propriul server și pentru a le analiza mai în detaliu.\\nSunt partajate doar statistici anonime. Videoclipurile și imaginile nu părăsesc niciodată dispozitivul.';
 
   @override
-  String get onboarding_intro_title2 => 'Confidențialitate din proiectare';
+  String get onboarding_intro_title1 =>
+      'Perspective în timp real asupra traficului';
 
   @override
-  String get onboarding_intro_title3 => 'Rulează automat 24/7';
+  String get onboarding_intro_title2 => 'Mai mult decât numărare';
+
+  @override
+  String get onboarding_intro_title3 => 'Cu ajutorul IA de pe dispozitiv';
+
+  @override
+  String get onboarding_intro_title4 => 'Dincolo de dispozitivul tău';
 
   @override
   String get onboarding_next_action => 'Următorul';

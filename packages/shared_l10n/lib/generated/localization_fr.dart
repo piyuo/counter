@@ -659,26 +659,35 @@ class LocalizationFr extends Localization {
       'Où vos données doivent-elles être envoyées ?';
 
   @override
+  String get onboarding_free_no_account => 'Gratuit. Aucun compte requis.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter utilise la caméra de votre appareil et une IA embarquée pour repérer les personnes et véhicules en temps réel.\\nGrâce à une technologie de détection et de suivi, elle compte automatiquement le flux de piétons et de véhicules — tout se passe directement sur votre appareil.';
+      'Comprenez d’un coup d’œil les flux de personnes et de véhicules.\\nConsultez les volumes horaires, repérez les périodes de forte affluence et comparez les tendances dans le temps.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Tout le traitement par IA se fait localement sur votre appareil. Aucune vidéo, image, visage ou identité n\'est envoyé.\\nSeuls des résumés anonymes toutes les 5 minutes sont partagés, incluant les statistiques de comptage, occupation, entrées, sorties et durée de présence.';
+      'Mesurez en même temps les flux de passage et le stationnement prolongé, les entrées et les sorties, le nombre de personnes présentes et leur durée de présence.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Il vous suffit de lancer l\'application et de la laisser tourner. Piyuo Counter collecte et enregistre automatiquement les données de trafic en continu.\\nLes résumés de données sont enregistrés toutes les 5 minutes et envoyés chaque heure vers Piyuo Cloud ou votre propre serveur.';
+      'Pointez simplement votre caméra et lancez le comptage.\\nL’IA détecte et suit automatiquement les personnes et les véhicules en temps réel directement sur votre appareil.';
 
   @override
-  String get onboarding_intro_title1 => 'Comptage du trafic par IA';
+  String get onboarding_intro_text4 =>
+      'Utilisez l’envoi de données pour partager automatiquement les statistiques de trafic avec Piyuo Cloud ou votre propre serveur et approfondir leur analyse.\\nSeules des statistiques anonymes sont partagées. Vos vidéos et images ne quittent jamais votre appareil.';
 
   @override
-  String get onboarding_intro_title2 => 'Confidentialité dès la conception';
+  String get onboarding_intro_title1 => 'Aperçu du trafic en temps réel';
 
   @override
-  String get onboarding_intro_title3 =>
-      'Fonctionne automatiquement 24h/24 et 7j/7';
+  String get onboarding_intro_title2 => 'Bien plus que du comptage';
+
+  @override
+  String get onboarding_intro_title3 => 'Grâce à l’IA embarquée';
+
+  @override
+  String get onboarding_intro_title4 => 'Au-delà de votre appareil';
 
   @override
   String get onboarding_next_action => 'Suivant';

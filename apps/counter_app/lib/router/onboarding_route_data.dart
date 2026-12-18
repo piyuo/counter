@@ -28,6 +28,7 @@ import 'package:counter_app/onboarding/invitation_success_screen.dart';
 import 'package:counter_app/onboarding/local_screen.dart';
 import 'package:counter_app/onboarding/onboarding1_screen.dart';
 import 'package:counter_app/onboarding/onboarding2_screen.dart';
+import 'package:counter_app/onboarding/onboarding3_screen.dart';
 import 'package:counter_app/onboarding/onboarding_screen.dart';
 import 'package:counter_app/onboarding/personal_custom_screen.dart';
 import 'package:counter_app/onboarding/personal_custom_success_screen.dart';
@@ -48,7 +49,10 @@ part 'onboarding_route_data.g.dart';
       routes: [
         TypedGoRoute<OnboardingIntroCollectRouteData>(
           path: 'intro_collect',
-          routes: [TypedGoRoute<CameraTestRouteData>(path: 'camera_test')],
+          routes: [
+            TypedGoRoute<OnboardingIntroExploreRouteData>(path: 'intro_explore'),
+            TypedGoRoute<CameraTestRouteData>(path: 'camera_test'),
+          ],
         ),
       ],
     ),
@@ -73,6 +77,13 @@ class OnboardingIntroCollectRouteData extends CupertinoRouteData with $Onboardin
 
   @override
   Widget build(BuildContext context, GoRouterState state) => Onboarding2Screen();
+}
+
+class OnboardingIntroExploreRouteData extends CupertinoRouteData with $OnboardingIntroExploreRouteData {
+  const OnboardingIntroExploreRouteData();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => Onboarding3Screen();
 }
 
 class CameraTestRouteData extends CupertinoRouteData with $CameraTestRouteData {

@@ -618,25 +618,34 @@ class LocalizationZh extends Localization {
   String get onboarding_cta_title => '您的資料要傳送到哪裡？';
 
   @override
-  String get onboarding_intro_text1 =>
-      'Piyuo Counter 用你手機的相機和內建 AI，即時偵測行人和車輛。\\n透過辨識追蹤技術，自動計算車流量與人流量 — 全部都在你的裝置上完成。';
+  String get onboarding_free_no_account => '免費使用，無需註冊帳號。';
 
   @override
-  String get onboarding_intro_text2 =>
-      '所有 AI 運算都在你的裝置上完成，不會上傳任何影片、照片、臉部或身分資訊。\\n只會分享每 5 分鐘一次的匿名統計摘要，內容包含計數、佔用率、進出人次與停留時間等數據。';
+  String get onboarding_intro_text1 =>
+      '一眼掌握人流與車流。\\n查看每小時流量，找出繁忙時段，並比較不同時期的交通模式。';
+
+  @override
+  String get onboarding_intro_text2 => '同時測量經過流量、停留流量、進入與離開人數、現場人數及停留時間。';
 
   @override
   String get onboarding_intro_text3 =>
-      '只要開啟應用程式並讓它持續運作即可。Piyuo Counter 會自動不間斷地收集並儲存交通數據。\\n數據摘要每 5 分鐘儲存一次，並每小時上傳至 Piyuo Cloud 或你自己的伺服器。';
+      '只要將相機對準目標區域即可開始計數。\\nAI 會在你的裝置上即時自動偵測並追蹤人員和車輛。';
 
   @override
-  String get onboarding_intro_title1 => 'AI 人流與車流計數';
+  String get onboarding_intro_text4 =>
+      '使用「傳送資料」功能，自動將交通統計資料分享至 Piyuo Cloud 或你自己的伺服器，以進行深入分析。\\n分享的只有匿名統計資料。影片和影像不會離開你的裝置。';
 
   @override
-  String get onboarding_intro_title2 => '隱私優先設計';
+  String get onboarding_intro_title1 => '即時交通洞察';
 
   @override
-  String get onboarding_intro_title3 => '全天候 24/7 自動運作';
+  String get onboarding_intro_title2 => '不只是計數';
+
+  @override
+  String get onboarding_intro_title3 => '由裝置端 AI 驅動';
+
+  @override
+  String get onboarding_intro_title4 => '不只在你的裝置上';
 
   @override
   String get onboarding_next_action => '下一步';
@@ -1625,25 +1634,34 @@ class LocalizationZhCn extends LocalizationZh {
   String get onboarding_cta_title => '您的数据要发送到哪里？';
 
   @override
-  String get onboarding_intro_text1 =>
-      'Piyuo Counter 用你手机的摄像头和内置 AI，实时识别行人和车辆。\\n通过识别追踪技术，自动计算车流量与人流量 — 全部都在你的设备上完成。';
+  String get onboarding_free_no_account => '免费使用，无需注册账号。';
 
   @override
-  String get onboarding_intro_text2 =>
-      '所有 AI 运算都在你的设备上完成，不会上传任何视频、照片、面部或身份信息。\\n只会分享每 5 分钟一次的匿名统计摘要，内容包含计数、占用率、进出人次与停留时间等数据。';
+  String get onboarding_intro_text1 =>
+      '一眼了解人流与车流。\\n查看每小时流量，找出繁忙时段，并比较不同时间的交通模式。';
+
+  @override
+  String get onboarding_intro_text2 => '同时测量经过流量、停留流量、进入与离开人数、现场人数及停留时间。';
 
   @override
   String get onboarding_intro_text3 =>
-      '只要打开应用程序并让它持续运行即可。Piyuo Counter 会自动不间断地收集并存储交通数据。\\n数据摘要每 5 分钟保存一次，并每小时上传至 Piyuo Cloud 或你自己的服务器。';
+      '只需对准摄像头即可开始计数。\\nAI 会直接在你的设备上实时自动检测并追踪人员和车辆。';
 
   @override
-  String get onboarding_intro_title1 => 'AI 人流与车流计数';
+  String get onboarding_intro_text4 =>
+      '使用“发送数据”功能，可自动将交通统计信息分享至 Piyuo Cloud 或你自己的服务器，以便深入分析。\\n分享的仅是匿名统计信息。视频和图片绝不会离开你的设备。';
 
   @override
-  String get onboarding_intro_title2 => '隐私优先设计';
+  String get onboarding_intro_title1 => '实时交通洞察';
 
   @override
-  String get onboarding_intro_title3 => '全天候 24/7 自动运行';
+  String get onboarding_intro_title2 => '不只是计数';
+
+  @override
+  String get onboarding_intro_title3 => '由设备端 AI 驱动';
+
+  @override
+  String get onboarding_intro_title4 => '超越设备本身';
 
   @override
   String get onboarding_next_action => '下一步';

@@ -644,25 +644,35 @@ class LocalizationEn extends Localization {
   String get onboarding_cta_title => 'Where should your data go?';
 
   @override
+  String get onboarding_free_no_account => 'Free to use. No account required.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter uses your camera and on-device AI to spot people and vehicles in real time.\\nUsing detection and tracking technology, it automatically counts foot traffic and vehicle traffic — all processed right on your device.';
+      'Understand people and vehicle traffic at a glance.\\nSee hourly traffic rates, discover busy periods, and compare traffic patterns over time.';
 
   @override
   String get onboarding_intro_text2 =>
-      'All AI processing happens locally on your device. No video, images, faces, or identities are uploaded.\\nOnly anonymous 5-minute summaries are shared, including counts, occupancy, entries, exits, and dwell time statistics.';
+      'Measure Pass-by Traffic, Lingering Traffic, entries, exits, how many are present, and how long they stay — all at the same time.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Just start the app and leave it running. Piyuo Counter continuously collects and stores traffic data automatically.\\nData summaries are saved every 5 minutes and uploaded hourly to Piyuo Cloud or your own server.';
+      'Simply point your camera and start counting.\\nAI automatically detects and tracks people and vehicles in real time, directly on your device.';
 
   @override
-  String get onboarding_intro_title1 => 'AI Traffic Counting';
+  String get onboarding_intro_text4 =>
+      'Use Send Data to automatically share traffic statistics with Piyuo Cloud or your own server for deeper analysis.\\nOnly anonymous statistics are shared. Your video and images never leave your device.';
 
   @override
-  String get onboarding_intro_title2 => 'Privacy-First by Design';
+  String get onboarding_intro_title1 => 'Real-Time Traffic Insights';
 
   @override
-  String get onboarding_intro_title3 => 'Runs Automatically 24/7';
+  String get onboarding_intro_title2 => 'More Than Just Counting';
+
+  @override
+  String get onboarding_intro_title3 => 'Powered by On-Device AI';
+
+  @override
+  String get onboarding_intro_title4 => 'Go Beyond Your Device';
 
   @override
   String get onboarding_next_action => 'Next';

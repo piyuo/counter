@@ -212,6 +212,12 @@ class OpenOnboarding2 extends NavigationEvent {
   String? get path => OnboardingRoutes.onboardingIntroCollect;
 }
 
+class OpenOnboarding3 extends NavigationEvent {
+  const OpenOnboarding3();
+  @override
+  String? get path => OnboardingRoutes.onboardingIntroExplore;
+}
+
 /// Request to navigate to onboarding camera test screen.
 class OpenOnboardingCameraTest extends NavigationEvent {
   const OpenOnboardingCameraTest();

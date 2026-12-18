@@ -651,25 +651,36 @@ class LocalizationHi extends Localization {
   String get onboarding_cta_title => 'आपका डेटा कहाँ भेजा जाए?';
 
   @override
+  String get onboarding_free_no_account =>
+      'मुफ़्त इस्तेमाल। खाते की ज़रूरत नहीं।';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter आपके फ़ोन के कैमरे और उसी में मौजूद AI से लोगों और वाहनों को तुरंत पहचानता है।\\nपहचान और ट्रैकिंग तकनीक की मदद से, यह पैदल यात्रियों और वाहनों की आवाजाही अपने आप गिनता है — सब कुछ आपके फ़ोन पर ही होता है।';
+      'लोगों और वाहनों की आवाजाही एक नज़र में समझें।\\nहर घंटे का ट्रैफ़िक देखें, व्यस्त समय पहचानें और समय के साथ पैटर्न की तुलना करें।';
 
   @override
   String get onboarding_intro_text2 =>
-      'सारा AI प्रोसेसिंग आपके फ़ोन पर ही होता है। कोई वीडियो, तस्वीर, चेहरा या पहचान अपलोड नहीं की जाती।\\nसिर्फ़ हर 5 मिनट में गुमनाम सारांश साझा किया जाता है, जिसमें गिनती, अधिभोग, प्रवेश, निकास, और ठहराव समय के आँकड़े शामिल हैं।';
+      'एक साथ गुज़रने वाला यातायात और ठहराव, प्रवेश और निकास, मौजूद लोगों की संख्या और उनके रुकने का समय मापें.';
 
   @override
   String get onboarding_intro_text3 =>
-      'बस ऐप शुरू करें और उसे चलने दें। Piyuo Counter अपने आप लगातार ट्रैफ़िक डेटा इकट्ठा करता और सहेजता है।\\nडेटा सारांश हर 5 मिनट में सहेजा जाता है और हर घंटे Piyuo Cloud या आपके अपने सर्वर पर अपलोड होता है।';
+      'बस कैमरा सामने रखें और गिनती शुरू करें।\\nAI सीधे आपके डिवाइस पर लोगों और वाहनों को रियल-टाइम में अपने आप पहचानता और ट्रैक करता है।';
 
   @override
-  String get onboarding_intro_title1 => 'एआई ट्रैफ़िक गणना';
+  String get onboarding_intro_text4 =>
+      'गहन विश्लेषण के लिए Send Data का उपयोग करके ट्रैफ़िक के आँकड़े अपने आप Piyuo Cloud या अपने सर्वर से साझा करें।\\nकेवल गुमनाम आँकड़े साझा किए जाते हैं। आपके वीडियो और तस्वीरें कभी भी डिवाइस से बाहर नहीं जाते।';
 
   @override
-  String get onboarding_intro_title2 => 'डिज़ाइन से ही गोपनीयता';
+  String get onboarding_intro_title1 => 'रियल-टाइम ट्रैफ़िक जानकारी';
 
   @override
-  String get onboarding_intro_title3 => '24/7 अपने आप चलता है';
+  String get onboarding_intro_title2 => 'सिर्फ़ गिनती से बढ़कर';
+
+  @override
+  String get onboarding_intro_title3 => 'डिवाइस पर AI से संचालित';
+
+  @override
+  String get onboarding_intro_title4 => 'अपने डिवाइस से आगे';
 
   @override
   String get onboarding_next_action => 'अगला';

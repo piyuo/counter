@@ -644,25 +644,37 @@ class LocalizationVi extends Localization {
   String get onboarding_cta_title => 'Dữ liệu của bạn sẽ được gửi đến đâu?';
 
   @override
+  String get onboarding_free_no_account =>
+      'Miễn phí sử dụng. Không cần tài khoản.';
+
+  @override
   String get onboarding_intro_text1 =>
-      'Piyuo Counter dùng camera thiết bị và AI tích hợp để nhận diện người và xe cộ ngay lập tức.\\nNhờ công nghệ nhận diện và theo dõi, ứng dụng tự động đếm lưu lượng người đi bộ và phương tiện — tất cả xử lý ngay trên thiết bị của bạn.';
+      'Nắm bắt lưu lượng người và xe chỉ trong nháy mắt.\\nXem lưu lượng theo giờ, tìm thời điểm đông đúc và so sánh xu hướng theo thời gian.';
 
   @override
   String get onboarding_intro_text2 =>
-      'Toàn bộ xử lý AI diễn ra ngay trên thiết bị của bạn. Không có video, hình ảnh, khuôn mặt hay danh tính nào được tải lên.\\nChỉ có bản tóm tắt ẩn danh mỗi 5 phút được chia sẻ, bao gồm thống kê số lượng, mức độ chiếm dụng, lượt vào, lượt ra và thời gian lưu lại.';
+      'Đo đồng thời lưu lượng đi qua và lưu lại, số lượt vào ra, số người đang có mặt và thời gian họ ở lại.';
 
   @override
   String get onboarding_intro_text3 =>
-      'Chỉ cần mở ứng dụng và để nó chạy. Piyuo Counter sẽ tự động liên tục thu thập và lưu trữ dữ liệu giao thông.\\nBản tóm tắt dữ liệu được lưu mỗi 5 phút và tải lên Piyuo Cloud hoặc máy chủ riêng của bạn mỗi giờ.';
+      'Chỉ cần hướng camera và bắt đầu đếm.\\nAI tự động nhận diện và theo dõi người cùng phương tiện theo thời gian thực ngay trên thiết bị của bạn.';
 
   @override
-  String get onboarding_intro_title1 => 'Đếm lưu lượng bằng AI';
+  String get onboarding_intro_text4 =>
+      'Sử dụng tính năng Gửi dữ liệu để tự động chia sẻ số liệu lưu lượng với Piyuo Cloud hoặc máy chủ riêng để phân tích chuyên sâu hơn.\\nChỉ số liệu ẩn danh được chia sẻ. Video và hình ảnh không bao giờ rời khỏi thiết bị của bạn.';
 
   @override
-  String get onboarding_intro_title2 => 'Ưu tiên quyền riêng tư';
+  String get onboarding_intro_title1 =>
+      'Thông tin lưu lượng theo thời gian thực';
 
   @override
-  String get onboarding_intro_title3 => 'Tự động hoạt động 24/7';
+  String get onboarding_intro_title2 => 'Không chỉ là đếm';
+
+  @override
+  String get onboarding_intro_title3 => 'Vận hành bằng AI trên thiết bị';
+
+  @override
+  String get onboarding_intro_title4 => 'Vượt ra ngoài thiết bị của bạn';
 
   @override
   String get onboarding_next_action => 'Tiếp theo';
