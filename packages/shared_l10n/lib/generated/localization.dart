@@ -1419,11 +1419,23 @@ abstract class Localization {
   /// **'Delivered'**
   String get payloads_screen_delivered;
 
+  /// No description provided for @payloads_screen_dwell_time_group.
+  ///
+  /// In en, this message translates to:
+  /// **'Dwell Time'**
+  String get payloads_screen_dwell_time_group;
+
   /// No description provided for @payloads_screen_failed_load.
   ///
   /// In en, this message translates to:
   /// **'Failed to load recent payloads'**
   String get payloads_screen_failed_load;
+
+  /// No description provided for @payloads_screen_footer_period.
+  ///
+  /// In en, this message translates to:
+  /// **'5-minute observation'**
+  String get payloads_screen_footer_period;
 
   /// No description provided for @payloads_screen_frame_processed.
   ///
@@ -1449,11 +1461,17 @@ abstract class Localization {
   /// **'No payloads yet.'**
   String get payloads_screen_no_payloads;
 
-  /// No description provided for @payloads_screen_partial.
+  /// No description provided for @payloads_screen_observation_quality.
   ///
   /// In en, this message translates to:
-  /// **'Window ended early (partial)'**
-  String get payloads_screen_partial;
+  /// **'Observation Quality'**
+  String get payloads_screen_observation_quality;
+
+  /// No description provided for @payloads_screen_occupancy_group.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupancy'**
+  String get payloads_screen_occupancy_group;
 
   /// No description provided for @payloads_screen_partially.
   ///
@@ -1479,6 +1497,12 @@ abstract class Localization {
   /// **'Process FPS'**
   String get payloads_screen_process_fps;
 
+  /// No description provided for @payloads_screen_report_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic Observation'**
+  String get payloads_screen_report_title;
+
   /// No description provided for @payloads_screen_resend.
   ///
   /// In en, this message translates to:
@@ -1502,6 +1526,12 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Recent Payloads'**
   String get payloads_screen_title;
+
+  /// No description provided for @payloads_screen_traffic_group.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic'**
+  String get payloads_screen_traffic_group;
 
   /// No description provided for @personal_custom_screen_api_documentation_action.
   ///

@@ -1,27 +1,22 @@
 // TOC:
-// - PayloadDetailScreen: per-payload analytics screen routed by payloadId
-//   Redesigned to use traditional list widgets (ListView/Card/ListTile)
-//   instead of custom panel/progress-bar controls, for easier scanning.
+// - PayloadDetailScreen: compact, receipt-style report for one observation.
 
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/utils/format_compact_duration.dart';
 import 'package:counter_app/control_panel/utils/format_percent.dart';
 import 'package:counter_app/control_panel/widgets/payloads_screen_helper.dart';
-import 'package:counter_app/providers/recent_payloads_provider.dart';
+import 'package:counter_app/providers/payloads_provider.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:liquid_glass_widgets/widgets/feedback/glass_progress_indicator.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
-/// Traffic-light color for a coverage/confidence percentage, so a bad
-/// window is visible at a glance without reading the number.
-Color _percentColor(double percent) {
-  if (percent >= 90) return Colors.green.shade600;
-  if (percent >= 70) return Colors.orange.shade700;
-  return Colors.red.shade600;
-}
+const _reportInk = Color(0xFF20262D);
+const _reportSecondaryInk = Color(0xFF606A73);
+const _reportDivider = Color(0xFFE1E5E8);
+const _coverageColor = Color(0xFF397867);
 
 class PayloadDetailScreen extends ConsumerStatefulWidget {
   const PayloadDetailScreen({required this.payloadId, super.key});
@@ -50,7 +45,7 @@ class _PayloadDetailScreenState extends ConsumerState<PayloadDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final payloadsAsync = ref.watch(recentPayloadsProvider);
+    final payloadsAsync = ref.watch(payloadsProvider);
     final appState = ref.watch(core_domain.appProvider).asData?.value;
     if (appState == null) return const SizedBox.shrink();
 
@@ -62,7 +57,7 @@ class _PayloadDetailScreenState extends ConsumerState<PayloadDetailScreen> {
               onPressed: _isResending
                   ? null
                   : () async {
-                      final payloads = await ref.read(recentPayloadsProvider.future);
+                      final payloads = await ref.read(payloadsProvider.future);
                       if (!context.mounted) return;
                       final pendingPayload = core_domain.findPendingPayloadById(payloads, widget.payloadId);
                       if (pendingPayload == null) {
@@ -92,65 +87,87 @@ class _PayloadDetailScreenState extends ConsumerState<PayloadDetailScreen> {
           final start = observation.dateTime;
           final locale = Localizations.localeOf(context).toString();
           final dayFmt = DateFormat.yMMMMd(locale);
-          final hourFmt = DateFormat.jm(locale);
+          final hourFmt = DateFormat('HH:mm', locale);
           final coveragePercent = (observation.coverageRatio * 100.0).clamp(0.0, 100.0);
           final missingSeconds = observation.missingSeconds;
 
           return ListView(
             controller: scrollController,
-            padding: const EdgeInsets.symmetric(vertical: feature_pip.kScrollContentAppbarPadding),
+            padding: const EdgeInsets.fromLTRB(12, feature_pip.kScrollContentAppbarPadding, 12, 16),
             children: [
-              feature_pip.PipHeader(
-                icon: Icons.bar_chart,
-                title: '${dayFmt.format(start)} ${hourFmt.format(start)}',
-                subtitle: payloadDeliveryStatusDescription(context, pendingPayload, hourFmt),
-              ),
-              _SectionHeader('ID ${observation.id}'),
-              _SummaryTile(
-                label: context.l.payloads_screen_coverage,
-                value: formatPercent(context, coveragePercent),
-                valueColor: _percentColor(coveragePercent),
-                subtitle: coveragePercent < 100 ? context.l.payloads_screen_partial : null,
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: coveragePercent / 100.0,
-                    minHeight: 6,
-                    backgroundColor: _percentColor(coveragePercent).withValues(alpha: 0.2),
-                    color: _percentColor(coveragePercent),
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 640),
+                  child: Material(
+                    color: Colors.white,
+                    clipBehavior: Clip.antiAlias,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _ReportHeader(
+                            date: dayFmt.format(start),
+                            timeRange:
+                                '${hourFmt.format(start)}–${hourFmt.format(start.add(core_domain.kWindowDuration))}',
+                            deliveryStatus: payloadDeliveryStatusDescription(context, pendingPayload, hourFmt),
+                            observationId: '${observation.id}',
+                          ),
+                          const _ReportDivider(),
+                          _ReportSectionHeading(context.l.payloads_screen_observation_quality),
+                          _ReportRow(
+                            label: context.l.payloads_screen_coverage,
+                            value: formatPercent(context, coveragePercent),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 4),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(3),
+                              child: LinearProgressIndicator(
+                                value: coveragePercent / 100.0,
+                                minHeight: 5,
+                                backgroundColor: const Color(0xFFE5ECE9),
+                                color: _coverageColor,
+                              ),
+                            ),
+                          ),
+                          _ReportRow(
+                            label: context.l.payloads_screen_missing_time,
+                            value: formatCompactDuration(context, missingSeconds),
+                          ),
+                          _ReportRow(
+                            label: context.l.payloads_screen_confidence,
+                            value: formatPercent(context, observation.confidenceRatio * 100),
+                          ),
+                          _ReportRow(
+                            label: context.l.payloads_screen_process_fps,
+                            value: (observation.frameCount / core_domain.kWindowDuration.inSeconds).toStringAsFixed(2),
+                          ),
+                          _ReportRow(
+                            label: context.l.payloads_screen_frame_processed,
+                            value: '${observation.frameCount}',
+                          ),
+                          for (final area in observation.areas) ...[const _ReportDivider(), _AreaReport(area: area)],
+                          const _ReportDivider(),
+                          const SizedBox(height: 5),
+                          const Text(
+                            'Piyuo Counter',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: _reportSecondaryInk, fontSize: 12, fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            context.l.payloads_screen_footer_period,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: _reportSecondaryInk, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
-              const SizedBox(height: 8),
-              _SummaryTile(
-                label: context.l.payloads_screen_process_fps,
-                value: (observation.frameCount / core_domain.kWindowDuration.inSeconds).toStringAsFixed(2),
-              ),
-              _SummaryTile(
-                label: context.l.payloads_screen_confidence,
-                value: formatPercent(context, observation.confidenceRatio * 100),
-                valueColor: _percentColor(observation.confidenceRatio * 100),
-              ),
-              _SummaryTile(label: context.l.payloads_screen_frame_processed, value: '${observation.frameCount}'),
-              _SummaryTile(
-                label: context.l.payloads_screen_missing_time,
-                value: formatCompactDuration(context, missingSeconds),
-              ),
-              Divider(height: 32, color: Theme.of(context).dividerColor.withValues(alpha: 0.4)),
-              for (var i = 0; i < observation.areas.length; i++) ...[
-                if (i > 0)
-                  Divider(
-                    height: 24,
-                    indent: 16,
-                    endIndent: 16,
-                    color: Theme.of(context).dividerColor.withValues(alpha: 0.4),
-                  ),
-                _AreaListItem(area: observation.areas[i]),
-              ],
-              const SizedBox(height: 24),
             ],
           );
         },
@@ -159,89 +176,124 @@ class _PayloadDetailScreenState extends ConsumerState<PayloadDetailScreen> {
   }
 }
 
-/// Bold caption used to separate major sections in the list.
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader(this.text);
+class _ReportHeader extends StatelessWidget {
+  const _ReportHeader({
+    required this.date,
+    required this.timeRange,
+    required this.deliveryStatus,
+    required this.observationId,
+  });
 
-  final String text;
+  final String date;
+  final String timeRange;
+  final String deliveryStatus;
+  final String observationId;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Icon(Icons.bar_chart, size: 20, color: _reportInk),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                context.l.payloads_screen_report_title,
+                style: const TextStyle(color: _reportInk, fontSize: 20, fontWeight: FontWeight.w600),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Text(
+          date,
+          style: const TextStyle(color: _reportInk, fontSize: 15, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          timeRange,
+          style: const TextStyle(color: _reportInk, fontSize: 16, fontFeatures: [FontFeature.tabularFigures()]),
+        ),
+        const SizedBox(height: 6),
+        Text(deliveryStatus, style: const TextStyle(color: _reportSecondaryInk, fontSize: 13)),
+        const SizedBox(height: 2),
+        Text(
+          'ID $observationId',
+          style: const TextStyle(
+            color: _reportSecondaryInk,
+            fontSize: 12,
+            fontFeatures: [FontFeature.tabularFigures()],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ReportSectionHeading extends StatelessWidget {
+  const _ReportSectionHeading(this.label);
+
+  final String label;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      padding: const EdgeInsets.only(top: 8, bottom: 3),
       child: Text(
-        text,
-        style:
-            Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold) ??
-            const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        label,
+        style: const TextStyle(color: _reportInk, fontSize: 13, fontWeight: FontWeight.w600),
       ),
     );
   }
 }
 
-/// One label/value row. Label is muted (secondary) so the eye lands on the
-/// value; the value uses tabular figures so digits line up vertically
-/// across rows regardless of digit count.
-class _MetricRow extends StatelessWidget {
-  const _MetricRow({required this.label, required this.value, this.icon, this.iconColor});
+class _ReportRow extends StatelessWidget {
+  const _ReportRow({required this.label, required this.value});
 
   final String label;
   final String value;
-  final IconData? icon;
-  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final mutedLabel = theme.textTheme.bodyLarge?.color?.withValues(alpha: 0.6);
-    final valueStyle = theme.listTileTheme.leadingAndTrailingTextStyle?.copyWith(
-      fontWeight: FontWeight.w700,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-    return ListTile(
-      leading: icon != null ? Icon(icon, size: 22, color: iconColor ?? theme.colorScheme.primary) : null,
-      minLeadingWidth: 0,
-      title: Text(label, style: TextStyle(fontSize: 16, color: mutedLabel)),
-      trailing: Text(value, style: valueStyle),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Text(label, style: const TextStyle(color: _reportSecondaryInk, fontSize: 14)),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            value,
+            textAlign: TextAlign.end,
+            style: const TextStyle(
+              color: _reportInk,
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+              fontFeatures: [FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
 
-/// One label/value row for top-level payload stats, with an optional
-/// subtitle and value color (used for coverage/confidence warnings).
-class _SummaryTile extends StatelessWidget {
-  const _SummaryTile({required this.label, required this.value, this.subtitle, this.valueColor});
-
-  final String label;
-  final String value;
-  final String? subtitle;
-  final Color? valueColor;
+class _ReportDivider extends StatelessWidget {
+  const _ReportDivider();
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final mutedLabel = theme.textTheme.bodyLarge?.color?.withValues(alpha: 0.6);
-    final valueStyle = theme.listTileTheme.leadingAndTrailingTextStyle?.copyWith(
-      fontWeight: FontWeight.w700,
-      color: valueColor,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-    return ListTile(
-      title: Text(label, style: TextStyle(fontSize: 16, color: mutedLabel)),
-      subtitle: subtitle != null
-          ? Text(subtitle!, style: TextStyle(fontSize: 13, color: Colors.orange.shade700))
-          : null,
-      trailing: Text(value, style: valueStyle),
-    );
-  }
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.symmetric(vertical: 8),
+    child: Divider(height: 1, color: _reportDivider),
+  );
 }
 
-/// Renders one [AreaPayload] as a plain, transparent list section: a bold
-/// "Area N" caption followed by its metrics, grouped under small uppercase
-/// captions (Traffic / Presence / Occupancy / Dwell time) so related
-/// numbers are visually clustered instead of one long flat list.
-class _AreaListItem extends StatelessWidget {
-  const _AreaListItem({required this.area});
+class _AreaReport extends StatelessWidget {
+  const _AreaReport({required this.area});
 
   final core_domain.AreaActivityPayload area;
 
@@ -250,25 +302,31 @@ class _AreaListItem extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionHeader('${context.l.payloads_screen_area} ${area.areaId}'),
-        _MetricRow(label: context.l.pass_by, value: '${area.passBy}', icon: Icons.moving, iconColor: Colors.blueGrey),
-        _MetricRow(
-          label: context.l.stagnant,
-          value: '${area.stagnant}',
-          icon: Icons.accessibility_new_outlined,
-          iconColor: Colors.blue.shade600,
+        Padding(
+          padding: const EdgeInsets.only(top: 2, bottom: 4),
+          child: Text(
+            '${context.l.payloads_screen_area} ${area.areaId}',
+            style: const TextStyle(color: _reportInk, fontSize: 18, fontWeight: FontWeight.w600),
+          ),
         ),
-        _MetricRow(label: context.l.entry, value: '${area.entry}', icon: Icons.login, iconColor: Colors.green.shade600),
-        _MetricRow(label: context.l.exit, value: '${area.exit}', icon: Icons.logout, iconColor: Colors.orange.shade700),
-        _MetricRow(label: context.l.appear, value: '${area.appear}'),
-        _MetricRow(label: context.l.disappear, value: '${area.disappear}'),
-        _MetricRow(label: context.l.occupancy_mean, value: area.occupancyMean.toStringAsFixed(2)),
-        _MetricRow(label: context.l.occupancy_max, value: '${area.occupancyMax}'),
-        _MetricRow(
+        _ReportSectionHeading(context.l.payloads_screen_traffic_group),
+        _ReportRow(label: context.l.pass_by, value: '${area.passBy}'),
+        _ReportRow(label: context.l.stagnant, value: '${area.stagnant}'),
+        _ReportRow(label: context.l.entry, value: '${area.entry}'),
+        _ReportRow(label: context.l.exit, value: '${area.exit}'),
+        _ReportRow(label: context.l.appear, value: '${area.appear}'),
+        _ReportRow(label: context.l.disappear, value: '${area.disappear}'),
+        const _ReportDivider(),
+        _ReportSectionHeading(context.l.payloads_screen_occupancy_group),
+        _ReportRow(label: context.l.occupancy_mean, value: area.occupancyMean.toStringAsFixed(2)),
+        _ReportRow(label: context.l.occupancy_max, value: '${area.occupancyMax}'),
+        const _ReportDivider(),
+        _ReportSectionHeading(context.l.payloads_screen_dwell_time_group),
+        _ReportRow(
           label: context.l.dwell_time_mean,
           value: formatCompactDuration(context, area.dwellMeanSeconds.round()),
         ),
-        _MetricRow(label: context.l.dwell_time_max, value: formatCompactDuration(context, area.dwellMaxSeconds)),
+        _ReportRow(label: context.l.dwell_time_max, value: formatCompactDuration(context, area.dwellMaxSeconds)),
       ],
     );
   }

@@ -732,7 +732,13 @@ class LocalizationHi extends Localization {
   String get payloads_screen_delivered => 'वितरित';
 
   @override
+  String get payloads_screen_dwell_time_group => 'ठहरने का समय';
+
+  @override
   String get payloads_screen_failed_load => 'हाल के पेलोड लोड करने में विफल';
+
+  @override
+  String get payloads_screen_footer_period => '5 मिनट का अवलोकन';
 
   @override
   String get payloads_screen_frame_processed => 'प्रोसेस किए गए फ़्रेम';
@@ -747,7 +753,10 @@ class LocalizationHi extends Localization {
   String get payloads_screen_no_payloads => 'अभी तक कोई पेलोड नहीं।';
 
   @override
-  String get payloads_screen_partial => 'विंडो जल्दी समाप्त हुई (आंशिक)';
+  String get payloads_screen_observation_quality => 'अवलोकन गुणवत्ता';
+
+  @override
+  String get payloads_screen_occupancy_group => 'अधिभोग';
 
   @override
   String get payloads_screen_partially => 'आंशिक रूप से वितरित';
@@ -762,6 +771,9 @@ class LocalizationHi extends Localization {
   String get payloads_screen_process_fps => 'प्रोसेस FPS';
 
   @override
+  String get payloads_screen_report_title => 'यातायात अवलोकन';
+
+  @override
   String get payloads_screen_resend => 'फिर भेजें';
 
   @override
@@ -773,6 +785,9 @@ class LocalizationHi extends Localization {
 
   @override
   String get payloads_screen_title => 'हाल के पेलोड';
+
+  @override
+  String get payloads_screen_traffic_group => 'यातायात';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API दस्तावेज़';

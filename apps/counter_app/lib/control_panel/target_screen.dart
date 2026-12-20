@@ -27,21 +27,21 @@ class DetectionTypeScreen extends ConsumerWidget {
             ),
           ),
           data: (appState) {
-            final currentDetection = appState.detectionType;
+            final target = appState.target;
             final options = <_DetectionTypeOption>[
               _DetectionTypeOption(
                 title: context.l.detection_type_people,
                 subtitle: context.l.detection_type_people_help,
                 icon: Icons.directions_walk,
-                matches: (detection) => detection == core_domain.DetectionType.people,
-                detection: core_domain.DetectionType.people,
+                matches: (detection) => detection == core_domain.Target.people,
+                detection: core_domain.Target.people,
               ),
               _DetectionTypeOption(
                 title: context.l.detection_type_vehicle,
                 subtitle: context.l.detection_type_vehicle_help,
                 icon: Icons.directions_car,
-                matches: (detection) => detection == core_domain.DetectionType.vehicle,
-                detection: core_domain.DetectionType.vehicle,
+                matches: (detection) => detection == core_domain.Target.vehicle,
+                detection: core_domain.Target.vehicle,
               ),
             ];
 
@@ -61,7 +61,7 @@ class DetectionTypeScreen extends ConsumerWidget {
                         for (var index = 0; index < options.length; index++) ...[
                           _DetectionTypeTile(
                             option: options[index],
-                            selected: options[index].matches(currentDetection),
+                            selected: options[index].matches(target),
                             onTap: () async {
                               await ref
                                   .read(core_domain.appProvider.notifier)
@@ -98,8 +98,8 @@ class _DetectionTypeOption {
   final String title;
   final String subtitle;
   final IconData icon;
-  final bool Function(core_domain.DetectionType detection) matches;
-  final core_domain.DetectionType detection;
+  final bool Function(core_domain.Target detection) matches;
+  final core_domain.Target detection;
 }
 
 class _DetectionTypeTile extends StatelessWidget {

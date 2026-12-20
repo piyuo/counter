@@ -22,9 +22,8 @@ List<RouteBase> get $appRoutes => [
   $targetRouteData,
   $uploadLogsRouteData,
   $uploadLogDetailRouteData,
-  $recentPayloadsRouteData,
+  $payloadsRouteData,
   $metricDetailRouteData,
-  $recentPayloadHourRouteData,
   $recentPayloadDetailRouteData,
   $languageRouteData,
   $liveUrlRouteData,
@@ -450,18 +449,18 @@ mixin $UploadLogDetailRouteData on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $recentPayloadsRouteData => GoRouteData.$route(
-  path: '/recent-payloads',
+RouteBase get $payloadsRouteData => GoRouteData.$route(
+  path: '/payloads',
   hasOverriddenOnExit: false,
-  factory: $RecentPayloadsRouteData._fromState,
+  factory: $PayloadsRouteData._fromState,
 );
 
-mixin $RecentPayloadsRouteData on GoRouteData {
-  static RecentPayloadsRouteData _fromState(GoRouterState state) =>
-      const RecentPayloadsRouteData();
+mixin $PayloadsRouteData on GoRouteData {
+  static PayloadsRouteData _fromState(GoRouterState state) =>
+      const PayloadsRouteData();
 
   @override
-  String get location => GoRouteData.$location('/recent-payloads');
+  String get location => GoRouteData.$location('/payloads');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -511,44 +510,8 @@ mixin $MetricDetailRouteData on GoRouteData {
   void replace(BuildContext context) => context.replace(location);
 }
 
-RouteBase get $recentPayloadHourRouteData => GoRouteData.$route(
-  path: '/recent-payloads/hour/:year/:month/:day/:hour',
-  hasOverriddenOnExit: false,
-  factory: $RecentPayloadHourRouteData._fromState,
-);
-
-mixin $RecentPayloadHourRouteData on GoRouteData {
-  static RecentPayloadHourRouteData _fromState(GoRouterState state) =>
-      RecentPayloadHourRouteData(
-        year: int.parse(state.pathParameters['year']!),
-        month: int.parse(state.pathParameters['month']!),
-        day: int.parse(state.pathParameters['day']!),
-        hour: int.parse(state.pathParameters['hour']!),
-      );
-
-  RecentPayloadHourRouteData get _self => this as RecentPayloadHourRouteData;
-
-  @override
-  String get location => GoRouteData.$location(
-    '/recent-payloads/hour/${Uri.encodeComponent(_self.year.toString())}/${Uri.encodeComponent(_self.month.toString())}/${Uri.encodeComponent(_self.day.toString())}/${Uri.encodeComponent(_self.hour.toString())}',
-  );
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
 RouteBase get $recentPayloadDetailRouteData => GoRouteData.$route(
-  path: '/recent-payloads/payload/:payloadId',
+  path: '/payloads/payload/:payloadId',
   hasOverriddenOnExit: false,
   factory: $RecentPayloadDetailRouteData._fromState,
 );
@@ -564,7 +527,7 @@ mixin $RecentPayloadDetailRouteData on GoRouteData {
 
   @override
   String get location => GoRouteData.$location(
-    '/recent-payloads/payload/${Uri.encodeComponent(_self.payloadId)}',
+    '/payloads/payload/${Uri.encodeComponent(_self.payloadId)}',
   );
 
   @override

@@ -7,9 +7,9 @@ import 'package:core_runtime/core_runtime.dart' as core_runtime;
 import 'package:counter_app/control_panel/widgets/metrics_cards.dart';
 import 'package:counter_app/control_panel/widgets/metrics_utils.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart' as shared_l10n;
 
 const _kWhiteBoardColor = Color(0xFFF5F5F5);
@@ -53,7 +53,7 @@ class MetricsDashboard extends ConsumerWidget {
                   ],
                 ),
                 onTap: () {
-                  ref.push(const core_domain.OpenPayloadsRecent());
+                  ref.push(const core_domain.OpenPayloads());
                 },
               ),
             ],

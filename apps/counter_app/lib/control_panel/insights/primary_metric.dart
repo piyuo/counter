@@ -49,8 +49,8 @@ class PrimaryMetric extends ConsumerWidget {
     final metricColor = formatObservationStatusColor(context, observationStatus);
     final primary = data.primaryValue;
     final appState = ref.watch(core_domain.appProvider).asData?.value;
-    final detectionType = appState?.detectionType;
-    final unit = primary == null ? '' : formatDashboardMetricUnit(context, data.metric, detectionType, primary);
+    final target = appState?.target;
+    final unit = primary == null ? '' : formatDashboardMetricUnit(context, data.metric, target, primary);
     TextStyle primaryMetricStyle = core_domain.isHourlyRate(data.metric)
         ? primaryMetricStyleBig
         : primaryMetricStyleSmall;
@@ -108,12 +108,7 @@ class PrimaryMetric extends ConsumerWidget {
             InsightComparisonIndicator(
               primaryValue: primary,
               comparisonValue: data.comparisonValue,
-              comparisonLabel: formatDashboardMetricValueUnit(
-                context,
-                data.metric,
-                data.comparisonValue,
-                detectionType,
-              ),
+              comparisonLabel: formatDashboardMetricValueUnit(context, data.metric, data.comparisonValue, target),
               showPercentOrLabel: showPercentOrLabel,
               onClick: onComparisonIndicatorClick,
             ),

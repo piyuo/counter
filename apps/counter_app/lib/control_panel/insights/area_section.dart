@@ -19,7 +19,7 @@ class AreaSection extends StatefulWidget {
   final core_domain.TrafficPeriod comparisonPeriod;
   final ValueChanged<core_domain.TrafficPeriod> onComparisonChanged;
   final core_domain.ObservationStatus observationStatus;
-  final core_domain.DetectionType? detectionType;
+  final core_domain.Target? detectionType;
 
   @override
   State<AreaSection> createState() => _AreaSectionState();

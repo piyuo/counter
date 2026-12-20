@@ -6,7 +6,7 @@ import '../state/models/upload_config.dart';
 import 'models/telemetry_response.dart';
 
 typedef ServerConfigOverrideApplier = Future<void> Function({
-  DetectionType? detectionType,
+  Target? detectionType,
   DetectionParams? detectionParams,
   UploadConfig? deliveryConfig,
 });

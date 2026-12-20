@@ -103,7 +103,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
 
   List<ObservationTile> buildHourlyObservations(
     core_domain.ObservationSeries? observations,
-    core_domain.DetectionType detectionType,
+    core_domain.Target detectionType,
     DateFormat timeFormat,
   ) {
     if (observations == null || observations.isEmpty) return [];
@@ -145,7 +145,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
   List<ObservationTile> buildBusinessPeriodObservations(
     core_domain.ObservationSeries? observations,
     List<core_domain.BusinessPeriod> businessPeriods,
-    core_domain.DetectionType detectionType,
+    core_domain.Target detectionType,
     DateFormat timeFormat,
   ) {
     final now = DateTime.now();
@@ -190,7 +190,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
 
   ObservationTile _buildBusinessPeriodTile(
     DashboardBusinessPeriodGroup group,
-    core_domain.DetectionType detectionType,
+    core_domain.Target detectionType,
     DateFormat timeFormat,
     bool showInProgress,
   ) {
@@ -281,15 +281,10 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
                   observations: observations,
                   useRealtime: isCurrentDateSelection,
                 ),
-                ...buildBusinessPeriodObservations(
-                  observations,
-                  appState.businessPeriods,
-                  appState.detectionType,
-                  timeFormat,
-                ),
+                ...buildBusinessPeriodObservations(observations, appState.businessPeriods, appState.target, timeFormat),
                 //                if (businessPeriodTiles.isNotEmpty)
                 //                const Padding(padding: EdgeInsets.fromLTRB(16, 8, 16, 16), child: Divider(height: 1)),
-                ...buildHourlyObservations(observations, appState.detectionType, timeFormat),
+                ...buildHourlyObservations(observations, appState.target, timeFormat),
                 if (observations != null && observations.isNotEmpty)
                   feature_pip.PipPanel(
                     padding: const EdgeInsets.symmetric(vertical: 8),
@@ -313,7 +308,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
                     amount: total,
                     coveredSeconds: totalCoveredSeconds,
                     metric: widget.metric,
-                    detectionType: appState.detectionType,
+                    detectionType: appState.target,
                   ),
               ],
             ),
@@ -347,7 +342,7 @@ class _PrimaryMetricDetailState extends ConsumerState<_PrimaryMetricDetail> {
   @override
   Widget build(BuildContext context) {
     final appState = ref.watch(core_domain.appProvider).asData?.value;
-    final detectionType = appState?.detectionType;
+    final detectionType = appState?.target;
     final core_domain.ObservationSeries? recentHourObservations;
     if (widget.useRealtime) {
       ref.watch(core_domain.dashboardStateProvider);

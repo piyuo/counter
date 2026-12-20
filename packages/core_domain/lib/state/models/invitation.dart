@@ -22,7 +22,7 @@ abstract class Invitation with _$Invitation {
     required String bearerToken,
     BusinessPiyuoServer? businessPiyuoServer,
     BusinessCustomServer? businessCustomServer,
-    DetectionType? detection,
+    Target? detection,
     DetectionParams? detectionParams,
     UploadConfig? uploadConfig,
   }) = _Invitation;
@@ -55,7 +55,7 @@ Invitation createDummyInvitation({
       'Mount the device in the designated location and aim the camera toward street traffic for pedestrian counting.',
   BusinessPiyuoServer? businessPiyuoServer,
   BusinessCustomServer? businessCustomServer,
-  DetectionType? detection,
+  Target? detection,
   DetectionParams? detectionParams,
   UploadConfig? uploadConfig,
 }) {

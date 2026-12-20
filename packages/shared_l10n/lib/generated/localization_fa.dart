@@ -730,7 +730,13 @@ class LocalizationFa extends Localization {
   String get payloads_screen_delivered => 'تحویل شد';
 
   @override
+  String get payloads_screen_dwell_time_group => 'مدت ماندگاری';
+
+  @override
   String get payloads_screen_failed_load => 'بارگیری بسته‌های اخیر ناموفق بود';
+
+  @override
+  String get payloads_screen_footer_period => 'مشاهده ۵ دقیقه‌ای';
 
   @override
   String get payloads_screen_frame_processed => 'فریم‌های پردازش‌شده';
@@ -745,7 +751,10 @@ class LocalizationFa extends Localization {
   String get payloads_screen_no_payloads => 'هنوز بسته‌ای وجود ندارد.';
 
   @override
-  String get payloads_screen_partial => 'بازه زودتر پایان یافت (ناقص)';
+  String get payloads_screen_observation_quality => 'کیفیت مشاهده';
+
+  @override
+  String get payloads_screen_occupancy_group => 'اشغال';
 
   @override
   String get payloads_screen_partially => 'تحویل جزئی';
@@ -760,6 +769,9 @@ class LocalizationFa extends Localization {
   String get payloads_screen_process_fps => 'FPS پردازش';
 
   @override
+  String get payloads_screen_report_title => 'گزارش مشاهده تردد';
+
+  @override
   String get payloads_screen_resend => 'ارسال مجدد';
 
   @override
@@ -772,6 +784,9 @@ class LocalizationFa extends Localization {
 
   @override
   String get payloads_screen_title => 'بسته‌های اخیر';
+
+  @override
+  String get payloads_screen_traffic_group => 'تردد';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'مستندات API';

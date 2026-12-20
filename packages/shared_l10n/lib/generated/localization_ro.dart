@@ -735,8 +735,14 @@ class LocalizationRo extends Localization {
   String get payloads_screen_delivered => 'Livrat';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Durata șederii';
+
+  @override
   String get payloads_screen_failed_load =>
       'Încărcarea payload-urilor recente a eșuat';
+
+  @override
+  String get payloads_screen_footer_period => 'Observație de 5 minute';
 
   @override
   String get payloads_screen_frame_processed => 'Cadre procesate';
@@ -751,8 +757,10 @@ class LocalizationRo extends Localization {
   String get payloads_screen_no_payloads => 'Încă nu există payload-uri.';
 
   @override
-  String get payloads_screen_partial =>
-      'Fereastra s-a încheiat mai devreme (parțial)';
+  String get payloads_screen_observation_quality => 'Calitatea observării';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Ocupare';
 
   @override
   String get payloads_screen_partially => 'Livrat parțial';
@@ -768,6 +776,9 @@ class LocalizationRo extends Localization {
   String get payloads_screen_process_fps => 'FPS procesare';
 
   @override
+  String get payloads_screen_report_title => 'Observarea traficului';
+
+  @override
   String get payloads_screen_resend => 'Retrimite';
 
   @override
@@ -780,6 +791,9 @@ class LocalizationRo extends Localization {
 
   @override
   String get payloads_screen_title => 'Payload-uri recente';
+
+  @override
+  String get payloads_screen_traffic_group => 'Trafic';
 
   @override
   String get personal_custom_screen_api_documentation_action =>

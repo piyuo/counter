@@ -106,7 +106,7 @@ void main() {
       final response = await transport.send(url: url, bearerToken: bearerToken, body: body, contentType: contentType);
       expect(response.ok, isTrue);
       expect(response.v, 1);
-      expect(response.data?.detection, core_domain.DetectionType.vehicle);
+      expect(response.data?.detection, core_domain.Target.vehicle);
     });
 
     test('returns wrapped JSON error on 400 Bad Request', () async {

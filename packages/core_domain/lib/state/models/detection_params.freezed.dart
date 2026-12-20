@@ -57,7 +57,6 @@ mixin _$DetectionParams {
 /// edge zone once elapsed time reaches this threshold. Set to `0` to
 /// disable this edge-zone override.
  double get trackletEdgeOverrideTimeSeconds;/// Minimum continuous in-area duration, in seconds, before a track
-/// contributes to `stagnant` in observation. default change to 300 seconds to reflect some one stop and buy things
  int get stagnantThresholdSeconds;/// Minimum continuous absence duration, in seconds, before a previously
 /// in-area track contributes to `disappearCount` in window counting.
 /// so a n object that made disappear must first pass the trackBuffer value to become lost then over disappearThresholdSeconds to count as a disappear to be disappear
@@ -274,7 +273,7 @@ return $default(_that.trackHighThresh,_that.trackLowThresh,_that.newTrackThresh,
 @JsonSerializable()
 
 class _DetectionParams extends DetectionParams {
-  const _DetectionParams({this.trackHighThresh = 0.6, this.trackLowThresh = 0.05, this.newTrackThresh = 0.75, this.maxTimeLostSeconds = 3, this.maxMatchDistance = 0.9, this.proximityThresh = 0.95, this.appearanceThresh = 0.5, this.lambda = 0.990, this.softMotionGating = true, this.preferAppearanceFallbackOnLowIou = true, this.trackletMinPresenceTimeSeconds = 1, this.trackletEdgeMargin = 32, this.trackletEdgeOverrideTimeSeconds = 2.0, this.stagnantThresholdSeconds = 300, this.disappearThresholdSeconds = 7}): super._();
+  const _DetectionParams({this.trackHighThresh = 0.6, this.trackLowThresh = 0.05, this.newTrackThresh = 0.75, this.maxTimeLostSeconds = 3, this.maxMatchDistance = 0.9, this.proximityThresh = 0.95, this.appearanceThresh = 0.5, this.lambda = 0.990, this.softMotionGating = true, this.preferAppearanceFallbackOnLowIou = true, this.trackletMinPresenceTimeSeconds = 1, this.trackletEdgeMargin = 32, this.trackletEdgeOverrideTimeSeconds = 2.0, this.stagnantThresholdSeconds = 15, this.disappearThresholdSeconds = 7}): super._();
   factory _DetectionParams.fromJson(Map<String, dynamic> json) => _$DetectionParamsFromJson(json);
 
 /// Detection confidence required to enter the first, high-confidence
@@ -331,7 +330,6 @@ class _DetectionParams extends DetectionParams {
 /// disable this edge-zone override.
 @override@JsonKey() final  double trackletEdgeOverrideTimeSeconds;
 /// Minimum continuous in-area duration, in seconds, before a track
-/// contributes to `stagnant` in observation. default change to 300 seconds to reflect some one stop and buy things
 @override@JsonKey() final  int stagnantThresholdSeconds;
 /// Minimum continuous absence duration, in seconds, before a previously
 /// in-area track contributes to `disappearCount` in window counting.

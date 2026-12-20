@@ -25,7 +25,7 @@ _DetectionParams _$DetectionParamsFromJson(Map<String, dynamic> json) =>
       trackletEdgeOverrideTimeSeconds:
           (json['trackletEdgeOverrideTimeSeconds'] as num?)?.toDouble() ?? 2.0,
       stagnantThresholdSeconds:
-          (json['stagnantThresholdSeconds'] as num?)?.toInt() ?? 300,
+          (json['stagnantThresholdSeconds'] as num?)?.toInt() ?? 15,
       disappearThresholdSeconds:
           (json['disappearThresholdSeconds'] as num?)?.toInt() ?? 7,
     );

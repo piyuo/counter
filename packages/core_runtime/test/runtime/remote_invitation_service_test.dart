@@ -22,7 +22,7 @@ void main() {
         ),
         instruction: 'Test',
         bearerToken: 'token',
-        detection: core_domain.DetectionType.people,
+        detection: core_domain.Target.people,
         detectionParams: core_domain.DetectionParams(),
         uploadConfig: core_domain.UploadConfig(),
       );
@@ -58,7 +58,7 @@ void main() {
       expect(inv.businessCustomServer!.assignedId, 'assign123');
       expect(inv.bearerToken, 'token');
       expect(inv.instruction, 'Test');
-      expect(inv.detectionParams!.stagnantThresholdSeconds, 300);
+      expect(inv.detectionParams!.stagnantThresholdSeconds, 15);
       expect(inv.detectionParams!.disappearThresholdSeconds, 7);
     });
   });

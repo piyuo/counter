@@ -1,7 +1,3 @@
-// TOC:
-// - StartScreen: control-panel landing screen
-// - detection type tile: shows current selection and opens detection settings
-
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_runtime/core_runtime.dart' as core_runtime;
 import 'package:counter_app/control_panel/insights/insight_display.dart';
@@ -78,16 +74,14 @@ class MainScreen extends ConsumerWidget {
                   children: [
                     ListTile(
                       leading: Icon(
-                        appState.detectionType == core_domain.DetectionType.people
-                            ? Icons.directions_walk
-                            : Icons.directions_car,
+                        appState.target == core_domain.Target.people ? Icons.directions_walk : Icons.directions_car,
                       ),
                       title: Text(context.l.main_screen_target),
                       trailing: Wrap(
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Text(
-                            appState.detectionType == core_domain.DetectionType.people
+                            appState.target == core_domain.Target.people
                                 ? context.l.detection_type_people
                                 : context.l.detection_type_vehicle,
                           ),
@@ -129,6 +123,23 @@ class MainScreen extends ConsumerWidget {
                         );
 
                         ref.push(const core_domain.OpenInterestAreas());
+                      },
+                    ),
+                    if (appState.hasDataServer)
+                      ListTile(
+                        leading: Icon(Icons.timelapse),
+                        title: Text(context.l.main_screen_upload_logs),
+                        trailing: Icon(Icons.arrow_forward_ios),
+                        onTap: () {
+                          ref.push(const core_domain.OpenUploadLogs());
+                        },
+                      ),
+                    ListTile(
+                      leading: Icon(Icons.bar_chart),
+                      title: Text(context.l.payloads_screen_title),
+                      trailing: Icon(Icons.arrow_forward_ios),
+                      onTap: () {
+                        ref.push(const core_domain.OpenPayloads());
                       },
                     ),
                     ListTile(

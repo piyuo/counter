@@ -57,7 +57,7 @@ String formatDashboardMetricSum(
   BuildContext context,
   core_domain.DashboardMetric metric,
   double amount,
-  core_domain.DetectionType? detectionType,
+  core_domain.Target? detectionType,
 ) {
   switch (metric) {
     case core_domain.DashboardMetric.passBy:
@@ -84,7 +84,7 @@ String formatDashboardMetricHourlyTotal(
   core_domain.DashboardMetric metric,
   double amount,
   int coveredSeconds,
-  core_domain.DetectionType? detectionType,
+  core_domain.Target? detectionType,
 ) {
   switch (metric) {
     case core_domain.DashboardMetric.passBy:
@@ -137,7 +137,7 @@ String formatDashboardMetricValueUnit(
   BuildContext context,
   core_domain.DashboardMetric metric,
   double? amount,
-  core_domain.DetectionType? detectionType,
+  core_domain.Target? detectionType,
 ) {
   if (amount == null) return '-';
   final formattedValue = formatDashboardMetricValue(context, metric, amount);
@@ -161,7 +161,7 @@ String formatDashboardMetricValue(BuildContext context, core_domain.DashboardMet
 String formatDashboardMetricUnit(
   BuildContext context,
   core_domain.DashboardMetric metric,
-  core_domain.DetectionType? detectionType,
+  core_domain.Target? detectionType,
   double value,
 ) {
   if (metric == core_domain.DashboardMetric.dwellTimeMean || metric == core_domain.DashboardMetric.dwellTimeMax) {
@@ -175,14 +175,14 @@ String formatDashboardMetricUnit(
   return context.l.insight_per_hour;
 }
 
-String formatDetectionType(BuildContext context, core_domain.DetectionType? detectionType, double value) {
+String formatDetectionType(BuildContext context, core_domain.Target? detectionType, double value) {
   if (detectionType == null) {
     return '';
   }
 
   return switch (detectionType) {
-    core_domain.DetectionType.people => context.l.detection_type_people,
-    core_domain.DetectionType.vehicle =>
+    core_domain.Target.people => context.l.detection_type_people,
+    core_domain.Target.vehicle =>
       value > 1 ? context.l.detection_type_vehicles : context.l.detection_type_vehicle,
   };
 }

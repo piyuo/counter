@@ -10,7 +10,7 @@ _UploadResult _$UploadResultFromJson(Map<String, dynamic> json) =>
     _UploadResult(
       isSuccess: json['isSuccess'] as bool,
       message: json['message'] as String?,
-      detection: $enumDecodeNullable(_$DetectionTypeEnumMap, json['detection']),
+      detection: $enumDecodeNullable(_$TargetEnumMap, json['detection']),
       detectionParams: json['detectionParams'] == null
           ? null
           : DetectionParams.fromJson(
@@ -27,12 +27,9 @@ Map<String, dynamic> _$UploadResultToJson(_UploadResult instance) =>
     <String, dynamic>{
       'isSuccess': instance.isSuccess,
       'message': instance.message,
-      'detection': _$DetectionTypeEnumMap[instance.detection],
+      'detection': _$TargetEnumMap[instance.detection],
       'detectionParams': instance.detectionParams,
       'deliveryConfig': instance.deliveryConfig,
     };
 
-const _$DetectionTypeEnumMap = {
-  DetectionType.people: 'people',
-  DetectionType.vehicle: 'vehicle',
-};
+const _$TargetEnumMap = {Target.people: 'people', Target.vehicle: 'vehicle'};

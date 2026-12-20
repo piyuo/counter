@@ -732,8 +732,14 @@ class LocalizationSr extends Localization {
   String get payloads_screen_delivered => 'Dostavljeno';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Vreme zadržavanja';
+
+  @override
   String get payloads_screen_failed_load =>
       'Neuspešno učitavanje nedavnih payload-a';
+
+  @override
+  String get payloads_screen_footer_period => 'Posmatranje od 5 minuta';
 
   @override
   String get payloads_screen_frame_processed => 'Obrađeni frejmovi';
@@ -748,7 +754,10 @@ class LocalizationSr extends Localization {
   String get payloads_screen_no_payloads => 'Još nema payload-a.';
 
   @override
-  String get payloads_screen_partial => 'Prozor je završen ranije (delimično)';
+  String get payloads_screen_observation_quality => 'Kvalitet posmatranja';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Zauzetost';
 
   @override
   String get payloads_screen_partially => 'Delimično dostavljeno';
@@ -764,6 +773,9 @@ class LocalizationSr extends Localization {
   String get payloads_screen_process_fps => 'FPS obrade';
 
   @override
+  String get payloads_screen_report_title => 'Posmatranje saobraćaja';
+
+  @override
   String get payloads_screen_resend => 'Ponovo pošalji';
 
   @override
@@ -776,6 +788,9 @@ class LocalizationSr extends Localization {
 
   @override
   String get payloads_screen_title => 'Nedavni payloadi';
+
+  @override
+  String get payloads_screen_traffic_group => 'Saobraćaj';
 
   @override
   String get personal_custom_screen_api_documentation_action =>

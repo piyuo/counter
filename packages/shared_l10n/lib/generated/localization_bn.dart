@@ -728,7 +728,13 @@ class LocalizationBn extends Localization {
   String get payloads_screen_delivered => 'পৌঁছে গেছে';
 
   @override
+  String get payloads_screen_dwell_time_group => 'অবস্থানের সময়';
+
+  @override
   String get payloads_screen_failed_load => 'সাম্প্রতিক পেলোড লোড করতে ব্যর্থ';
+
+  @override
+  String get payloads_screen_footer_period => '৫ মিনিটের পর্যবেক্ষণ';
 
   @override
   String get payloads_screen_frame_processed => 'প্রক্রিয়াকৃত ফ্রেম';
@@ -744,7 +750,10 @@ class LocalizationBn extends Localization {
   String get payloads_screen_no_payloads => 'এখনও কোনো পেলোড নেই।';
 
   @override
-  String get payloads_screen_partial => 'উইন্ডো আগেই শেষ হয়েছে (আংশিক)';
+  String get payloads_screen_observation_quality => 'পর্যবেক্ষণের মান';
+
+  @override
+  String get payloads_screen_occupancy_group => 'উপস্থিতি';
 
   @override
   String get payloads_screen_partially => 'আংশিকভাবে পৌঁছেছে';
@@ -760,6 +769,9 @@ class LocalizationBn extends Localization {
   String get payloads_screen_process_fps => 'প্রসেস FPS';
 
   @override
+  String get payloads_screen_report_title => 'ট্রাফিক পর্যবেক্ষণ';
+
+  @override
   String get payloads_screen_resend => 'পুনরায় পাঠান';
 
   @override
@@ -772,6 +784,9 @@ class LocalizationBn extends Localization {
 
   @override
   String get payloads_screen_title => 'সাম্প্রতিক পেলোড';
+
+  @override
+  String get payloads_screen_traffic_group => 'ট্রাফিক';
 
   @override
   String get personal_custom_screen_api_documentation_action =>

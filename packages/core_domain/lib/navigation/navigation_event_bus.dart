@@ -1,16 +1,3 @@
-// TOC:
-//  - NavigationEvent: sealed class for one-shot navigation events (carries path + extra)
-//  - NavigationAction: wraps NavigationEvent with push() or go() intent
-//  - NavigationEventBus: bus.push() adds to stack, bus.go() replaces stack
-//  - navigationEventBusProvider: NavigationEventBus for the router
-//  - NavigationWidgetRefX: ref.push() / ref.go() shortcuts for widgets
-//
-// Architecture note:
-//  - Events are ephemeral — fire-and-forget. No consume() or clear() needed.
-//  - The router subscribes to the stream and calls router.push() or router.go()
-//    directly, bypassing GoRouter's redirect cycle for user-initiated navigation.
-//  - State-driven routing (lifecycle, flow gates) still uses RouteRule/redirect.
-
 import 'dart:async';
 
 import 'package:core_domain/navigation/routes/onboarding_routes.dart';
@@ -120,11 +107,10 @@ class OpenUploadLogDetail extends NavigationEvent {
   Object? get extra => log;
 }
 
-/// Request to navigate to the recent payloads screen.
-class OpenPayloadsRecent extends NavigationEvent {
-  const OpenPayloadsRecent();
+class OpenPayloads extends NavigationEvent {
+  const OpenPayloads();
   @override
-  String? get path => '/recent-payloads';
+  String? get path => '/payloads';
 }
 
 /// Request to navigate to five-minute observations for one dashboard metric.
@@ -138,19 +124,6 @@ class OpenMetricDetail extends NavigationEvent {
   String? get path => '/metric-detail/$areaId/${metric.name}';
 }
 
-/// Request to navigate to one recent payload delivery-hour group.
-class OpenPayloadsHour extends NavigationEvent {
-  const OpenPayloadsHour({required this.year, required this.month, required this.day, required this.hour});
-
-  final int year;
-  final int month;
-  final int day;
-  final int hour;
-
-  @override
-  String? get path => '/recent-payloads/hour/$year/$month/$day/$hour';
-}
-
 /// Request to navigate to one recent payload detail.
 class OpenPayloadDetail extends NavigationEvent {
   const OpenPayloadDetail({required this.payloadId});
@@ -158,7 +131,7 @@ class OpenPayloadDetail extends NavigationEvent {
   final String payloadId;
 
   @override
-  String? get path => '/recent-payloads/payload/$payloadId';
+  String? get path => '/payloads/payload/$payloadId';
 }
 
 /// Request to navigate to the video sources screen.

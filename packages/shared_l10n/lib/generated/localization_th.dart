@@ -727,7 +727,13 @@ class LocalizationTh extends Localization {
   String get payloads_screen_delivered => 'ส่งแล้ว';
 
   @override
+  String get payloads_screen_dwell_time_group => 'ระยะเวลาที่อยู่';
+
+  @override
   String get payloads_screen_failed_load => 'โหลดเพย์โหลดล่าสุดไม่สำเร็จ';
+
+  @override
+  String get payloads_screen_footer_period => 'การสังเกต 5 นาที';
 
   @override
   String get payloads_screen_frame_processed => 'เฟรมที่ประมวลผลแล้ว';
@@ -742,7 +748,10 @@ class LocalizationTh extends Localization {
   String get payloads_screen_no_payloads => 'ยังไม่มีเพย์โหลด';
 
   @override
-  String get payloads_screen_partial => 'ช่วงเวลาสิ้นสุดก่อนกำหนด (บางส่วน)';
+  String get payloads_screen_observation_quality => 'คุณภาพการสังเกต';
+
+  @override
+  String get payloads_screen_occupancy_group => 'จำนวนผู้ใช้พื้นที่';
 
   @override
   String get payloads_screen_partially => 'ส่งสำเร็จบางส่วน';
@@ -757,6 +766,9 @@ class LocalizationTh extends Localization {
   String get payloads_screen_process_fps => 'FPS การประมวลผล';
 
   @override
+  String get payloads_screen_report_title => 'การสังเกตการจราจร';
+
+  @override
   String get payloads_screen_resend => 'ส่งอีกครั้ง';
 
   @override
@@ -769,6 +781,9 @@ class LocalizationTh extends Localization {
 
   @override
   String get payloads_screen_title => 'เพย์โหลดล่าสุด';
+
+  @override
+  String get payloads_screen_traffic_group => 'การจราจร';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'เอกสาร API';

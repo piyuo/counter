@@ -42,9 +42,7 @@ _AppState _$AppStateFromJson(Map<String, dynamic> json) => _AppState(
   videoSource: json['videoSource'] == null
       ? const VideoSource.unspecified()
       : VideoSource.fromJson(json['videoSource'] as Map<String, dynamic>),
-  detectionType:
-      $enumDecodeNullable(_$DetectionTypeEnumMap, json['detectionType']) ??
-      DetectionType.people,
+  target: $enumDecodeNullable(_$TargetEnumMap, json['target']) ?? Target.people,
   detectionParams: json['detectionParams'] == null
       ? const DetectionParams()
       : DetectionParams.fromJson(
@@ -61,7 +59,7 @@ _AppState _$AppStateFromJson(Map<String, dynamic> json) => _AppState(
           ?.map((e) => BusinessPeriod.fromJson(e as Map<String, dynamic>))
           .toList() ??
       BusinessPeriod.defaultSchedule,
-  isTrackIdVisible: json['isTrackIdVisible'] as bool? ?? false,
+  isTrackIdVisible: json['isTrackIdVisible'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$AppStateToJson(_AppState instance) => <String, dynamic>{
@@ -75,7 +73,7 @@ Map<String, dynamic> _$AppStateToJson(_AppState instance) => <String, dynamic>{
   'businessCustomServer': instance.businessCustomServer,
   'uploadConfig': instance.uploadConfig,
   'videoSource': instance.videoSource,
-  'detectionType': _$DetectionTypeEnumMap[instance.detectionType]!,
+  'target': _$TargetEnumMap[instance.target]!,
   'detectionParams': instance.detectionParams,
   'uploadJitterSec': instance.uploadJitterSec,
   'interestAreas': instance.interestAreas,
@@ -92,7 +90,4 @@ const _$DataServerSelectionEnumMap = {
   DataServerSelection.businessCustom: 'businessCustom',
 };
 
-const _$DetectionTypeEnumMap = {
-  DetectionType.people: 'people',
-  DetectionType.vehicle: 'vehicle',
-};
+const _$TargetEnumMap = {Target.people: 'people', Target.vehicle: 'vehicle'};

@@ -727,7 +727,13 @@ class LocalizationVi extends Localization {
   String get payloads_screen_delivered => 'Đã gửi';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Thời gian lưu lại';
+
+  @override
   String get payloads_screen_failed_load => 'Không thể tải dữ liệu gần đây';
+
+  @override
+  String get payloads_screen_footer_period => 'Quan sát trong 5 phút';
 
   @override
   String get payloads_screen_frame_processed => 'Khung hình đã xử lý';
@@ -743,8 +749,10 @@ class LocalizationVi extends Localization {
   String get payloads_screen_no_payloads => 'Chưa có dữ liệu.';
 
   @override
-  String get payloads_screen_partial =>
-      'Khoảng thời gian kết thúc sớm (một phần)';
+  String get payloads_screen_observation_quality => 'Chất lượng quan sát';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Số lượng hiện diện';
 
   @override
   String get payloads_screen_partially => 'Gửi thành công một phần';
@@ -760,6 +768,9 @@ class LocalizationVi extends Localization {
   String get payloads_screen_process_fps => 'FPS xử lý';
 
   @override
+  String get payloads_screen_report_title => 'Quan sát lưu lượng giao thông';
+
+  @override
   String get payloads_screen_resend => 'Gửi lại';
 
   @override
@@ -771,6 +782,9 @@ class LocalizationVi extends Localization {
 
   @override
   String get payloads_screen_title => 'Tải dữ liệu gần đây';
+
+  @override
+  String get payloads_screen_traffic_group => 'Giao thông';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'Tài liệu API';

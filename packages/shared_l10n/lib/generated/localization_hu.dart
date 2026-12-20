@@ -737,8 +737,14 @@ class LocalizationHu extends Localization {
   String get payloads_screen_delivered => 'Kézbesítve';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Tartózkodási idő';
+
+  @override
   String get payloads_screen_failed_load =>
       'Nem sikerült betölteni a legutóbbi payloadokat';
+
+  @override
+  String get payloads_screen_footer_period => '5 perces megfigyelés';
 
   @override
   String get payloads_screen_frame_processed => 'Feldolgozott képkockák';
@@ -753,8 +759,10 @@ class LocalizationHu extends Localization {
   String get payloads_screen_no_payloads => 'Még nincsenek payloadok.';
 
   @override
-  String get payloads_screen_partial =>
-      'Az időablak korán véget ért (részleges)';
+  String get payloads_screen_observation_quality => 'Megfigyelés minősége';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Foglaltság';
 
   @override
   String get payloads_screen_partially => 'Részben kézbesítve';
@@ -770,6 +778,9 @@ class LocalizationHu extends Localization {
   String get payloads_screen_process_fps => 'Feldolgozási FPS';
 
   @override
+  String get payloads_screen_report_title => 'Forgalom megfigyelése';
+
+  @override
   String get payloads_screen_resend => 'Újraküldés';
 
   @override
@@ -782,6 +793,9 @@ class LocalizationHu extends Localization {
 
   @override
   String get payloads_screen_title => 'Legutóbbi payloadok';
+
+  @override
+  String get payloads_screen_traffic_group => 'Forgalom';
 
   @override
   String get personal_custom_screen_api_documentation_action =>

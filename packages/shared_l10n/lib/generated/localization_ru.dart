@@ -732,8 +732,14 @@ class LocalizationRu extends Localization {
   String get payloads_screen_delivered => 'Доставлено';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Время пребывания';
+
+  @override
   String get payloads_screen_failed_load =>
       'Не удалось загрузить последние данные';
+
+  @override
+  String get payloads_screen_footer_period => 'Наблюдение за 5 минут';
 
   @override
   String get payloads_screen_frame_processed => 'Обработанные кадры';
@@ -749,7 +755,10 @@ class LocalizationRu extends Localization {
   String get payloads_screen_no_payloads => 'Пока нет данных.';
 
   @override
-  String get payloads_screen_partial => 'Окно завершилось раньше (частично)';
+  String get payloads_screen_observation_quality => 'Качество наблюдения';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Заполняемость';
 
   @override
   String get payloads_screen_partially => 'Доставлено частично';
@@ -765,6 +774,9 @@ class LocalizationRu extends Localization {
   String get payloads_screen_process_fps => 'FPS обработки';
 
   @override
+  String get payloads_screen_report_title => 'Наблюдение за движением';
+
+  @override
   String get payloads_screen_resend => 'Повторно отправить';
 
   @override
@@ -777,6 +789,9 @@ class LocalizationRu extends Localization {
 
   @override
   String get payloads_screen_title => 'Последние данные';
+
+  @override
+  String get payloads_screen_traffic_group => 'Поток';
 
   @override
   String get personal_custom_screen_api_documentation_action =>

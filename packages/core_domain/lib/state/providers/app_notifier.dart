@@ -32,7 +32,7 @@ abstract class AppController {
   Future<void> boot();
   Future<void> clearInterestAreas();
   Future<void> setVideoSource(VideoSource videoSource);
-  Future<void> setDetectionType(DetectionType detectionType);
+  Future<void> setDetectionType(Target target);
   Future<void> setDetectionParams(DetectionParams detectionParams);
   Future<void> saveInterestAreaDatas(List<InterestArea> areas);
   Future<void> saveBusinessPeriods(List<BusinessPeriod> periods);
@@ -42,7 +42,7 @@ abstract class AppController {
   Future<void> selectBusinessCustomServer(BusinessCustomServer server, String token);
   Future<void> selectNoDataServer();
   Future<void> applyServerConfigOverrides({
-    DetectionType? detectionType,
+    Target? target,
     DetectionParams? detectionParams,
     UploadConfig? deliveryConfig,
   });
@@ -207,7 +207,7 @@ class AppNotifier extends _$AppNotifier implements AppController {
         .read(visionServiceProvider)
         .start(
           videoSource: currentState.videoSource,
-          detectionType: currentState.detectionType,
+          detectionType: currentState.target,
           detectionParams: currentState.detectionParams,
           interestAreaDatas: currentState.interestAreas,
           isTrackIdVisible: currentState.isTrackIdVisible,
@@ -215,16 +215,16 @@ class AppNotifier extends _$AppNotifier implements AppController {
   }
 
   @override
-  Future<void> setDetectionType(DetectionType detectionType) async {
+  Future<void> setDetectionType(Target target) async {
     final current = await future;
     final updated = current.copyWith(
-      detectionType: detectionType,
-      detectionParams: detectionType == DetectionType.people ? DetectionParams() : DetectionParams.vehicle(),
+      target: target,
+      detectionParams: target == Target.people ? DetectionParams() : DetectionParams.vehicle(),
     ); // reset detection params when changing type
     state = AsyncData(updated);
     await repo.save(updated);
 
-    await ref.read(usageServiceProvider).logEvent(SetTargetEvent(target: detectionType.toString()));
+    await ref.read(usageServiceProvider).logEvent(SetTargetEvent(target: target.toString()));
     final appRuntimeState = ref.read(appRuntimeProvider);
     if (!appRuntimeState.isVisionRunning) {
       return;
@@ -338,17 +338,17 @@ class AppNotifier extends _$AppNotifier implements AppController {
 
   @override
   Future<void> applyServerConfigOverrides({
-    DetectionType? detectionType,
+    Target? target,
     DetectionParams? detectionParams,
     UploadConfig? deliveryConfig,
   }) async {
-    if (detectionType == null && detectionParams == null && deliveryConfig == null) {
+    if (target == null && detectionParams == null && deliveryConfig == null) {
       return;
     }
 
     final current = await future;
     final updated = current.copyWith(
-      detectionType: detectionType ?? current.detectionType,
+      target: target ?? current.target,
       detectionParams: detectionParams ?? current.detectionParams,
       uploadConfig: deliveryConfig ?? current.uploadConfig,
     );

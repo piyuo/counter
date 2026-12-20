@@ -17,7 +17,7 @@ class Equation extends StatelessWidget {
   final double? amount;
   final int coveredSeconds;
   final core_domain.DashboardMetric metric;
-  final core_domain.DetectionType? detectionType;
+  final core_domain.Target? detectionType;
 
   @override
   Widget build(BuildContext context) {

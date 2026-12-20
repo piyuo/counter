@@ -734,7 +734,13 @@ class LocalizationMy extends Localization {
   String get payloads_screen_delivered => 'ပို့ပြီး';
 
   @override
+  String get payloads_screen_dwell_time_group => 'နေထိုင်ချိန်';
+
+  @override
   String get payloads_screen_failed_load => 'လတ်တလော Payload များကို ဖွင့်မရပါ';
+
+  @override
+  String get payloads_screen_footer_period => '၅ မိနစ် စောင့်ကြည့်မှု';
 
   @override
   String get payloads_screen_frame_processed => 'လုပ်ဆောင်ပြီးသော ဖရိမ်များ';
@@ -749,8 +755,10 @@ class LocalizationMy extends Localization {
   String get payloads_screen_no_payloads => 'Payload မရှိသေးပါ။';
 
   @override
-  String get payloads_screen_partial =>
-      'အချိန်ဝင်းဒိုး စောစီးစွာပြီးဆုံးခဲ့သည် (တစ်စိတ်တစ်ပိုင်း)';
+  String get payloads_screen_observation_quality => 'စောင့်ကြည့်မှု အရည်အသွေး';
+
+  @override
+  String get payloads_screen_occupancy_group => 'နေရာအတွင်းရှိအရေအတွက်';
 
   @override
   String get payloads_screen_partially => 'တစ်စိတ်တစ်ပိုင်းပို့ပြီး';
@@ -765,6 +773,9 @@ class LocalizationMy extends Localization {
   String get payloads_screen_process_fps => 'လုပ်ဆောင်မှု FPS';
 
   @override
+  String get payloads_screen_report_title => 'ယာဉ်အသွားအလာ စောင့်ကြည့်မှု';
+
+  @override
   String get payloads_screen_resend => 'ပြန်ပို့ရန်';
 
   @override
@@ -777,6 +788,9 @@ class LocalizationMy extends Localization {
 
   @override
   String get payloads_screen_title => 'လတ်တလော Payload များ';
+
+  @override
+  String get payloads_screen_traffic_group => 'ယာဉ်အသွားအလာ';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API စာတမ်း';

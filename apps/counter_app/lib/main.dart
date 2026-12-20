@@ -74,7 +74,7 @@ void main() async {
               await ref
                   .read(core_domain.appProvider.notifier)
                   .applyServerConfigOverrides(
-                    detectionType: detectionType,
+                    target: detectionType,
                     detectionParams: detectionParams,
                     deliveryConfig: deliveryConfig,
                   );

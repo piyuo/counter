@@ -109,7 +109,7 @@ void main() {
             await container
                 .read(core_domain.appProvider.notifier)
                 .applyServerConfigOverrides(
-                  detectionType: detectionType,
+                  target: detectionType,
                   detectionParams: detectionParams,
                   deliveryConfig: deliveryConfig,
                 );
@@ -120,7 +120,7 @@ void main() {
       await service.uploadNow();
 
       final state = await container.read(core_domain.appProvider.future);
-      expect(state.detectionType, core_domain.DetectionType.vehicle);
+      expect(state.target, core_domain.Target.vehicle);
       expect(state.detectionParams.trackHighThresh, 0.77);
       expect(state.uploadConfig.wallClockCadenceMin, 15);
       expect(queue.markedSuccessIds, [_observationId(startUtc: DateTime.utc(2026, 1, 1, 0, 0))]);
@@ -164,7 +164,7 @@ void main() {
             await container
                 .read(core_domain.appProvider.notifier)
                 .applyServerConfigOverrides(
-                  detectionType: detectionType,
+                  target: detectionType,
                   detectionParams: detectionParams,
                   deliveryConfig: deliveryConfig,
                 );

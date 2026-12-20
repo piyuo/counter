@@ -11,7 +11,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'detection_params.freezed.dart';
 part 'detection_params.g.dart';
 
-enum DetectionType { people, vehicle }
+enum Target { people, vehicle }
 
 @freezed
 abstract class DetectionParams with _$DetectionParams {

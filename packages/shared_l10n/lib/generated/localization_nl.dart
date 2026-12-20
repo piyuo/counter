@@ -733,8 +733,14 @@ class LocalizationNl extends Localization {
   String get payloads_screen_delivered => 'Geleverd';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Verblijfsduur';
+
+  @override
   String get payloads_screen_failed_load =>
       'Recente payloads konden niet worden geladen';
+
+  @override
+  String get payloads_screen_footer_period => 'Observatie van 5 minuten';
 
   @override
   String get payloads_screen_frame_processed => 'Verwerkte frames';
@@ -749,8 +755,10 @@ class LocalizationNl extends Localization {
   String get payloads_screen_no_payloads => 'Nog geen payloads.';
 
   @override
-  String get payloads_screen_partial =>
-      'Venster vroeg beëindigd (gedeeltelijk)';
+  String get payloads_screen_observation_quality => 'Observatiekwaliteit';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Bezetting';
 
   @override
   String get payloads_screen_partially => 'Gedeeltelijk geleverd';
@@ -766,6 +774,9 @@ class LocalizationNl extends Localization {
   String get payloads_screen_process_fps => 'Verwerkings-FPS';
 
   @override
+  String get payloads_screen_report_title => 'Verkeersobservatie';
+
+  @override
   String get payloads_screen_resend => 'Opnieuw verzenden';
 
   @override
@@ -778,6 +789,9 @@ class LocalizationNl extends Localization {
 
   @override
   String get payloads_screen_title => 'Recente payloads';
+
+  @override
+  String get payloads_screen_traffic_group => 'Verkeer';
 
   @override
   String get personal_custom_screen_api_documentation_action =>

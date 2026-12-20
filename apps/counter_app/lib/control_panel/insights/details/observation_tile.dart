@@ -48,7 +48,7 @@ class ObservationTile extends StatelessWidget {
   final int areaId;
   final core_domain.DashboardMetric metric;
   final DateFormat timeFormat;
-  final core_domain.DetectionType? detectionType;
+  final core_domain.Target? detectionType;
   final ObservationHeaderBuilder? titleBuilder;
   final ObservationHeaderBuilder? trailingBuilder;
   final double minTileHeight;

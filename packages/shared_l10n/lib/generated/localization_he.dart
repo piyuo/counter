@@ -723,7 +723,13 @@ class LocalizationHe extends Localization {
   String get payloads_screen_delivered => 'נמסר';
 
   @override
+  String get payloads_screen_dwell_time_group => 'זמן שהייה';
+
+  @override
   String get payloads_screen_failed_load => 'טעינת המטענים האחרונים נכשלה';
+
+  @override
+  String get payloads_screen_footer_period => 'תצפית של 5 דקות';
 
   @override
   String get payloads_screen_frame_processed => 'פריימים שעובדו';
@@ -738,7 +744,10 @@ class LocalizationHe extends Localization {
   String get payloads_screen_no_payloads => 'אין עדיין מטענים.';
 
   @override
-  String get payloads_screen_partial => 'החלון הסתיים מוקדם (חלקי)';
+  String get payloads_screen_observation_quality => 'איכות התצפית';
+
+  @override
+  String get payloads_screen_occupancy_group => 'תפוסה';
 
   @override
   String get payloads_screen_partially => 'נמסר חלקית';
@@ -753,6 +762,9 @@ class LocalizationHe extends Localization {
   String get payloads_screen_process_fps => 'עיבוד FPS';
 
   @override
+  String get payloads_screen_report_title => 'תצפית תנועה';
+
+  @override
   String get payloads_screen_resend => 'שלח שוב';
 
   @override
@@ -764,6 +776,9 @@ class LocalizationHe extends Localization {
 
   @override
   String get payloads_screen_title => 'מטענים אחרונים';
+
+  @override
+  String get payloads_screen_traffic_group => 'תנועה';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'תיעוד API';

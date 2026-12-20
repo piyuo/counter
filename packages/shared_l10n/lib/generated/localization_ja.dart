@@ -706,7 +706,13 @@ class LocalizationJa extends Localization {
   String get payloads_screen_delivered => '配信済み';
 
   @override
+  String get payloads_screen_dwell_time_group => '滞在時間';
+
+  @override
   String get payloads_screen_failed_load => '最近のペイロードを読み込めませんでした';
+
+  @override
+  String get payloads_screen_footer_period => '5分間の観測';
 
   @override
   String get payloads_screen_frame_processed => '処理済みフレーム';
@@ -721,7 +727,10 @@ class LocalizationJa extends Localization {
   String get payloads_screen_no_payloads => 'まだペイロードはありません。';
 
   @override
-  String get payloads_screen_partial => 'ウィンドウが早く終了しました（一部）';
+  String get payloads_screen_observation_quality => '観測品質';
+
+  @override
+  String get payloads_screen_occupancy_group => '在場状況';
 
   @override
   String get payloads_screen_partially => '一部配信済み';
@@ -736,6 +745,9 @@ class LocalizationJa extends Localization {
   String get payloads_screen_process_fps => '処理FPS';
 
   @override
+  String get payloads_screen_report_title => '交通観測';
+
+  @override
   String get payloads_screen_resend => '再送信';
 
   @override
@@ -746,6 +758,9 @@ class LocalizationJa extends Localization {
 
   @override
   String get payloads_screen_title => '最近のペイロード';
+
+  @override
+  String get payloads_screen_traffic_group => '交通';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'APIドキュメント';

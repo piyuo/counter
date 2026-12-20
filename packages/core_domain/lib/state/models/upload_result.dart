@@ -11,7 +11,7 @@ abstract class UploadResult with _$UploadResult {
   const factory UploadResult({
     required bool isSuccess,
     String? message,
-    DetectionType? detection,
+    Target? detection,
     DetectionParams? detectionParams,
     UploadConfig? deliveryConfig,
   }) = _UploadResult;

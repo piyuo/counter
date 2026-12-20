@@ -45,7 +45,7 @@ const _$TelemetryErrorCodeEnumMap = {
 };
 
 _ServerData _$ServerDataFromJson(Map<String, dynamic> json) => _ServerData(
-  detection: $enumDecodeNullable(_$DetectionTypeEnumMap, json['detection']),
+  detection: $enumDecodeNullable(_$TargetEnumMap, json['detection']),
   detectionParams: json['detectionParams'] == null
       ? null
       : DetectionParams.fromJson(
@@ -61,16 +61,13 @@ _ServerData _$ServerDataFromJson(Map<String, dynamic> json) => _ServerData(
 
 Map<String, dynamic> _$ServerDataToJson(_ServerData instance) =>
     <String, dynamic>{
-      'detection': _$DetectionTypeEnumMap[instance.detection],
+      'detection': _$TargetEnumMap[instance.detection],
       'detectionParams': instance.detectionParams,
       'deliveryConfig': instance.deliveryConfig,
       'config': instance.config,
     };
 
-const _$DetectionTypeEnumMap = {
-  DetectionType.people: 'people',
-  DetectionType.vehicle: 'vehicle',
-};
+const _$TargetEnumMap = {Target.people: 'people', Target.vehicle: 'vehicle'};
 
 _ServerConfig _$ServerConfigFromJson(Map<String, dynamic> json) =>
     _ServerConfig(

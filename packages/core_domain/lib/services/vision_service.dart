@@ -15,7 +15,7 @@ abstract class VisionService {
 
   Future<void> start({
     required VideoSource videoSource,
-    required DetectionType detectionType,
+    required Target detectionType,
     required DetectionParams detectionParams,
     required List<InterestArea> interestAreaDatas,
     required bool isTrackIdVisible,

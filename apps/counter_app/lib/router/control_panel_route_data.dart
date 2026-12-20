@@ -9,9 +9,8 @@
 //  - DeliveryConfigRouteData: typed route for '/delivery-config'
 //  - UploadLogsRouteData: typed route for '/upload-logs'
 //  - UploadLogDetailRouteData: typed route for '/upload-logs/detail/:attemptedAtMs/:successFlag'
-//  - RecentPayloadsRouteData: typed route for '/recent-payloads'
-//  - RecentPayloadHourRouteData: typed route for '/recent-payloads/hour/:year/:month/:day/:hour'
-//  - RecentPayloadDetailRouteData: typed route for '/recent-payloads/payload/:payloadId'
+//  - PayloadsRouteData: typed route for '/payloads'
+//  - RecentPayloadDetailRouteData: typed route for '/payloads/payload/:payloadId'
 //  - LanguageRouteData: typed route for '/language'
 //  - LiveUrlRouteData: typed route for '/live-url'
 //  - VideoSourcesRouteData: typed route for '/video-sources'
@@ -30,7 +29,6 @@ import 'package:counter_app/control_panel/business_period/business_period_detail
 import 'package:counter_app/control_panel/business_period/business_periods_screen.dart';
 import 'package:counter_app/control_panel/custom_server_screen.dart';
 import 'package:counter_app/control_panel/detection_screen.dart';
-import 'package:counter_app/control_panel/detection_type_screen.dart';
 import 'package:counter_app/control_panel/device_not_supported_screen.dart';
 import 'package:counter_app/control_panel/insights/details/metric_detail_screen.dart';
 import 'package:counter_app/control_panel/interest_area_screen.dart';
@@ -38,16 +36,16 @@ import 'package:counter_app/control_panel/language_screen.dart';
 import 'package:counter_app/control_panel/loading_screen.dart';
 import 'package:counter_app/control_panel/main_screen.dart';
 import 'package:counter_app/control_panel/payload_detail_screen.dart';
-import 'package:counter_app/control_panel/payloads_hour_screen.dart';
-import 'package:counter_app/control_panel/payloads_recent_screen.dart';
+import 'package:counter_app/control_panel/payloads_screen.dart';
 import 'package:counter_app/control_panel/piyuo_server_screen.dart';
 import 'package:counter_app/control_panel/settings_screen.dart';
+import 'package:counter_app/control_panel/target_screen.dart';
 import 'package:counter_app/control_panel/upload_detail_screen.dart';
 import 'package:counter_app/control_panel/upload_logs_screen.dart';
 import 'package:counter_app/control_panel/url_screen.dart';
 import 'package:counter_app/control_panel/video_sources_screen.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../control_panel/local_only_screen.dart';
 import 'business_period_routes.dart';
@@ -183,12 +181,12 @@ class UploadLogDetailRouteData extends CupertinoRouteData with $UploadLogDetailR
   }
 }
 
-@TypedGoRoute<RecentPayloadsRouteData>(path: '/recent-payloads')
-class RecentPayloadsRouteData extends CupertinoRouteData with $RecentPayloadsRouteData {
-  const RecentPayloadsRouteData();
+@TypedGoRoute<PayloadsRouteData>(path: '/payloads')
+class PayloadsRouteData extends CupertinoRouteData with $PayloadsRouteData {
+  const PayloadsRouteData();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const PayloadsRecentScreen();
+  Widget build(BuildContext context, GoRouterState state) => const PayloadsScreen();
 }
 
 @TypedGoRoute<MetricDetailRouteData>(path: '/metric-detail/:areaId/:metric')
@@ -206,21 +204,7 @@ class MetricDetailRouteData extends CupertinoRouteData with $MetricDetailRouteDa
   }
 }
 
-@TypedGoRoute<RecentPayloadHourRouteData>(path: '/recent-payloads/hour/:year/:month/:day/:hour')
-class RecentPayloadHourRouteData extends CupertinoRouteData with $RecentPayloadHourRouteData {
-  const RecentPayloadHourRouteData({required this.year, required this.month, required this.day, required this.hour});
-
-  final int year;
-  final int month;
-  final int day;
-  final int hour;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      PayloadsHourScreen(year: year, month: month, day: day, hour: hour);
-}
-
-@TypedGoRoute<RecentPayloadDetailRouteData>(path: '/recent-payloads/payload/:payloadId')
+@TypedGoRoute<RecentPayloadDetailRouteData>(path: '/payloads/payload/:payloadId')
 class RecentPayloadDetailRouteData extends CupertinoRouteData with $RecentPayloadDetailRouteData {
   const RecentPayloadDetailRouteData({required this.payloadId});
 

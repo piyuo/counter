@@ -723,7 +723,13 @@ class LocalizationAr extends Localization {
   String get payloads_screen_delivered => 'تم التسليم';
 
   @override
+  String get payloads_screen_dwell_time_group => 'مدة الإقامة';
+
+  @override
   String get payloads_screen_failed_load => 'فشل تحميل الحمولات الأخيرة';
+
+  @override
+  String get payloads_screen_footer_period => 'رصد لمدة 5 دقائق';
 
   @override
   String get payloads_screen_frame_processed => 'الإطارات المعالجة';
@@ -738,7 +744,10 @@ class LocalizationAr extends Localization {
   String get payloads_screen_no_payloads => 'لا توجد حمولات بعد.';
 
   @override
-  String get payloads_screen_partial => 'انتهت الفترة مبكرًا (جزئية)';
+  String get payloads_screen_observation_quality => 'جودة الرصد';
+
+  @override
+  String get payloads_screen_occupancy_group => 'الإشغال';
 
   @override
   String get payloads_screen_partially => 'تم التسليم جزئيًا';
@@ -753,6 +762,9 @@ class LocalizationAr extends Localization {
   String get payloads_screen_process_fps => 'معدل المعالجة FPS';
 
   @override
+  String get payloads_screen_report_title => 'تقرير رصد الحركة';
+
+  @override
   String get payloads_screen_resend => 'إعادة الإرسال';
 
   @override
@@ -765,6 +777,9 @@ class LocalizationAr extends Localization {
 
   @override
   String get payloads_screen_title => 'الحمولات الأخيرة';
+
+  @override
+  String get payloads_screen_traffic_group => 'حركة المرور';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'وثائق API';

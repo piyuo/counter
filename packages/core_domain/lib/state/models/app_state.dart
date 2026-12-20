@@ -69,7 +69,7 @@ sealed class AppState with _$AppState {
 
     /// Vision model selection paired with [videoSource] and [detectionParams]
     /// to define the desired runtime session.
-    @Default(DetectionType.people) DetectionType detectionType,
+    @Default(Target.people) Target target,
 
     /// Runtime tuning paired with [videoSource] and [detection].
     ///
@@ -99,7 +99,7 @@ sealed class AppState with _$AppState {
     @Default(BusinessPeriod.defaultSchedule) List<BusinessPeriod> businessPeriods,
 
     /// Whether track IDs should be visible in the detection output.
-    @Default(false) bool isTrackIdVisible,
+    @Default(true) bool isTrackIdVisible,
   }) = _AppState;
 
   factory AppState.fromJson(Map<String, dynamic> json) => _$AppStateFromJson(json);

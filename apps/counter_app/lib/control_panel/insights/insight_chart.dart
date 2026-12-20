@@ -52,7 +52,7 @@ class InsightChart extends StatefulWidget {
   final VoidCallback? onHourlyBarsPaint;
   final VoidCallback? onExtremeLabelsPaint;
   final VoidCallback? onLiveMarkerPaint;
-  final core_domain.DetectionType? detectionType;
+  final core_domain.Target? detectionType;
 
   @override
   State<InsightChart> createState() => _InsightChartState();
@@ -410,7 +410,7 @@ class _HourDetails extends StatelessWidget {
   final core_domain.DashboardMetric metric;
   final String comparisonLabel;
   final Locale locale;
-  final core_domain.DetectionType? detectionType;
+  final core_domain.Target? detectionType;
   final double? liveValue;
 
   @override

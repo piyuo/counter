@@ -737,8 +737,14 @@ class LocalizationEl extends Localization {
   String get payloads_screen_delivered => 'Παραδόθηκε';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Χρόνος παραμονής';
+
+  @override
   String get payloads_screen_failed_load =>
       'Αποτυχία φόρτωσης πρόσφατων φορτίων';
+
+  @override
+  String get payloads_screen_footer_period => 'Παρατήρηση 5 λεπτών';
 
   @override
   String get payloads_screen_frame_processed => 'Επεξεργασμένα καρέ';
@@ -753,7 +759,10 @@ class LocalizationEl extends Localization {
   String get payloads_screen_no_payloads => 'Δεν υπάρχουν ακόμη φορτία.';
 
   @override
-  String get payloads_screen_partial => 'Το παράθυρο έληξε νωρίς (μερικό)';
+  String get payloads_screen_observation_quality => 'Ποιότητα παρατήρησης';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Πληρότητα χώρου';
 
   @override
   String get payloads_screen_partially => 'Μερική παράδοση';
@@ -769,6 +778,9 @@ class LocalizationEl extends Localization {
   String get payloads_screen_process_fps => 'FPS επεξεργασίας';
 
   @override
+  String get payloads_screen_report_title => 'Παρατήρηση κυκλοφορίας';
+
+  @override
   String get payloads_screen_resend => 'Επανάληψη αποστολής';
 
   @override
@@ -781,6 +793,9 @@ class LocalizationEl extends Localization {
 
   @override
   String get payloads_screen_title => 'Πρόσφατα φορτία';
+
+  @override
+  String get payloads_screen_traffic_group => 'Κυκλοφορία';
 
   @override
   String get personal_custom_screen_api_documentation_action =>

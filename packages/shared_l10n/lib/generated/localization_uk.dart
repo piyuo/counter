@@ -732,8 +732,14 @@ class LocalizationUk extends Localization {
   String get payloads_screen_delivered => 'Доставлено';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Час перебування';
+
+  @override
   String get payloads_screen_failed_load =>
       'Не вдалося завантажити останні payload-и';
+
+  @override
+  String get payloads_screen_footer_period => 'Спостереження за 5 хвилин';
 
   @override
   String get payloads_screen_frame_processed => 'Оброблені кадри';
@@ -748,7 +754,10 @@ class LocalizationUk extends Localization {
   String get payloads_screen_no_payloads => 'Поки немає payload-ів.';
 
   @override
-  String get payloads_screen_partial => 'Вікно завершилося раніше (частково)';
+  String get payloads_screen_observation_quality => 'Якість спостереження';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Заповненість';
 
   @override
   String get payloads_screen_partially => 'Доставлено частково';
@@ -764,6 +773,9 @@ class LocalizationUk extends Localization {
   String get payloads_screen_process_fps => 'FPS обробки';
 
   @override
+  String get payloads_screen_report_title => 'Спостереження за рухом';
+
+  @override
   String get payloads_screen_resend => 'Надіслати повторно';
 
   @override
@@ -776,6 +788,9 @@ class LocalizationUk extends Localization {
 
   @override
   String get payloads_screen_title => 'Останні payload-и';
+
+  @override
+  String get payloads_screen_traffic_group => 'Рух';
 
   @override
   String get personal_custom_screen_api_documentation_action =>

@@ -5,8 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 Future<void> goToCameraTestOrAction(WidgetRef ref) async {
   final appState = await ref.read(core_domain.appProvider.future);
   if (appState.hasCompletedCameraTest) {
-    //ref.go(const core_domain.OpenOnboardingCTA());
-    ref.go(const core_domain.OpenOnboardingCameraTest());
+    ref.go(const core_domain.OpenOnboardingCTA());
     return;
   }
 

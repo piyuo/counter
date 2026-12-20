@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 import 'area_section.dart';
@@ -46,7 +46,7 @@ class InsightDisplay extends ConsumerWidget {
         child: Center(child: CircularProgressIndicator()),
       );
     }
-    final detectionType = appState.asData?.value.detectionType;
+    final detectionType = appState.asData?.value.target;
     final areaDatas = ref.watch(core_domain.dashboardStateProvider).areas;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

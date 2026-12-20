@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UploadResult {
 
- bool get isSuccess; String? get message; DetectionType? get detection; DetectionParams? get detectionParams; UploadConfig? get deliveryConfig;
+ bool get isSuccess; String? get message; Target? get detection; DetectionParams? get detectionParams; UploadConfig? get deliveryConfig;
 /// Create a copy of UploadResult
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -54,7 +54,7 @@ abstract mixin class $UploadResultCopyWith<$Res>  {
   factory $UploadResultCopyWith(UploadResult value, $Res Function(UploadResult) _then) = _$UploadResultCopyWithImpl;
 @useResult
 $Res call({
- bool isSuccess, String? message, DetectionType? detection, DetectionParams? detectionParams, UploadConfig? deliveryConfig
+ bool isSuccess, String? message, Target? detection, DetectionParams? detectionParams, UploadConfig? deliveryConfig
 });
 
 
@@ -76,7 +76,7 @@ class _$UploadResultCopyWithImpl<$Res>
 isSuccess: null == isSuccess ? _self.isSuccess : isSuccess // ignore: cast_nullable_to_non_nullable
 as bool,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,detection: freezed == detection ? _self.detection : detection // ignore: cast_nullable_to_non_nullable
-as DetectionType?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
+as Target?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
 as DetectionParams?,deliveryConfig: freezed == deliveryConfig ? _self.deliveryConfig : deliveryConfig // ignore: cast_nullable_to_non_nullable
 as UploadConfig?,
   ));
@@ -187,7 +187,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isSuccess,  String? message,  DetectionType? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isSuccess,  String? message,  Target? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UploadResult() when $default != null:
 return $default(_that.isSuccess,_that.message,_that.detection,_that.detectionParams,_that.deliveryConfig);case _:
@@ -208,7 +208,7 @@ return $default(_that.isSuccess,_that.message,_that.detection,_that.detectionPar
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isSuccess,  String? message,  DetectionType? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isSuccess,  String? message,  Target? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig)  $default,) {final _that = this;
 switch (_that) {
 case _UploadResult():
 return $default(_that.isSuccess,_that.message,_that.detection,_that.detectionParams,_that.deliveryConfig);case _:
@@ -228,7 +228,7 @@ return $default(_that.isSuccess,_that.message,_that.detection,_that.detectionPar
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isSuccess,  String? message,  DetectionType? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isSuccess,  String? message,  Target? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig)?  $default,) {final _that = this;
 switch (_that) {
 case _UploadResult() when $default != null:
 return $default(_that.isSuccess,_that.message,_that.detection,_that.detectionParams,_that.deliveryConfig);case _:
@@ -248,7 +248,7 @@ class _UploadResult implements UploadResult {
 
 @override final  bool isSuccess;
 @override final  String? message;
-@override final  DetectionType? detection;
+@override final  Target? detection;
 @override final  DetectionParams? detectionParams;
 @override final  UploadConfig? deliveryConfig;
 
@@ -287,7 +287,7 @@ abstract mixin class _$UploadResultCopyWith<$Res> implements $UploadResultCopyWi
   factory _$UploadResultCopyWith(_UploadResult value, $Res Function(_UploadResult) _then) = __$UploadResultCopyWithImpl;
 @override @useResult
 $Res call({
- bool isSuccess, String? message, DetectionType? detection, DetectionParams? detectionParams, UploadConfig? deliveryConfig
+ bool isSuccess, String? message, Target? detection, DetectionParams? detectionParams, UploadConfig? deliveryConfig
 });
 
 
@@ -309,7 +309,7 @@ class __$UploadResultCopyWithImpl<$Res>
 isSuccess: null == isSuccess ? _self.isSuccess : isSuccess // ignore: cast_nullable_to_non_nullable
 as bool,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String?,detection: freezed == detection ? _self.detection : detection // ignore: cast_nullable_to_non_nullable
-as DetectionType?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
+as Target?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
 as DetectionParams?,deliveryConfig: freezed == deliveryConfig ? _self.deliveryConfig : deliveryConfig // ignore: cast_nullable_to_non_nullable
 as UploadConfig?,
   ));

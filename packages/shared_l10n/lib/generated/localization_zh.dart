@@ -694,7 +694,13 @@ class LocalizationZh extends Localization {
   String get payloads_screen_delivered => '已送達';
 
   @override
+  String get payloads_screen_dwell_time_group => '停留時間';
+
+  @override
   String get payloads_screen_failed_load => '無法載入最近資料';
+
+  @override
+  String get payloads_screen_footer_period => '5 分鐘觀測';
 
   @override
   String get payloads_screen_frame_processed => '已處理影格';
@@ -709,7 +715,10 @@ class LocalizationZh extends Localization {
   String get payloads_screen_no_payloads => '尚無資料。';
 
   @override
-  String get payloads_screen_partial => '視窗提前結束（部分）';
+  String get payloads_screen_observation_quality => '觀測品質';
+
+  @override
+  String get payloads_screen_occupancy_group => '佔用情況';
 
   @override
   String get payloads_screen_partially => '部分送達';
@@ -724,6 +733,9 @@ class LocalizationZh extends Localization {
   String get payloads_screen_process_fps => '處理 FPS';
 
   @override
+  String get payloads_screen_report_title => '交通觀測報告';
+
+  @override
   String get payloads_screen_resend => '重新傳送';
 
   @override
@@ -734,6 +746,9 @@ class LocalizationZh extends Localization {
 
   @override
   String get payloads_screen_title => '最近資料';
+
+  @override
+  String get payloads_screen_traffic_group => '車流';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API 文件';
@@ -1738,7 +1753,13 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_delivered => '已送达';
 
   @override
+  String get payloads_screen_dwell_time_group => '停留时间';
+
+  @override
   String get payloads_screen_failed_load => '无法加载最近数据';
+
+  @override
+  String get payloads_screen_footer_period => '5分钟观察';
 
   @override
   String get payloads_screen_frame_processed => '已处理帧';
@@ -1753,7 +1774,10 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_no_payloads => '暂无数据。';
 
   @override
-  String get payloads_screen_partial => '窗口提前结束（部分）';
+  String get payloads_screen_observation_quality => '观察质量';
+
+  @override
+  String get payloads_screen_occupancy_group => '占用情况';
 
   @override
   String get payloads_screen_partially => '部分送达';
@@ -1768,6 +1792,9 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_process_fps => '处理 FPS';
 
   @override
+  String get payloads_screen_report_title => '交通观察报告';
+
+  @override
   String get payloads_screen_resend => '重新发送';
 
   @override
@@ -1778,6 +1805,9 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get payloads_screen_title => '最近数据';
+
+  @override
+  String get payloads_screen_traffic_group => '交通';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API 文档';

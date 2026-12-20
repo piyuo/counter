@@ -322,7 +322,7 @@ $ServerDataCopyWith<$Res>? get data {
 /// @nodoc
 mixin _$ServerData {
 
- DetectionType? get detection; DetectionParams? get detectionParams; UploadConfig? get deliveryConfig; ServerConfig? get config;
+ Target? get detection; DetectionParams? get detectionParams; UploadConfig? get deliveryConfig; ServerConfig? get config;
 /// Create a copy of ServerData
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -360,7 +360,7 @@ abstract mixin class $ServerDataCopyWith<$Res>  {
   factory $ServerDataCopyWith(ServerData value, $Res Function(ServerData) _then) = _$ServerDataCopyWithImpl;
 @useResult
 $Res call({
- DetectionType? detection, DetectionParams? detectionParams, UploadConfig? deliveryConfig, ServerConfig? config
+ Target? detection, DetectionParams? detectionParams, UploadConfig? deliveryConfig, ServerConfig? config
 });
 
 
@@ -380,7 +380,7 @@ class _$ServerDataCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? detection = freezed,Object? detectionParams = freezed,Object? deliveryConfig = freezed,Object? config = freezed,}) {
   return _then(ServerData(
 detection: freezed == detection ? _self.detection : detection // ignore: cast_nullable_to_non_nullable
-as DetectionType?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
+as Target?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
 as DetectionParams?,deliveryConfig: freezed == deliveryConfig ? _self.deliveryConfig : deliveryConfig // ignore: cast_nullable_to_non_nullable
 as UploadConfig?,config: freezed == config ? _self.config : config // ignore: cast_nullable_to_non_nullable
 as ServerConfig?,
@@ -504,7 +504,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DetectionType? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig,  ServerConfig? config)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Target? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig,  ServerConfig? config)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ServerData() when $default != null:
 return $default(_that.detection,_that.detectionParams,_that.deliveryConfig,_that.config);case _:
@@ -525,7 +525,7 @@ return $default(_that.detection,_that.detectionParams,_that.deliveryConfig,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DetectionType? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig,  ServerConfig? config)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Target? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig,  ServerConfig? config)  $default,) {final _that = this;
 switch (_that) {
 case _ServerData():
 return $default(_that.detection,_that.detectionParams,_that.deliveryConfig,_that.config);case _:
@@ -545,7 +545,7 @@ return $default(_that.detection,_that.detectionParams,_that.deliveryConfig,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DetectionType? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig,  ServerConfig? config)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Target? detection,  DetectionParams? detectionParams,  UploadConfig? deliveryConfig,  ServerConfig? config)?  $default,) {final _that = this;
 switch (_that) {
 case _ServerData() when $default != null:
 return $default(_that.detection,_that.detectionParams,_that.deliveryConfig,_that.config);case _:
@@ -563,7 +563,7 @@ class _ServerData implements ServerData {
   const _ServerData({this.detection, this.detectionParams, this.deliveryConfig, this.config});
   factory _ServerData.fromJson(Map<String, dynamic> json) => _$ServerDataFromJson(json);
 
-@override final  DetectionType? detection;
+@override final  Target? detection;
 @override final  DetectionParams? detectionParams;
 @override final  UploadConfig? deliveryConfig;
 @override final  ServerConfig? config;
@@ -603,7 +603,7 @@ abstract mixin class _$ServerDataCopyWith<$Res> implements $ServerDataCopyWith<$
   factory _$ServerDataCopyWith(_ServerData value, $Res Function(_ServerData) _then) = __$ServerDataCopyWithImpl;
 @override @useResult
 $Res call({
- DetectionType? detection, DetectionParams? detectionParams, UploadConfig? deliveryConfig, ServerConfig? config
+ Target? detection, DetectionParams? detectionParams, UploadConfig? deliveryConfig, ServerConfig? config
 });
 
 
@@ -623,7 +623,7 @@ class __$ServerDataCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? detection = freezed,Object? detectionParams = freezed,Object? deliveryConfig = freezed,Object? config = freezed,}) {
   return _then(_ServerData(
 detection: freezed == detection ? _self.detection : detection // ignore: cast_nullable_to_non_nullable
-as DetectionType?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
+as Target?,detectionParams: freezed == detectionParams ? _self.detectionParams : detectionParams // ignore: cast_nullable_to_non_nullable
 as DetectionParams?,deliveryConfig: freezed == deliveryConfig ? _self.deliveryConfig : deliveryConfig // ignore: cast_nullable_to_non_nullable
 as UploadConfig?,config: freezed == config ? _self.config : config // ignore: cast_nullable_to_non_nullable
 as ServerConfig?,

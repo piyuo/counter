@@ -732,8 +732,14 @@ class LocalizationPl extends Localization {
   String get payloads_screen_delivered => 'Dostarczono';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Czas przebywania';
+
+  @override
   String get payloads_screen_failed_load =>
       'Nie udało się załadować ostatnich payloadów';
+
+  @override
+  String get payloads_screen_footer_period => 'Obserwacja 5-minutowa';
 
   @override
   String get payloads_screen_frame_processed => 'Przetworzone klatki';
@@ -748,8 +754,10 @@ class LocalizationPl extends Localization {
   String get payloads_screen_no_payloads => 'Brak payloadów.';
 
   @override
-  String get payloads_screen_partial =>
-      'Okno zakończyło się wcześniej (częściowe)';
+  String get payloads_screen_observation_quality => 'Jakość obserwacji';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Zajętość';
 
   @override
   String get payloads_screen_partially => 'Częściowo dostarczono';
@@ -765,6 +773,9 @@ class LocalizationPl extends Localization {
   String get payloads_screen_process_fps => 'Przetwarzanie FPS';
 
   @override
+  String get payloads_screen_report_title => 'Obserwacja ruchu';
+
+  @override
   String get payloads_screen_resend => 'Wyślij ponownie';
 
   @override
@@ -777,6 +788,9 @@ class LocalizationPl extends Localization {
 
   @override
   String get payloads_screen_title => 'Ostatnie payloady';
+
+  @override
+  String get payloads_screen_traffic_group => 'Ruch';
 
   @override
   String get personal_custom_screen_api_documentation_action =>

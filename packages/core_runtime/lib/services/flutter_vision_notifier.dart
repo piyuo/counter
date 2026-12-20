@@ -58,7 +58,7 @@ class FlutterVisionNotifier extends _$FlutterVisionNotifier implements core_doma
   @override
   Future<void> start({
     required core_domain.VideoSource videoSource,
-    required core_domain.DetectionType detectionType,
+    required core_domain.Target detectionType,
     required core_domain.DetectionParams detectionParams,
     required List<core_domain.InterestArea> interestAreaDatas,
     required bool isTrackIdVisible,
@@ -102,7 +102,7 @@ class FlutterVisionNotifier extends _$FlutterVisionNotifier implements core_doma
 
   Future<void> _restartWithConfig({
     required core_domain.VideoSource videoSource,
-    required core_domain.DetectionType detection,
+    required core_domain.Target detection,
     required core_domain.DetectionParams detectionParams,
     required bool isTrackIdVisible,
   }) async {
@@ -217,15 +217,15 @@ class FlutterVisionNotifier extends _$FlutterVisionNotifier implements core_doma
     _activeController!.setTrackIdVisible(visible);
   }
 
-  Future<vision.ModelDefine> _buildDetectionModel(core_domain.DetectionType detection) {
+  Future<vision.ModelDefine> _buildDetectionModel(core_domain.Target detection) {
     return switch (detection) {
-      core_domain.DetectionType.people => vision.ModelDefine.human(),
-      core_domain.DetectionType.vehicle => vision.ModelDefine.vehicle(),
+      core_domain.Target.people => vision.ModelDefine.human(),
+      core_domain.Target.vehicle => vision.ModelDefine.vehicle(),
     };
   }
 
   /* disable for now, cause reid has privacy issue and performance issue, and we don't have a good reid model for vehicle yet
-  Future<vision.ModelDefine?> _buildReidModel(core_domain.DetectionType detection) {
+  Future<vision.ModelDefine?> _buildReidModel(core_domain.Target detection) {
     return switch (detection) {
       core_domain.DetectionHuman() => vision.ModelDefine.humanReid(),
       core_domain.DetectionVehicle() => Future<vision.ModelDefine?>.value(null),

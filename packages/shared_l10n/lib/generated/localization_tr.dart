@@ -729,7 +729,13 @@ class LocalizationTr extends Localization {
   String get payloads_screen_delivered => 'Teslim edildi';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Kalma Süresi';
+
+  @override
   String get payloads_screen_failed_load => 'Son payload\'lar yüklenemedi';
+
+  @override
+  String get payloads_screen_footer_period => '5 dakikalık gözlem';
 
   @override
   String get payloads_screen_frame_processed => 'İşlenen kareler';
@@ -744,7 +750,10 @@ class LocalizationTr extends Localization {
   String get payloads_screen_no_payloads => 'Daha payload yok.';
 
   @override
-  String get payloads_screen_partial => 'Pencere erken sona erdi (kısmi)';
+  String get payloads_screen_observation_quality => 'Gözlem Kalitesi';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Doluluk';
 
   @override
   String get payloads_screen_partially => 'Kısmen teslim edildi';
@@ -760,6 +769,9 @@ class LocalizationTr extends Localization {
   String get payloads_screen_process_fps => 'İşleme FPS';
 
   @override
+  String get payloads_screen_report_title => 'Trafik Gözlemi';
+
+  @override
   String get payloads_screen_resend => 'Yeniden gönder';
 
   @override
@@ -772,6 +784,9 @@ class LocalizationTr extends Localization {
 
   @override
   String get payloads_screen_title => 'Son payload\'lar';
+
+  @override
+  String get payloads_screen_traffic_group => 'Trafik';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API Belgeleri';

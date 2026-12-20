@@ -37,7 +37,7 @@ Widget _equationApp({
       amount: 6,
       coveredSeconds: coveredSeconds,
       metric: core_domain.DashboardMetric.appear,
-      detectionType: core_domain.DetectionType.people,
+      detectionType: core_domain.Target.people,
     ),
   ),
 );

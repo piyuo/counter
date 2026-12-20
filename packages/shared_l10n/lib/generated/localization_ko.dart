@@ -708,7 +708,13 @@ class LocalizationKo extends Localization {
   String get payloads_screen_delivered => '전송 완료';
 
   @override
+  String get payloads_screen_dwell_time_group => '체류 시간';
+
+  @override
   String get payloads_screen_failed_load => '최근 페이로드를 불러오지 못했습니다';
+
+  @override
+  String get payloads_screen_footer_period => '5분 관측';
 
   @override
   String get payloads_screen_frame_processed => '처리된 프레임';
@@ -723,7 +729,10 @@ class LocalizationKo extends Localization {
   String get payloads_screen_no_payloads => '아직 페이로드가 없습니다.';
 
   @override
-  String get payloads_screen_partial => '창이 일찍 종료됨(부분)';
+  String get payloads_screen_observation_quality => '관측 품질';
+
+  @override
+  String get payloads_screen_occupancy_group => '점유';
 
   @override
   String get payloads_screen_partially => '일부 전송 완료';
@@ -738,6 +747,9 @@ class LocalizationKo extends Localization {
   String get payloads_screen_process_fps => '처리 FPS';
 
   @override
+  String get payloads_screen_report_title => '교통 관측';
+
+  @override
   String get payloads_screen_resend => '다시 보내기';
 
   @override
@@ -748,6 +760,9 @@ class LocalizationKo extends Localization {
 
   @override
   String get payloads_screen_title => '최근 페이로드';
+
+  @override
+  String get payloads_screen_traffic_group => '교통';
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API 문서';

@@ -732,7 +732,13 @@ class LocalizationId extends Localization {
   String get payloads_screen_delivered => 'Terkirim';
 
   @override
+  String get payloads_screen_dwell_time_group => 'Waktu Tinggal';
+
+  @override
   String get payloads_screen_failed_load => 'Gagal memuat payload terbaru';
+
+  @override
+  String get payloads_screen_footer_period => 'Observasi 5 Menit';
 
   @override
   String get payloads_screen_frame_processed => 'Frame diproses';
@@ -747,8 +753,10 @@ class LocalizationId extends Localization {
   String get payloads_screen_no_payloads => 'Belum ada payload.';
 
   @override
-  String get payloads_screen_partial =>
-      'Jendela berakhir lebih awal (sebagian)';
+  String get payloads_screen_observation_quality => 'Kualitas Observasi';
+
+  @override
+  String get payloads_screen_occupancy_group => 'Okupansi';
 
   @override
   String get payloads_screen_partially => 'Sebagian terkirim';
@@ -764,6 +772,9 @@ class LocalizationId extends Localization {
   String get payloads_screen_process_fps => 'FPS pemrosesan';
 
   @override
+  String get payloads_screen_report_title => 'Observasi Lalu Lintas';
+
+  @override
   String get payloads_screen_resend => 'Kirim ulang';
 
   @override
@@ -776,6 +787,9 @@ class LocalizationId extends Localization {
 
   @override
   String get payloads_screen_title => 'Payload terbaru';
+
+  @override
+  String get payloads_screen_traffic_group => 'Lalu Lintas';
 
   @override
   String get personal_custom_screen_api_documentation_action =>

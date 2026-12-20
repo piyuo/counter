@@ -39,7 +39,7 @@ class BusinessPeriodRow extends StatelessWidget {
   final core_domain.DashboardMetric metric;
   final core_domain.TrafficPeriod comparisonPeriod;
   final ValueChanged<core_domain.TrafficPeriod> onComparisonChanged;
-  final core_domain.DetectionType? detectionType;
+  final core_domain.Target? detectionType;
   final VoidCallback? onComparisonIndicatorClick;
   final bool showPercentOrLabel;
 
