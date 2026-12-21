@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 void main() {
-  testWidgets('shows the latest date, hour, and payload together in the expanded tree', (tester) async {
+  testWidgets('shows payloads directly under the latest date in the expanded list', (tester) async {
     final payload = _queuedObservation();
     final appState = const core_domain.AppState(dataServerSelection: core_domain.DataServerSelection.personalCustom);
     final router = GoRouter(
@@ -36,8 +36,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('December 18, 2026'), findsOneWidget);
-    expect(find.textContaining('3:00'), findsOneWidget);
     expect(find.textContaining('3:25'), findsOneWidget);
+    expect(find.textContaining('3:00 PM'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

@@ -46,18 +46,20 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
     });
   }
 
+  List<core_domain.QueuedObservation> _payloadsForDate(core_domain.DeliveryDateGroup dateGroup) {
+    return dateGroup.hours.expand((hour) => hour.payloads).toList(growable: false);
+  }
+
   int _selectionCount(List<core_domain.DeliveryDateGroup> dateGroups) {
     return dateGroups
-        .expand((day) => day.hours)
-        .expand((hour) => hour.payloads)
+        .expand(_payloadsForDate)
         .where((observation) => _selectedPayloadIds.contains(observation.observation.id))
         .length;
   }
 
   Future<void> _resendSelection(List<core_domain.DeliveryDateGroup> dateGroups) async {
     final selectedPayloads = dateGroups
-        .expand((day) => day.hours)
-        .expand((hour) => hour.payloads)
+        .expand(_payloadsForDate)
         .where((observation) => _selectedPayloadIds.contains(observation.observation.id))
         .toList(growable: false);
 
@@ -138,77 +140,24 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
                 for (var i = 0; i < dateGroups.length; i++) ...[
                   feature_pip.PipPanel(
                     child: ExpansionTile(
+                      controlAffinity: ListTileControlAffinity.leading,
                       iconColor: Colors.white70,
                       collapsedIconColor: Colors.white70,
                       maintainState: true,
                       initiallyExpanded: i == 0,
-                      leading: SelectionCheckbox(
-                        value: _checkboxValue(dateGroups[i].hours.expand((hour) => hour.payloads)),
-                        tristate: true,
-                        onChanged: (value) =>
-                            _togglePayloads(dateGroups[i].hours.expand((hour) => hour.payloads), value == true),
-                      ),
-                      title: Text(dayFmt.format(dateGroups[i].datetime)),
-                      subtitle: Text(dayDeliveryStatusDescription(context, dateGroups[i])),
-                      children: [
-                        for (var hourIndex = 0; hourIndex < dateGroups[i].hours.length; hourIndex++)
-                          Builder(
-                            builder: (context) {
-                              final hourGroup = dateGroups[i].hours[hourIndex];
-                              return ExpansionTile(
-                                tilePadding: const EdgeInsets.only(left: 42, right: 16),
-                                iconColor: Colors.white70,
-                                collapsedIconColor: Colors.white70,
-                                maintainState: true,
-                                initiallyExpanded: i == 0 && hourIndex == 0,
-                                leading: SelectionCheckbox(
-                                  value: _checkboxValue(hourGroup.payloads),
-                                  tristate: true,
-                                  onChanged: (value) => _togglePayloads(hourGroup.payloads, value == true),
-                                ),
-                                title: Text(hourFmt.format(hourGroup.datetime)),
-                                subtitle: Text(hourDeliveryStatusDescription(context, hourGroup)),
-                                children: [
-                                  for (
-                                    var payloadIndex = 0;
-                                    payloadIndex < hourGroup.payloads.length;
-                                    payloadIndex++
-                                  ) ...[
-                                    ListTile(
-                                      contentPadding: const EdgeInsets.only(left: 64, right: 16),
-                                      leading: SelectionCheckbox(
-                                        value: _selectedPayloadIds.contains(
-                                          hourGroup.payloads[payloadIndex].observation.id,
-                                        ),
-                                        onChanged: (value) =>
-                                            _togglePayloads([hourGroup.payloads[payloadIndex]], value == true),
-                                      ),
-                                      title: Text(
-                                        formatObservationWindow(hourGroup.payloads[payloadIndex].observation, hourFmt),
-                                      ),
-                                      subtitle: Text(
-                                        payloadDeliveryStatusDescription(
-                                          context,
-                                          hourGroup.payloads[payloadIndex],
-                                          hourFmt,
-                                        ),
-                                      ),
-                                      trailing: const Icon(Icons.arrow_forward_ios),
-                                      onTap: () {
-                                        ref.push(
-                                          core_domain.OpenPayloadDetail(
-                                            payloadId: hourGroup.payloads[payloadIndex].observation.id.toString(),
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                    if (payloadIndex < hourGroup.payloads.length - 1) const Divider(height: 1),
-                                  ],
-                                ],
-                              );
-                            },
+                      title: Row(
+                        children: [
+                          SelectionCheckbox(
+                            value: _checkboxValue(_payloadsForDate(dateGroups[i])),
+                            tristate: true,
+                            onChanged: (value) => _togglePayloads(_payloadsForDate(dateGroups[i]), value == true),
                           ),
-                      ],
+                          const SizedBox(width: 8),
+                          Expanded(child: Text(dayFmt.format(dateGroups[i].datetime))),
+                        ],
+                      ),
+                      subtitle: Text(dayDeliveryStatusDescription(context, dateGroups[i])),
+                      children: _payloadRows(_payloadsForDate(dateGroups[i]), hourFmt),
                     ),
                   ),
                 ],
@@ -218,5 +167,26 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
         },
       ),
     );
+  }
+
+  List<Widget> _payloadRows(List<core_domain.QueuedObservation> payloads, DateFormat timeFmt) {
+    return [
+      for (var payloadIndex = 0; payloadIndex < payloads.length; payloadIndex++) ...[
+        ListTile(
+          contentPadding: const EdgeInsets.only(left: 42, right: 16),
+          leading: SelectionCheckbox(
+            value: _selectedPayloadIds.contains(payloads[payloadIndex].observation.id),
+            onChanged: (value) => _togglePayloads([payloads[payloadIndex]], value == true),
+          ),
+          title: Text(formatObservationWindow(payloads[payloadIndex].observation, timeFmt)),
+          subtitle: Text(payloadDeliveryStatusDescription(context, payloads[payloadIndex], timeFmt)),
+          trailing: const Icon(Icons.arrow_forward_ios),
+          onTap: () {
+            ref.push(core_domain.OpenPayloadDetail(payloadId: payloads[payloadIndex].observation.id.toString()));
+          },
+        ),
+        if (payloadIndex < payloads.length - 1) const Divider(height: 1),
+      ],
+    ];
   }
 }
