@@ -1030,7 +1030,7 @@ class LocalizationVi extends Localization {
       'Vui lòng thiết lập Máy chủ Dữ liệu trước.';
 
   @override
-  String get upload_screen_no_logs => 'Chưa có nhật ký tải lên.';
+  String get upload_screen_no_logs => 'Chưa có lượt tải lên nào.';
 
   @override
   String get upload_screen_payload_count => 'Số lượng dữ liệu';

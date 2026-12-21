@@ -300,7 +300,7 @@
   "upload_screen_next": "ההעלאה הבאה ב־...",
   "upload_screen_next_upload_prefix": "ההעלאה הבאה ב־",
   "upload_screen_no_data_server": "אנא הגדר תחילה את שרת הנתונים.",
-  "upload_screen_no_logs": "אין עדיין יומני העלאה.",
+  "upload_screen_no_logs": "אין עדיין העלאות.",
   "upload_screen_payload_count": "מספר מטענים",
   "upload_screen_payload_count_label": "מספר מטענים:",
   "upload_screen_payload_size": "גודל המטען:",

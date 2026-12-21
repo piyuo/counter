@@ -1037,7 +1037,7 @@ class LocalizationMy extends Localization {
   String get upload_screen_no_data_server => 'ဒေတာဆာဗာကို အရင်သတ်မှတ်ပါ။';
 
   @override
-  String get upload_screen_no_logs => 'အပ်လုဒ်မှတ်တမ်း မရှိသေးပါ။';
+  String get upload_screen_no_logs => 'အပ်လုဒ် မရှိသေးပါ။';
 
   @override
   String get upload_screen_payload_count => 'Payload အရေအတွက်';

@@ -300,7 +300,7 @@
   "upload_screen_next": "अगला अपलोड ...",
   "upload_screen_next_upload_prefix": "अगला अपलोड ",
   "upload_screen_no_data_server": "कृपया पहले डेटा सर्वर सेट करें।",
-  "upload_screen_no_logs": "अभी तक कोई अपलोड लॉग नहीं।",
+  "upload_screen_no_logs": "अभी तक कोई अपलोड नहीं।",
   "upload_screen_payload_count": "पेलोड की संख्या",
   "upload_screen_payload_count_label": "पेलोड की संख्या:",
   "upload_screen_payload_size": "पेलोड आकार:",

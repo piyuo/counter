@@ -300,7 +300,7 @@
   "upload_screen_next": "Volgende upload om ...",
   "upload_screen_next_upload_prefix": "Volgende upload om ",
   "upload_screen_no_data_server": "Stel eerst de gegevensserver in.",
-  "upload_screen_no_logs": "Nog geen uploadlogboeken.",
+  "upload_screen_no_logs": "Nog geen uploads.",
   "upload_screen_payload_count": "Aantal payloads",
   "upload_screen_payload_count_label": "Aantal payloads:",
   "upload_screen_payload_size": "Payloadgrootte:",

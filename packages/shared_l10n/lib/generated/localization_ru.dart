@@ -1038,7 +1038,7 @@ class LocalizationRu extends Localization {
   String get upload_screen_no_data_server => 'Сначала настройте сервер данных.';
 
   @override
-  String get upload_screen_no_logs => 'Пока нет журналов загрузки.';
+  String get upload_screen_no_logs => 'Пока нет загрузок.';
 
   @override
   String get upload_screen_payload_count => 'Количество данных';

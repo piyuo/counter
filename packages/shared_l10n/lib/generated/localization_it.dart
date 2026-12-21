@@ -1037,7 +1037,7 @@ class LocalizationIt extends Localization {
   String get upload_screen_no_data_server => 'Imposta prima il server dati.';
 
   @override
-  String get upload_screen_no_logs => 'Nessun registro di caricamento.';
+  String get upload_screen_no_logs => 'Ancora nessun caricamento.';
 
   @override
   String get upload_screen_payload_count => 'Numero di payload';

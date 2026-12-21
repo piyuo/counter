@@ -300,7 +300,7 @@
   "upload_screen_next": "Next upload at ...",
   "upload_screen_next_upload_prefix": "Next upload at ",
   "upload_screen_no_data_server": "Please set the Data Server first.",
-  "upload_screen_no_logs": "No upload logs yet.",
+  "upload_screen_no_logs": "No uploads yet.",
   "upload_screen_payload_count": "Payload Count",
   "upload_screen_payload_count_label": "Payload Count:",
   "upload_screen_payload_size": "Payload Size:",

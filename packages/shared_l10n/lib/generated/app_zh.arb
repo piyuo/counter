@@ -300,7 +300,7 @@
   "upload_screen_next": "下次上傳於 ...",
   "upload_screen_next_upload_prefix": "下次上傳於 ",
   "upload_screen_no_data_server": "請先設定資料伺服器。",
-  "upload_screen_no_logs": "尚無上傳紀錄。",
+  "upload_screen_no_logs": "尚未上傳。",
   "upload_screen_payload_count": "資料數量",
   "upload_screen_payload_count_label": "資料數量:",
   "upload_screen_payload_size": "資料大小:",

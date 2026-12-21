@@ -300,7 +300,7 @@
   "upload_screen_next": "Prochain téléversement à ...",
   "upload_screen_next_upload_prefix": "Prochain téléversement à ",
   "upload_screen_no_data_server": "Veuillez d'abord configurer le serveur de données.",
-  "upload_screen_no_logs": "Aucun journal de téléversement pour le moment.",
+  "upload_screen_no_logs": "Aucun téléversement pour le moment.",
   "upload_screen_payload_count": "Nombre de charges",
   "upload_screen_payload_count_label": "Nombre de charges :",
   "upload_screen_payload_size": "Taille de la charge :",

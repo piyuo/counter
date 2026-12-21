@@ -1037,7 +1037,7 @@ class LocalizationPl extends Localization {
   String get upload_screen_no_data_server => 'Najpierw ustaw serwer danych.';
 
   @override
-  String get upload_screen_no_logs => 'Brak historii przesyłania.';
+  String get upload_screen_no_logs => 'Nic jeszcze nie przesłano.';
 
   @override
   String get upload_screen_payload_count => 'Liczba payloadów';

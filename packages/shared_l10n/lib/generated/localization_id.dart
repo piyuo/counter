@@ -1033,7 +1033,7 @@ class LocalizationId extends Localization {
       'Silakan atur Server Data terlebih dahulu.';
 
   @override
-  String get upload_screen_no_logs => 'Belum ada log unggahan.';
+  String get upload_screen_no_logs => 'Belum ada unggahan.';
 
   @override
   String get upload_screen_payload_count => 'Jumlah Payload';

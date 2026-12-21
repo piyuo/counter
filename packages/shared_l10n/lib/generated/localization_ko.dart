@@ -997,7 +997,7 @@ class LocalizationKo extends Localization {
   String get upload_screen_no_data_server => '먼저 데이터 서버를 설정하세요.';
 
   @override
-  String get upload_screen_no_logs => '업로드 기록이 없습니다.';
+  String get upload_screen_no_logs => '아직 업로드가 없습니다.';
 
   @override
   String get upload_screen_payload_count => '페이로드 수';

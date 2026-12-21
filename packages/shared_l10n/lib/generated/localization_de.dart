@@ -1044,7 +1044,7 @@ class LocalizationDe extends Localization {
       'Bitte richten Sie zuerst den Datenserver ein.';
 
   @override
-  String get upload_screen_no_logs => 'Noch keine Upload-Protokolle.';
+  String get upload_screen_no_logs => 'Noch keine Uploads.';
 
   @override
   String get upload_screen_payload_count => 'Anzahl der Payloads';

@@ -994,7 +994,7 @@ class LocalizationJa extends Localization {
   String get upload_screen_no_data_server => '先にデータサーバーを設定してください。';
 
   @override
-  String get upload_screen_no_logs => 'アップロード履歴はありません。';
+  String get upload_screen_no_logs => 'アップロードはまだありません。';
 
   @override
   String get upload_screen_payload_count => 'ペイロード数';

@@ -1032,7 +1032,7 @@ class LocalizationMs extends Localization {
       'Sila tetapkan Pelayan Data terlebih dahulu.';
 
   @override
-  String get upload_screen_no_logs => 'Belum ada log muat naik.';
+  String get upload_screen_no_logs => 'Belum ada muat naik.';
 
   @override
   String get upload_screen_payload_count => 'Bilangan Payload';

@@ -1040,7 +1040,7 @@ class LocalizationPt extends Localization {
       'Configure primeiro o servidor de dados.';
 
   @override
-  String get upload_screen_no_logs => 'Ainda não há registros de envio.';
+  String get upload_screen_no_logs => 'Ainda não há envios.';
 
   @override
   String get upload_screen_payload_count => 'Quantidade de payloads';

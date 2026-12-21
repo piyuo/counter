@@ -300,7 +300,7 @@
   "upload_screen_next": "Következő feltöltés ...",
   "upload_screen_next_upload_prefix": "Következő feltöltés ",
   "upload_screen_no_data_server": "Először állítsa be az adatszervert.",
-  "upload_screen_no_logs": "Még nincsenek feltöltési naplók.",
+  "upload_screen_no_logs": "Még nincsenek feltöltések.",
   "upload_screen_payload_count": "Payloadok száma",
   "upload_screen_payload_count_label": "Payloadok száma:",
   "upload_screen_payload_size": "Payload mérete:",

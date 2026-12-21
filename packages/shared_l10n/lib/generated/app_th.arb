@@ -300,7 +300,7 @@
   "upload_screen_next": "อัปโหลดครั้งถัดไป ...",
   "upload_screen_next_upload_prefix": "อัปโหลดครั้งถัดไป ",
   "upload_screen_no_data_server": "กรุณาตั้งค่าเซิร์ฟเวอร์ข้อมูลก่อน",
-  "upload_screen_no_logs": "ยังไม่มีบันทึกการอัปโหลด",
+  "upload_screen_no_logs": "ยังไม่มีการอัปโหลด",
   "upload_screen_payload_count": "จำนวนเพย์โหลด",
   "upload_screen_payload_count_label": "จำนวนเพย์โหลด:",
   "upload_screen_payload_size": "ขนาดเพย์โหลด:",

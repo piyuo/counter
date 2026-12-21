@@ -300,7 +300,7 @@
   "upload_screen_next": "次回アップロード ...",
   "upload_screen_next_upload_prefix": "次回アップロード ",
   "upload_screen_no_data_server": "先にデータサーバーを設定してください。",
-  "upload_screen_no_logs": "アップロード履歴はありません。",
+  "upload_screen_no_logs": "アップロードはまだありません。",
   "upload_screen_payload_count": "ペイロード数",
   "upload_screen_payload_count_label": "ペイロード数:",
   "upload_screen_payload_size": "ペイロードサイズ:",

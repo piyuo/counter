@@ -300,7 +300,7 @@
   "upload_screen_next": "الرفع التالي في ...",
   "upload_screen_next_upload_prefix": "الرفع التالي في ",
   "upload_screen_no_data_server": "يرجى تعيين خادم البيانات أولاً.",
-  "upload_screen_no_logs": "لا توجد سجلات رفع بعد.",
+  "upload_screen_no_logs": "لا توجد عمليات رفع بعد.",
   "upload_screen_payload_count": "عدد الحمولات",
   "upload_screen_payload_count_label": "عدد الحمولات:",
   "upload_screen_payload_size": "حجم الحمولة:",

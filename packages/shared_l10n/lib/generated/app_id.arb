@@ -300,7 +300,7 @@
   "upload_screen_next": "Unggahan berikutnya ...",
   "upload_screen_next_upload_prefix": "Unggahan berikutnya ",
   "upload_screen_no_data_server": "Silakan atur Server Data terlebih dahulu.",
-  "upload_screen_no_logs": "Belum ada log unggahan.",
+  "upload_screen_no_logs": "Belum ada unggahan.",
   "upload_screen_payload_count": "Jumlah Payload",
   "upload_screen_payload_count_label": "Jumlah payload:",
   "upload_screen_payload_size": "Ukuran payload:",

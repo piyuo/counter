@@ -1043,7 +1043,7 @@ class LocalizationHu extends Localization {
       'Először állítsa be az adatszervert.';
 
   @override
-  String get upload_screen_no_logs => 'Még nincsenek feltöltési naplók.';
+  String get upload_screen_no_logs => 'Még nincsenek feltöltések.';
 
   @override
   String get upload_screen_payload_count => 'Payloadok száma';

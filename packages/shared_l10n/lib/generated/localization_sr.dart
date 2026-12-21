@@ -1036,7 +1036,7 @@ class LocalizationSr extends Localization {
   String get upload_screen_no_data_server => 'Prvo podesite server za podatke.';
 
   @override
-  String get upload_screen_no_logs => 'Još nema zapisa o otpremanju.';
+  String get upload_screen_no_logs => 'Још nema otpremanja.';
 
   @override
   String get upload_screen_payload_count => 'Broj payload-a';

@@ -300,7 +300,7 @@
   "upload_screen_next": "Următoarea încărcare la ...",
   "upload_screen_next_upload_prefix": "Următoarea încărcare la ",
   "upload_screen_no_data_server": "Setați mai întâi serverul de date.",
-  "upload_screen_no_logs": "Nu există încă jurnale de încărcare.",
+  "upload_screen_no_logs": "Nu există încă încărcări.",
   "upload_screen_payload_count": "Număr de payload-uri",
   "upload_screen_payload_count_label": "Număr de payload-uri:",
   "upload_screen_payload_size": "Dimensiune payload:",

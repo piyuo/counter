@@ -1027,7 +1027,7 @@ class LocalizationEn extends Localization {
       'Please set the Data Server first.';
 
   @override
-  String get upload_screen_no_logs => 'No upload logs yet.';
+  String get upload_screen_no_logs => 'No uploads yet.';
 
   @override
   String get upload_screen_payload_count => 'Payload Count';

@@ -300,7 +300,7 @@
   "upload_screen_next": "Próxima carga a las ...",
   "upload_screen_next_upload_prefix": "Próxima carga a las ",
   "upload_screen_no_data_server": "Configure primero el servidor de datos.",
-  "upload_screen_no_logs": "Aún no hay registros de carga.",
+  "upload_screen_no_logs": "Aún no hay cargas.",
   "upload_screen_payload_count": "Número de cargas",
   "upload_screen_payload_count_label": "Número de cargas:",
   "upload_screen_payload_size": "Tamaño de la carga:",

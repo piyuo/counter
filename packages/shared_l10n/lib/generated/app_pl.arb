@@ -300,7 +300,7 @@
   "upload_screen_next": "Następne przesyłanie o ...",
   "upload_screen_next_upload_prefix": "Następne przesyłanie o ",
   "upload_screen_no_data_server": "Najpierw ustaw serwer danych.",
-  "upload_screen_no_logs": "Brak historii przesyłania.",
+  "upload_screen_no_logs": "Nic jeszcze nie przesłano.",
   "upload_screen_payload_count": "Liczba payloadów",
   "upload_screen_payload_count_label": "Liczba payloadów:",
   "upload_screen_payload_size": "Rozmiar payloadu:",

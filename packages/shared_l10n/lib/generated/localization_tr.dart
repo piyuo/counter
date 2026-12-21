@@ -1031,7 +1031,7 @@ class LocalizationTr extends Localization {
       'Lütfen önce Veri Sunucusunu ayarlayın.';
 
   @override
-  String get upload_screen_no_logs => 'Henüz yükleme kaydı yok.';
+  String get upload_screen_no_logs => 'Henüz yükleme yok.';
 
   @override
   String get upload_screen_payload_count => 'Payload Sayısı';

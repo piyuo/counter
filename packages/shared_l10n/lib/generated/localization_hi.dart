@@ -1030,7 +1030,7 @@ class LocalizationHi extends Localization {
   String get upload_screen_no_data_server => 'कृपया पहले डेटा सर्वर सेट करें।';
 
   @override
-  String get upload_screen_no_logs => 'अभी तक कोई अपलोड लॉग नहीं।';
+  String get upload_screen_no_logs => 'अभी तक कोई अपलोड नहीं।';
 
   @override
   String get upload_screen_payload_count => 'पेलोड की संख्या';

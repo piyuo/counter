@@ -969,7 +969,7 @@ class LocalizationZh extends Localization {
   String get upload_screen_no_data_server => '請先設定資料伺服器。';
 
   @override
-  String get upload_screen_no_logs => '尚無上傳紀錄。';
+  String get upload_screen_no_logs => '尚未上傳。';
 
   @override
   String get upload_screen_payload_count => '資料數量';
@@ -2040,7 +2040,7 @@ class LocalizationZhCn extends LocalizationZh {
   String get upload_screen_no_data_server => '请先设置数据服务器。';
 
   @override
-  String get upload_screen_no_logs => '暂无上传记录。';
+  String get upload_screen_no_logs => '尚未上传。';
 
   @override
   String get upload_screen_payload_count => '数据数量';

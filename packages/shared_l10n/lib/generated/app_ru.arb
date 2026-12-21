@@ -300,7 +300,7 @@
   "upload_screen_next": "Следующая загрузка в ...",
   "upload_screen_next_upload_prefix": "Следующая загрузка в ",
   "upload_screen_no_data_server": "Сначала настройте сервер данных.",
-  "upload_screen_no_logs": "Пока нет журналов загрузки.",
+  "upload_screen_no_logs": "Пока нет загрузок.",
   "upload_screen_payload_count": "Количество данных",
   "upload_screen_payload_count_label": "Количество данных:",
   "upload_screen_payload_size": "Размер данных:",

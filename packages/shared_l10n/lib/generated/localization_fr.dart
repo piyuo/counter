@@ -1048,8 +1048,7 @@ class LocalizationFr extends Localization {
       'Veuillez d\'abord configurer le serveur de données.';
 
   @override
-  String get upload_screen_no_logs =>
-      'Aucun journal de téléversement pour le moment.';
+  String get upload_screen_no_logs => 'Aucun téléversement pour le moment.';
 
   @override
   String get upload_screen_payload_count => 'Nombre de charges';

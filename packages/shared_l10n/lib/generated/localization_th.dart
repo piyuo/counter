@@ -1028,7 +1028,7 @@ class LocalizationTh extends Localization {
       'กรุณาตั้งค่าเซิร์ฟเวอร์ข้อมูลก่อน';
 
   @override
-  String get upload_screen_no_logs => 'ยังไม่มีบันทึกการอัปโหลด';
+  String get upload_screen_no_logs => 'ยังไม่มีการอัปโหลด';
 
   @override
   String get upload_screen_payload_count => 'จำนวนเพย์โหลด';

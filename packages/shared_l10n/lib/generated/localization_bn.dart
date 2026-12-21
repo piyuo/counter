@@ -1030,7 +1030,7 @@ class LocalizationBn extends Localization {
       'অনুগ্রহ করে আগে ডেটা সার্ভার সেট করুন।';
 
   @override
-  String get upload_screen_no_logs => 'এখনও কোনো আপলোড লগ নেই।';
+  String get upload_screen_no_logs => 'এখনও কোনো আপলোড নেই।';
 
   @override
   String get upload_screen_payload_count => 'পেলোড সংখ্যা';

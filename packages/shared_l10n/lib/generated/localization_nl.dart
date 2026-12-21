@@ -1038,7 +1038,7 @@ class LocalizationNl extends Localization {
   String get upload_screen_no_data_server => 'Stel eerst de gegevensserver in.';
 
   @override
-  String get upload_screen_no_logs => 'Nog geen uploadlogboeken.';
+  String get upload_screen_no_logs => 'Nog geen uploads.';
 
   @override
   String get upload_screen_payload_count => 'Aantal payloads';

@@ -1047,7 +1047,7 @@ class LocalizationEl extends Localization {
       'Ορίστε πρώτα τον διακομιστή δεδομένων.';
 
   @override
-  String get upload_screen_no_logs => 'Δεν υπάρχουν ακόμη αρχεία μεταφόρτωσης.';
+  String get upload_screen_no_logs => 'Δεν υπάρχουν ακόμη μεταφορτώσεις.';
 
   @override
   String get upload_screen_payload_count => 'Αριθμός φορτίων';

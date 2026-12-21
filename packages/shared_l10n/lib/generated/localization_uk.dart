@@ -1038,7 +1038,7 @@ class LocalizationUk extends Localization {
       'Спочатку налаштуйте сервер даних.';
 
   @override
-  String get upload_screen_no_logs => 'Поки немає журналів завантаження.';
+  String get upload_screen_no_logs => 'Поки немає завантажень.';
 
   @override
   String get upload_screen_payload_count => 'Кількість payload-ів';

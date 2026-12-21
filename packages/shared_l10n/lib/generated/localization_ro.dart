@@ -1042,7 +1042,7 @@ class LocalizationRo extends Localization {
       'Setați mai întâi serverul de date.';
 
   @override
-  String get upload_screen_no_logs => 'Nu există încă jurnale de încărcare.';
+  String get upload_screen_no_logs => 'Nu există încă încărcări.';
 
   @override
   String get upload_screen_payload_count => 'Număr de payload-uri';

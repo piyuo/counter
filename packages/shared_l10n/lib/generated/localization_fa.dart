@@ -1032,7 +1032,7 @@ class LocalizationFa extends Localization {
       'لطفاً ابتدا سرور داده را تنظیم کنید.';
 
   @override
-  String get upload_screen_no_logs => 'هنوز گزارشی از بارگذاری وجود ندارد.';
+  String get upload_screen_no_logs => 'هنوز بارگذاری‌ای وجود ندارد.';
 
   @override
   String get upload_screen_payload_count => 'تعداد بسته‌ها';

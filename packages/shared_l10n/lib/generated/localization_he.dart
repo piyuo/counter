@@ -1019,7 +1019,7 @@ class LocalizationHe extends Localization {
   String get upload_screen_no_data_server => 'אנא הגדר תחילה את שרת הנתונים.';
 
   @override
-  String get upload_screen_no_logs => 'אין עדיין יומני העלאה.';
+  String get upload_screen_no_logs => 'אין עדיין העלאות.';
 
   @override
   String get upload_screen_payload_count => 'מספר מטענים';

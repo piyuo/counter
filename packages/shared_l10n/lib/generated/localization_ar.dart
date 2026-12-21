@@ -1021,7 +1021,7 @@ class LocalizationAr extends Localization {
   String get upload_screen_no_data_server => 'يرجى تعيين خادم البيانات أولاً.';
 
   @override
-  String get upload_screen_no_logs => 'لا توجد سجلات رفع بعد.';
+  String get upload_screen_no_logs => 'لا توجد عمليات رفع بعد.';
 
   @override
   String get upload_screen_payload_count => 'عدد الحمولات';

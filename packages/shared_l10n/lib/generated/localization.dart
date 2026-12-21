@@ -1956,7 +1956,7 @@ abstract class Localization {
   /// No description provided for @upload_screen_no_logs.
   ///
   /// In en, this message translates to:
-  /// **'No upload logs yet.'**
+  /// **'No uploads yet.'**
   String get upload_screen_no_logs;
 
   /// No description provided for @upload_screen_payload_count.

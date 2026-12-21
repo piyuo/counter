@@ -1041,7 +1041,7 @@ class LocalizationEs extends Localization {
       'Configure primero el servidor de datos.';
 
   @override
-  String get upload_screen_no_logs => 'Aún no hay registros de carga.';
+  String get upload_screen_no_logs => 'Aún no hay cargas.';
 
   @override
   String get upload_screen_payload_count => 'Número de cargas';
