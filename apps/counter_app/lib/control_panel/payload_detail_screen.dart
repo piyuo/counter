@@ -310,13 +310,14 @@ class _AreaReport extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 2, bottom: 4),
-          child: Text(
-            '${context.l.payloads_screen_area} ${area.areaId}',
-            style: const TextStyle(color: _reportInk, fontSize: 18, fontWeight: FontWeight.w600),
+        if (area.areaId != 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 2, bottom: 4),
+            child: Text(
+              '${context.l.payloads_screen_area} ${area.areaId}',
+              style: const TextStyle(color: _reportInk, fontSize: 18, fontWeight: FontWeight.w600),
+            ),
           ),
-        ),
         _ReportSectionHeading(context.l.payloads_screen_traffic_group),
         _ReportRow(label: context.l.pass_by, value: formatMetricCount(area.passBy)),
         _ReportRow(label: context.l.stagnant, value: formatMetricCount(area.stagnant)),

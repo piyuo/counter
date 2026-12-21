@@ -783,11 +783,7 @@ class LocalizationUk extends Localization {
       'Спочатку виберіть принаймні одну дату або годину.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Виберіть дату або годину для повторного надсилання';
-
-  @override
-  String get payloads_screen_title => 'Останні payload-и';
+  String get payloads_screen_title => 'Payload-и';
 
   @override
   String get payloads_screen_traffic_group => 'Рух';

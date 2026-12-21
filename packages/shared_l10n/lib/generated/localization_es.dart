@@ -785,11 +785,7 @@ class LocalizationEs extends Localization {
       'Seleccione primero al menos una fecha u hora.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Seleccione por fecha u hora para reenviar';
-
-  @override
-  String get payloads_screen_title => 'Cargas recientes';
+  String get payloads_screen_title => 'Cargas útiles';
 
   @override
   String get payloads_screen_traffic_group => 'Tráfico';

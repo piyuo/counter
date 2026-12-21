@@ -781,10 +781,7 @@ class LocalizationHi extends Localization {
       'पहले कम से कम एक तारीख या घंटा चुनें।';
 
   @override
-  String get payloads_screen_subtitle => 'फिर भेजने के लिए तारीख या घंटा चुनें';
-
-  @override
-  String get payloads_screen_title => 'हाल के पेलोड';
+  String get payloads_screen_title => 'पेलोड';
 
   @override
   String get payloads_screen_traffic_group => 'यातायात';

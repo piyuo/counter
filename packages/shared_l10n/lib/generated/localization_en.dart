@@ -775,10 +775,7 @@ class LocalizationEn extends Localization {
       'Select at least one date or hour first.';
 
   @override
-  String get payloads_screen_subtitle => 'Select by date or hour to resend';
-
-  @override
-  String get payloads_screen_title => 'Recent Payloads';
+  String get payloads_screen_title => 'Payloads';
 
   @override
   String get payloads_screen_traffic_group => 'Traffic';

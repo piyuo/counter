@@ -783,11 +783,7 @@ class LocalizationMy extends Localization {
       'အနည်းဆုံး ရက်စွဲ သို့မဟုတ် အချိန်တစ်ခုကို အရင်ရွေးပါ။';
 
   @override
-  String get payloads_screen_subtitle =>
-      'ပြန်ပို့ရန် ရက်စွဲ သို့မဟုတ် အချိန်ရွေးပါ';
-
-  @override
-  String get payloads_screen_title => 'လတ်တလော Payload များ';
+  String get payloads_screen_title => 'Payload များ';
 
   @override
   String get payloads_screen_traffic_group => 'ယာဉ်အသွားအလာ';

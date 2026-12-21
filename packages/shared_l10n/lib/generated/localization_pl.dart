@@ -783,11 +783,7 @@ class LocalizationPl extends Localization {
       'Najpierw wybierz co najmniej jedną datę lub godzinę.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Wybierz datę lub godzinę do ponownego wysłania';
-
-  @override
-  String get payloads_screen_title => 'Ostatnie payloady';
+  String get payloads_screen_title => 'Payloady';
 
   @override
   String get payloads_screen_traffic_group => 'Ruch';

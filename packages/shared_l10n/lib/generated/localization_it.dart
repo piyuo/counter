@@ -782,11 +782,7 @@ class LocalizationIt extends Localization {
       'Seleziona prima almeno una data o un\'ora.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Seleziona per data o ora per inviare di nuovo';
-
-  @override
-  String get payloads_screen_title => 'Payload recenti';
+  String get payloads_screen_title => 'Payload';
 
   @override
   String get payloads_screen_traffic_group => 'Traffico';

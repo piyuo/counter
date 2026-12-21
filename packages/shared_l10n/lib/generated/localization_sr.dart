@@ -783,11 +783,7 @@ class LocalizationSr extends Localization {
       'Prvo izaberite barem jedan datum ili sat.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Izaberite datum ili sat za ponovno slanje';
-
-  @override
-  String get payloads_screen_title => 'Nedavni payloadi';
+  String get payloads_screen_title => 'Payloadi';
 
   @override
   String get payloads_screen_traffic_group => 'Saobraćaj';

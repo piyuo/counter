@@ -776,11 +776,7 @@ class LocalizationTh extends Localization {
       'กรุณาเลือกวันที่หรือชั่วโมงอย่างน้อยหนึ่งรายการก่อน';
 
   @override
-  String get payloads_screen_subtitle =>
-      'เลือกตามวันที่หรือชั่วโมงเพื่อส่งอีกครั้ง';
-
-  @override
-  String get payloads_screen_title => 'เพย์โหลดล่าสุด';
+  String get payloads_screen_title => 'เพย์โหลด';
 
   @override
   String get payloads_screen_traffic_group => 'การจราจร';

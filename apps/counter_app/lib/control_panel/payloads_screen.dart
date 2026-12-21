@@ -101,7 +101,7 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
     );
     final locale = Localizations.localeOf(context).toString();
     final dayFmt = DateFormat.yMMMMd(locale);
-    final hourFmt = DateFormat.jm(locale);
+    final hourFmt = DateFormat('HH:mm', locale);
     final selectedGroupCount = _selectionCount(dateGroups);
 
     return feature_pip.PipScaffold(
@@ -132,11 +132,7 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
             padding: const EdgeInsets.symmetric(vertical: feature_pip.kScrollContentAppbarPadding),
             child: Column(
               children: [
-                feature_pip.PipHeader(
-                  icon: Icons.bar_chart,
-                  title: context.l.payloads_screen_title,
-                  subtitle: context.l.payloads_screen_subtitle,
-                ),
+                feature_pip.PipHeader(icon: Icons.bar_chart, title: context.l.payloads_screen_title),
                 for (var i = 0; i < dateGroups.length; i++) ...[
                   feature_pip.PipPanel(
                     child: ExpansionTile(
@@ -170,22 +166,35 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
   }
 
   List<Widget> _payloadRows(List<core_domain.QueuedObservation> payloads, DateFormat timeFmt) {
+    final sortedPayloads = [...payloads]
+      ..sort((a, b) => a.observation.businessDateTime.compareTo(b.observation.businessDateTime));
     return [
-      for (var payloadIndex = 0; payloadIndex < payloads.length; payloadIndex++) ...[
+      for (var payloadIndex = 0; payloadIndex < sortedPayloads.length; payloadIndex++) ...[
         ListTile(
-          contentPadding: const EdgeInsets.only(left: 42, right: 16),
-          leading: SelectionCheckbox(
-            value: _selectedPayloadIds.contains(payloads[payloadIndex].observation.id),
-            onChanged: (value) => _togglePayloads([payloads[payloadIndex]], value == true),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+          title: Row(
+            children: [
+              const SizedBox(width: 40),
+              SelectionCheckbox(
+                value: _selectedPayloadIds.contains(sortedPayloads[payloadIndex].observation.id),
+                onChanged: (value) => _togglePayloads([sortedPayloads[payloadIndex]], value == true),
+              ),
+              const SizedBox(width: 8),
+              Expanded(child: Text(formatObservationWindow(sortedPayloads[payloadIndex].observation, timeFmt))),
+            ],
           ),
-          title: Text(formatObservationWindow(payloads[payloadIndex].observation, timeFmt)),
-          subtitle: Text(payloadDeliveryStatusDescription(context, payloads[payloadIndex], timeFmt)),
-          trailing: const Icon(Icons.arrow_forward_ios),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (sortedPayloads[payloadIndex].isUploaded) ...[const Icon(Icons.check), const SizedBox(width: 8)],
+              const Icon(Icons.arrow_forward_ios),
+            ],
+          ),
           onTap: () {
-            ref.push(core_domain.OpenPayloadDetail(payloadId: payloads[payloadIndex].observation.id.toString()));
+            ref.push(core_domain.OpenPayloadDetail(payloadId: sortedPayloads[payloadIndex].observation.id.toString()));
           },
         ),
-        if (payloadIndex < payloads.length - 1) const Divider(height: 1),
+        if (payloadIndex < sortedPayloads.length - 1) const Divider(height: 1),
       ],
     ];
   }

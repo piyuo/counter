@@ -784,11 +784,7 @@ class LocalizationRu extends Localization {
       'Сначала выберите хотя бы одну дату или час.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Выберите дату или час для повторной отправки';
-
-  @override
-  String get payloads_screen_title => 'Последние данные';
+  String get payloads_screen_title => 'Данные';
 
   @override
   String get payloads_screen_traffic_group => 'Поток';

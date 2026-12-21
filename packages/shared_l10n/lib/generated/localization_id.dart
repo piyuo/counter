@@ -782,11 +782,7 @@ class LocalizationId extends Localization {
       'Pilih sekurang-kurangnya satu tarikh atau jam terlebih dahulu.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Pilih berdasarkan tanggal atau jam untuk kirim ulang';
-
-  @override
-  String get payloads_screen_title => 'Payload terbaru';
+  String get payloads_screen_title => 'Payload';
 
   @override
   String get payloads_screen_traffic_group => 'Lalu Lintas';

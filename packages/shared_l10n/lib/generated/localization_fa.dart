@@ -779,11 +779,7 @@ class LocalizationFa extends Localization {
       'ابتدا حداقل یک تاریخ یا ساعت را انتخاب کنید.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'برای ارسال مجدد بر اساس تاریخ یا ساعت انتخاب کنید';
-
-  @override
-  String get payloads_screen_title => 'بسته‌های اخیر';
+  String get payloads_screen_title => 'بسته‌ها';
 
   @override
   String get payloads_screen_traffic_group => 'تردد';

@@ -788,11 +788,7 @@ class LocalizationHu extends Localization {
       'Először válasszon ki legalább egy dátumot vagy órát.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Válasszon dátum vagy óra szerint az újraküldéshez';
-
-  @override
-  String get payloads_screen_title => 'Legutóbbi payloadok';
+  String get payloads_screen_title => 'Payloadok';
 
   @override
   String get payloads_screen_traffic_group => 'Forgalom';

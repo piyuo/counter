@@ -788,11 +788,7 @@ class LocalizationEl extends Localization {
       'Επιλέξτε πρώτα τουλάχιστον μία ημερομηνία ή ώρα.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Επιλέξτε ημερομηνία ή ώρα για επανάληψη αποστολής';
-
-  @override
-  String get payloads_screen_title => 'Πρόσφατα φορτία';
+  String get payloads_screen_title => 'Φορτία';
 
   @override
   String get payloads_screen_traffic_group => 'Κυκλοφορία';

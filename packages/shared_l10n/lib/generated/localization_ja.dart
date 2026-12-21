@@ -754,10 +754,7 @@ class LocalizationJa extends Localization {
   String get payloads_screen_select_first => '最初に少なくとも1つの日付または時間を選択してください。';
 
   @override
-  String get payloads_screen_subtitle => '日付または時間を選択して再送信';
-
-  @override
-  String get payloads_screen_title => '最近のペイロード';
+  String get payloads_screen_title => 'ペイロード';
 
   @override
   String get payloads_screen_traffic_group => '交通';

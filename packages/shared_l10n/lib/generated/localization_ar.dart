@@ -772,11 +772,7 @@ class LocalizationAr extends Localization {
       'يرجى تحديد تاريخ أو ساعة واحدة على الأقل أولاً.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'حدد حسب التاريخ أو الساعة لإعادة الإرسال';
-
-  @override
-  String get payloads_screen_title => 'الحمولات الأخيرة';
+  String get payloads_screen_title => 'الحمولات';
 
   @override
   String get payloads_screen_traffic_group => 'حركة المرور';

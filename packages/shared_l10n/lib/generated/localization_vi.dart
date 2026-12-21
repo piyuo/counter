@@ -778,10 +778,7 @@ class LocalizationVi extends Localization {
       'Hãy chọn ít nhất một ngày hoặc giờ trước.';
 
   @override
-  String get payloads_screen_subtitle => 'Chọn theo ngày hoặc giờ để gửi lại';
-
-  @override
-  String get payloads_screen_title => 'Tải dữ liệu gần đây';
+  String get payloads_screen_title => 'Dữ liệu';
 
   @override
   String get payloads_screen_traffic_group => 'Giao thông';

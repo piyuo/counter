@@ -772,10 +772,7 @@ class LocalizationHe extends Localization {
       'בחר תחילה לפחות תאריך או שעה אחת.';
 
   @override
-  String get payloads_screen_subtitle => 'בחר לפי תאריך או שעה לשליחה מחדש';
-
-  @override
-  String get payloads_screen_title => 'מטענים אחרונים';
+  String get payloads_screen_title => 'מטענים';
 
   @override
   String get payloads_screen_traffic_group => 'תנועה';

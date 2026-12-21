@@ -779,11 +779,7 @@ class LocalizationTr extends Localization {
       'Önce en az bir tarih veya saat seçin.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Tekrar göndermek için tarih veya saat seçin';
-
-  @override
-  String get payloads_screen_title => 'Son payload\'lar';
+  String get payloads_screen_title => 'Payload\'lar';
 
   @override
   String get payloads_screen_traffic_group => 'Trafik';

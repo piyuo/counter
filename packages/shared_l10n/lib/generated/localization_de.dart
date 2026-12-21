@@ -789,11 +789,7 @@ class LocalizationDe extends Localization {
       'Wählen Sie zuerst mindestens ein Datum oder eine Stunde aus.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Nach Datum oder Stunde zum erneuten Senden auswählen';
-
-  @override
-  String get payloads_screen_title => 'Neueste Payloads';
+  String get payloads_screen_title => 'Payloads';
 
   @override
   String get payloads_screen_traffic_group => 'Verkehr';

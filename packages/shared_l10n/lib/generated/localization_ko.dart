@@ -756,10 +756,7 @@ class LocalizationKo extends Localization {
   String get payloads_screen_select_first => '먼저 날짜 또는 시간을 하나 이상 선택하세요.';
 
   @override
-  String get payloads_screen_subtitle => '날짜 또는 시간별로 선택하여 다시 보내기';
-
-  @override
-  String get payloads_screen_title => '최근 페이로드';
+  String get payloads_screen_title => '페이로드';
 
   @override
   String get payloads_screen_traffic_group => '교통';

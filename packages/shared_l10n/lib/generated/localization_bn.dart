@@ -779,11 +779,7 @@ class LocalizationBn extends Localization {
       'আগে অন্তত একটি তারিখ বা ঘণ্টা নির্বাচন করুন।';
 
   @override
-  String get payloads_screen_subtitle =>
-      'তারিখ বা ঘণ্টা নির্বাচন করে পুনরায় পাঠান';
-
-  @override
-  String get payloads_screen_title => 'সাম্প্রতিক পেলোড';
+  String get payloads_screen_title => 'পেলোড';
 
   @override
   String get payloads_screen_traffic_group => 'ট্রাফিক';

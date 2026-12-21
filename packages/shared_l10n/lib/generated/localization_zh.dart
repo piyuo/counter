@@ -742,10 +742,7 @@ class LocalizationZh extends Localization {
   String get payloads_screen_select_first => '請先選擇至少一個日期或小時。';
 
   @override
-  String get payloads_screen_subtitle => '依日期或小時選擇以重新傳送';
-
-  @override
-  String get payloads_screen_title => '最近資料';
+  String get payloads_screen_title => '資料';
 
   @override
   String get payloads_screen_traffic_group => '車流';
@@ -1801,10 +1798,7 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_select_first => '请先选择至少一个日期或小时。';
 
   @override
-  String get payloads_screen_subtitle => '按日期或小时选择以重新发送';
-
-  @override
-  String get payloads_screen_title => '最近数据';
+  String get payloads_screen_title => '数据';
 
   @override
   String get payloads_screen_traffic_group => '交通';

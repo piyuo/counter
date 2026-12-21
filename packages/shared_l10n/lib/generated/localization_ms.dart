@@ -779,11 +779,7 @@ class LocalizationMs extends Localization {
       'Pilih sekurang-kurangnya satu tarikh atau jam terlebih dahulu.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Pilih mengikut tarikh atau jam untuk hantar semula';
-
-  @override
-  String get payloads_screen_title => 'Payload terkini';
+  String get payloads_screen_title => 'Payload';
 
   @override
   String get payloads_screen_traffic_group => 'Trafik';

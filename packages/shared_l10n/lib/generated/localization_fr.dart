@@ -791,11 +791,7 @@ class LocalizationFr extends Localization {
       'Sélectionnez d\'abord au moins une date ou une heure.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Sélectionnez une date ou une heure pour renvoyer';
-
-  @override
-  String get payloads_screen_title => 'Charges récentes';
+  String get payloads_screen_title => 'Charges utiles';
 
   @override
   String get payloads_screen_traffic_group => 'Trafic';

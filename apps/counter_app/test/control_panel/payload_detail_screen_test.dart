@@ -13,6 +13,7 @@ void main() {
     final payload = _queuedObservation(
       coveredSeconds: 300,
       areas: [
+        const core_domain.AreaActivity(areaId: 0, areaName: 'Default'),
         const core_domain.AreaActivity(areaId: 1, areaName: 'Entrance'),
         const core_domain.AreaActivity(
           areaId: 2,
@@ -44,11 +45,12 @@ void main() {
     expect(find.text('Target'), findsOneWidget);
     expect(find.text('People'), findsOneWidget);
     expect(find.text('Observation Quality'), findsOneWidget);
+    expect(find.text('Area 0'), findsNothing);
     expect(find.text('Area 1'), findsOneWidget);
     expect(find.text('Area 2'), findsOneWidget);
-    expect(find.text('Traffic'), findsNWidgets(2));
-    expect(find.text('Occupancy'), findsNWidgets(2));
-    expect(find.text('Dwell Time'), findsNWidgets(2));
+    expect(find.text('Traffic'), findsNWidgets(3));
+    expect(find.text('Occupancy'), findsNWidgets(3));
+    expect(find.text('Dwell Time'), findsNWidgets(3));
     expect(find.text('987654321'), findsOneWidget);
     expect(tester.getTopRight(find.text('987654321')).dx, closeTo(tester.getTopRight(find.text('12.34')).dx, 0.1));
     expect(find.text('Piyuo Counter'), findsOneWidget);

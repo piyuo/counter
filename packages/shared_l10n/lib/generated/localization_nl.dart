@@ -784,11 +784,7 @@ class LocalizationNl extends Localization {
       'Selecteer eerst minimaal één datum of uur.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Selecteer op datum of uur om opnieuw te verzenden';
-
-  @override
-  String get payloads_screen_title => 'Recente payloads';
+  String get payloads_screen_title => 'Payloads';
 
   @override
   String get payloads_screen_traffic_group => 'Verkeer';

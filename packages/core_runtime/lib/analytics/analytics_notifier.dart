@@ -204,7 +204,7 @@ class AnalyticsNotifier extends _$AnalyticsNotifier implements core_domain.Analy
           final json = utf8.decode(GZipCodec().decode(saved.data));
           final decoded = jsonDecode(json);
           if (decoded is! Map<String, dynamic>) {
-            throw FormatException('MonthFile data must be a JSON object');
+            throw FormatException('MonthFile data must be a JS ON object');
           }
           final summary = core_domain.MonthSummary.fromJson(decoded);
           if (summary.businessDate != businessMonth) {

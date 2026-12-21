@@ -786,11 +786,7 @@ class LocalizationRo extends Localization {
       'Selectați mai întâi cel puțin o dată sau o oră.';
 
   @override
-  String get payloads_screen_subtitle =>
-      'Selectați după dată sau oră pentru retrimitere';
-
-  @override
-  String get payloads_screen_title => 'Payload-uri recente';
+  String get payloads_screen_title => 'Payload-uri';
 
   @override
   String get payloads_screen_traffic_group => 'Trafic';
