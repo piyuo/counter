@@ -542,6 +542,9 @@ class LocalizationTh extends Localization {
   String get main_screen_interest_areas => 'พื้นที่';
 
   @override
+  String get main_screen_latest_upload => 'การอัปโหลดล่าสุด';
+
+  @override
   String get main_screen_server_none =>
       'ข้อมูลจะถูกเก็บไว้ในอุปกรณ์นี้เท่านั้น';
 
@@ -919,7 +922,7 @@ class LocalizationTh extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ อาจกำลังออฟไลน์อยู่ในขณะนี้';
+      'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ โปรดตรวจสอบที่อยู่และตรวจสอบว่าเซิร์ฟเวอร์ออนไลน์อยู่ แล้วลองอีกครั้ง';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -959,7 +962,7 @@ class LocalizationTh extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'เกิดข้อผิดพลาดขณะส่งข้อมูล โปรดลองอีกครั้ง';
+      'ส่งข้อมูลไม่ได้ โปรดตรวจสอบการเชื่อมต่อและการตั้งค่าเซิร์ฟเวอร์ข้อมูล แล้วลองอีกครั้ง';
 
   @override
   String get telemetry_error_unknown_error => 'เกิดข้อผิดพลาดที่ไม่คาดคิด';

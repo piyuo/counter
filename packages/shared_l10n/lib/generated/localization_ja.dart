@@ -525,6 +525,9 @@ class LocalizationJa extends Localization {
   String get main_screen_interest_areas => 'エリア';
 
   @override
+  String get main_screen_latest_upload => '前回のアップロード';
+
+  @override
   String get main_screen_server_none => 'データはこの端末にのみ保存されます';
 
   @override
@@ -890,7 +893,7 @@ class LocalizationJa extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'サーバーに接続できませんでした。現在オフラインの可能性があります。';
+      'サーバーに接続できませんでした。サーバーのアドレスと稼働状況を確認し、もう一度お試しください。';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -927,7 +930,7 @@ class LocalizationJa extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'データの送信中に問題が発生しました。もう一度お試しください。';
+      'データを送信できませんでした。ネットワーク接続とデータサーバーの設定を確認し、もう一度お試しください。';
 
   @override
   String get telemetry_error_unknown_error => '予期しないエラーが発生しました。';

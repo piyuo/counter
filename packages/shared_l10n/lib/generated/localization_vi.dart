@@ -540,6 +540,9 @@ class LocalizationVi extends Localization {
   String get main_screen_interest_areas => 'Khu vực';
 
   @override
+  String get main_screen_latest_upload => 'Lần tải lên gần nhất';
+
+  @override
   String get main_screen_server_none =>
       'Dữ liệu chỉ được lưu trên thiết bị này';
 
@@ -920,7 +923,7 @@ class LocalizationVi extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Không thể kết nối đến máy chủ. Máy chủ có thể đang ngoại tuyến.';
+      'Không thể kết nối với máy chủ. Hãy kiểm tra địa chỉ và đảm bảo máy chủ đang hoạt động, rồi thử lại.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -960,7 +963,7 @@ class LocalizationVi extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Đã xảy ra sự cố khi gửi dữ liệu. Vui lòng thử lại.';
+      'Không thể gửi dữ liệu. Hãy kiểm tra kết nối mạng và cài đặt máy chủ dữ liệu, rồi thử lại.';
 
   @override
   String get telemetry_error_unknown_error => 'Đã xảy ra lỗi không mong muốn.';

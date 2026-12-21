@@ -548,6 +548,9 @@ class LocalizationHu extends Localization {
   String get main_screen_interest_areas => 'Területek';
 
   @override
+  String get main_screen_latest_upload => 'Legutóbbi feltöltés';
+
+  @override
   String get main_screen_server_none =>
       'Az adatok csak ezen az eszközön maradnak';
 
@@ -932,7 +935,7 @@ class LocalizationHu extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'A szerver nem elérhető. Lehet, hogy jelenleg offline állapotban van.';
+      'Nem sikerült csatlakozni a szerverhez. Ellenőrizd a szerver címét, győződj meg róla, hogy a szerver elérhető, majd próbáld újra.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -972,7 +975,7 @@ class LocalizationHu extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Hiba történt az adatok küldése közben. Próbáld újra.';
+      'Nem sikerült elküldeni az adatokat. Ellenőrizd a hálózati kapcsolatot és az adatszerver beállításait, majd próbáld újra.';
 
   @override
   String get telemetry_error_unknown_error => 'Váratlan hiba történt.';

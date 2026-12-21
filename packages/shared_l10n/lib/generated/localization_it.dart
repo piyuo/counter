@@ -543,6 +543,9 @@ class LocalizationIt extends Localization {
   String get main_screen_interest_areas => 'Aree';
 
   @override
+  String get main_screen_latest_upload => 'Ultimo invio';
+
+  @override
   String get main_screen_server_none =>
       'I dati vengono salvati solo su questo dispositivo';
 
@@ -925,7 +928,7 @@ class LocalizationIt extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Impossibile raggiungere il server. Potrebbe essere offline al momento.';
+      'Impossibile connettersi al server. Controlla l’indirizzo del server e assicurati che sia online, quindi riprova.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -965,7 +968,7 @@ class LocalizationIt extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Si è verificato un problema durante l\'invio dei dati. Riprova.';
+      'Impossibile inviare i dati. Controlla la connessione e le impostazioni del server dati, quindi riprova.';
 
   @override
   String get telemetry_error_unknown_error =>

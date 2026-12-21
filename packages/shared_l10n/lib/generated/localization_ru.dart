@@ -545,6 +545,9 @@ class LocalizationRu extends Localization {
   String get main_screen_interest_areas => 'Зоны';
 
   @override
+  String get main_screen_latest_upload => 'Последняя отправка';
+
+  @override
   String get main_screen_server_none =>
       'Данные хранятся только на этом устройстве';
 
@@ -927,7 +930,7 @@ class LocalizationRu extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Не удалось подключиться к серверу. Возможно, он сейчас недоступен.';
+      'Не удалось подключиться к серверу. Проверьте адрес сервера и убедитесь, что он доступен, затем повторите попытку.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -967,7 +970,7 @@ class LocalizationRu extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'При отправке данных что-то пошло не так. Повторите попытку.';
+      'Не удалось отправить данные. Проверьте подключение к сети и настройки сервера данных, затем повторите попытку.';
 
   @override
   String get telemetry_error_unknown_error =>

@@ -544,6 +544,9 @@ class LocalizationSr extends Localization {
   String get main_screen_interest_areas => 'Oblasti';
 
   @override
+  String get main_screen_latest_upload => 'Poslednje slanje';
+
+  @override
   String get main_screen_server_none => 'Podaci se čuvaju samo na ovom uređaju';
 
   @override
@@ -926,7 +929,7 @@ class LocalizationSr extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Сервер није доступан. Можда је тренутно ван мреже.';
+      'Povezivanje sa serverom nije uspelo. Proveri adresu servera i da li je server na mreži, pa pokušaj ponovo.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -966,7 +969,7 @@ class LocalizationSr extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Нешто је пошло по злу приликом слања података. Покушајте поново.';
+      'Slanje podataka nije uspelo. Proveri mrežnu vezu i podešavanja servera za podatke, pa pokušaj ponovo.';
 
   @override
   String get telemetry_error_unknown_error => 'Дошло је до неочекиване грешке.';

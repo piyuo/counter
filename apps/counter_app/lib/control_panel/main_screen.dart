@@ -2,6 +2,7 @@ import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_runtime/core_runtime.dart' as core_runtime;
 import 'package:counter_app/control_panel/insights/insight_display.dart';
 import 'package:counter_app/control_panel/utils/video_source_name.dart';
+import 'package:counter_app/control_panel/widgets/latest_upload_tile.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_vision/flutter_vision.dart' as vision;
@@ -26,24 +27,6 @@ class MainScreen extends ConsumerWidget {
     final interestAreaHelpText = areaState.areas.isEmpty
         ? context.l.main_screen_interest_area_empty
         : areaState.areas.length.toString();
-
-    final serverTitle = switch (appState.dataServerSelection) {
-      core_domain.DataServerSelection.unspecified => '',
-      core_domain.DataServerSelection.noDataServer => '',
-      core_domain.DataServerSelection.businessPiyuo => appState.businessPiyuoServer?.projectName ?? '???',
-      core_domain.DataServerSelection.businessCustom => appState.businessCustomServer?.projectName ?? '???',
-      core_domain.DataServerSelection.personalPiyuo => context.l.main_screen_server_personal,
-      core_domain.DataServerSelection.personalCustom => context.l.main_screen_server_personal,
-    };
-
-    final serverSubTitle = switch (appState.dataServerSelection) {
-      core_domain.DataServerSelection.unspecified => '',
-      core_domain.DataServerSelection.noDataServer => context.l.main_screen_server_none,
-      core_domain.DataServerSelection.personalPiyuo => appState.personalPiyuoServer?.url ?? '',
-      core_domain.DataServerSelection.personalCustom => appState.personalCustomServer?.url ?? '',
-      core_domain.DataServerSelection.businessPiyuo => appState.businessPiyuoServer?.assignedName ?? '',
-      core_domain.DataServerSelection.businessCustom => appState.businessCustomServer?.assignedName ?? '',
-    };
 
     return feature_pip.PipScaffold(
       builder: (scrollController) {
@@ -72,6 +55,7 @@ class MainScreen extends ConsumerWidget {
                 margin: EdgeInsets.symmetric(horizontal: 10.0),
                 child: Column(
                   children: [
+                    if (appState.hasDataServerSelectionMade && appState.hasDataServer) const LatestUploadTile(),
                     ListTile(
                       leading: Icon(
                         appState.target == core_domain.Target.people ? Icons.directions_walk : Icons.directions_car,
@@ -123,23 +107,6 @@ class MainScreen extends ConsumerWidget {
                         );
 
                         ref.push(const core_domain.OpenInterestAreas());
-                      },
-                    ),
-                    if (appState.hasDataServer)
-                      ListTile(
-                        leading: Icon(Icons.timelapse),
-                        title: Text(context.l.main_screen_upload_logs),
-                        trailing: Icon(Icons.arrow_forward_ios),
-                        onTap: () {
-                          ref.push(const core_domain.OpenUploadLogs());
-                        },
-                      ),
-                    ListTile(
-                      leading: Icon(Icons.bar_chart),
-                      title: Text(context.l.payloads_screen_title),
-                      trailing: Icon(Icons.arrow_forward_ios),
-                      onTap: () {
-                        ref.push(const core_domain.OpenPayloads());
                       },
                     ),
                     ListTile(

@@ -547,6 +547,9 @@ class LocalizationEs extends Localization {
   String get main_screen_interest_areas => 'Áreas';
 
   @override
+  String get main_screen_latest_upload => 'Última carga';
+
+  @override
   String get main_screen_server_none =>
       'Los datos se guardan solo en este dispositivo';
 
@@ -929,7 +932,7 @@ class LocalizationEs extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'No se pudo conectar con el servidor. Puede estar desconectado en este momento.';
+      'No se pudo conectar con el servidor. Comprueba la dirección del servidor y asegúrate de que esté en línea. Luego, inténtalo de nuevo.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -969,7 +972,7 @@ class LocalizationEs extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Algo salió mal al enviar los datos. Inténtalo de nuevo.';
+      'No se pudieron enviar los datos. Comprueba tu conexión y la configuración del servidor de datos. Luego, inténtalo de nuevo.';
 
   @override
   String get telemetry_error_unknown_error => 'Ocurrió un error inesperado.';

@@ -545,6 +545,9 @@ class LocalizationNl extends Localization {
   String get main_screen_interest_areas => 'Gebieden';
 
   @override
+  String get main_screen_latest_upload => 'Laatste upload';
+
+  @override
   String get main_screen_server_none =>
       'Gegevens worden alleen op dit apparaat opgeslagen';
 
@@ -926,7 +929,7 @@ class LocalizationNl extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Kan geen verbinding maken met de server. Deze is mogelijk offline.';
+      'Kan geen verbinding maken met de server. Controleer het serveradres, zorg dat de server online is en probeer het opnieuw.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -966,7 +969,7 @@ class LocalizationNl extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Er is iets misgegaan bij het verzenden van gegevens. Probeer het opnieuw.';
+      'Kan de gegevens niet verzenden. Controleer je netwerkverbinding en de instellingen van de dataserver en probeer het opnieuw.';
 
   @override
   String get telemetry_error_unknown_error =>

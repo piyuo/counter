@@ -539,6 +539,9 @@ class LocalizationHe extends Localization {
   String get main_screen_interest_areas => 'אזורים';
 
   @override
+  String get main_screen_latest_upload => 'העלאה אחרונה';
+
+  @override
   String get main_screen_server_none => 'הנתונים נשמרים במכשיר זה בלבד';
 
   @override
@@ -912,7 +915,7 @@ class LocalizationHe extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'לא ניתן להתחבר לשרת. ייתכן שהוא לא זמין כרגע.';
+      'לא ניתן להתחבר לשרת. בדוק את כתובת השרת, ודא שהוא מקוון ונסה שוב.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -951,7 +954,7 @@ class LocalizationHe extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'משהו השתבש בעת שליחת הנתונים. נסה שוב.';
+      'לא ניתן לשלוח את הנתונים. בדוק את החיבור לרשת ואת הגדרות שרת הנתונים ונסה שוב.';
 
   @override
   String get telemetry_error_unknown_error => 'אירעה שגיאה בלתי צפויה.';

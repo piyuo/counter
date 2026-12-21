@@ -127,6 +127,11 @@ class _StubQueue implements TelemetryQueue {
   }
 
   @override
+  Stream<UploadLogList?> watchLatestUploadLog() async* {
+    yield (await fetchRecentUploadLogs(limit: 1)).firstOrNull;
+  }
+
+  @override
   Future<UploadLog?> fetchUploadLogById(int id) async {
     return _deliveryLogsById[id];
   }
@@ -642,12 +647,15 @@ void main() {
       expect(transport.callCount, 1);
       expect(worker.isLastUploadSuccess, isFalse);
       expect(worker.lastError, 'transport_exception');
+      expect(worker.lastUrl, transport.lastUrl);
     });
 
     test('sendObservationDirect() returns false with failure state when backend is missing', () async {
       final queue = _StubQueue();
       final transport = _StubTransport();
-      final worker = UploadWorker(queue: queue, transport: transport, sessionResolver: () async => null);
+      final worker = UploadWorker(queue: queue, transport: transport, sessionResolver: () async => null)
+        ..lastErrorCode = TelemetryErrorCode.connectionRefused
+        ..lastUrl = 'https://old.example/observations';
 
       final success = await worker.sendObservationDirect([_observation()]);
 
@@ -655,6 +663,8 @@ void main() {
       expect(transport.callCount, 0);
       expect(worker.isLastUploadSuccess, isFalse);
       expect(worker.lastError, 'No backend is configured');
+      expect(worker.lastErrorCode, isNull);
+      expect(worker.lastUrl, isNull);
       expect(await queue.pendingCount(), 0);
     });
 

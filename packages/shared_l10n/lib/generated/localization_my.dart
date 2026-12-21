@@ -545,6 +545,9 @@ class LocalizationMy extends Localization {
   String get main_screen_interest_areas => 'ဧရိယာများ';
 
   @override
+  String get main_screen_latest_upload => 'နောက်ဆုံး အပ်လုဒ်';
+
+  @override
   String get main_screen_server_none => 'ဒေတာကို ဤစက်တွင်သာ သိမ်းဆည်းထားမည်';
 
   @override
@@ -926,7 +929,7 @@ class LocalizationMy extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'ဆာဗာကို ဆက်သွယ်၍မရပါ။ လက်ရှိ အော့ဖ်လိုင်း ဖြစ်နေနိုင်ပါသည်။';
+      'ဆာဗာသို့ ချိတ်ဆက်၍ မရပါ။ ဆာဗာလိပ်စာ မှန်ကန်ပြီး ဆာဗာ အွန်လိုင်းရှိကြောင်း စစ်ဆေးပြီးနောက် ထပ်စမ်းကြည့်ပါ။';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -966,7 +969,7 @@ class LocalizationMy extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'ဒေတာပို့ဆောင်နေစဉ် အမှားတစ်ခု ဖြစ်ပွားခဲ့သည်။ ထပ်စမ်းကြည့်ပါ။';
+      'ဒေတာပို့၍ မရပါ။ ကွန်ရက်ချိတ်ဆက်မှုနှင့် ဒေတာဆာဗာ ဆက်တင်များကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။';
 
   @override
   String get telemetry_error_unknown_error =>

@@ -124,13 +124,23 @@ class DriftTelemetryQueue implements core_domain.TelemetryQueue {
     }
     final cutoffMs = DateTime.now().toUtc().subtract(Duration(days: daysBack)).millisecondsSinceEpoch;
     final rows =
-        await (db.select(db.telemetryUploadLog)
+        await (_uploadLogsNewestFirst(db)
               ..where((t) => t.isAttemptedAfter(cutoffMs))
-              ..orderBy([(t) => OrderingTerm.desc(t.attemptedAtMs)])
               ..limit(limit))
             .get();
     return rows.map(_toUploadLogList).toList();
   }
+
+  @override
+  Stream<core_domain.UploadLogList?> watchLatestUploadLog() {
+    final db = _dbFactory();
+    if (db == null) return Stream.value(null);
+    final query = _uploadLogsNewestFirst(db)..limit(1);
+    return query.watchSingleOrNull().map((row) => row == null ? null : _toUploadLogList(row));
+  }
+
+  SimpleSelectStatement<$TelemetryUploadLogTable, TelemetryUploadLogData> _uploadLogsNewestFirst(AppDatabase db) =>
+      db.select(db.telemetryUploadLog)..orderBy([(t) => OrderingTerm.desc(t.attemptedAtMs)]);
 
   @override
   Future<core_domain.UploadLog?> fetchUploadLogById(int id) async {

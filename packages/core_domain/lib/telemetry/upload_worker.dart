@@ -169,10 +169,12 @@ class UploadWorker {
   Future<bool> sendObservationDirect(List<Observation> observations) async {
     if (observations.isEmpty) return true;
 
+    lastUrl = null;
     final session = await _sessionResolver();
     if (session == null) {
       isLastUploadSuccess = false;
       lastError = 'No backend is configured';
+      lastErrorCode = null;
       return false;
     }
 

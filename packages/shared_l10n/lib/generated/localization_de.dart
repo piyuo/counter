@@ -549,6 +549,9 @@ class LocalizationDe extends Localization {
   String get main_screen_interest_areas => 'Bereiche';
 
   @override
+  String get main_screen_latest_upload => 'Letzter Upload';
+
+  @override
   String get main_screen_server_none =>
       'Daten werden nur auf diesem Gerät gespeichert';
 
@@ -932,7 +935,7 @@ class LocalizationDe extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Server konnte nicht erreicht werden. Er ist möglicherweise gerade offline.';
+      'Die Verbindung zum Server konnte nicht hergestellt werden. Überprüfe die Serveradresse und stelle sicher, dass der Server online ist. Versuche es dann erneut.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -972,7 +975,7 @@ class LocalizationDe extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Beim Senden der Daten ist ein Fehler aufgetreten. Bitte versuche es erneut.';
+      'Die Daten konnten nicht gesendet werden. Überprüfe deine Netzwerkverbindung und die Einstellungen des Datenservers. Versuche es dann erneut.';
 
   @override
   String get telemetry_error_unknown_error =>

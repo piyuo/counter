@@ -1071,6 +1071,12 @@ abstract class Localization {
   /// **'Areas'**
   String get main_screen_interest_areas;
 
+  /// No description provided for @main_screen_latest_upload.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest upload'**
+  String get main_screen_latest_upload;
+
   /// No description provided for @main_screen_server_none.
   ///
   /// In en, this message translates to:
@@ -1764,7 +1770,7 @@ abstract class Localization {
   /// No description provided for @telemetry_error_connection_refused.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reach the server. It may be offline or unreachable right now.'**
+  /// **'Couldn\'t connect to the server. Check the server address and make sure the server is online, then try again.'**
   String get telemetry_error_connection_refused;
 
   /// No description provided for @telemetry_error_connection_reset.
@@ -1824,7 +1830,7 @@ abstract class Localization {
   /// No description provided for @telemetry_error_transport_exception.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong while sending data. Please try again.'**
+  /// **'Couldn\'t send the data. Check your connection and the Data Server settings, then try again.'**
   String get telemetry_error_transport_exception;
 
   /// No description provided for @telemetry_error_unknown_error.

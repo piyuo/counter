@@ -545,6 +545,9 @@ class LocalizationUk extends Localization {
   String get main_screen_interest_areas => 'Зони';
 
   @override
+  String get main_screen_latest_upload => 'Останнє завантаження';
+
+  @override
   String get main_screen_server_none =>
       'Дані зберігаються лише на цьому пристрої';
 
@@ -926,7 +929,7 @@ class LocalizationUk extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Не вдалося з\'єднатися із сервером. Можливо, він зараз недоступний.';
+      'Не вдалося підключитися до сервера. Перевірте адресу сервера й переконайтеся, що він доступний, а потім спробуйте ще раз.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -966,7 +969,7 @@ class LocalizationUk extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Під час надсилання даних щось пішло не так. Спробуйте ще раз.';
+      'Не вдалося надіслати дані. Перевірте підключення до мережі й налаштування сервера даних, а потім спробуйте ще раз.';
 
   @override
   String get telemetry_error_unknown_error => 'Сталася неочікувана помилка.';

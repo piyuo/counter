@@ -3,6 +3,7 @@
 
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/utils/telemetry_error_code_helper.dart';
+import 'package:counter_app/control_panel/utils/upload_time.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
@@ -100,10 +101,6 @@ class _UploadLogsScreenState extends ConsumerState<UploadLogsScreen> {
     return DateFormat.yMMMMd().format(day);
   }
 
-  String _formatAttemptTime(DateTime localDatetime) {
-    return DateFormat.jm().format(localDatetime);
-  }
-
   Widget _buildGroupedLogs(List<core_domain.UploadLogList> logs) {
     if (logs.isEmpty) {
       return feature_pip.PipPanel(
@@ -140,7 +137,7 @@ class _UploadLogsScreenState extends ConsumerState<UploadLogsScreen> {
                       size: 24,
                       color: entry.value[i].success ? Colors.green : Colors.red,
                     ),
-                    title: Text(_formatAttemptTime(entry.value[i].datetime)),
+                    title: Text(formatUploadTime(context, entry.value[i].datetime)),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -193,7 +190,7 @@ class _UploadLogsScreenState extends ConsumerState<UploadLogsScreen> {
                 builder: (context, nextUpload, child) => feature_pip.PipHeader(
                   icon: Icons.timelapse,
                   title: context.l.main_screen_upload_logs,
-                  subtitle: _buildNextUploadLabel(nextUpload),
+                  subtitle: nextUploadLabel(context, nextUpload),
                 ),
               ),
               FutureBuilder<List<core_domain.UploadLogList>>(
@@ -233,13 +230,5 @@ class _UploadLogsScreenState extends ConsumerState<UploadLogsScreen> {
         );
       },
     );
-  }
-
-  String _buildNextUploadLabel(DateTime? dt) {
-    if (dt == null) {
-      return context.l.upload_screen_next;
-    }
-
-    return '${context.l.upload_screen_next_upload_prefix}${DateFormat.jm().format(dt.toLocal())}';
   }
 }

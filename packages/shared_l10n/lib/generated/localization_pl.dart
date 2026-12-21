@@ -544,6 +544,9 @@ class LocalizationPl extends Localization {
   String get main_screen_interest_areas => 'Obszary';
 
   @override
+  String get main_screen_latest_upload => 'Ostatnie przesłanie';
+
+  @override
   String get main_screen_server_none =>
       'Dane są przechowywane tylko na tym urządzeniu';
 
@@ -927,7 +930,7 @@ class LocalizationPl extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Nie udało się połączyć z serwerem. Może być obecnie niedostępny.';
+      'Nie udało się połączyć z serwerem. Sprawdź adres serwera i upewnij się, że serwer działa, a potem spróbuj ponownie.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -967,7 +970,7 @@ class LocalizationPl extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Coś poszło nie tak podczas wysyłania danych. Spróbuj ponownie.';
+      'Nie udało się wysłać danych. Sprawdź połączenie z siecią i ustawienia serwera danych, a potem spróbuj ponownie.';
 
   @override
   String get telemetry_error_unknown_error => 'Wystąpił nieoczekiwany błąd.';

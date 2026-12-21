@@ -541,6 +541,9 @@ class LocalizationEn extends Localization {
   String get main_screen_interest_areas => 'Areas';
 
   @override
+  String get main_screen_latest_upload => 'Latest upload';
+
+  @override
   String get main_screen_server_none => 'Stored on this device only';
 
   @override
@@ -917,7 +920,7 @@ class LocalizationEn extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Couldn\'t reach the server. It may be offline or unreachable right now.';
+      'Couldn\'t connect to the server. Check the server address and make sure the server is online, then try again.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -957,7 +960,7 @@ class LocalizationEn extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Something went wrong while sending data. Please try again.';
+      'Couldn\'t send the data. Check your connection and the Data Server settings, then try again.';
 
   @override
   String get telemetry_error_unknown_error => 'An unexpected error occurred.';

@@ -543,6 +543,9 @@ class LocalizationBn extends Localization {
   String get main_screen_interest_areas => 'এলাকা';
 
   @override
+  String get main_screen_latest_upload => 'সর্বশেষ আপলোড';
+
+  @override
   String get main_screen_server_none => 'ডেটা শুধু এই ডিভাইসেই সংরক্ষিত থাকবে';
 
   @override
@@ -921,7 +924,7 @@ class LocalizationBn extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'সার্ভারে পৌঁছানো যায়নি। এটি এখন অফলাইন থাকতে পারে।';
+      'সার্ভারের সঙ্গে সংযোগ করা যায়নি। সার্ভারের ঠিকানা যাচাই করুন ও সার্ভারটি অনলাইনে আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -961,7 +964,7 @@ class LocalizationBn extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'ডেটা পাঠানোর সময় কিছু ভুল হয়েছে। আবার চেষ্টা করুন।';
+      'ডেটা পাঠানো যায়নি। নেটওয়ার্ক সংযোগ ও ডেটা সার্ভারের সেটিংস যাচাই করে আবার চেষ্টা করুন।';
 
   @override
   String get telemetry_error_unknown_error => 'একটি অপ্রত্যাশিত ত্রুটি ঘটেছে।';

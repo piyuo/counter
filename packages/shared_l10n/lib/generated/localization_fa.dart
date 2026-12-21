@@ -542,6 +542,9 @@ class LocalizationFa extends Localization {
   String get main_screen_interest_areas => 'ناحیه‌ها';
 
   @override
+  String get main_screen_latest_upload => 'آخرین بارگذاری';
+
+  @override
   String get main_screen_server_none =>
       'داده‌ها فقط روی این دستگاه ذخیره می‌شوند';
 
@@ -921,7 +924,7 @@ class LocalizationFa extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'اتصال به سرور برقرار نشد. ممکن است سرور در حال حاضر آفلاین باشد.';
+      'اتصال به سرور برقرار نشد. نشانی سرور را بررسی کنید و مطمئن شوید که سرور آنلاین است، سپس دوباره تلاش کنید.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -961,7 +964,7 @@ class LocalizationFa extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'هنگام ارسال داده مشکلی پیش آمد. لطفاً دوباره تلاش کنید.';
+      'ارسال داده‌ها انجام نشد. اتصال شبکه و تنظیمات سرور داده را بررسی کنید، سپس دوباره تلاش کنید.';
 
   @override
   String get telemetry_error_unknown_error => 'خطای غیرمنتظره‌ای رخ داد.';

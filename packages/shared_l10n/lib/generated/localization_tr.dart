@@ -543,6 +543,9 @@ class LocalizationTr extends Localization {
   String get main_screen_interest_areas => 'Alanlar';
 
   @override
+  String get main_screen_latest_upload => 'Son yükleme';
+
+  @override
   String get main_screen_server_none => 'Veriler yalnızca bu cihazda saklanır';
 
   @override
@@ -921,7 +924,7 @@ class LocalizationTr extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Sunucuya ulaşılamadı. Şu anda çevrimdışı olabilir.';
+      'Sunucuya bağlanılamadı. Sunucu adresini kontrol edin ve sunucunun çevrimiçi olduğundan emin olun, ardından tekrar deneyin.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -961,7 +964,7 @@ class LocalizationTr extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Veri gönderilirken bir sorun oluştu. Lütfen tekrar deneyin.';
+      'Veriler gönderilemedi. Bağlantınızı ve veri sunucusu ayarlarını kontrol edin, ardından tekrar deneyin.';
 
   @override
   String get telemetry_error_unknown_error => 'Beklenmeyen bir hata oluştu.';

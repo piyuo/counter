@@ -69,7 +69,7 @@ abstract class TelemetryService {
   /// Machine-readable error code from the last failed attempt.
   String? get lastError;
 
-  /// Machine-readable error code from the last failed attempt.
+  /// Server URL used by the current or most recent upload attempt, when available.
   String? get url;
 }
 

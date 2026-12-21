@@ -1,7 +1,9 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/payload_detail_screen.dart';
 import 'package:counter_app/providers/payloads_provider.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoAlertDialog;
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
+import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -148,6 +150,43 @@ void main() {
     expect(find.byType(feature_pip.PipActionButton), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  const fallbackMessage = "Couldn't send the data. Check your connection and the Data Server settings, then try again.";
+  const serverUrl = 'http://countre.example:3000/api/v1/observations';
+  for (final (scenario, errorCode, throws, url, message) in [
+    (
+      'the server refuses the connection',
+      core_domain.TelemetryErrorCode.connectionRefused,
+      false,
+      serverUrl,
+      "Couldn't connect to the server. Check the server address and make sure the server is online, then try again.",
+    ),
+    ('the service provides no error code or URL', null, false, null, fallbackMessage),
+    ('the service throws unexpectedly', null, true, serverUrl, fallbackMessage),
+  ]) {
+    testWidgets('explains what to do when $scenario', (tester) async {
+      final payload = _queuedObservation();
+      final telemetryService = _FailingTelemetryService(errorCode, url: url, throws: throws);
+      final router = _router(payload.observation.id.toString());
+      final container = _container(
+        const core_domain.AppState(dataServerSelection: core_domain.DataServerSelection.personalCustom),
+        [payload],
+        telemetryService: telemetryService,
+      );
+      addTearDown(router.dispose);
+      addTearDown(container.dispose);
+
+      await tester.pumpWidget(_app(container, router));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Resend'));
+      await tester.pumpAndSettle();
+
+      expect(find.text(message), findsOneWidget);
+      final dialog = tester.widget<CupertinoAlertDialog>(find.byType(CupertinoAlertDialog));
+      expect((dialog.title as Text?)?.data, url);
+      expect(find.textContaining('transport_exception'), findsNothing);
+    });
+  }
 }
 
 core_domain.QueuedObservation _queuedObservation({
@@ -171,15 +210,20 @@ core_domain.QueuedObservation _queuedObservation({
   createdAtUtc: DateTime.utc(2026, 12, 18),
 );
 
-ProviderContainer _container(core_domain.AppState appState, List<core_domain.QueuedObservation> payloads) =>
-    ProviderContainer(
-      overrides: [
-        core_domain.appProvider.overrideWith(() => _TestAppNotifier(appState)),
-        payloadsProvider.overrideWith((ref) => Stream.value(payloads)),
-      ],
-    );
+ProviderContainer _container(
+  core_domain.AppState appState,
+  List<core_domain.QueuedObservation> payloads, {
+  core_domain.TelemetryService? telemetryService,
+}) => ProviderContainer(
+  overrides: [
+    core_domain.appProvider.overrideWith(() => _TestAppNotifier(appState)),
+    payloadsProvider.overrideWith((ref) => Stream.value(payloads)),
+    if (telemetryService != null) core_domain.telemetryServiceProvider.overrideWithValue(telemetryService),
+  ],
+);
 
 GoRouter _router(String payloadId) => GoRouter(
+  navigatorKey: appkit.navigatorKey,
   routes: [
     GoRoute(
       path: '/',
@@ -215,4 +259,23 @@ class _TestAppNotifier extends core_domain.AppNotifier {
 
   @override
   Future<core_domain.AppState> build() async => _appState;
+}
+
+class _FailingTelemetryService extends Fake implements core_domain.TelemetryService {
+  _FailingTelemetryService(this.lastErrorCode, {required this.url, required this.throws});
+
+  @override
+  final core_domain.TelemetryErrorCode? lastErrorCode;
+  @override
+  final String? url;
+  final bool throws;
+
+  @override
+  String get lastError => 'transport_exception';
+
+  @override
+  Future<bool> sendNow(List<core_domain.Observation> observations) async {
+    if (throws) throw StateError(lastError);
+    return false;
+  }
 }

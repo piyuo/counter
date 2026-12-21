@@ -12,6 +12,7 @@
 //  - DriftPayloadQueueRepository — fetchRecent: returns rows created within daysBack
 //  - DriftPayloadQueueRepository — upload logs: append/fetch/prune lifecycle
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:core_domain/core_domain.dart' as core_domain;
@@ -376,6 +377,43 @@ void main() {
       expect(logs.first.id, greaterThan(logs.last.id));
       expect(logs.first.success, isFalse);
       expect(logs.first.error, 'transport_exception');
+    });
+
+    test('watchLatestUploadLog emits existing history and newer attempts until pruned', () async {
+      final successTime = DateTime.utc(2026, 5, 19, 15, 20);
+      await repo.appendUploadLog(
+        core_domain.UploadLog(
+          id: core_domain.UploadLog.generateIdFromUtcTime(successTime, success: true),
+          attemptedAtUtc: successTime,
+          success: true,
+          payloadSizeKb: 2,
+        ),
+      );
+
+      final latest = StreamIterator(repo.watchLatestUploadLog());
+      addTearDown(latest.cancel);
+      expect(await latest.moveNext(), isTrue);
+      expect(latest.current?.success, isTrue);
+      expect(latest.current?.datetime, successTime.toLocal());
+
+      final failureTime = successTime.add(const Duration(minutes: 10));
+      final next = latest.moveNext();
+      await repo.appendUploadLog(
+        core_domain.UploadLog(
+          id: core_domain.UploadLog.generateIdFromUtcTime(failureTime, success: false),
+          attemptedAtUtc: failureTime,
+          success: false,
+          payloadSizeKb: 2,
+        ),
+      );
+      expect(await next, isTrue);
+      expect(latest.current?.success, isFalse);
+      expect(latest.current?.datetime, failureTime.toLocal());
+
+      final afterPrune = latest.moveNext();
+      await repo.pruneUploadLogs(failureTime.add(const Duration(seconds: 1)));
+      expect(await afterPrune, isTrue);
+      expect(latest.current, isNull);
     });
 
     test('appendUploadLog reuses the same hour/status bucket on repeated failure retries', () async {

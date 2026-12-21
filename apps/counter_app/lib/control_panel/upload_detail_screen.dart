@@ -2,6 +2,7 @@
 // - UploadDetailScreen: details for one telemetry upload attempt
 
 import 'package:core_domain/core_domain.dart' as core_domain;
+import 'package:counter_app/control_panel/utils/upload_time.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
@@ -20,7 +21,7 @@ class UploadDetailScreen extends StatelessWidget {
     final local = attemptedAtUtc.toLocal();
     final locale = Localizations.localeOf(context).toString();
     final dayFmt = DateFormat.yMMMMd(locale);
-    final timeFmt = DateFormat.jm(locale);
+    final attemptedAtLabel = '${dayFmt.format(local)} ${formatUploadTime(context, local)}';
 
     final isSuccess = log?.success ?? success;
     return feature_pip.PipScaffold(
@@ -32,7 +33,7 @@ class UploadDetailScreen extends StatelessWidget {
             children: [
               feature_pip.PipHeader(
                 icon: success ? Icons.check_circle : Icons.error_outline,
-                title: '${dayFmt.format(local)} ${timeFmt.format(local)}',
+                title: attemptedAtLabel,
                 subtitle: isSuccess ? context.l.upload_screen_success : context.l.upload_screen_failed,
               ),
               feature_pip.PipPanel(
@@ -40,7 +41,7 @@ class UploadDetailScreen extends StatelessWidget {
                 child: SelectableText(
                   _buildDetailText(
                     context,
-                    attemptedAtLabel: '${dayFmt.format(local)} ${timeFmt.format(local)}',
+                    attemptedAtLabel: attemptedAtLabel,
                     resultLabel: isSuccess ? context.l.upload_screen_success : context.l.upload_screen_failed,
                     payloadSizeLabel: '${log?.payloadSizeKb ?? 0} ${context.l.upload_screen_size_kb}',
                     payloadCountLabel: log == null ? '-' : '${log!.payloadCount}',

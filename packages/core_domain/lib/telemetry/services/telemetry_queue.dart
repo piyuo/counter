@@ -43,6 +43,9 @@ abstract class TelemetryQueue {
   /// Rows are ordered by newest attempt first.
   Future<List<UploadLogList>> fetchRecentUploadLogs({int daysBack = 7, int limit = 500});
 
+  /// Emits the newest retained upload attempt, or null when there are no logs.
+  Stream<UploadLogList?> watchLatestUploadLog();
+
   /// Returns a single upload-attempt log for the given semantic [id].
   ///
   /// Returns null when no row exists for that hour/status bucket.

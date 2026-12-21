@@ -548,6 +548,9 @@ class LocalizationEl extends Localization {
   String get main_screen_interest_areas => 'Περιοχές';
 
   @override
+  String get main_screen_latest_upload => 'Τελευταία μεταφόρτωση';
+
+  @override
   String get main_screen_server_none =>
       'Τα δεδομένα αποθηκεύονται μόνο σε αυτήν τη συσκευή';
 
@@ -934,7 +937,7 @@ class LocalizationEl extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Ίσως είναι εκτός λειτουργίας.';
+      'Δεν ήταν δυνατή η σύνδεση με τον διακομιστή. Ελέγξτε τη διεύθυνσή του και βεβαιωθείτε ότι είναι σε λειτουργία. Δοκιμάστε ξανά.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -974,7 +977,7 @@ class LocalizationEl extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Κάτι πήγε στραβά κατά την αποστολή δεδομένων. Δοκιμάστε ξανά.';
+      'Δεν ήταν δυνατή η αποστολή των δεδομένων. Ελέγξτε τη σύνδεσή σας και τις ρυθμίσεις του διακομιστή δεδομένων και δοκιμάστε ξανά.';
 
   @override
   String get telemetry_error_unknown_error =>

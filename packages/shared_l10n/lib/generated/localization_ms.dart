@@ -543,6 +543,9 @@ class LocalizationMs extends Localization {
   String get main_screen_interest_areas => 'Kawasan';
 
   @override
+  String get main_screen_latest_upload => 'Muat naik terakhir';
+
+  @override
   String get main_screen_server_none => 'Data disimpan pada peranti ini sahaja';
 
   @override
@@ -922,7 +925,7 @@ class LocalizationMs extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Tidak dapat menghubungi pelayan. Mungkin pelayan sedang luar talian.';
+      'Tidak dapat menyambung ke pelayan. Semak alamat pelayan dan pastikan pelayan dalam talian, kemudian cuba lagi.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -962,7 +965,7 @@ class LocalizationMs extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Sesuatu tidak kena semasa menghantar data. Sila cuba lagi.';
+      'Data tidak dapat dihantar. Semak sambungan dan tetapan pelayan data, kemudian cuba lagi.';
 
   @override
   String get telemetry_error_unknown_error => 'Ralat tidak dijangka berlaku.';

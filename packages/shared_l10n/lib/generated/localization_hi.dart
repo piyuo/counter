@@ -546,6 +546,9 @@ class LocalizationHi extends Localization {
   String get main_screen_interest_areas => 'क्षेत्र';
 
   @override
+  String get main_screen_latest_upload => 'पिछला अपलोड';
+
+  @override
   String get main_screen_server_none =>
       'डेटा केवल इसी डिवाइस पर संग्रहीत रहेगा';
 
@@ -922,7 +925,7 @@ class LocalizationHi extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'सर्वर से संपर्क नहीं हो सका। हो सकता है यह अभी ऑफ़लाइन हो।';
+      'सर्वर से कनेक्ट नहीं हो सका। सर्वर का पता जाँचें और पक्का करें कि वह ऑनलाइन है, फिर दोबारा कोशिश करें।';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -962,7 +965,7 @@ class LocalizationHi extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'डेटा भेजते समय कुछ गड़बड़ हुई। कृपया पुनः प्रयास करें।';
+      'डेटा नहीं भेजा जा सका। अपना नेटवर्क कनेक्शन और डेटा सर्वर की सेटिंग जाँचें और दोबारा कोशिश करें।';
 
   @override
   String get telemetry_error_unknown_error => 'एक अप्रत्याशित त्रुटि हुई।';

@@ -550,6 +550,9 @@ class LocalizationFr extends Localization {
   String get main_screen_interest_areas => 'Zones';
 
   @override
+  String get main_screen_latest_upload => 'Dernier envoi';
+
+  @override
   String get main_screen_server_none =>
       'Les données sont conservées uniquement sur cet appareil';
 
@@ -935,7 +938,7 @@ class LocalizationFr extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Impossible de contacter le serveur. Il est peut-être hors ligne en ce moment.';
+      'Impossible de se connecter au serveur. Vérifiez son adresse et assurez-vous qu’il est en ligne, puis réessayez.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -975,7 +978,7 @@ class LocalizationFr extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Un problème est survenu lors de l\'envoi des données. Réessayez.';
+      'Impossible d’envoyer les données. Vérifiez votre connexion et les paramètres du serveur de données, puis réessayez.';
 
   @override
   String get telemetry_error_unknown_error =>

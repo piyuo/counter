@@ -545,6 +545,9 @@ class LocalizationId extends Localization {
   String get main_screen_interest_areas => 'Area';
 
   @override
+  String get main_screen_latest_upload => 'Unggahan terakhir';
+
+  @override
   String get main_screen_server_none => 'Data hanya disimpan di perangkat ini';
 
   @override
@@ -924,7 +927,7 @@ class LocalizationId extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Tidak dapat terhubung ke server. Mungkin sedang offline.';
+      'Tidak dapat terhubung ke server. Periksa alamat server dan pastikan server aktif, lalu coba lagi.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -963,7 +966,7 @@ class LocalizationId extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Terjadi kesalahan saat mengirim data. Silakan coba lagi.';
+      'Data tidak dapat dikirim. Periksa koneksi dan pengaturan server data, lalu coba lagi.';
 
   @override
   String get telemetry_error_unknown_error => 'Terjadi kesalahan tak terduga.';

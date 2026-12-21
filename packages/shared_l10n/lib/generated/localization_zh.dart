@@ -514,6 +514,9 @@ class LocalizationZh extends Localization {
   String get main_screen_interest_areas => '區域';
 
   @override
+  String get main_screen_latest_upload => '最近一次上傳';
+
+  @override
   String get main_screen_server_none => '資料僅儲存在此裝置上';
 
   @override
@@ -870,7 +873,8 @@ class LocalizationZh extends Localization {
       '統計在此區域內停留時間達到設定值的人員或車輛數量。\\n\\n預設停留時間為 15 秒，可在設定中修改。';
 
   @override
-  String get telemetry_error_connection_refused => '無法連線至伺服器，目前可能處於離線狀態。';
+  String get telemetry_error_connection_refused =>
+      '無法連線到伺服器。請確認伺服器位址正確且伺服器在線上，再試一次。';
 
   @override
   String get telemetry_error_connection_reset => '連線已重設，請檢查網路連線後再試一次。';
@@ -900,7 +904,8 @@ class LocalizationZh extends Localization {
   String get telemetry_error_socket_error => '發生網路連線問題，請檢查您的網路連線。';
 
   @override
-  String get telemetry_error_transport_exception => '傳送資料時發生問題，請再試一次。';
+  String get telemetry_error_transport_exception =>
+      '無法傳送資料。請檢查網路連線和資料伺服器設定，再試一次。';
 
   @override
   String get telemetry_error_unknown_error => '發生未預期的錯誤。';
@@ -1570,6 +1575,9 @@ class LocalizationZhCn extends LocalizationZh {
   String get main_screen_interest_areas => '区域';
 
   @override
+  String get main_screen_latest_upload => '最近一次上传';
+
+  @override
   String get main_screen_server_none => '数据仅保存在此设备上';
 
   @override
@@ -1926,7 +1934,8 @@ class LocalizationZhCn extends LocalizationZh {
       '统计在此区域内停留时间达到设定停留时间的人员或车辆数量。\\n\\n默认停留时间为15秒，可在设置中修改。';
 
   @override
-  String get telemetry_error_connection_refused => '无法连接到服务器，目前可能处于离线状态。';
+  String get telemetry_error_connection_refused =>
+      '无法连接到服务器。请确认服务器地址正确且服务器在线，然后重试。';
 
   @override
   String get telemetry_error_connection_reset => '连接已重置，请检查网络连接后重试。';
@@ -1956,7 +1965,8 @@ class LocalizationZhCn extends LocalizationZh {
   String get telemetry_error_socket_error => '发生网络连接问题，请检查您的网络连接。';
 
   @override
-  String get telemetry_error_transport_exception => '发送数据时出现问题，请重试。';
+  String get telemetry_error_transport_exception =>
+      '无法发送数据。请检查网络连接和数据服务器设置，然后重试。';
 
   @override
   String get telemetry_error_unknown_error => '发生意外错误。';

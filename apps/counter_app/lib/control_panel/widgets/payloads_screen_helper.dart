@@ -1,10 +1,11 @@
 // TOC:
-// - resendQueuedPayloads: shared resend flow for queued telemetry payloads
+// - resendQueuedObservations: shared resend flow for queued telemetry payloads
 
 import 'package:core_domain/core_domain.dart' as core_domain;
-import 'package:material_ui/material_ui.dart';
+import 'package:counter_app/control_panel/utils/telemetry_error_code_helper.dart';
 import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 //todo: localize messages
@@ -28,19 +29,16 @@ Future<bool> resendQueuedObservations({
     }
 
     if (!success) {
-      if (telemetryService.lastError == null) {
-        appkit.showMessage(message: 'Resend failed due to an unknown error.');
-      } else {
-        appkit.showMessage(message: 'Resend failed: ${telemetryService.lastError}');
-      }
+      final errorCode = telemetryService.lastErrorCode ?? core_domain.TelemetryErrorCode.transportException;
+      appkit.showMessage(message: errorCode.localizedMessage(context), title: telemetryService.url);
       return false;
     }
 
     appkit.showMessage(message: 'Resent ${resendObservations.length} observation(s).');
     return true;
-  } catch (error) {
+  } catch (_) {
     if (context.mounted) {
-      appkit.showMessage(message: 'Resend failed: $error');
+      appkit.showMessage(message: context.l.telemetry_error_transport_exception, title: telemetryService.url);
     }
     return false;
   }

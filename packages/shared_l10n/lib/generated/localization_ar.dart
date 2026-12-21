@@ -540,6 +540,9 @@ class LocalizationAr extends Localization {
   String get main_screen_interest_areas => 'المناطق';
 
   @override
+  String get main_screen_latest_upload => 'آخر رفع';
+
+  @override
   String get main_screen_server_none => 'تُحفظ البيانات على هذا الجهاز فقط';
 
   @override
@@ -913,7 +916,7 @@ class LocalizationAr extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'تعذر الوصول إلى الخادم. قد يكون غير متصل حالياً.';
+      'تعذر الاتصال بالخادم. تحقق من عنوان الخادم وتأكد من أنه متصل، ثم حاول مرة أخرى.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -953,7 +956,7 @@ class LocalizationAr extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'حدث خطأ ما أثناء إرسال البيانات. حاول مرة أخرى.';
+      'تعذر إرسال البيانات. تحقق من اتصالك بالشبكة وإعدادات خادم البيانات، ثم حاول مرة أخرى.';
 
   @override
   String get telemetry_error_unknown_error => 'حدث خطأ غير متوقع.';

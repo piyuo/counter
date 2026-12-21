@@ -525,6 +525,9 @@ class LocalizationKo extends Localization {
   String get main_screen_interest_areas => '영역';
 
   @override
+  String get main_screen_latest_upload => '최근 업로드';
+
+  @override
   String get main_screen_server_none => '데이터는 이 기기에만 저장됩니다';
 
   @override
@@ -892,7 +895,7 @@ class LocalizationKo extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      '서버에 연결할 수 없습니다. 현재 오프라인 상태일 수 있습니다.';
+      '서버에 연결할 수 없습니다. 서버 주소가 맞고 서버가 온라인 상태인지 확인한 후 다시 시도하세요.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -930,7 +933,7 @@ class LocalizationKo extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      '데이터를 전송하는 중 문제가 발생했습니다. 다시 시도하세요.';
+      '데이터를 전송할 수 없습니다. 네트워크 연결과 데이터 서버 설정을 확인한 후 다시 시도하세요.';
 
   @override
   String get telemetry_error_unknown_error => '예기치 않은 오류가 발생했습니다.';

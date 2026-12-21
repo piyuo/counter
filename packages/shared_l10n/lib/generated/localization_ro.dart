@@ -546,6 +546,9 @@ class LocalizationRo extends Localization {
   String get main_screen_interest_areas => 'Zone';
 
   @override
+  String get main_screen_latest_upload => 'Ultima încărcare';
+
+  @override
   String get main_screen_server_none =>
       'Datele sunt stocate doar pe acest dispozitiv';
 
@@ -930,7 +933,7 @@ class LocalizationRo extends Localization {
 
   @override
   String get telemetry_error_connection_refused =>
-      'Nu s-a putut contacta serverul. Este posibil să fie offline momentan.';
+      'Conectarea la server nu a reușit. Verifică adresa serverului și asigură-te că este online, apoi încearcă din nou.';
 
   @override
   String get telemetry_error_connection_reset =>
@@ -970,7 +973,7 @@ class LocalizationRo extends Localization {
 
   @override
   String get telemetry_error_transport_exception =>
-      'Ceva nu a funcționat la trimiterea datelor. Încearcă din nou.';
+      'Datele nu au putut fi trimise. Verifică conexiunea și setările serverului de date, apoi încearcă din nou.';
 
   @override
   String get telemetry_error_unknown_error => 'A apărut o eroare neașteptată.';

@@ -415,6 +415,9 @@ class _ReadyOnceQueue implements core_domain.TelemetryQueue {
   }
 
   @override
+  Stream<core_domain.UploadLogList?> watchLatestUploadLog() => Stream.value(null);
+
+  @override
   Future<core_domain.UploadLog?> fetchUploadLogById(int id) async {
     return null;
   }
