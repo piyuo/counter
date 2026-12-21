@@ -2,10 +2,10 @@ import 'package:core_domain/services/dashboard_metric_calculator.dart';
 import 'package:core_domain/services/dashboard_service.dart';
 import 'package:core_domain/services/dashboard_snapshot.dart';
 
+import '../model/area_activity.dart';
 import '../model/business_period.dart';
 import '../model/insight_state.dart';
 import '../model/observation.dart';
-import '../model/observation_payload.dart';
 import '../model/observation_series.dart';
 import '../state/models/interest_area.dart';
 

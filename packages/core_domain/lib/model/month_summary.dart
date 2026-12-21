@@ -1,6 +1,7 @@
 import 'package:core_domain/model/observation_series.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../state/models/detection_params.dart';
 import 'observation.dart';
 
 part 'month_summary.freezed.dart';
@@ -11,6 +12,9 @@ sealed class MonthSummary with _$MonthSummary {
   const MonthSummary._();
 
   const factory MonthSummary({
+    /// Target whose observations are represented by this summary.
+    required Target target,
+
     /// for example: year=2026, month=1
     required int year,
     required int month,

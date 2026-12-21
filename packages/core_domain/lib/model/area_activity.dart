@@ -31,6 +31,15 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'area_activity.freezed.dart';
 part 'area_activity.g.dart';
 
+/// Global area ID used in per-area analytics.
+const int kGlobalAreaId = 0;
+
+/// Upper-exclusive edges for dwell duration buckets, in seconds.
+const List<int> kDwellBucketEdgesSeconds = [5, 15, 60, 300, 600, 1800, 3600];
+
+/// Number of dwell duration buckets, including the unbounded final bucket.
+const int kDwellBucketCount = 8;
+
 /// Returns the histogram bucket index for a finished dwell duration.
 int dwellBucketIndex(int seconds) {
   for (var index = 0; index < kDwellBucketEdgesSeconds.length; index++) {
@@ -304,32 +313,6 @@ sealed class AreaActivity with _$AreaActivity {
     final v = occupancySumSquares / occupancySampleCount - mean * mean;
     return v < 0 ? 0 : v; // guard against rounding noise
   }
-
-  AreaActivityPayload toPayload() => AreaActivityPayload(
-    areaId: areaId,
-    areaName: areaName,
-    passBy: passBy.toInt(), // we only send payload on 5 minutes observation,so event must be int no decimals.
-    stagnant: stagnant.toInt(),
-    entry: entry.toInt(),
-    exit: exit.toInt(),
-    appear: appear.toInt(),
-    disappear: disappear.toInt(),
-    occupancySampleCount: occupancySampleCount,
-    occupancySum: occupancySum,
-    occupancySumSquares: occupancySumSquares,
-    occupancyMax: occupancyMax,
-    occupancyLast: occupancyLast,
-    occupancyMean: occupancyMean,
-    occupancyVariance: occupancyVariance,
-    dwellSampleCount: dwellSampleCount,
-    dwellSumSeconds: dwellSumSeconds,
-    dwellMeanSeconds: dwellMeanSeconds,
-    dwellMaxSeconds: dwellMaxSeconds,
-    dwellHistogram: dwellHistogram,
-    presenceSampleCount: presenceSampleCount,
-    presenceSumSeconds: presenceSumSeconds,
-    presenceMeanSeconds: presenceMeanSeconds,
-  );
 
   double _mean(num sum, int count) => count == 0 ? 0 : sum / count;
 

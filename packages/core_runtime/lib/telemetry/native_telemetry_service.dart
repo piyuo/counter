@@ -14,11 +14,9 @@ import 'package:flutter/foundation.dart';
 
 import 'drift_telemetry_queue.dart';
 import 'http_telemetry_transport.dart';
-import 'json_payload_serializer.dart';
 
 /// Concrete [core_domain.TelemetryService] that wires together:
 /// - Drift SQLite queue ([DriftTelemetryQueue])
-/// - JSON serialization ([JsonPayloadSerializer])
 /// - HTTP transport ([HttpTelemetryTransport])
 /// - Wall-clock aligned periodic upload driven by [core_domain.UploadConfig]
 class NativeTelemetryService implements core_domain.TelemetryService {
@@ -31,22 +29,20 @@ class NativeTelemetryService implements core_domain.TelemetryService {
   /// Added to every wall-clock boundary to spread simultaneous uploads and
   /// prevent thundering herd. Defaults to zero jitter when omitted.
   ///
-  /// [serializer], [transport], and [responseWorker] can be injected for testing.
-  /// Defaults: [JsonPayloadSerializer], [HttpTelemetryTransport], and
-  /// [ResponseWorker] (with [onServerConfigOverride] applied).
+  /// [transport] and [responseWorker] can be injected for testing.
+  /// Defaults: [HttpTelemetryTransport] and [ResponseWorker] (with
+  /// [onServerConfigOverride] applied).
   NativeTelemetryService({
     required this._uploadConfigResolver,
     required Future<core_domain.UploadSession?> Function() sessionResolver,
     core_domain.ServerConfigOverrideApplier? onServerConfigOverride,
     required core_domain.TelemetryQueue queue,
-    core_domain.PayloadSerializer? serializer,
     core_domain.TelemetryTransport? transport,
     core_domain.ResponseWorker? responseWorker,
     this._jitterSecResolver = _zeroJitter,
     this._nowProvider = DateTime.now,
   }) : _worker = core_domain.UploadWorker(
          queue: queue,
-         serializer: serializer ?? const JsonPayloadSerializer(),
          transport: transport ?? HttpTelemetryTransport(),
          responseWorker: responseWorker ?? core_domain.ResponseWorker(onServerConfigOverride: onServerConfigOverride),
          sessionResolver: sessionResolver,
@@ -76,10 +72,10 @@ class NativeTelemetryService implements core_domain.TelemetryService {
   ValueListenable<DateTime?> get nextUploadTimeListenable => _nextUploadTimeNotifier;
 
   @override
-  Future<void> add(core_domain.ObservationPayload observationPayload) => _worker.queue.add(observationPayload);
+  Future<void> add(core_domain.Observation observation) => _worker.queue.add(observation);
 
   @override
-  Future<bool> sendNow(List<core_domain.ObservationPayload> payloads) => _worker.sendObservationDirect(payloads);
+  Future<bool> sendNow(List<core_domain.Observation> observations) => _worker.sendObservationDirect(observations);
 
   @override
   Future<bool> uploadNow() async {

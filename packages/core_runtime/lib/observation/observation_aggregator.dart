@@ -23,6 +23,8 @@ typedef AreaNameResolver = String Function(int areaId);
 
 /// Aggregates per-area events, occupancy samples, presence, and dwell samples.
 class ObservationAggregator {
+  final core_domain.Target target;
+
   /// Inclusive start timestamp of the aggregation window in business time.
   final DateTime startBusiness;
 
@@ -50,6 +52,7 @@ class ObservationAggregator {
     required this.areaNameResolver,
     required this.startBusiness,
     required this._missingDuration,
+    this.target = core_domain.Target.people,
     this._processedFrameCount = 0,
     this._confidenceRatioSum = 0.0,
     this._confidenceSampleCount = 0,
@@ -166,6 +169,7 @@ class ObservationAggregator {
     final elapsed = (elapsedSeconds ?? expectedSeconds).clamp(0, expectedSeconds).toInt();
     final coveredSeconds = (elapsed - adjustedMissing.inSeconds).clamp(0, elapsed).toInt();
     final observation = core_domain.Observation(
+      target: target,
       granularity: core_domain.ObservationGranularity.minutes5,
       year: startBusiness.year,
       month: startBusiness.month,

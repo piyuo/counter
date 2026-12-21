@@ -3,11 +3,21 @@
 
 import 'package:core_domain/model/observation.dart';
 import 'package:core_domain/model/observation_state.dart';
+import 'package:core_domain/state/models/detection_params.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('ObservationState', () {
-    const liveObservation = Observation(year: 2026, month: 1, day: 1, hour: 0, minute: 0, areas: [], frameCount: 0);
+    const liveObservation = Observation(
+      target: Target.people,
+      year: 2026,
+      month: 1,
+      day: 1,
+      hour: 0,
+      minute: 0,
+      areas: [],
+      frameCount: 0,
+    );
 
     test('returns null observation duration without a start time', () {
       const state = ObservationState(liveObservation: liveObservation);

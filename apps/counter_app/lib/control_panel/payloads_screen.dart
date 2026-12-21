@@ -25,7 +25,7 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
     var totalCount = 0;
     for (final observation in observations) {
       totalCount++;
-      if (_selectedPayloadIds.contains(observation.payload.id)) {
+      if (_selectedPayloadIds.contains(observation.observation.id)) {
         selectedCount++;
       }
     }
@@ -38,9 +38,9 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
     setState(() {
       for (final observation in observations) {
         if (selected) {
-          _selectedPayloadIds.add(observation.payload.id);
+          _selectedPayloadIds.add(observation.observation.id);
         } else {
-          _selectedPayloadIds.remove(observation.payload.id);
+          _selectedPayloadIds.remove(observation.observation.id);
         }
       }
     });
@@ -50,7 +50,7 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
     return dateGroups
         .expand((day) => day.hours)
         .expand((hour) => hour.payloads)
-        .where((observation) => _selectedPayloadIds.contains(observation.payload.id))
+        .where((observation) => _selectedPayloadIds.contains(observation.observation.id))
         .length;
   }
 
@@ -58,7 +58,7 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
     final selectedPayloads = dateGroups
         .expand((day) => day.hours)
         .expand((hour) => hour.payloads)
-        .where((observation) => _selectedPayloadIds.contains(observation.payload.id))
+        .where((observation) => _selectedPayloadIds.contains(observation.observation.id))
         .toList(growable: false);
 
     setState(() {
@@ -178,13 +178,13 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
                                       contentPadding: const EdgeInsets.only(left: 64, right: 16),
                                       leading: SelectionCheckbox(
                                         value: _selectedPayloadIds.contains(
-                                          hourGroup.payloads[payloadIndex].payload.id,
+                                          hourGroup.payloads[payloadIndex].observation.id,
                                         ),
                                         onChanged: (value) =>
                                             _togglePayloads([hourGroup.payloads[payloadIndex]], value == true),
                                       ),
                                       title: Text(
-                                        formatObservationWindow(hourGroup.payloads[payloadIndex].payload, hourFmt),
+                                        formatObservationWindow(hourGroup.payloads[payloadIndex].observation, hourFmt),
                                       ),
                                       subtitle: Text(
                                         payloadDeliveryStatusDescription(
@@ -197,7 +197,7 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
                                       onTap: () {
                                         ref.push(
                                           core_domain.OpenPayloadDetail(
-                                            payloadId: hourGroup.payloads[payloadIndex].payload.id.toString(),
+                                            payloadId: hourGroup.payloads[payloadIndex].observation.id.toString(),
                                           ),
                                         );
                                       },

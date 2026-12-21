@@ -1,5 +1,5 @@
+import 'package:core_domain/model/area_activity.dart';
 import 'package:core_domain/model/insight_state.dart';
-import 'package:core_domain/model/observation_payload.dart';
 import 'package:core_domain/services/dashboard_service.dart';
 import 'package:core_domain/services/dashboard_snapshot.dart';
 import 'package:core_domain/state/models/interest_area.dart';

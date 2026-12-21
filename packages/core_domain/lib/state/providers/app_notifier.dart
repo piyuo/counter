@@ -6,6 +6,7 @@ import 'package:core_domain/app_flow/models/app_flow_event.dart';
 import 'package:core_domain/app_flow/providers/app_flow_notifier.dart';
 import 'package:core_domain/model/business_period.dart';
 import 'package:core_domain/services/hardware_capability_service.dart';
+import 'package:core_domain/services/observation_service.dart';
 import 'package:core_domain/services/token_generator_service.dart';
 import 'package:core_domain/services/usage_service.dart';
 import 'package:core_domain/services/vision_service.dart';
@@ -222,6 +223,7 @@ class AppNotifier extends _$AppNotifier implements AppController {
       detectionParams: target == Target.people ? DetectionParams() : DetectionParams.vehicle(),
     ); // reset detection params when changing type
     state = AsyncData(updated);
+    ref.read(observationServiceProvider).setTarget(target);
     await repo.save(updated);
 
     await ref.read(usageServiceProvider).logEvent(SetTargetEvent(target: target.toString()));
@@ -352,6 +354,9 @@ class AppNotifier extends _$AppNotifier implements AppController {
       detectionParams: detectionParams ?? current.detectionParams,
       uploadConfig: deliveryConfig ?? current.uploadConfig,
     );
+    if (updated.target != current.target) {
+      ref.read(observationServiceProvider).setTarget(updated.target);
+    }
     await _saveUpdatedState(updated);
   }
 

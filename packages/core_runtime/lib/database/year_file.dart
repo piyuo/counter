@@ -9,6 +9,9 @@ class YearFile extends Table {
   /// Business year, stored separately for date-based queries.
   IntColumn get year => integer()();
 
+  /// Target whose observations are stored in this summary.
+  TextColumn get target => text()();
+
   /// Gzip-compressed UTF-8 JSON for the serialized YearSummary.
   BlobColumn get data => blob()();
 
@@ -22,5 +25,5 @@ class YearFile extends Table {
   IntColumn get updatedAtMs => integer()();
 
   @override
-  Set<Column> get primaryKey => {businessDate};
+  Set<Column> get primaryKey => {businessDate, target};
 }

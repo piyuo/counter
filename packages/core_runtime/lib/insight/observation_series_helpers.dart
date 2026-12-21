@@ -64,15 +64,23 @@ ObservationSeries sliceRecentHour(ObservationSeries series, int hour, int minute
 /// and returns the observation from [series] for each slot, or an
 /// [core_domain.Observation.missing] placeholder stamped with [date]'s
 /// year/month/day when the slot has none.
-ObservationSeries fillSlots(ObservationSeries series, DateTime date, int startSlot, int endSlot) {
+ObservationSeries fillSlots(
+  ObservationSeries series,
+  DateTime date,
+  int startSlot,
+  int endSlot, {
+  required core_domain.Target target,
+}) {
   _validateSlotBoundary(startSlot, 'startSlot');
   _validateSlotBoundary(endSlot, 'endSlot');
   if (startSlot > endSlot) {
     throw ArgumentError('startSlot must not be after endSlot');
   }
 
-  final observationsBySlot = _observationsBySlot(series, date);
-  return ObservationSeries.fromObservations(_fillSlotObservations(observationsBySlot, date, startSlot, endSlot));
+  final observationsBySlot = _observationsBySlot(series, date, target);
+  return ObservationSeries.fromObservations(
+    _fillSlotObservations(observationsBySlot, date, startSlot, endSlot, target: target),
+  );
 }
 
 /// Returns one observation for every completed 5-minute slot of [now]'s day,
@@ -89,16 +97,16 @@ ObservationSeries fillSlots(ObservationSeries series, DateTime date, int startSl
 ///
 /// [series] should contain observations from a single day, because slots
 /// are matched by time of day only.
-ObservationSeries fillToday(ObservationSeries series, DateTime now) {
+ObservationSeries fillToday(ObservationSeries series, DateTime now, {required core_domain.Target target}) {
   final endSlot = _currentSlotStart(now);
-  return fillSlots(series, now, 0, endSlot);
+  return fillSlots(series, now, 0, endSlot, target: target);
 }
 
 /// Fills all 12 five-minute slots in [hour] for the business date carried by
 /// [series], in time order. Slots with no observation are filled with
 /// [core_domain.Observation.missing]. An empty [series] returns empty because
 /// it does not identify a business date.
-ObservationSeries fillHour(ObservationSeries series, int hour) {
+ObservationSeries fillHour(ObservationSeries series, int hour, {required core_domain.Target target}) {
   if (hour < 0 || hour >= 24) {
     throw RangeError.range(hour, 0, 23, 'hour');
   }
@@ -107,10 +115,14 @@ ObservationSeries fillHour(ObservationSeries series, int hour) {
   final firstObservation = series.first;
   final date = DateTime(firstObservation.year, firstObservation.month, firstObservation.day);
   final startSlot = hour * 60;
-  return fillSlots(series, date, startSlot, startSlot + 60);
+  return fillSlots(series, date, startSlot, startSlot + 60, target: target);
 }
 
-ObservationSeries fillSeriesHours(ObservationSeries series, {required DateTime now}) {
+ObservationSeries fillSeriesHours(
+  ObservationSeries series, {
+  required DateTime now,
+  required core_domain.Target target,
+}) {
   if (series.isEmpty) return series;
 
   final hours = series.map((o) => o.hour).toSet();
@@ -118,20 +130,21 @@ ObservationSeries fillSeriesHours(ObservationSeries series, {required DateTime n
     for (final hour in hours)
       for (var slot = hour * 60; slot < (hour + 1) * 60; slot += 5) slot,
   };
-  return _fillSlotSet(series, _completedSlots(slots, now));
+  return _fillSlotSet(series, _completedSlots(slots, now), target: target);
 }
 
 ObservationSeries fillBusinessPeriods(
   ObservationSeries series, {
   required DateTime now,
   required List<core_domain.BusinessPeriod> businessPeriods,
+  required core_domain.Target target,
   DateTime? dateWhenEmpty,
 }) {
   final slots = <int>{
     for (final period in businessPeriods)
       for (var slot = period.startMinute; slot < period.endMinute; slot += 5) slot,
   };
-  return _fillSlotSet(series, slots, dateWhenEmpty: dateWhenEmpty);
+  return _fillSlotSet(series, slots, target: target, dateWhenEmpty: dateWhenEmpty);
 }
 
 /// Keeps only slots that have fully elapsed as of [now].
@@ -141,16 +154,22 @@ Set<int> _completedSlots(Set<int> slots, DateTime now) {
 }
 
 /// Fills every slot in [slots] that has no observation. No time logic here.
-ObservationSeries _fillSlotSet(ObservationSeries series, Set<int> slots, {DateTime? dateWhenEmpty}) {
+ObservationSeries _fillSlotSet(
+  ObservationSeries series,
+  Set<int> slots, {
+  required core_domain.Target target,
+  DateTime? dateWhenEmpty,
+}) {
   final date = series.isEmpty ? dateWhenEmpty : DateTime(series.first.year, series.first.month, series.first.day);
   if (date == null) return series;
 
-  final observationsBySlot = _observationsBySlot(series, date);
+  final observationsBySlot = _observationsBySlot(series, date, target);
   final observations = series.toList();
   for (final slot in slots.toList()..sort()) {
     if (observationsBySlot[slot] == null) {
       observations.add(
         core_domain.Observation.missing(
+          target: target,
           year: date.year,
           month: date.month,
           day: date.day,
@@ -178,25 +197,32 @@ void _validateFiveMinuteBoundary(int minute, String name) {
 /// slots ending before [now]'s current 5-minute slot, plus that slot if it
 /// exists in [series]. Missing completed slots are filled; the current and
 /// future slots are never filled.
-ObservationSeries fillRecentHour(ObservationSeries series, DateTime now) {
+ObservationSeries fillRecentHour(ObservationSeries series, DateTime now, {required core_domain.Target target}) {
   final windowEnd = _currentSlotStart(now);
-  final observationsBySlot = _observationsBySlot(series, now);
+  final observationsBySlot = _observationsBySlot(series, now, target);
   var windowStart = windowEnd > 60 ? windowEnd - 60 : 0;
   final currentObservation = observationsBySlot[windowEnd];
   if (currentObservation != null && windowEnd - windowStart > 55) {
     windowStart += 5;
   }
 
-  final observations = _fillSlotObservations(observationsBySlot, now, windowStart, windowEnd);
+  final observations = _fillSlotObservations(observationsBySlot, now, windowStart, windowEnd, target: target);
   if (currentObservation != null) {
     observations.add(currentObservation);
   }
   return ObservationSeries.fromObservations(observations);
 }
 
-Map<int, core_domain.Observation> _observationsBySlot(ObservationSeries series, DateTime date) {
+Map<int, core_domain.Observation> _observationsBySlot(
+  ObservationSeries series,
+  DateTime date,
+  core_domain.Target target,
+) {
   final observationsBySlot = <int, core_domain.Observation>{};
   for (final observation in series) {
+    if (observation.target != target) {
+      throw ArgumentError.value(observation.target, 'series', 'must contain only ${target.name} observations');
+    }
     if (observation.year != date.year || observation.month != date.month || observation.day != date.day) {
       throw ArgumentError.value(
         '${observation.year}-${observation.month}-${observation.day}',
@@ -213,11 +239,13 @@ List<core_domain.Observation> _fillSlotObservations(
   Map<int, core_domain.Observation> observationsBySlot,
   DateTime date,
   int startSlot,
-  int endSlot,
-) => [
+  int endSlot, {
+  required core_domain.Target target,
+}) => [
   for (var slot = startSlot; slot < endSlot; slot += 5)
     observationsBySlot[slot] ??
         core_domain.Observation.missing(
+          target: target,
           year: date.year,
           month: date.month,
           day: date.day,

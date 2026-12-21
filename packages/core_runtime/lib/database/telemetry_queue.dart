@@ -2,7 +2,7 @@
 import 'package:drift/drift.dart';
 
 /// Current version of the serialized telemetry observation format.
-const int kTelemetryQueueSchemaVersion = 1;
+const int kTelemetryQueueSchemaVersion = 2;
 
 /// Drift table that persists observation waiting to be (re-)sent.
 // Partial index for pending-only scans (fetchReady): keeps index small and hot.

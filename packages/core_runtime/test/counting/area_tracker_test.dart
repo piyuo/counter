@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:core_domain/model/area_activity.dart';
 import 'package:core_domain/model/observation.dart';
-import 'package:core_domain/model/observation_payload.dart';
 import 'package:core_runtime/observation/area_tracker.dart';
 import 'package:core_runtime/observation/observation_aggregator.dart';
 import 'package:flutter_test/flutter_test.dart';

@@ -104,7 +104,7 @@ void main() {
       // Mark half as delivered
       final allPayloads = await repository.fetchRecent(daysBack: daysBack);
       final half = (allPayloads.length / 2).ceil();
-      final deliveredIds = allPayloads.take(half).map((p) => p.payload.id).toList();
+      final deliveredIds = allPayloads.take(half).map((p) => p.observation.id).toList();
       await repository.markUploadedBatch(deliveredIds);
 
       // Fetch again
@@ -123,30 +123,27 @@ void main() {
 }
 
 /// Creates a realistic test observation with all required fields.
-core_domain.ObservationPayload _createTestObservation({required DateTime startUtc}) {
+core_domain.Observation _createTestObservation({required DateTime startUtc}) {
   final startBusiness = startUtc.toUtc();
   final year = startBusiness.year;
   final month = startBusiness.month;
   final day = startBusiness.day;
   final hour = startBusiness.hour;
   final minute = startBusiness.minute;
-  return core_domain.ObservationPayload(
-    granularity: 'minutes5',
+  return core_domain.Observation(
+    target: core_domain.Target.people,
+    granularity: core_domain.ObservationGranularity.minutes5,
     year: year,
     month: month,
     day: day,
     hour: hour,
     minute: minute,
-    id: core_domain.keyFromComponents([year, month, day, hour, minute]),
-    businessDate:
-        '${year.toString().padLeft(4, '0')}-${month.toString().padLeft(2, '0')}-${day.toString().padLeft(2, '0')}',
     frameCount: 100,
-    confidenceRatio: 0.95,
-    expectedSeconds: 300,
+    confidenceSum: 0.95,
+    confidenceSampleCount: 1,
     coveredSeconds: 1,
-    coverageRatio: 1 / 300,
     areas: const [
-      core_domain.AreaActivityPayload(
+      core_domain.AreaActivity(
         areaId: 1,
         areaName: 'Area 1',
         passBy: 5,
@@ -159,7 +156,6 @@ core_domain.ObservationPayload _createTestObservation({required DateTime startUt
         occupancyLast: 1,
         dwellSumSeconds: 5,
         dwellSampleCount: 2,
-        dwellMeanSeconds: 2.5,
         dwellMaxSeconds: 5,
       ),
     ],

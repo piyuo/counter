@@ -3,6 +3,12 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'analytics_service.g.dart';
 
+/// Current version recorded alongside locally persisted observation summaries.
+///
+/// This metadata does not gate JSON deserialization; the current model decides
+/// whether a stored summary is readable.
+const int kObservationStorageSchemaVersion = 1;
+
 abstract class AnalyticsService {
   /// save an observation to the analytics service
   ///
@@ -14,19 +20,19 @@ abstract class AnalyticsService {
   ///
   /// Returns the day summary if it exists, or `null` if no summary is available
   /// for the given date.
-  Future<DaySummary?> getDaySummary(int year, int month, int day);
+  Future<DaySummary?> getDaySummary(int year, int month, int day, Target target);
 
   /// Retrieves a month summary for the specified year and month.
   ///
   /// Returns the month summary if it exists, or `null` if no summary is available
   /// for the given month.
-  Future<MonthSummary?> getMonthSummary(int year, int month);
+  Future<MonthSummary?> getMonthSummary(int year, int month, Target target);
 
   /// Retrieves a year summary for the specified year.
   ///
   /// Returns the year summary if it exists, or `null` if no summary is available
   /// for the given year.
-  Future<YearSummary?> getYearSummary(int year);
+  Future<YearSummary?> getYearSummary(int year, Target target);
 }
 
 @riverpod

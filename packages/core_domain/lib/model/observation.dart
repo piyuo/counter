@@ -1,74 +1,42 @@
-// TOC
-// Observation model
+// Business time and DST
 //
-// Architecture:
-//   VisionEngine
-//       ↓
-//   Observation (5-minute)
-//       ↓ aggregation
-//   Observation (hour)
-//       ↓ aggregation
-//   Observation (day)
-//       ↓ aggregation
-//   Observation (month)
-//       ↓ aggregation
-//   Observation (year)
+// Date and time fields use the monitored location's local wall-clock time,
+// not UTC, so business hours can be compared across locations.
 //
-// Time basis and DST
+// DST and clock changes are accepted limitations. During fall-back, repeated
+// slots share an identity and the first saved observation wins; the second is
+// discarded. Spring-forward gaps remain empty, with no placeholder data.
 //
-// Observation's year, month, day, hour, and minute fields are BUSINESS time:
-// the local wall-clock time at the monitored location, not UTC. This lets
-// users compare the same business hours (e.g. 11:00-13:00) across stores in
-// different time zones.
-//
-// Daylight saving time (and any device clock / time zone change) is a known,
-// accepted limitation:
-//
-// - Fall back (a local hour repeats): two windows get the same date and time
-//   (e.g. 01:30 occurs twice). The FIRST saved observation wins. Observations
-//   are never overridden, so later duplicates with the same granularity, date
-//   and time are discarded. Traffic recorded during the repeated hour's second
-//   pass is lost.
-// - Spring forward (a local hour is skipped): no windows exist for the skipped
-//   times. The gap is not filled and no placeholder observations are created.
-//   Aggregates are built only from the windows that exist.
-//
-// The first-saved-wins rule is enforced by the Analytics Engine when inserting
-// into a DayFile; these models do not enforce it.
+// The analytics engine enforces first-saved-wins when writing a DayFile.
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../state/models/detection_params.dart';
 import '../utils/round_double.dart';
 import 'area_activity.dart';
 import 'observation_granularity.dart';
-import 'observation_payload.dart';
 
 part 'observation.freezed.dart';
 part 'observation.g.dart';
 
-/// Observation of a period of time.
+/// A measurement for a business-time period, from five-minute to yearly.
 ///
-/// The same model is used for every aggregation level:
+/// Date and time components unused at a granularity are `-1`:
 ///
-/// - 5-minute observation
-/// - hourly observation
-/// - daily observation
-/// - monthly observation
-/// - yearly observation
+/// - minutes5: year=2026, month=06, day=24, hour=23, minute=05
+/// - hour:     year=2026, month=06, day=24, hour=23, minute=-1
+/// - day:      year=2026, month=06, day=24, hour=-1, minute=-1
+/// - month:    year=2026, month=06, day=-1, hour=-1, minute=-1
+/// - year:     year=2026, month=-1, day=-1, hour=-1, minute=-1
 ///
 /// Ratio getters are derived from their source values and are not serialized.
 @freezed
 sealed class Observation with _$Observation {
   const Observation._();
 
-  /// Placeholder for a 5-minute slot in which nothing was observed.
-  ///
-  /// Keeps the slot's identity (year, month, day, hour, minute) but has
-  /// [coveredSeconds] == 0, so [isMissing] is true, [coverageRatio] is 0 and
-  /// [missingSeconds] equals [expectedSeconds].
-  ///
-  /// [areas] defaults to empty because no per-area data exists for the slot.
+  /// Creates an empty five-minute slot while preserving its time and target.
   factory Observation.missing({
+    required Target target,
     required int year,
     required int month,
     required int day,
@@ -78,6 +46,7 @@ sealed class Observation with _$Observation {
   }) {
     assert(minute >= 0 && minute <= 55 && minute % 5 == 0, 'minute must be 0, 5, ..., 55 but was $minute');
     return Observation(
+      target: target,
       granularity: ObservationGranularity.minutes5,
       year: year,
       month: month,
@@ -90,38 +59,25 @@ sealed class Observation with _$Observation {
     );
   }
 
-  /// Whether this observation has no valid detection data at all, i.e. it is
-  /// a placeholder (see [Observation.missing]) or a window where detection
-  /// data was entirely absent.
-  ///
-  /// Derived from [coveredSeconds], so it needs no extra serialized field and
-  /// survives a JSON round trip.
+  /// Whether this period has no valid detection data.
   bool get isMissing => coveredSeconds == 0;
 
   const factory Observation({
-    /// Aggregation interval represented by this observation.
+    /// Category of objects measured by this observation.
     ///
-    /// Determines which of [hour] and [minute] are used (see the table on
-    /// [year]).
+    /// This is captured at collection time and never inferred from current
+    /// device configuration when reading historical observations.
+    required Target target,
+
+    /// Aggregation interval represented by this observation.
     @Default(ObservationGranularity.minutes5) ObservationGranularity granularity,
 
-    /// Identifies the date represented by this observation.
-    ///
-    /// Business (local wall-clock) date. See "Time basis and DST" at the top
-    /// of this file.
-    ///
-    /// Components that do not apply to the [granularity] are -1:
-    ///
-    /// - minutes5: year=2026, month=06, day=24, hour=23, minute=05
-    /// - hour:     year=2026, month=06, day=24, hour=23, minute=-1
-    /// - day:      year=2026, month=06, day=24, hour=-1, minute=-1
-    /// - month:    year=2026, month=06, day=-1, hour=-1, minute=-1
-    /// - year:     year=2026, month=-1, day=-1, hour=-1, minute=-1
-    required int year, // e.g., 2026 for a 5-minute observation
-    required int month, // 1-12 for a 5-minute observation
-    required int day, // 1-31 for a 5-minute observation
-    required int hour, // 0-23 for a 5-minute observation
-    required int minute, // 0-55 for a 5-minute observation, since Observations must align to wall-clock 5-minute intervals, e.g., 0, 5, 10, ..., 55
+    required int year,
+    required int month,
+    required int day,
+    required int hour,
+    required int minute,
+
     /// Sum of tracked-object confidence ratios, each in the range 0.0-1.0.
     ///
     /// Additive across child observations. The sum is rounded to two decimal
@@ -140,9 +96,6 @@ sealed class Observation with _$Observation {
     /// minus any time when detection data was missing.
     ///
     /// Additive across child observations.
-    /// Slots with few contributors look as strong as well-sampled ones.
-    /// A slot present in 1 of 30 days is averaged over that one day, with no signal that it’s thin.
-    /// You could weight by coveredSeconds to know how well-sampled a slot is.
     @Default(0) int coveredSeconds,
 
     /// Per-area analytics.
@@ -178,55 +131,44 @@ sealed class Observation with _$Observation {
   /// change the business-time duration.
   int get expectedSeconds => granularity.expectedSecondsFor(year, month);
 
-  /// Estimates the total count for the full observation period,
-  /// assuming missing time slots have the same average activity
-  /// as the observed slots.
-  ///
-  /// Returns null if no valid observations are available.
+  /// Estimates the full-period count assuming missing time has the observed
+  /// average activity. Returns zero when coverage is zero.
   double estimateTotal(double recordedCount) {
     if (coverageRatio <= 0) return 0;
     return recordedCount / coverageRatio;
   }
 
-  /// Unique key for the time slot of this observation, in minutes since midnight.
   int get slotKey => hour * 60 + minute;
 
-  /// Numeric ID made from the four-digit year and two-digit date/time
-  /// components. Components with a value of -1 are encoded as `00` to
-  /// preserve their positions.
+  /// Numeric ID made from the target and four-digit year and two-digit
+  /// date/time components. Components with a value of -1 are encoded as `00`
+  /// to preserve their positions.
   ///
-  /// IDs are unique only within one [granularity].
-  int get id => keyFromComponents([year, month, day, hour, minute]);
+  /// IDs are unique across targets within one [granularity].
+  int get id => (target == Target.vehicle ? 1000000000000 : 0) + keyFromComponents([year, month, day, hour, minute]);
 
-  /// Local wall-clock date/time represented by this observation.
+  /// Local wall-clock date/time, using the period's start for unused components.
   ///
-  /// Components with a value of -1 fall back to the start of the period:
-  /// a month observation uses day 1, and a year observation uses January 1.
-  ///
-  /// Use this only for display and local calendar operations on the
-  /// monitoring device.
+  /// Use for display and local calendar operations only.
   DateTime get dateTime =>
       DateTime(year, month > 0 ? month : 1, day > 0 ? day : 1, hour >= 0 ? hour : 0, minute >= 0 ? minute : 0);
 
-  /// Whether the business-local date falls on Saturday or Sunday.
+  /// Whether this observation falls on a weekend in business-local time.
   bool get isWeekend => weekendOverride ?? dateTime.weekday >= DateTime.saturday;
 
-  /// Returns year, month, and day; components with a value of -1 are encoded as `00`.
+  /// Numeric business-date key; unused components are encoded as `00`.
   int get dateKey => keyFromComponents([year, month, day]);
 
-  /// Returns hour and minute as an integer; components with a value of -1 are encoded as `00`.
-  ///
-  /// Only compare time keys between observations of the same [granularity].
+  /// Numeric time key. Compare only observations with the same [granularity].
   int get timeKey => keyFromComponents([hour, minute]);
 
-  /// Returns year, month, day, and hour; components with a value of -1 are encoded as `00`.
   int get dateHourKey => keyFromComponents([year, month, day, hour]);
 
   int get missingSeconds => expectedSeconds - coveredSeconds;
 
   /// Whether this five-minute observation's wall-clock interval contains now.
   ///
-  /// The start is inclusive and the end is exclusive. Other granularity's do
+  /// The start is inclusive and the end is exclusive. Other granularities do
   /// not represent five-minute slots and return false.
   bool get isOngoing {
     if (granularity != ObservationGranularity.minutes5) return false;
@@ -269,24 +211,6 @@ sealed class Observation with _$Observation {
     ObservationGranularity.year => year.toString().padLeft(4, '0'),
   };
 
-  ObservationPayload toPayload() => ObservationPayload(
-    granularity: granularity.name,
-    id: id,
-    year: year,
-    month: month,
-    day: day,
-    hour: hour,
-    minute: minute,
-    businessDate: businessDate,
-    isWeekend: isWeekend,
-    confidenceRatio: confidenceRatio,
-    expectedSeconds: expectedSeconds,
-    coveredSeconds: coveredSeconds,
-    coverageRatio: coverageRatio,
-    areas: areas.map((area) => area.toPayload()).toList(),
-    frameCount: frameCount,
-  );
-
   int compareTo(Observation other) {
     if (granularity != other.granularity) {
       throw ArgumentError.value(
@@ -297,4 +221,9 @@ sealed class Observation with _$Observation {
     }
     return id.compareTo(other.id);
   }
+}
+
+int keyFromComponents(Iterable<int> components) {
+  final key = components.map((component) => component == -1 ? '00' : component.toString().padLeft(2, '0')).join();
+  return key.isEmpty ? 0 : int.parse(key);
 }

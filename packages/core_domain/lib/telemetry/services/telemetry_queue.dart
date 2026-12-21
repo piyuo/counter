@@ -3,7 +3,6 @@
 //  - telemetryQueueRepositoryProvider: Riverpod provider (overridden in core_runtime)
 
 import 'package:core_domain/model/observation.dart';
-import 'package:core_domain/model/observation_payload.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../models/queued_observation.dart';
@@ -13,12 +12,14 @@ import '../models/upload_log_list.dart';
 part 'telemetry_queue.g.dart';
 
 abstract class TelemetryQueue {
-  /// Persists [payload] so it will be uploaded on the next [UploadWorker]
-  /// run.
+  /// Persists a five-minute [observation] so it will be uploaded on the next
+  /// [UploadWorker] run.
   ///
   /// Idempotent when another row already exists with the same
   /// [Observation.id].
-  Future<void> add(ObservationPayload payload);
+  ///
+  /// Implementations reject observations with any other granularity.
+  Future<void> add(Observation observation);
 
   /// Returns all payload rows created within the last [daysBack] days. defaults to 7.
   ///

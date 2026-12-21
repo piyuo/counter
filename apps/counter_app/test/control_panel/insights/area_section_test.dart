@@ -738,6 +738,7 @@ void main() {
 
     core_domain.Observation observation(int minute, int coveredSeconds) =>
         core_domain.Observation(
+          target: core_domain.Target.people,
           year: 2026,
           month: 10,
           day: 29,

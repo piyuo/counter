@@ -8,6 +8,7 @@ void main() {
     () {
       final observations = [
         Observation(
+          target: Target.people,
           year: 2026,
           month: 1,
           day: 1,
@@ -18,6 +19,7 @@ void main() {
           frameCount: 0,
         ),
         Observation(
+          target: Target.people,
           year: 2026,
           month: 1,
           day: 1,
@@ -58,6 +60,7 @@ void main() {
           12 * 60,
         ])
           Observation(
+            target: Target.people,
             year: 2026,
             month: 1,
             day: 1,

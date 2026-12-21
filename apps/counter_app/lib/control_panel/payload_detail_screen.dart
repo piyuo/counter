@@ -4,6 +4,7 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/utils/format_compact_duration.dart';
 import 'package:counter_app/control_panel/utils/format_percent.dart';
+import 'package:counter_app/control_panel/widgets/metrics_utils.dart';
 import 'package:counter_app/control_panel/widgets/payloads_screen_helper.dart';
 import 'package:counter_app/providers/payloads_provider.dart';
 import 'package:feature_pip/feature_pip.dart' as feature_pip;
@@ -83,7 +84,7 @@ class _PayloadDetailScreenState extends ConsumerState<PayloadDetailScreen> {
             return Center(child: Text(context.l.payloads_screen_payload_not_exists));
           }
 
-          final observation = pendingPayload.payload;
+          final observation = pendingPayload.observation;
           final start = observation.dateTime;
           final locale = Localizations.localeOf(context).toString();
           final dayFmt = DateFormat.yMMMMd(locale);
@@ -115,6 +116,13 @@ class _PayloadDetailScreenState extends ConsumerState<PayloadDetailScreen> {
                             observationId: '${observation.id}',
                           ),
                           const _ReportDivider(),
+                          _ReportRow(
+                            label: context.l.main_screen_target,
+                            value: switch (observation.target) {
+                              core_domain.Target.people => context.l.detection_type_people,
+                              core_domain.Target.vehicle => context.l.detection_type_vehicle,
+                            },
+                          ),
                           _ReportSectionHeading(context.l.payloads_screen_observation_quality),
                           _ReportRow(
                             label: context.l.payloads_screen_coverage,
@@ -295,7 +303,7 @@ class _ReportDivider extends StatelessWidget {
 class _AreaReport extends StatelessWidget {
   const _AreaReport({required this.area});
 
-  final core_domain.AreaActivityPayload area;
+  final core_domain.AreaActivity area;
 
   @override
   Widget build(BuildContext context) {
@@ -310,12 +318,12 @@ class _AreaReport extends StatelessWidget {
           ),
         ),
         _ReportSectionHeading(context.l.payloads_screen_traffic_group),
-        _ReportRow(label: context.l.pass_by, value: '${area.passBy}'),
-        _ReportRow(label: context.l.stagnant, value: '${area.stagnant}'),
-        _ReportRow(label: context.l.entry, value: '${area.entry}'),
-        _ReportRow(label: context.l.exit, value: '${area.exit}'),
-        _ReportRow(label: context.l.appear, value: '${area.appear}'),
-        _ReportRow(label: context.l.disappear, value: '${area.disappear}'),
+        _ReportRow(label: context.l.pass_by, value: formatMetricCount(area.passBy)),
+        _ReportRow(label: context.l.stagnant, value: formatMetricCount(area.stagnant)),
+        _ReportRow(label: context.l.entry, value: formatMetricCount(area.entry)),
+        _ReportRow(label: context.l.exit, value: formatMetricCount(area.exit)),
+        _ReportRow(label: context.l.appear, value: formatMetricCount(area.appear)),
+        _ReportRow(label: context.l.disappear, value: formatMetricCount(area.disappear)),
         const _ReportDivider(),
         _ReportSectionHeading(context.l.payloads_screen_occupancy_group),
         _ReportRow(label: context.l.occupancy_mean, value: area.occupancyMean.toStringAsFixed(2)),

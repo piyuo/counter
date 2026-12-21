@@ -5,7 +5,7 @@
 
 import 'package:drift/drift.dart';
 
-/// Drift table that persists one record per upload attempt.
+/// Drift table that persists one row per UTC-hour/outcome bucket.
 @TableIndex.sql('''
   CREATE INDEX telemetry_upload_logs_attempted_at_idx
   ON telemetry_upload_log (attempted_at_ms DESC);
@@ -21,7 +21,8 @@ class TelemetryUploadLog extends Table {
   /// - 1: success
   /// - 0: failed
   ///
-  /// Allows 2 records per hour (success/failure) without ID collisions during retries.
+  /// Same-outcome retries in an hour update that bucket; success and failure
+  /// have separate IDs.
   IntColumn get id => integer()();
 
   /// True if the upload attempt succeeded.

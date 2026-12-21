@@ -95,8 +95,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     }
 
     try {
-      final payload = observation.toPayload();
-      await telemetryService.add(payload);
+      await telemetryService.add(observation);
     } catch (error, stackTrace) {
       appkit.logDebug(
         '[app_shell] Failed to enqueue telemetry payload: $error, '

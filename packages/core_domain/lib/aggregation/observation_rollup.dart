@@ -3,7 +3,6 @@
 // 2. averageFiveMinuteProfiles — Average time-of-day profiles
 // 3. Private helpers
 
-import 'package:core_domain/model/area_activity_payload.dart';
 import 'package:core_domain/model/observation_granularity.dart';
 
 import '../model/area_activity.dart';
@@ -40,6 +39,9 @@ Observation aggregateObservations(List<Observation> observations, {required Obse
   final sourceIds = <int>{};
 
   for (final observation in ordered) {
+    if (observation.target != first.target) {
+      throw ArgumentError.value(observation.target, 'observations', 'must all have target ${first.target.name}');
+    }
     if (observation.granularity != sourceGranularity) {
       throw ArgumentError.value(
         observation.granularity,
@@ -81,9 +83,14 @@ Observation aggregateObservations(List<Observation> observations, {required Obse
 /// largest-remainder rounding to match the averaged dwell sample count.
 ObservationSeries averageFiveMinuteProfiles(Iterable<Iterable<Observation>> profiles) {
   final observationsBySlot = <int, List<Observation>>{};
+  Observation? firstObservation;
   for (final profile in profiles) {
     final slotsInProfile = <int>{};
     for (final observation in profile) {
+      firstObservation ??= observation;
+      if (observation.target != firstObservation.target) {
+        throw ArgumentError.value(observation.target, 'profiles', 'must all have target ${firstObservation.target.name}');
+      }
       if (observation.granularity != ObservationGranularity.minutes5) {
         throw ArgumentError.value(observation.granularity, 'profiles', 'must contain only minutes5 observations');
       }
@@ -106,6 +113,7 @@ Observation _averageFiveMinuteSlot(List<Observation> contributors) {
   final confidenceSampleCount = _averageInt(contributors.map((observation) => observation.confidenceSampleCount));
   final coveredSeconds = _averageInt(contributors.map((observation) => observation.coveredSeconds));
   return Observation(
+    target: first.target,
     granularity: ObservationGranularity.minutes5,
     year: first.year,
     month: first.month,
@@ -330,6 +338,9 @@ Observation aggregateRecentHourObservations(List<Observation> observations) {
   }
 
   for (final observation in ordered) {
+    if (observation.target != first.target) {
+      throw ArgumentError.value(observation.target, 'observations', 'must all have target ${first.target.name}');
+    }
     if (observation.granularity != ObservationGranularity.minutes5) {
       throw ArgumentError.value(observation.granularity, 'observations', 'must contain only minutes5 observations');
     }
@@ -380,6 +391,7 @@ Observation _combineObservations(
   }
 
   return Observation(
+    target: ordered.first.target,
     granularity: granularity,
     year: year,
     month: month,

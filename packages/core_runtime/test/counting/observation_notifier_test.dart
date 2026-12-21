@@ -131,6 +131,23 @@ void pumpFrames(
 }
 
 void main() {
+  test('changing target starts a target-specific window with prior time uncovered', () {
+    fakeAsync((async) {
+      final base = DateTime(2026, 1, 1, 10, 0);
+      final container = makeContainer(async, base);
+      addTearDown(container.dispose);
+      final n = notifier(container);
+      async.elapse(const Duration(minutes: 1));
+
+      n.setTarget(core_domain.Target.vehicle);
+
+      final observation = n.liveObservation();
+      expect(observation.target, core_domain.Target.vehicle);
+      expect(observation.coveredSeconds, 0);
+      expect(observation.frameCount, 0);
+    });
+  });
+
   test('ignores frames before counting starts', () {
     fakeAsync((async) {
       final base = DateTime.utc(2026, 1, 1, 10, 0, 0);

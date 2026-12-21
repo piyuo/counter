@@ -907,6 +907,15 @@ class $DayFileTable extends DayFile with TableInfo<$DayFileTable, DayFileData> {
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<String> target = GeneratedColumn<String>(
+    'target',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _dataMeta = const VerificationMeta('data');
   @override
   late final GeneratedColumn<Uint8List> data = GeneratedColumn<Uint8List>(
@@ -955,6 +964,7 @@ class $DayFileTable extends DayFile with TableInfo<$DayFileTable, DayFileData> {
     year,
     month,
     day,
+    target,
     data,
     schemaVersion,
     createdAtMs,
@@ -1007,6 +1017,14 @@ class $DayFileTable extends DayFile with TableInfo<$DayFileTable, DayFileData> {
     } else if (isInserting) {
       context.missing(_dayMeta);
     }
+    if (data.containsKey('target')) {
+      context.handle(
+        _targetMeta,
+        target.isAcceptableOrUnknown(data['target']!, _targetMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetMeta);
+    }
     if (data.containsKey('data')) {
       context.handle(
         _dataMeta,
@@ -1052,7 +1070,7 @@ class $DayFileTable extends DayFile with TableInfo<$DayFileTable, DayFileData> {
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {businessDate};
+  Set<GeneratedColumn> get $primaryKey => {businessDate, target};
   @override
   DayFileData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -1072,6 +1090,10 @@ class $DayFileTable extends DayFile with TableInfo<$DayFileTable, DayFileData> {
       day: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}day'],
+      )!,
+      target: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target'],
       )!,
       data: attachedDatabase.typeMapping.read(
         DriftSqlType.blob,
@@ -1111,6 +1133,9 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
   /// Business day of month, stored separately for date-based queries.
   final int day;
 
+  /// Target whose observations are stored in this summary.
+  final String target;
+
   /// Gzip-compressed UTF-8 JSON for the serialized DaySummary.
   final Uint8List data;
 
@@ -1127,6 +1152,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
     required this.year,
     required this.month,
     required this.day,
+    required this.target,
     required this.data,
     required this.schemaVersion,
     required this.createdAtMs,
@@ -1139,6 +1165,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
     map['year'] = Variable<int>(year);
     map['month'] = Variable<int>(month);
     map['day'] = Variable<int>(day);
+    map['target'] = Variable<String>(target);
     map['data'] = Variable<Uint8List>(data);
     map['schema_version'] = Variable<int>(schemaVersion);
     map['created_at_ms'] = Variable<int>(createdAtMs);
@@ -1152,6 +1179,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
       year: Value(year),
       month: Value(month),
       day: Value(day),
+      target: Value(target),
       data: Value(data),
       schemaVersion: Value(schemaVersion),
       createdAtMs: Value(createdAtMs),
@@ -1169,6 +1197,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
       year: serializer.fromJson<int>(json['year']),
       month: serializer.fromJson<int>(json['month']),
       day: serializer.fromJson<int>(json['day']),
+      target: serializer.fromJson<String>(json['target']),
       data: serializer.fromJson<Uint8List>(json['data']),
       schemaVersion: serializer.fromJson<int>(json['schemaVersion']),
       createdAtMs: serializer.fromJson<int>(json['createdAtMs']),
@@ -1183,6 +1212,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
       'year': serializer.toJson<int>(year),
       'month': serializer.toJson<int>(month),
       'day': serializer.toJson<int>(day),
+      'target': serializer.toJson<String>(target),
       'data': serializer.toJson<Uint8List>(data),
       'schemaVersion': serializer.toJson<int>(schemaVersion),
       'createdAtMs': serializer.toJson<int>(createdAtMs),
@@ -1195,6 +1225,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
     int? year,
     int? month,
     int? day,
+    String? target,
     Uint8List? data,
     int? schemaVersion,
     int? createdAtMs,
@@ -1204,6 +1235,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
     year: year ?? this.year,
     month: month ?? this.month,
     day: day ?? this.day,
+    target: target ?? this.target,
     data: data ?? this.data,
     schemaVersion: schemaVersion ?? this.schemaVersion,
     createdAtMs: createdAtMs ?? this.createdAtMs,
@@ -1217,6 +1249,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
       year: data.year.present ? data.year.value : this.year,
       month: data.month.present ? data.month.value : this.month,
       day: data.day.present ? data.day.value : this.day,
+      target: data.target.present ? data.target.value : this.target,
       data: data.data.present ? data.data.value : this.data,
       schemaVersion: data.schemaVersion.present
           ? data.schemaVersion.value
@@ -1237,6 +1270,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
           ..write('year: $year, ')
           ..write('month: $month, ')
           ..write('day: $day, ')
+          ..write('target: $target, ')
           ..write('data: $data, ')
           ..write('schemaVersion: $schemaVersion, ')
           ..write('createdAtMs: $createdAtMs, ')
@@ -1251,6 +1285,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
     year,
     month,
     day,
+    target,
     $driftBlobEquality.hash(data),
     schemaVersion,
     createdAtMs,
@@ -1264,6 +1299,7 @@ class DayFileData extends DataClass implements Insertable<DayFileData> {
           other.year == this.year &&
           other.month == this.month &&
           other.day == this.day &&
+          other.target == this.target &&
           $driftBlobEquality.equals(other.data, this.data) &&
           other.schemaVersion == this.schemaVersion &&
           other.createdAtMs == this.createdAtMs &&
@@ -1275,6 +1311,7 @@ class DayFileCompanion extends UpdateCompanion<DayFileData> {
   final Value<int> year;
   final Value<int> month;
   final Value<int> day;
+  final Value<String> target;
   final Value<Uint8List> data;
   final Value<int> schemaVersion;
   final Value<int> createdAtMs;
@@ -1285,6 +1322,7 @@ class DayFileCompanion extends UpdateCompanion<DayFileData> {
     this.year = const Value.absent(),
     this.month = const Value.absent(),
     this.day = const Value.absent(),
+    this.target = const Value.absent(),
     this.data = const Value.absent(),
     this.schemaVersion = const Value.absent(),
     this.createdAtMs = const Value.absent(),
@@ -1296,6 +1334,7 @@ class DayFileCompanion extends UpdateCompanion<DayFileData> {
     required int year,
     required int month,
     required int day,
+    required String target,
     required Uint8List data,
     required int schemaVersion,
     required int createdAtMs,
@@ -1305,6 +1344,7 @@ class DayFileCompanion extends UpdateCompanion<DayFileData> {
        year = Value(year),
        month = Value(month),
        day = Value(day),
+       target = Value(target),
        data = Value(data),
        schemaVersion = Value(schemaVersion),
        createdAtMs = Value(createdAtMs),
@@ -1314,6 +1354,7 @@ class DayFileCompanion extends UpdateCompanion<DayFileData> {
     Expression<int>? year,
     Expression<int>? month,
     Expression<int>? day,
+    Expression<String>? target,
     Expression<Uint8List>? data,
     Expression<int>? schemaVersion,
     Expression<int>? createdAtMs,
@@ -1325,6 +1366,7 @@ class DayFileCompanion extends UpdateCompanion<DayFileData> {
       if (year != null) 'year': year,
       if (month != null) 'month': month,
       if (day != null) 'day': day,
+      if (target != null) 'target': target,
       if (data != null) 'data': data,
       if (schemaVersion != null) 'schema_version': schemaVersion,
       if (createdAtMs != null) 'created_at_ms': createdAtMs,
@@ -1338,6 +1380,7 @@ class DayFileCompanion extends UpdateCompanion<DayFileData> {
     Value<int>? year,
     Value<int>? month,
     Value<int>? day,
+    Value<String>? target,
     Value<Uint8List>? data,
     Value<int>? schemaVersion,
     Value<int>? createdAtMs,
@@ -1349,6 +1392,7 @@ class DayFileCompanion extends UpdateCompanion<DayFileData> {
       year: year ?? this.year,
       month: month ?? this.month,
       day: day ?? this.day,
+      target: target ?? this.target,
       data: data ?? this.data,
       schemaVersion: schemaVersion ?? this.schemaVersion,
       createdAtMs: createdAtMs ?? this.createdAtMs,
@@ -1371,6 +1415,9 @@ class DayFileCompanion extends UpdateCompanion<DayFileData> {
     }
     if (day.present) {
       map['day'] = Variable<int>(day.value);
+    }
+    if (target.present) {
+      map['target'] = Variable<String>(target.value);
     }
     if (data.present) {
       map['data'] = Variable<Uint8List>(data.value);
@@ -1397,6 +1444,7 @@ class DayFileCompanion extends UpdateCompanion<DayFileData> {
           ..write('year: $year, ')
           ..write('month: $month, ')
           ..write('day: $day, ')
+          ..write('target: $target, ')
           ..write('data: $data, ')
           ..write('schemaVersion: $schemaVersion, ')
           ..write('createdAtMs: $createdAtMs, ')
@@ -1442,6 +1490,15 @@ class $MonthFileTable extends MonthFile
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<String> target = GeneratedColumn<String>(
+    'target',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _dataMeta = const VerificationMeta('data');
   @override
   late final GeneratedColumn<Uint8List> data = GeneratedColumn<Uint8List>(
@@ -1489,6 +1546,7 @@ class $MonthFileTable extends MonthFile
     businessDate,
     year,
     month,
+    target,
     data,
     schemaVersion,
     createdAtMs,
@@ -1533,6 +1591,14 @@ class $MonthFileTable extends MonthFile
     } else if (isInserting) {
       context.missing(_monthMeta);
     }
+    if (data.containsKey('target')) {
+      context.handle(
+        _targetMeta,
+        target.isAcceptableOrUnknown(data['target']!, _targetMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetMeta);
+    }
     if (data.containsKey('data')) {
       context.handle(
         _dataMeta,
@@ -1578,7 +1644,7 @@ class $MonthFileTable extends MonthFile
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {businessDate};
+  Set<GeneratedColumn> get $primaryKey => {businessDate, target};
   @override
   MonthFileData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -1594,6 +1660,10 @@ class $MonthFileTable extends MonthFile
       month: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}month'],
+      )!,
+      target: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target'],
       )!,
       data: attachedDatabase.typeMapping.read(
         DriftSqlType.blob,
@@ -1630,6 +1700,9 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
   /// Business month, stored separately for date-based queries.
   final int month;
 
+  /// Target whose observations are stored in this summary.
+  final String target;
+
   /// Gzip-compressed UTF-8 JSON for the serialized MonthSummary.
   final Uint8List data;
 
@@ -1645,6 +1718,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
     required this.businessDate,
     required this.year,
     required this.month,
+    required this.target,
     required this.data,
     required this.schemaVersion,
     required this.createdAtMs,
@@ -1656,6 +1730,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
     map['business_date'] = Variable<String>(businessDate);
     map['year'] = Variable<int>(year);
     map['month'] = Variable<int>(month);
+    map['target'] = Variable<String>(target);
     map['data'] = Variable<Uint8List>(data);
     map['schema_version'] = Variable<int>(schemaVersion);
     map['created_at_ms'] = Variable<int>(createdAtMs);
@@ -1668,6 +1743,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
       businessDate: Value(businessDate),
       year: Value(year),
       month: Value(month),
+      target: Value(target),
       data: Value(data),
       schemaVersion: Value(schemaVersion),
       createdAtMs: Value(createdAtMs),
@@ -1684,6 +1760,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
       businessDate: serializer.fromJson<String>(json['businessDate']),
       year: serializer.fromJson<int>(json['year']),
       month: serializer.fromJson<int>(json['month']),
+      target: serializer.fromJson<String>(json['target']),
       data: serializer.fromJson<Uint8List>(json['data']),
       schemaVersion: serializer.fromJson<int>(json['schemaVersion']),
       createdAtMs: serializer.fromJson<int>(json['createdAtMs']),
@@ -1697,6 +1774,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
       'businessDate': serializer.toJson<String>(businessDate),
       'year': serializer.toJson<int>(year),
       'month': serializer.toJson<int>(month),
+      'target': serializer.toJson<String>(target),
       'data': serializer.toJson<Uint8List>(data),
       'schemaVersion': serializer.toJson<int>(schemaVersion),
       'createdAtMs': serializer.toJson<int>(createdAtMs),
@@ -1708,6 +1786,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
     String? businessDate,
     int? year,
     int? month,
+    String? target,
     Uint8List? data,
     int? schemaVersion,
     int? createdAtMs,
@@ -1716,6 +1795,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
     businessDate: businessDate ?? this.businessDate,
     year: year ?? this.year,
     month: month ?? this.month,
+    target: target ?? this.target,
     data: data ?? this.data,
     schemaVersion: schemaVersion ?? this.schemaVersion,
     createdAtMs: createdAtMs ?? this.createdAtMs,
@@ -1728,6 +1808,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
           : this.businessDate,
       year: data.year.present ? data.year.value : this.year,
       month: data.month.present ? data.month.value : this.month,
+      target: data.target.present ? data.target.value : this.target,
       data: data.data.present ? data.data.value : this.data,
       schemaVersion: data.schemaVersion.present
           ? data.schemaVersion.value
@@ -1747,6 +1828,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
           ..write('businessDate: $businessDate, ')
           ..write('year: $year, ')
           ..write('month: $month, ')
+          ..write('target: $target, ')
           ..write('data: $data, ')
           ..write('schemaVersion: $schemaVersion, ')
           ..write('createdAtMs: $createdAtMs, ')
@@ -1760,6 +1842,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
     businessDate,
     year,
     month,
+    target,
     $driftBlobEquality.hash(data),
     schemaVersion,
     createdAtMs,
@@ -1772,6 +1855,7 @@ class MonthFileData extends DataClass implements Insertable<MonthFileData> {
           other.businessDate == this.businessDate &&
           other.year == this.year &&
           other.month == this.month &&
+          other.target == this.target &&
           $driftBlobEquality.equals(other.data, this.data) &&
           other.schemaVersion == this.schemaVersion &&
           other.createdAtMs == this.createdAtMs &&
@@ -1782,6 +1866,7 @@ class MonthFileCompanion extends UpdateCompanion<MonthFileData> {
   final Value<String> businessDate;
   final Value<int> year;
   final Value<int> month;
+  final Value<String> target;
   final Value<Uint8List> data;
   final Value<int> schemaVersion;
   final Value<int> createdAtMs;
@@ -1791,6 +1876,7 @@ class MonthFileCompanion extends UpdateCompanion<MonthFileData> {
     this.businessDate = const Value.absent(),
     this.year = const Value.absent(),
     this.month = const Value.absent(),
+    this.target = const Value.absent(),
     this.data = const Value.absent(),
     this.schemaVersion = const Value.absent(),
     this.createdAtMs = const Value.absent(),
@@ -1801,6 +1887,7 @@ class MonthFileCompanion extends UpdateCompanion<MonthFileData> {
     required String businessDate,
     required int year,
     required int month,
+    required String target,
     required Uint8List data,
     required int schemaVersion,
     required int createdAtMs,
@@ -1809,6 +1896,7 @@ class MonthFileCompanion extends UpdateCompanion<MonthFileData> {
   }) : businessDate = Value(businessDate),
        year = Value(year),
        month = Value(month),
+       target = Value(target),
        data = Value(data),
        schemaVersion = Value(schemaVersion),
        createdAtMs = Value(createdAtMs),
@@ -1817,6 +1905,7 @@ class MonthFileCompanion extends UpdateCompanion<MonthFileData> {
     Expression<String>? businessDate,
     Expression<int>? year,
     Expression<int>? month,
+    Expression<String>? target,
     Expression<Uint8List>? data,
     Expression<int>? schemaVersion,
     Expression<int>? createdAtMs,
@@ -1827,6 +1916,7 @@ class MonthFileCompanion extends UpdateCompanion<MonthFileData> {
       if (businessDate != null) 'business_date': businessDate,
       if (year != null) 'year': year,
       if (month != null) 'month': month,
+      if (target != null) 'target': target,
       if (data != null) 'data': data,
       if (schemaVersion != null) 'schema_version': schemaVersion,
       if (createdAtMs != null) 'created_at_ms': createdAtMs,
@@ -1839,6 +1929,7 @@ class MonthFileCompanion extends UpdateCompanion<MonthFileData> {
     Value<String>? businessDate,
     Value<int>? year,
     Value<int>? month,
+    Value<String>? target,
     Value<Uint8List>? data,
     Value<int>? schemaVersion,
     Value<int>? createdAtMs,
@@ -1849,6 +1940,7 @@ class MonthFileCompanion extends UpdateCompanion<MonthFileData> {
       businessDate: businessDate ?? this.businessDate,
       year: year ?? this.year,
       month: month ?? this.month,
+      target: target ?? this.target,
       data: data ?? this.data,
       schemaVersion: schemaVersion ?? this.schemaVersion,
       createdAtMs: createdAtMs ?? this.createdAtMs,
@@ -1868,6 +1960,9 @@ class MonthFileCompanion extends UpdateCompanion<MonthFileData> {
     }
     if (month.present) {
       map['month'] = Variable<int>(month.value);
+    }
+    if (target.present) {
+      map['target'] = Variable<String>(target.value);
     }
     if (data.present) {
       map['data'] = Variable<Uint8List>(data.value);
@@ -1893,6 +1988,7 @@ class MonthFileCompanion extends UpdateCompanion<MonthFileData> {
           ..write('businessDate: $businessDate, ')
           ..write('year: $year, ')
           ..write('month: $month, ')
+          ..write('target: $target, ')
           ..write('data: $data, ')
           ..write('schemaVersion: $schemaVersion, ')
           ..write('createdAtMs: $createdAtMs, ')
@@ -1927,6 +2023,15 @@ class $YearFileTable extends YearFile
     aliasedName,
     false,
     type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<String> target = GeneratedColumn<String>(
+    'target',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
   static const VerificationMeta _dataMeta = const VerificationMeta('data');
@@ -1975,6 +2080,7 @@ class $YearFileTable extends YearFile
   List<GeneratedColumn> get $columns => [
     businessDate,
     year,
+    target,
     data,
     schemaVersion,
     createdAtMs,
@@ -2010,6 +2116,14 @@ class $YearFileTable extends YearFile
       );
     } else if (isInserting) {
       context.missing(_yearMeta);
+    }
+    if (data.containsKey('target')) {
+      context.handle(
+        _targetMeta,
+        target.isAcceptableOrUnknown(data['target']!, _targetMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetMeta);
     }
     if (data.containsKey('data')) {
       context.handle(
@@ -2056,7 +2170,7 @@ class $YearFileTable extends YearFile
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {businessDate};
+  Set<GeneratedColumn> get $primaryKey => {businessDate, target};
   @override
   YearFileData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
@@ -2068,6 +2182,10 @@ class $YearFileTable extends YearFile
       year: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}year'],
+      )!,
+      target: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target'],
       )!,
       data: attachedDatabase.typeMapping.read(
         DriftSqlType.blob,
@@ -2101,6 +2219,9 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
   /// Business year, stored separately for date-based queries.
   final int year;
 
+  /// Target whose observations are stored in this summary.
+  final String target;
+
   /// Gzip-compressed UTF-8 JSON for the serialized YearSummary.
   final Uint8List data;
 
@@ -2115,6 +2236,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
   const YearFileData({
     required this.businessDate,
     required this.year,
+    required this.target,
     required this.data,
     required this.schemaVersion,
     required this.createdAtMs,
@@ -2125,6 +2247,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
     final map = <String, Expression>{};
     map['business_date'] = Variable<String>(businessDate);
     map['year'] = Variable<int>(year);
+    map['target'] = Variable<String>(target);
     map['data'] = Variable<Uint8List>(data);
     map['schema_version'] = Variable<int>(schemaVersion);
     map['created_at_ms'] = Variable<int>(createdAtMs);
@@ -2136,6 +2259,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
     return YearFileCompanion(
       businessDate: Value(businessDate),
       year: Value(year),
+      target: Value(target),
       data: Value(data),
       schemaVersion: Value(schemaVersion),
       createdAtMs: Value(createdAtMs),
@@ -2151,6 +2275,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
     return YearFileData(
       businessDate: serializer.fromJson<String>(json['businessDate']),
       year: serializer.fromJson<int>(json['year']),
+      target: serializer.fromJson<String>(json['target']),
       data: serializer.fromJson<Uint8List>(json['data']),
       schemaVersion: serializer.fromJson<int>(json['schemaVersion']),
       createdAtMs: serializer.fromJson<int>(json['createdAtMs']),
@@ -2163,6 +2288,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
     return <String, dynamic>{
       'businessDate': serializer.toJson<String>(businessDate),
       'year': serializer.toJson<int>(year),
+      'target': serializer.toJson<String>(target),
       'data': serializer.toJson<Uint8List>(data),
       'schemaVersion': serializer.toJson<int>(schemaVersion),
       'createdAtMs': serializer.toJson<int>(createdAtMs),
@@ -2173,6 +2299,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
   YearFileData copyWith({
     String? businessDate,
     int? year,
+    String? target,
     Uint8List? data,
     int? schemaVersion,
     int? createdAtMs,
@@ -2180,6 +2307,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
   }) => YearFileData(
     businessDate: businessDate ?? this.businessDate,
     year: year ?? this.year,
+    target: target ?? this.target,
     data: data ?? this.data,
     schemaVersion: schemaVersion ?? this.schemaVersion,
     createdAtMs: createdAtMs ?? this.createdAtMs,
@@ -2191,6 +2319,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
           ? data.businessDate.value
           : this.businessDate,
       year: data.year.present ? data.year.value : this.year,
+      target: data.target.present ? data.target.value : this.target,
       data: data.data.present ? data.data.value : this.data,
       schemaVersion: data.schemaVersion.present
           ? data.schemaVersion.value
@@ -2209,6 +2338,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
     return (StringBuffer('YearFileData(')
           ..write('businessDate: $businessDate, ')
           ..write('year: $year, ')
+          ..write('target: $target, ')
           ..write('data: $data, ')
           ..write('schemaVersion: $schemaVersion, ')
           ..write('createdAtMs: $createdAtMs, ')
@@ -2221,6 +2351,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
   int get hashCode => Object.hash(
     businessDate,
     year,
+    target,
     $driftBlobEquality.hash(data),
     schemaVersion,
     createdAtMs,
@@ -2232,6 +2363,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
       (other is YearFileData &&
           other.businessDate == this.businessDate &&
           other.year == this.year &&
+          other.target == this.target &&
           $driftBlobEquality.equals(other.data, this.data) &&
           other.schemaVersion == this.schemaVersion &&
           other.createdAtMs == this.createdAtMs &&
@@ -2241,6 +2373,7 @@ class YearFileData extends DataClass implements Insertable<YearFileData> {
 class YearFileCompanion extends UpdateCompanion<YearFileData> {
   final Value<String> businessDate;
   final Value<int> year;
+  final Value<String> target;
   final Value<Uint8List> data;
   final Value<int> schemaVersion;
   final Value<int> createdAtMs;
@@ -2249,6 +2382,7 @@ class YearFileCompanion extends UpdateCompanion<YearFileData> {
   const YearFileCompanion({
     this.businessDate = const Value.absent(),
     this.year = const Value.absent(),
+    this.target = const Value.absent(),
     this.data = const Value.absent(),
     this.schemaVersion = const Value.absent(),
     this.createdAtMs = const Value.absent(),
@@ -2258,6 +2392,7 @@ class YearFileCompanion extends UpdateCompanion<YearFileData> {
   YearFileCompanion.insert({
     required String businessDate,
     required int year,
+    required String target,
     required Uint8List data,
     required int schemaVersion,
     required int createdAtMs,
@@ -2265,6 +2400,7 @@ class YearFileCompanion extends UpdateCompanion<YearFileData> {
     this.rowid = const Value.absent(),
   }) : businessDate = Value(businessDate),
        year = Value(year),
+       target = Value(target),
        data = Value(data),
        schemaVersion = Value(schemaVersion),
        createdAtMs = Value(createdAtMs),
@@ -2272,6 +2408,7 @@ class YearFileCompanion extends UpdateCompanion<YearFileData> {
   static Insertable<YearFileData> custom({
     Expression<String>? businessDate,
     Expression<int>? year,
+    Expression<String>? target,
     Expression<Uint8List>? data,
     Expression<int>? schemaVersion,
     Expression<int>? createdAtMs,
@@ -2281,6 +2418,7 @@ class YearFileCompanion extends UpdateCompanion<YearFileData> {
     return RawValuesInsertable({
       if (businessDate != null) 'business_date': businessDate,
       if (year != null) 'year': year,
+      if (target != null) 'target': target,
       if (data != null) 'data': data,
       if (schemaVersion != null) 'schema_version': schemaVersion,
       if (createdAtMs != null) 'created_at_ms': createdAtMs,
@@ -2292,6 +2430,7 @@ class YearFileCompanion extends UpdateCompanion<YearFileData> {
   YearFileCompanion copyWith({
     Value<String>? businessDate,
     Value<int>? year,
+    Value<String>? target,
     Value<Uint8List>? data,
     Value<int>? schemaVersion,
     Value<int>? createdAtMs,
@@ -2301,6 +2440,7 @@ class YearFileCompanion extends UpdateCompanion<YearFileData> {
     return YearFileCompanion(
       businessDate: businessDate ?? this.businessDate,
       year: year ?? this.year,
+      target: target ?? this.target,
       data: data ?? this.data,
       schemaVersion: schemaVersion ?? this.schemaVersion,
       createdAtMs: createdAtMs ?? this.createdAtMs,
@@ -2317,6 +2457,9 @@ class YearFileCompanion extends UpdateCompanion<YearFileData> {
     }
     if (year.present) {
       map['year'] = Variable<int>(year.value);
+    }
+    if (target.present) {
+      map['target'] = Variable<String>(target.value);
     }
     if (data.present) {
       map['data'] = Variable<Uint8List>(data.value);
@@ -2341,6 +2484,7 @@ class YearFileCompanion extends UpdateCompanion<YearFileData> {
     return (StringBuffer('YearFileCompanion(')
           ..write('businessDate: $businessDate, ')
           ..write('year: $year, ')
+          ..write('target: $target, ')
           ..write('data: $data, ')
           ..write('schemaVersion: $schemaVersion, ')
           ..write('createdAtMs: $createdAtMs, ')
@@ -2877,6 +3021,7 @@ typedef $$DayFileTableCreateCompanionBuilder = DayFileCompanion Function({
   required int year,
   required int month,
   required int day,
+  required String target,
   required Uint8List data,
   required int schemaVersion,
   required int createdAtMs,
@@ -2888,6 +3033,7 @@ typedef $$DayFileTableUpdateCompanionBuilder = DayFileCompanion Function({
   Value<int> year,
   Value<int> month,
   Value<int> day,
+  Value<String> target,
   Value<Uint8List> data,
   Value<int> schemaVersion,
   Value<int> createdAtMs,
@@ -2921,6 +3067,11 @@ class $$DayFileTableFilterComposer
 
   ColumnFilters<int> get day => $composableBuilder(
     column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get target => $composableBuilder(
+    column: $table.target,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2974,6 +3125,11 @@ class $$DayFileTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<Uint8List> get data => $composableBuilder(
     column: $table.data,
     builder: (column) => ColumnOrderings(column),
@@ -3017,6 +3173,9 @@ class $$DayFileTableAnnotationComposer
 
   GeneratedColumn<int> get day =>
       $composableBuilder(column: $table.day, builder: (column) => column);
+
+  GeneratedColumn<String> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
 
   GeneratedColumn<Uint8List> get data =>
       $composableBuilder(column: $table.data, builder: (column) => column);
@@ -3072,6 +3231,7 @@ class $$DayFileTableTableManager
                 Value<int> year = const Value.absent(),
                 Value<int> month = const Value.absent(),
                 Value<int> day = const Value.absent(),
+                Value<String> target = const Value.absent(),
                 Value<Uint8List> data = const Value.absent(),
                 Value<int> schemaVersion = const Value.absent(),
                 Value<int> createdAtMs = const Value.absent(),
@@ -3082,6 +3242,7 @@ class $$DayFileTableTableManager
                 year: year,
                 month: month,
                 day: day,
+                target: target,
                 data: data,
                 schemaVersion: schemaVersion,
                 createdAtMs: createdAtMs,
@@ -3094,6 +3255,7 @@ class $$DayFileTableTableManager
                 required int year,
                 required int month,
                 required int day,
+                required String target,
                 required Uint8List data,
                 required int schemaVersion,
                 required int createdAtMs,
@@ -3104,6 +3266,7 @@ class $$DayFileTableTableManager
                 year: year,
                 month: month,
                 day: day,
+                target: target,
                 data: data,
                 schemaVersion: schemaVersion,
                 createdAtMs: createdAtMs,
@@ -3145,6 +3308,7 @@ typedef $$MonthFileTableCreateCompanionBuilder = MonthFileCompanion Function({
   required String businessDate,
   required int year,
   required int month,
+  required String target,
   required Uint8List data,
   required int schemaVersion,
   required int createdAtMs,
@@ -3155,6 +3319,7 @@ typedef $$MonthFileTableUpdateCompanionBuilder = MonthFileCompanion Function({
   Value<String> businessDate,
   Value<int> year,
   Value<int> month,
+  Value<String> target,
   Value<Uint8List> data,
   Value<int> schemaVersion,
   Value<int> createdAtMs,
@@ -3183,6 +3348,11 @@ class $$MonthFileTableFilterComposer
 
   ColumnFilters<int> get month => $composableBuilder(
     column: $table.month,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get target => $composableBuilder(
+    column: $table.target,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3231,6 +3401,11 @@ class $$MonthFileTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<Uint8List> get data => $composableBuilder(
     column: $table.data,
     builder: (column) => ColumnOrderings(column),
@@ -3271,6 +3446,9 @@ class $$MonthFileTableAnnotationComposer
 
   GeneratedColumn<int> get month =>
       $composableBuilder(column: $table.month, builder: (column) => column);
+
+  GeneratedColumn<String> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
 
   GeneratedColumn<Uint8List> get data =>
       $composableBuilder(column: $table.data, builder: (column) => column);
@@ -3325,6 +3503,7 @@ class $$MonthFileTableTableManager
                 Value<String> businessDate = const Value.absent(),
                 Value<int> year = const Value.absent(),
                 Value<int> month = const Value.absent(),
+                Value<String> target = const Value.absent(),
                 Value<Uint8List> data = const Value.absent(),
                 Value<int> schemaVersion = const Value.absent(),
                 Value<int> createdAtMs = const Value.absent(),
@@ -3334,6 +3513,7 @@ class $$MonthFileTableTableManager
                 businessDate: businessDate,
                 year: year,
                 month: month,
+                target: target,
                 data: data,
                 schemaVersion: schemaVersion,
                 createdAtMs: createdAtMs,
@@ -3345,6 +3525,7 @@ class $$MonthFileTableTableManager
                 required String businessDate,
                 required int year,
                 required int month,
+                required String target,
                 required Uint8List data,
                 required int schemaVersion,
                 required int createdAtMs,
@@ -3354,6 +3535,7 @@ class $$MonthFileTableTableManager
                 businessDate: businessDate,
                 year: year,
                 month: month,
+                target: target,
                 data: data,
                 schemaVersion: schemaVersion,
                 createdAtMs: createdAtMs,
@@ -3397,6 +3579,7 @@ typedef $$MonthFileTableProcessedTableManager =
 typedef $$YearFileTableCreateCompanionBuilder = YearFileCompanion Function({
   required String businessDate,
   required int year,
+  required String target,
   required Uint8List data,
   required int schemaVersion,
   required int createdAtMs,
@@ -3406,6 +3589,7 @@ typedef $$YearFileTableCreateCompanionBuilder = YearFileCompanion Function({
 typedef $$YearFileTableUpdateCompanionBuilder = YearFileCompanion Function({
   Value<String> businessDate,
   Value<int> year,
+  Value<String> target,
   Value<Uint8List> data,
   Value<int> schemaVersion,
   Value<int> createdAtMs,
@@ -3429,6 +3613,11 @@ class $$YearFileTableFilterComposer
 
   ColumnFilters<int> get year => $composableBuilder(
     column: $table.year,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get target => $composableBuilder(
+    column: $table.target,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3472,6 +3661,11 @@ class $$YearFileTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<Uint8List> get data => $composableBuilder(
     column: $table.data,
     builder: (column) => ColumnOrderings(column),
@@ -3509,6 +3703,9 @@ class $$YearFileTableAnnotationComposer
 
   GeneratedColumn<int> get year =>
       $composableBuilder(column: $table.year, builder: (column) => column);
+
+  GeneratedColumn<String> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
 
   GeneratedColumn<Uint8List> get data =>
       $composableBuilder(column: $table.data, builder: (column) => column);
@@ -3562,6 +3759,7 @@ class $$YearFileTableTableManager
               ({
                 Value<String> businessDate = const Value.absent(),
                 Value<int> year = const Value.absent(),
+                Value<String> target = const Value.absent(),
                 Value<Uint8List> data = const Value.absent(),
                 Value<int> schemaVersion = const Value.absent(),
                 Value<int> createdAtMs = const Value.absent(),
@@ -3570,6 +3768,7 @@ class $$YearFileTableTableManager
               }) => YearFileCompanion(
                 businessDate: businessDate,
                 year: year,
+                target: target,
                 data: data,
                 schemaVersion: schemaVersion,
                 createdAtMs: createdAtMs,
@@ -3580,6 +3779,7 @@ class $$YearFileTableTableManager
               ({
                 required String businessDate,
                 required int year,
+                required String target,
                 required Uint8List data,
                 required int schemaVersion,
                 required int createdAtMs,
@@ -3588,6 +3788,7 @@ class $$YearFileTableTableManager
               }) => YearFileCompanion.insert(
                 businessDate: businessDate,
                 year: year,
+                target: target,
                 data: data,
                 schemaVersion: schemaVersion,
                 createdAtMs: createdAtMs,

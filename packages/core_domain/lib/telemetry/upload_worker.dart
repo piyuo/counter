@@ -5,9 +5,9 @@
 //  - Calls configResolver on every run(); returns early when null (no backend).
 //  - Prunes expired items before the upload loop.
 
+import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_domain/core_domain.dart';
 import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 
@@ -18,6 +18,9 @@ const int kPayloadRetentionDays = 7;
 /// 1008 ≈ 3.5 days per batch — since we only keep 7 days of data, so two batches would cover the retention period.
 const int kMaxBatchSize = 1008;
 
+/// Current version for the public measurement schema.
+const int kSchemaVersion = 2;
+
 /// Drains the persistent queue by sending batches to the backend.
 ///
 /// Each call to [run] loops until either:
@@ -26,7 +29,6 @@ const int kMaxBatchSize = 1008;
 class UploadWorker {
   UploadWorker({
     required this.queue,
-    required this.serializer,
     required this.transport,
     this.responseWorker = const ResponseWorker(),
 
@@ -39,10 +41,7 @@ class UploadWorker {
   /// Persistent queue of payloads awaiting upload.
   final TelemetryQueue queue;
 
-  /// Encodes payloads to bytes for transmission.
-  final PayloadSerializer serializer;
-
-  /// Delivers serialized bytes to the backend endpoint.
+  /// Delivers encoded JSON bytes to the backend endpoint.
   final TelemetryTransport transport;
 
   /// Parses the raw [TelemetryResponse] from the backend into a normalised
@@ -61,7 +60,7 @@ class UploadWorker {
   bool? isLastUploadSuccess;
 
   /// Machine-readable error code from the last failed attempt.
-  core_domain.TelemetryErrorCode? lastErrorCode;
+  TelemetryErrorCode? lastErrorCode;
 
   /// Last human-readable upload error message.
   String? lastError;
@@ -71,9 +70,13 @@ class UploadWorker {
   /// Groups [items] by integer business date, preserving order within each group.
   /// Returns groups in chronological order so earlier dates are uploaded first.
   List<List<QueuedObservation>> splitByDate(List<QueuedObservation> items) {
-    final Map<int, List<QueuedObservation>> grouped = {};
+    return _groupByDate(items, (item) => item.observation.dateKey);
+  }
+
+  List<List<T>> _groupByDate<T>(List<T> items, int Function(T item) dateKeyOf) {
+    final Map<int, List<T>> grouped = {};
     for (final item in items) {
-      final date = item.payload.dateKey;
+      final date = dateKeyOf(item);
       (grouped[date] ??= []).add(item);
     }
     final dates = grouped.keys.toList()..sort();
@@ -136,16 +139,16 @@ class UploadWorker {
       final dateGroups = splitByDate(batch);
       for (final group in dateGroups) {
         appkit.logInfo(
-          '[UploadWorker] uploading ${group.length} observation(s) for ${group.first.payload.businessDate}',
+          '[UploadWorker] uploading ${group.length} observation(s) for ${group.first.observation.businessDate}',
         );
         lastError = null;
         lastErrorCode = null;
         lastUrl = null;
         final uploaded = await deliverBatch(
           session: session,
-          observations: group.map((p) => p.payload).toList(growable: false),
+          observations: group.map((p) => p.observation).toList(growable: false),
           onSuccess: () async {
-            await queue.markUploadedBatch(group.map((item) => item.payload.id).toList(growable: false));
+            await queue.markUploadedBatch(group.map((item) => item.observation.id).toList(growable: false));
           },
         );
         if (!uploaded) {
@@ -157,29 +160,30 @@ class UploadWorker {
     return true;
   }
 
-  /// Sends [payloads] directly to backend in config-sized batches.
+  /// Sends [observations] directly to backend in date-homogeneous batches.
   ///
   /// This bypasses queue persistence and is intended for user-triggered resend
   /// flows where payloads are explicitly selected from history.
   ///
   /// Returns true when all batches are uploaded successfully.
-  Future<bool> sendObservationDirect(List<ObservationPayload> payloads) async {
-    if (payloads.isEmpty) return true;
+  Future<bool> sendObservationDirect(List<Observation> observations) async {
+    if (observations.isEmpty) return true;
 
     final session = await _sessionResolver();
-    assert(
-      session != null,
-      'UploadWorker.sendPayloadsDirect() called but no backend is configured; check sessionResolver',
-    );
+    if (session == null) {
+      isLastUploadSuccess = false;
+      lastError = 'No backend is configured';
+      return false;
+    }
 
-    final batchSize = kMaxBatchSize <= 0 ? payloads.length : kMaxBatchSize;
-    var cursor = 0;
-    while (cursor < payloads.length) {
-      final end = math.min(cursor + batchSize, payloads.length);
-      final chunk = payloads.sublist(cursor, end);
-      final uploaded = await deliverBatch(session: session!, observations: chunk);
-      if (!uploaded) return false;
-      cursor = end;
+    final dateGroups = _groupByDate(observations, (observation) => observation.dateKey);
+    for (final group in dateGroups) {
+      for (var cursor = 0; cursor < group.length; cursor += kMaxBatchSize) {
+        final end = math.min(cursor + kMaxBatchSize, group.length);
+        final chunk = group.sublist(cursor, end);
+        final uploaded = await deliverBatch(session: session, observations: chunk);
+        if (!uploaded) return false;
+      }
     }
 
     return true;
@@ -187,27 +191,30 @@ class UploadWorker {
 
   Future<bool> deliverBatch({
     required UploadSession session,
-    required List<ObservationPayload> observations,
+    required List<Observation> observations,
     Future<void> Function()? onSuccess,
   }) async {
     lastUrl = getUrlFromDataServer(session.dataServer);
     if (lastUrl == null) {
-      assert(false, '[UploadWorker] no URL for data server ${session.dataServer}');
+      const error = 'No URL is configured for the data server';
+      appkit.logWarning('[UploadWorker] $error: ${session.dataServer}');
+      await recordUploadOutcome(
+        success: false,
+        attemptedAt: DateTime.now().toUtc(),
+        payloadSizeKb: 0,
+        payloadCount: observations.length,
+        errorCode: TelemetryErrorCode.invalidUrl,
+        error: error,
+      );
       return false;
     }
-    int sizeKb = 0;
-    final body = serializer.serialize(
-      observations,
-      deviceId: session.deviceId,
-      projectId: getProjectIdFromDataServer(session.dataServer),
-      assignId: getAssignedIdFromDataServer(session.dataServer),
-    );
-    sizeKb = (body.length / 1024).round();
+    final body = _encodeBatch(observations, session);
+    final sizeKb = (body.length / 1024).round();
     final response = await transport.send(
       url: lastUrl!,
       bearerToken: session.bearerToken,
       body: body,
-      contentType: serializer.contentType,
+      contentType: 'application/json',
     );
     if (!response.ok) {
       await recordUploadOutcome(
@@ -233,6 +240,17 @@ class UploadWorker {
     return true;
   }
 
+  List<int> _encodeBatch(List<Observation> observations, UploadSession session) {
+    final json = {
+      'schema': kSchemaVersion,
+      'deviceId': session.deviceId,
+      'projectId': ?getProjectIdFromDataServer(session.dataServer),
+      'assignId': ?getAssignedIdFromDataServer(session.dataServer),
+      'observations': observations.map((observation) => observation.toJson()).toList(growable: false),
+    };
+    return JsonUtf8Encoder().convert(json);
+  }
+
   /// Records an upload attempt outcome by updating worker status and persisting to database.
   ///
   /// This combines updating internal state fields with logging the attempt to the queue,
@@ -242,7 +260,7 @@ class UploadWorker {
     required bool success,
     required int payloadSizeKb,
     required int payloadCount,
-    core_domain.TelemetryErrorCode? errorCode,
+    TelemetryErrorCode? errorCode,
     String? error,
   }) async {
     // Update worker-level status so UI/callers can inspect the most recent outcome.

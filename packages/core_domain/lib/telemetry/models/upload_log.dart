@@ -1,10 +1,11 @@
 // TOC:
 //  - UploadLog: persisted record of one upload attempt outcome
 
-/// Persisted record of one upload attempt outcome.
+/// Persisted outcome bucket for upload attempts in one UTC hour.
 ///
-/// Mirrors the worker-level status fields so UI/debug surfaces can inspect
-/// historical upload behavior across app restarts.
+/// Attempts with the same outcome in one hour share an ID, and the latest
+/// attempt replaces the previous bucket data while incrementing [retryCount].
+/// Successful and failed attempts use separate buckets.
 class UploadLog {
   UploadLog({
     required this.id,

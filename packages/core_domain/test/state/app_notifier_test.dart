@@ -140,6 +140,7 @@ void main() {
       final tokenService = _FakeTokenGeneratorService('unused-token');
       final hardwareService = _FakeHardwareCapabilityService();
       final authStorage = _FakeAuthStorageService();
+      final observationService = _FakeObservationService();
       final container = ProviderContainer(
         overrides: [
           appStateRepositoryProvider.overrideWith((ref) => repo),
@@ -147,6 +148,7 @@ void main() {
           hardwareCapabilityServiceProvider.overrideWith((ref) => hardwareService),
           authStorageServiceProvider.overrideWith((ref) => authStorage),
           usageServiceProvider.overrideWith((ref) => _FakeAnalyticsService()),
+          observationServiceProvider.overrideWithValue(observationService),
         ],
       );
       addTearDown(container.dispose);
@@ -160,6 +162,7 @@ void main() {
       final state = await container.read(appProvider.future);
 
       expect(state.target, Target.vehicle);
+      expect(observationService.target, Target.vehicle);
       expect(state.uploadConfig.wallClockCadenceMin, 15);
       expect(state.detectionParams, const DetectionParams());
       expect(repo.saveCalls, 1);
@@ -216,6 +219,37 @@ class _FakeHardwareCapabilityService implements HardwareCapabilityService {
 
   @override
   Future<bool> isVideoSourceValid(VideoSource videoSource) async => false;
+}
+
+class _FakeObservationService implements ObservationService {
+  Target? target;
+
+  @override
+  Stream<Observation> get fiveMinuteObservations => const Stream.empty();
+
+  @override
+  Observation liveObservation() => throw UnimplementedError();
+
+  @override
+  void pause() {}
+
+  @override
+  void processFrame<T>(List<T> tracks, double rotationDegrees) {}
+
+  @override
+  void resume() {}
+
+  @override
+  void setTarget(Target target) => this.target = target;
+
+  @override
+  void setThresholdSeconds({int? stagnantThresholdSeconds, int? disappearThresholdSeconds}) {}
+
+  @override
+  void start() {}
+
+  @override
+  void stop() {}
 }
 
 class _FakeAuthStorageService implements AuthStorageService {

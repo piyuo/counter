@@ -5,10 +5,12 @@ import 'package:core_domain/model/observation.dart';
 import 'package:core_domain/model/observation_granularity.dart';
 import 'package:core_domain/model/observation_series.dart';
 import 'package:core_domain/model/observation_time_query.dart';
+import 'package:core_domain/state/models/detection_params.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Observation _observation({required int hour, required int minute, required int frameCount}) {
   return Observation(
+    target: Target.people,
     granularity: ObservationGranularity.minutes5,
     year: 2026,
     month: 1,

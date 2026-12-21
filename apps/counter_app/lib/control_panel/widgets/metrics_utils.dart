@@ -6,6 +6,8 @@ import 'package:counter_app/control_panel/widgets/metrics_cards.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
+String formatMetricCount(double value) => value == value.roundToDouble() ? value.toInt().toString() : value.toString();
+
 List<MetricCardData> mapVisionMetricsToCardData(
   BuildContext context, {
   required core_domain.Observation observation,
@@ -41,13 +43,16 @@ List<MetricCardData> mapVisionMetricsToCardData(
         ),
 
         activity: ActivityMetricData(
-          passBy: '${metrics.passBy}',
-          stayed: '${metrics.stagnant}',
-          entered: '${metrics.entry}',
-          exited: '${metrics.exit}',
+          passBy: formatMetricCount(metrics.passBy),
+          stayed: formatMetricCount(metrics.stagnant),
+          entered: formatMetricCount(metrics.entry),
+          exited: formatMetricCount(metrics.exit),
         ),
 
-        details: DetailMetricData(appeared: '${metrics.appear}', disappeared: '${metrics.disappear}'),
+        details: DetailMetricData(
+          appeared: formatMetricCount(metrics.appear),
+          disappeared: formatMetricCount(metrics.disappear),
+        ),
 
         summary: SummaryMetricData(
           avgOccupancy: metrics.occupancyMean.toStringAsFixed(1),
@@ -74,13 +79,16 @@ List<MetricCardData> mapPayloadMetricsToCardData({required List<core_domain.Area
         hero: HeroMetricData(value: '-', label: 'Occupancy', valueColor: Colors.grey.shade900),
 
         activity: ActivityMetricData(
-          passBy: '${area.passBy}',
-          stayed: '${area.stagnant}',
-          entered: '${area.entry}',
-          exited: '${area.exit}',
+          passBy: formatMetricCount(area.passBy),
+          stayed: formatMetricCount(area.stagnant),
+          entered: formatMetricCount(area.entry),
+          exited: formatMetricCount(area.exit),
         ),
 
-        details: DetailMetricData(appeared: '${area.appear}', disappeared: '${area.disappear}'),
+        details: DetailMetricData(
+          appeared: formatMetricCount(area.appear),
+          disappeared: formatMetricCount(area.disappear),
+        ),
 
         summary: SummaryMetricData(
           avgOccupancy: area.occupancyMean.toStringAsFixed(1),

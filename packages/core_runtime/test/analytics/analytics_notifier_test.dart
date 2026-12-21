@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_runtime/analytics/analytics_notifier.dart';
 import 'package:core_runtime/database/app_database.dart';
+import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -19,8 +20,10 @@ core_domain.Observation _observation({
   int day = 16,
   core_domain.ObservationGranularity granularity = core_domain.ObservationGranularity.minutes5,
   int frameCount = 1,
+  core_domain.Target target = core_domain.Target.people,
 }) {
   return core_domain.Observation(
+    target: target,
     granularity: granularity,
     year: year,
     month: month,
@@ -79,8 +82,14 @@ void main() {
     if (await tempDirectory.exists()) await tempDirectory.delete(recursive: true);
   });
 
-  Future<DayFileData?> readDay(String businessDate) {
-    return (database.select(database.dayFile)..where((row) => row.businessDate.equals(businessDate))).getSingleOrNull();
+  Future<DayFileData?> readDay(
+    String businessDate, {
+    core_domain.Target target = core_domain.Target.people,
+  }) {
+    return (database.select(database.dayFile)
+          ..where((row) => row.businessDate.equals(businessDate))
+          ..where((row) => row.target.equals(target.name)))
+        .getSingleOrNull();
   }
 
   group('AnalyticsNotifier', () {
@@ -93,7 +102,7 @@ void main() {
       expect(savedRow.year, 2026);
       expect(savedRow.month, 10);
       expect(savedRow.day, 16);
-      expect(savedRow.schemaVersion, core_domain.kSchemaVersion);
+      expect(savedRow.schemaVersion, core_domain.kObservationStorageSchemaVersion);
       expect(savedRow.createdAtMs, nowMs);
       expect(savedRow.updatedAtMs, nowMs);
       expect(savedRow.data.take(2).toList(), [0x1f, 0x8b]);
@@ -136,27 +145,159 @@ void main() {
       expect(await database.select(database.dayFile).get(), hasLength(2));
     });
 
+    test('keeps the first observation for each target when a fall-back wall-clock slot repeats', () async {
+      await notifier.add(_observation(year: 2026, month: 11, day: 1, hour: 1, minute: 0, frameCount: 3));
+      await notifier.add(_observation(year: 2026, month: 11, day: 1, hour: 1, minute: 0, frameCount: 5));
+      final peopleRow = (await readDay('2026-11-01'))!;
+      nowMs += 100;
+      await notifier.add(
+        _observation(year: 2026, month: 11, day: 1, hour: 1, minute: 0, frameCount: 7, target: core_domain.Target.vehicle),
+      );
+      await notifier.add(
+        _observation(year: 2026, month: 11, day: 1, hour: 1, minute: 0, frameCount: 9, target: core_domain.Target.vehicle),
+      );
+
+      final people = await notifier.getDaySummary(2026, 11, 1, core_domain.Target.people);
+      final vehicles = await notifier.getDaySummary(2026, 11, 1, core_domain.Target.vehicle);
+
+      expect(people?.dailyTotal.frameCount, 3);
+      expect(vehicles?.dailyTotal.frameCount, 7);
+      expect((await readDay('2026-11-01'))?.data, peopleRow.data);
+      expect(await database.select(database.dayFile).get(), hasLength(2));
+    });
+
     test('retrieves and decodes a DaySummary by business date', () async {
       await notifier.add(_observation(hour: 10, minute: 0, frameCount: 8));
 
-      final summary = await notifier.getDaySummary(2026, 10, 16);
+      final summary = await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people);
 
       expect(summary, isNotNull);
       expect(summary!.businessDate, '2026-10-16');
       expect(summary.dailyTotal.frameCount, 8);
     });
 
+    test('deserializes defaulted optional fields and ignores unknown JSON fields', () async {
+      final summary = const core_domain.SummaryBuilder().createDaySummary(_observation(hour: 10, minute: 0));
+      final json = jsonDecode(jsonEncode(summary.toJson())) as Map<String, dynamic>;
+      json['futureDayField'] = 'ignored';
+      final observations = <Map<String, dynamic>>[
+        json['dailyTotal'] as Map<String, dynamic>,
+        ...(json['hourlyTotals'] as List<dynamic>).cast<Map<String, dynamic>>(),
+        ...(json['fiveMinuteObservations'] as List<dynamic>).cast<Map<String, dynamic>>(),
+      ];
+      for (final observation in observations) {
+        observation
+          ..remove('confidenceSum')
+          ..remove('confidenceSampleCount')
+          ..remove('coveredSeconds')
+          ..['futureObservationField'] = true;
+      }
+      (json['fiveMinuteObservations'] as List<dynamic>).single.remove('granularity');
+
+      await database
+          .into(database.dayFile)
+          .insert(
+            DayFileCompanion.insert(
+              businessDate: '2026-10-16',
+              target: core_domain.Target.people.name,
+              year: 2026,
+              month: 10,
+              day: 16,
+              data: _gzipJson(jsonEncode(json)),
+              schemaVersion: core_domain.kObservationStorageSchemaVersion,
+              createdAtMs: nowMs,
+              updatedAtMs: nowMs,
+            ),
+          );
+
+      final decoded = await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people);
+      expect(decoded, isNotNull);
+      expect(decoded!.fiveMinuteObservations.single.granularity, core_domain.ObservationGranularity.minutes5);
+      expect(decoded.fiveMinuteObservations.single.confidenceSum, 0);
+      expect(decoded.fiveMinuteObservations.single.confidenceSampleCount, 0);
+      expect(decoded.fiveMinuteObservations.single.coveredSeconds, 0);
+    });
+
+    test('rejects a DayFile missing its required summary Target', () async {
+      final json = const core_domain.SummaryBuilder().createDaySummary(_observation(hour: 10, minute: 0)).toJson()
+        ..remove('target');
+      await database
+          .into(database.dayFile)
+          .insert(
+            DayFileCompanion.insert(
+              businessDate: '2026-10-16',
+              target: core_domain.Target.people.name,
+              year: 2026,
+              month: 10,
+              day: 16,
+              data: _gzipJson(jsonEncode(json)),
+              schemaVersion: core_domain.kObservationStorageSchemaVersion,
+              createdAtMs: nowMs,
+              updatedAtMs: nowMs,
+            ),
+          );
+
+      expect(await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people), isNull);
+    });
+
+    test('rejects a DayFile missing its required measurement Target', () async {
+      final json = jsonDecode(
+        jsonEncode(const core_domain.SummaryBuilder().createDaySummary(_observation(hour: 10, minute: 0)).toJson()),
+      ) as Map<String, dynamic>;
+      ((json['fiveMinuteObservations'] as List<dynamic>).single as Map<String, dynamic>).remove('target');
+      await database
+          .into(database.dayFile)
+          .insert(
+            DayFileCompanion.insert(
+              businessDate: '2026-10-16',
+              target: core_domain.Target.people.name,
+              year: 2026,
+              month: 10,
+              day: 16,
+              data: _gzipJson(jsonEncode(json)),
+              schemaVersion: core_domain.kObservationStorageSchemaVersion,
+              createdAtMs: nowMs,
+              updatedAtMs: nowMs,
+            ),
+          );
+
+      expect(await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people), isNull);
+    });
+
+    test('rejects a DayFile whose target does not match its key', () async {
+      final summary = const core_domain.SummaryBuilder().createDaySummary(
+        _observation(hour: 10, minute: 0, target: core_domain.Target.vehicle),
+      );
+      await database
+          .into(database.dayFile)
+          .insert(
+            DayFileCompanion.insert(
+              businessDate: '2026-10-16',
+              target: core_domain.Target.people.name,
+              year: 2026,
+              month: 10,
+              day: 16,
+              data: _gzipJson(jsonEncode(summary.toJson())),
+              schemaVersion: core_domain.kObservationStorageSchemaVersion,
+              createdAtMs: nowMs,
+              updatedAtMs: nowMs,
+            ),
+          );
+
+      expect(await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people), isNull);
+    });
+
     test('caches today and invalidates the cache when a today observation is added', () async {
       await notifier.add(_observation(hour: 10, minute: 0, frameCount: 3));
 
-      final first = await notifier.getDaySummary(2026, 10, 16);
+      final first = await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people);
       await (database.delete(database.dayFile)..where((row) => row.businessDate.equals('2026-10-16'))).go();
 
-      final cached = await notifier.getDaySummary(2026, 10, 16);
+      final cached = await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people);
       expect(identical(cached, first), isTrue);
 
       await notifier.add(_observation(hour: 10, minute: 5, frameCount: 5));
-      final refreshed = await notifier.getDaySummary(2026, 10, 16);
+      final refreshed = await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people);
 
       expect(refreshed, isNotNull);
       expect(refreshed!.fiveMinuteObservations, hasLength(1));
@@ -166,14 +307,14 @@ void main() {
     test('does not cache historical day summaries', () async {
       await notifier.add(_observation(year: 2025, month: 10, day: 16, hour: 10, minute: 0));
 
-      expect(await notifier.getDaySummary(2025, 10, 16), isNotNull);
+      expect(await notifier.getDaySummary(2025, 10, 16, core_domain.Target.people), isNotNull);
       await (database.delete(database.dayFile)..where((row) => row.businessDate.equals('2025-10-16'))).go();
 
-      expect(await notifier.getDaySummary(2025, 10, 16), isNull);
+      expect(await notifier.getDaySummary(2025, 10, 16, core_domain.Target.people), isNull);
     });
 
     test('does not cache a missing today summary', () async {
-      expect(await notifier.getDaySummary(2026, 10, 16), isNull);
+      expect(await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people), isNull);
 
       final summary = const core_domain.SummaryBuilder().createDaySummary(_observation(hour: 10, minute: 0));
       await database
@@ -181,30 +322,31 @@ void main() {
           .insert(
             DayFileCompanion.insert(
               businessDate: '2026-10-16',
+              target: core_domain.Target.people.name,
               year: 2026,
               month: 10,
               day: 16,
               data: _gzipJson(jsonEncode(summary.toJson())),
-              schemaVersion: core_domain.kSchemaVersion,
+              schemaVersion: core_domain.kObservationStorageSchemaVersion,
               createdAtMs: nowMs,
               updatedAtMs: nowMs,
             ),
           );
 
-      expect(await notifier.getDaySummary(2026, 10, 16), isNotNull);
+      expect(await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people), isNotNull);
     });
 
     test('rejects invalid integer date components', () async {
-      await expectLater(notifier.getDaySummary(2026, 2, 30), throwsArgumentError);
-      await expectLater(notifier.getMonthSummary(2026, 13), throwsArgumentError);
-      await expectLater(notifier.getYearSummary(999), throwsArgumentError);
+      await expectLater(notifier.getDaySummary(2026, 2, 30, core_domain.Target.people), throwsArgumentError);
+      await expectLater(notifier.getMonthSummary(2026, 13, core_domain.Target.people), throwsArgumentError);
+      await expectLater(notifier.getYearSummary(999, core_domain.Target.people), throwsArgumentError);
     });
 
     test('builds the current month summary from its available days', () async {
       await notifier.add(_observation(hour: 10, minute: 0, day: 16, frameCount: 3));
       await notifier.add(_observation(hour: 11, minute: 0, day: 17, frameCount: 5));
 
-      final summary = await notifier.getMonthSummary(2026, 10);
+      final summary = await notifier.getMonthSummary(2026, 10, core_domain.Target.people);
 
       expect(summary, isNotNull);
       expect(summary!.businessDate, '2026-10');
@@ -216,7 +358,7 @@ void main() {
     test('builds and caches a historical month, then returns the cached summary', () async {
       await notifier.add(_observation(year: 2025, month: 9, day: 2, hour: 10, minute: 0, frameCount: 3));
 
-      final built = await notifier.getMonthSummary(2025, 9);
+      final built = await notifier.getMonthSummary(2025, 9, core_domain.Target.people);
 
       expect(built, isNotNull);
       expect(built!.monthlyTotal.frameCount, 3);
@@ -227,11 +369,11 @@ void main() {
               .getSingle();
       expect(saved.year, 2025);
       expect(saved.month, 9);
-      expect(saved.schemaVersion, core_domain.kSchemaVersion);
+      expect(saved.schemaVersion, core_domain.kObservationStorageSchemaVersion);
       expect(saved.data.take(2).toList(), [0x1f, 0x8b]);
 
       await notifier.add(_observation(year: 2025, month: 9, day: 2, hour: 10, minute: 5, frameCount: 4));
-      final cached = await notifier.getMonthSummary(2025, 9);
+      final cached = await notifier.getMonthSummary(2025, 9, core_domain.Target.people);
 
       expect(cached!.monthlyTotal.frameCount, 3);
     });
@@ -240,7 +382,7 @@ void main() {
       await notifier.add(_observation(year: 2025, month: 1, day: 2, hour: 10, minute: 0, frameCount: 3));
       await notifier.add(_observation(year: 2025, month: 3, day: 4, hour: 10, minute: 0, frameCount: 5));
 
-      final summary = await notifier.getYearSummary(2025);
+      final summary = await notifier.getYearSummary(2025, core_domain.Target.people);
 
       expect(summary, isNotNull);
       expect(summary!.businessDate, '2025');
@@ -248,16 +390,92 @@ void main() {
       expect(summary.yearlyTotal.frameCount, 8);
       final saved = await (database.select(database.yearFile)..where((row) => row.year.equals(2025))).getSingle();
       expect(saved.year, 2025);
-      expect(saved.schemaVersion, core_domain.kSchemaVersion);
+      expect(saved.schemaVersion, core_domain.kObservationStorageSchemaVersion);
       expect(saved.data.take(2).toList(), [0x1f, 0x8b]);
+    });
+
+    test('reads older MonthFile and YearFile metadata', () async {
+      await notifier.add(_observation(year: 2025, month: 9, day: 2, hour: 10, minute: 0, frameCount: 3));
+      await (database.update(database.dayFile)..where((row) => row.businessDate.equals('2025-09-02'))).write(
+        const DayFileCompanion(schemaVersion: Value(core_domain.kObservationStorageSchemaVersion - 1)),
+      );
+      final month = await notifier.getMonthSummary(2025, 9, core_domain.Target.people);
+      final year = await notifier.getYearSummary(2025, core_domain.Target.people);
+      expect(month?.monthlyTotal.frameCount, 3);
+      expect(year?.yearlyTotal.frameCount, 3);
+
+      await (database.update(database.monthFile)
+            ..where((row) => row.year.equals(2025))
+            ..where((row) => row.month.equals(9)))
+          .write(const MonthFileCompanion(schemaVersion: Value(core_domain.kObservationStorageSchemaVersion - 1)));
+      await (database.update(database.yearFile)..where((row) => row.year.equals(2025))).write(
+        const YearFileCompanion(schemaVersion: Value(core_domain.kObservationStorageSchemaVersion - 1)),
+      );
+
+      expect((await notifier.getMonthSummary(2025, 9, core_domain.Target.people))?.monthlyTotal.frameCount, 3);
+      expect((await notifier.getYearSummary(2025, core_domain.Target.people))?.yearlyTotal.frameCount, 3);
+    });
+
+    test('rebuilds invalid derived MonthFile and YearFile data from lower-level summaries', () async {
+      await notifier.add(_observation(year: 2025, month: 9, day: 2, hour: 10, minute: 0, frameCount: 3));
+      await notifier.getMonthSummary(2025, 9, core_domain.Target.people);
+      await notifier.getYearSummary(2025, core_domain.Target.people);
+      await (database.update(database.monthFile)
+            ..where((row) => row.year.equals(2025))
+            ..where((row) => row.month.equals(9)))
+          .write(MonthFileCompanion(data: Value(_gzipJson('{}'))));
+      await (database.update(
+        database.yearFile,
+      )..where((row) => row.year.equals(2025))).write(YearFileCompanion(data: Value(_gzipJson('{}'))));
+
+      final month = await notifier.getMonthSummary(2025, 9, core_domain.Target.people);
+      final year = await notifier.getYearSummary(2025, core_domain.Target.people);
+      final monthRow = await (database.select(database.monthFile)..where((row) => row.month.equals(9))).getSingle();
+      final yearRow = await (database.select(database.yearFile)..where((row) => row.year.equals(2025))).getSingle();
+
+      expect(month?.monthlyTotal.frameCount, 3);
+      expect(year?.yearlyTotal.frameCount, 3);
+      expect(monthRow.schemaVersion, core_domain.kObservationStorageSchemaVersion);
+      expect(yearRow.schemaVersion, core_domain.kObservationStorageSchemaVersion);
+    });
+
+    test('does not cache incomplete month or year rebuilds after unreadable source data', () async {
+      await notifier.add(_observation(year: 2025, month: 9, day: 2, hour: 10, minute: 0, frameCount: 3));
+      await notifier.add(_observation(year: 2025, month: 9, day: 3, hour: 10, minute: 0, frameCount: 4));
+      await (database.update(database.dayFile)..where((row) => row.businessDate.equals('2025-09-03'))).write(
+        DayFileCompanion(data: Value(_gzipJson('{not-json'))),
+      );
+
+      final partialMonth = await notifier.getMonthSummary(2025, 9, core_domain.Target.people);
+      final partialYear = await notifier.getYearSummary(2025, core_domain.Target.people);
+
+      expect(partialMonth?.monthlyTotal.frameCount, 3);
+      expect(partialYear?.yearlyTotal.frameCount, 3);
+      expect(await database.select(database.monthFile).get(), isEmpty);
+      expect(await database.select(database.yearFile).get(), isEmpty);
+
+      final restoredDay = const core_domain.SummaryBuilder().createDaySummary(
+        _observation(year: 2025, month: 9, day: 3, hour: 10, minute: 0, frameCount: 4),
+      );
+      await (database.update(database.dayFile)..where((row) => row.businessDate.equals('2025-09-03'))).write(
+        DayFileCompanion(data: Value(_gzipJson(jsonEncode(restoredDay.toJson())))),
+      );
+
+      final refreshedMonth = await notifier.getMonthSummary(2025, 9, core_domain.Target.people);
+      final refreshedYear = await notifier.getYearSummary(2025, core_domain.Target.people);
+
+      expect(refreshedMonth?.monthlyTotal.frameCount, 7);
+      expect(refreshedYear?.yearlyTotal.frameCount, 7);
+      expect(await database.select(database.monthFile).get(), hasLength(1));
+      expect(await database.select(database.yearFile).get(), hasLength(1));
     });
 
     test('rebuilds the current year and does not cache it', () async {
       await notifier.add(_observation(year: 2026, month: 10, day: 16, hour: 10, minute: 0, frameCount: 3));
 
-      final first = await notifier.getYearSummary(2026);
+      final first = await notifier.getYearSummary(2026, core_domain.Target.people);
       await notifier.add(_observation(year: 2026, month: 10, day: 17, hour: 10, minute: 0, frameCount: 5));
-      final second = await notifier.getYearSummary(2026);
+      final second = await notifier.getYearSummary(2026, core_domain.Target.people);
 
       expect(first!.yearlyTotal.frameCount, 3);
       expect(second!.yearlyTotal.frameCount, 8);
@@ -270,20 +488,21 @@ void main() {
           .insert(
             DayFileCompanion.insert(
               businessDate: '2026-10-16',
+              target: core_domain.Target.people.name,
               year: 2026,
               month: 10,
               day: 16,
               data: _gzipJson('{}'),
-              schemaVersion: core_domain.kSchemaVersion + 1,
+              schemaVersion: core_domain.kObservationStorageSchemaVersion + 1,
               createdAtMs: 10,
               updatedAtMs: 20,
             ),
           );
 
-      expect(await notifier.getDaySummary(2026, 10, 16), isNull);
+      expect(await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people), isNull);
 
       final row = (await readDay('2026-10-16'))!;
-      expect(row.schemaVersion, core_domain.kSchemaVersion + 1);
+      expect(row.schemaVersion, core_domain.kObservationStorageSchemaVersion + 1);
       expect(utf8.decode(GZipCodec().decode(row.data)), '{}');
     });
 
@@ -304,50 +523,87 @@ void main() {
       expect(_decodeSummary(unchanged).dailyTotal.frameCount, 2);
     });
 
-    test('asserts on granulates other than five minutes', () async {
+    test('rejects granularities other than five minutes', () async {
       final hourly = _observation(hour: 10, minute: -1, granularity: core_domain.ObservationGranularity.hour);
 
-      await expectLater(notifier.add(hourly), throwsAssertionError);
+      await expectLater(notifier.add(hourly), throwsArgumentError);
       expect(await database.select(database.dayFile).get(), isEmpty);
     });
 
-    test('rebuilds documents with unsupported JSON schema versions', () async {
-      const unsupportedVersion = core_domain.kSchemaVersion + 1;
+    test('reads older DayFile metadata and updates it with the current storage version', () async {
+      const olderVersion = core_domain.kObservationStorageSchemaVersion - 1;
+      final savedSummary = const core_domain.SummaryBuilder().createDaySummary(
+        _observation(hour: 10, minute: 0, frameCount: 2),
+      );
       await database
           .into(database.dayFile)
           .insert(
             DayFileCompanion.insert(
               businessDate: '2026-10-16',
+              target: core_domain.Target.people.name,
               year: 2026,
               month: 10,
               day: 16,
-              data: _gzipJson('{}'),
-              schemaVersion: unsupportedVersion,
+              data: _gzipJson(jsonEncode(savedSummary.toJson())),
+              schemaVersion: olderVersion,
               createdAtMs: 10,
               updatedAtMs: 20,
             ),
           );
 
-      await notifier.add(_observation(hour: 10, minute: 0, frameCount: 4));
+      final loaded = await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people);
+      expect(loaded?.dailyTotal.frameCount, 2);
+
+      await notifier.add(_observation(hour: 10, minute: 5, frameCount: 4));
 
       final row = (await readDay('2026-10-16'))!;
-      expect(row.schemaVersion, core_domain.kSchemaVersion);
+      expect(row.schemaVersion, core_domain.kObservationStorageSchemaVersion);
       expect(row.createdAtMs, 10);
       expect(row.updatedAtMs, nowMs);
-      expect(_decodeSummary(row).dailyTotal.frameCount, 4);
+      expect(_decodeSummary(row).dailyTotal.frameCount, 6);
     });
 
-    test('rebuilds documents containing malformed JSON', () async {
+    test('does not overwrite an unreadable DayFile when adding an observation', () async {
+      final originalData = _gzipJson('{not-json');
       await database
           .into(database.dayFile)
           .insert(
             DayFileCompanion.insert(
               businessDate: '2026-10-16',
+              target: core_domain.Target.people.name,
               year: 2026,
               month: 10,
               day: 16,
-              data: _gzipJson('{not-json'),
-              schemaVersion: core_domain.kSchemaVersion,
+              data: originalData,
+              schemaVersion: core_domain.kObservationStorageSchemaVersion,
+              createdAtMs: 10,
+              updatedAtMs: 20,
+            ),
+          );
+
+      expect(await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people), isNull);
+      await expectLater(notifier.add(_observation(hour: 10, minute: 0, frameCount: 5)), throwsFormatException);
+
+      final row = (await readDay('2026-10-16'))!;
+      expect(row.schemaVersion, core_domain.kObservationStorageSchemaVersion);
+      expect(row.createdAtMs, 10);
+      expect(row.updatedAtMs, 20);
+      expect(row.data, originalData);
+    });
+
+    test('does not let an unreadable DayFile for another target block persistence', () async {
+      final originalData = _gzipJson('{not-json');
+      await database
+          .into(database.dayFile)
+          .insert(
+            DayFileCompanion.insert(
+              businessDate: '2026-10-16',
+              target: core_domain.Target.vehicle.name,
+              year: 2026,
+              month: 10,
+              day: 16,
+              data: originalData,
+              schemaVersion: core_domain.kObservationStorageSchemaVersion,
               createdAtMs: 10,
               updatedAtMs: 20,
             ),
@@ -355,63 +611,39 @@ void main() {
 
       await notifier.add(_observation(hour: 10, minute: 0, frameCount: 5));
 
-      final row = (await readDay('2026-10-16'))!;
-      expect(row.schemaVersion, core_domain.kSchemaVersion);
-      expect(row.createdAtMs, 10);
-      expect(row.updatedAtMs, nowMs);
-      expect(_decodeSummary(row).dailyTotal.frameCount, 5);
+      final people = await notifier.getDaySummary(2026, 10, 16, core_domain.Target.people);
+      final vehicleRow = await readDay('2026-10-16', target: core_domain.Target.vehicle);
+      expect(people?.dailyTotal.frameCount, 5);
+      expect(vehicleRow?.data, originalData);
     });
 
-    test('rebuilds documents that decode to an invalid DaySummary', () async {
-      await database
-          .into(database.dayFile)
-          .insert(
-            DayFileCompanion.insert(
-              businessDate: '2026-10-16',
-              year: 2026,
-              month: 10,
-              day: 16,
-              data: _gzipJson('{}'),
-              schemaVersion: core_domain.kSchemaVersion,
-              createdAtMs: 10,
-              updatedAtMs: 20,
-            ),
-          );
-
-      await notifier.add(_observation(hour: 10, minute: 0, frameCount: 7));
-
-      final row = (await readDay('2026-10-16'))!;
-      expect(row.createdAtMs, 10);
-      expect(row.updatedAtMs, nowMs);
-      expect(_decodeSummary(row).dailyTotal.frameCount, 7);
-    });
-
-    test('rebuilds documents whose summary date does not match the key', () async {
+    test('does not overwrite a DayFile with a mismatched business date', () async {
       final wrongDate = const core_domain.SummaryBuilder().createDaySummary(
         _observation(year: 2026, month: 10, day: 17, hour: 10, minute: 0),
       );
+      final originalData = _gzipJson(jsonEncode(wrongDate.toJson()));
       await database
           .into(database.dayFile)
           .insert(
             DayFileCompanion.insert(
               businessDate: '2026-10-16',
+              target: core_domain.Target.people.name,
               year: 2026,
               month: 10,
               day: 16,
-              data: _gzipJson(jsonEncode(wrongDate.toJson())),
-              schemaVersion: core_domain.kSchemaVersion,
+              data: originalData,
+              schemaVersion: core_domain.kObservationStorageSchemaVersion,
               createdAtMs: 10,
               updatedAtMs: 20,
             ),
           );
 
-      await notifier.add(_observation(hour: 10, minute: 0, frameCount: 6));
+      await expectLater(notifier.add(_observation(hour: 10, minute: 0, frameCount: 6)), throwsFormatException);
 
       final row = (await readDay('2026-10-16'))!;
       expect(row.createdAtMs, 10);
-      expect(row.updatedAtMs, nowMs);
-      expect(_decodeSummary(row).businessDate, '2026-10-16');
-      expect(_decodeSummary(row).dailyTotal.frameCount, 6);
+      expect(row.updatedAtMs, 20);
+      expect(row.data, originalData);
     });
 
     test('persists concurrent additions for different business dates', () async {
@@ -424,6 +656,33 @@ void main() {
       final secondDay = _decodeSummary((await readDay('2026-10-17'))!);
       expect(firstDay.fiveMinuteObservations, hasLength(1));
       expect(secondDay.fiveMinuteObservations, hasLength(1));
+    });
+
+    test('persists concurrent additions for the same slot across targets', () async {
+      await Future.wait([
+        notifier.add(_observation(hour: 10, minute: 0, frameCount: 3)),
+        notifier.add(_observation(hour: 10, minute: 0, frameCount: 5, target: core_domain.Target.vehicle)),
+      ]);
+
+      final rows = await database.select(database.dayFile).get();
+      final peopleSummary = _decodeSummary((await readDay('2026-10-16'))!);
+      final vehicleSummary = _decodeSummary(
+        (await readDay('2026-10-16', target: core_domain.Target.vehicle))!,
+      );
+      expect(rows, hasLength(2));
+      expect(peopleSummary.dailyTotal.frameCount, 3);
+      expect(vehicleSummary.dailyTotal.frameCount, 5);
+    });
+
+    test('preserves concurrent additions to different slots for the same target', () async {
+      await Future.wait([
+        notifier.add(_observation(hour: 10, minute: 0, frameCount: 3)),
+        notifier.add(_observation(hour: 10, minute: 5, frameCount: 5)),
+      ]);
+
+      final summary = _decodeSummary((await readDay('2026-10-16'))!);
+      expect(summary.fiveMinuteObservations, hasLength(2));
+      expect(summary.dailyTotal.frameCount, 8);
     });
 
     test('a failed addition does not prevent a later addition', () async {

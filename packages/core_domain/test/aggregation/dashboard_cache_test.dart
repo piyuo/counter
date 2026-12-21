@@ -4,10 +4,10 @@ import 'package:core_domain/model/area_activity.dart';
 import 'package:core_domain/model/business_period.dart';
 import 'package:core_domain/model/insight_state.dart';
 import 'package:core_domain/model/observation.dart';
-import 'package:core_domain/model/observation_payload.dart';
 import 'package:core_domain/model/observation_series.dart';
 import 'package:core_domain/services/dashboard_cache.dart';
 import 'package:core_domain/services/dashboard_service.dart';
+import 'package:core_domain/state/models/detection_params.dart';
 import 'package:core_domain/state/models/interest_area.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,6 +15,7 @@ const _date = (year: 2026, month: 10, day: 29);
 
 Observation _observation(int hour, int minute, {List<AreaActivity> areas = const [], int coveredSeconds = 300}) =>
     Observation(
+      target: Target.people,
       year: _date.year,
       month: _date.month,
       day: _date.day,

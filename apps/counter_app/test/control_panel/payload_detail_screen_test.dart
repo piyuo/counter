@@ -11,22 +11,24 @@ import 'package:shared_l10n/shared_l10n.dart';
 void main() {
   testWidgets('renders the compact report and all area groups for a pending payload', (tester) async {
     final payload = _queuedObservation(
-      coverageRatio: 1,
-      expectedSeconds: 300,
       coveredSeconds: 300,
       areas: [
-        const core_domain.AreaActivityPayload(areaId: 1, areaName: 'Entrance', dwellMeanSeconds: 0),
-        const core_domain.AreaActivityPayload(
+        const core_domain.AreaActivity(areaId: 1, areaName: 'Entrance'),
+        const core_domain.AreaActivity(
           areaId: 2,
           areaName: 'Lobby',
           passBy: 987654321,
-          occupancyMean: 12.34,
-          dwellMeanSeconds: 42,
+          occupancySampleCount: 100,
+          occupancySum: 1234,
+          occupancyMax: 13,
+          occupancyLast: 12,
+          dwellSampleCount: 1,
+          dwellSumSeconds: 42,
         ),
       ],
     );
     final appState = const core_domain.AppState(dataServerSelection: core_domain.DataServerSelection.personalCustom);
-    final router = _router(payload.payload.id.toString());
+    final router = _router(payload.observation.id.toString());
     final container = _container(appState, [payload]);
     addTearDown(router.dispose);
     addTearDown(container.dispose);
@@ -39,6 +41,8 @@ void main() {
     expect(find.text('15:25–15:30'), findsOneWidget);
     expect(find.text('Pending delivery'), findsOneWidget);
     expect(find.text('ID 202612181525'), findsOneWidget);
+    expect(find.text('Target'), findsOneWidget);
+    expect(find.text('People'), findsOneWidget);
     expect(find.text('Observation Quality'), findsOneWidget);
     expect(find.text('Area 1'), findsOneWidget);
     expect(find.text('Area 2'), findsOneWidget);
@@ -55,9 +59,25 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('shows the target stored on a vehicle observation', (tester) async {
+    final payload = _queuedObservation(target: core_domain.Target.vehicle, coveredSeconds: 300);
+    final router = _router(payload.observation.id.toString());
+    final container = _container(const core_domain.AppState(), [payload]);
+    addTearDown(router.dispose);
+    addTearDown(container.dispose);
+
+    await tester.pumpWidget(_app(container, router));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Target'), findsOneWidget);
+    expect(find.text('Vehicle'), findsOneWidget);
+    expect(find.text('People'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('shows partial coverage numerically without a coverage classification', (tester) async {
-    final payload = _queuedObservation(coverageRatio: 0.7, expectedSeconds: 300, coveredSeconds: 210);
-    final router = _router(payload.payload.id.toString());
+    final payload = _queuedObservation(coveredSeconds: 210);
+    final router = _router(payload.observation.id.toString());
     final container = _container(const core_domain.AppState(), [payload]);
     addTearDown(router.dispose);
     addTearDown(container.dispose);
@@ -80,12 +100,10 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     final payload = _queuedObservation(
-      coverageRatio: 0.8,
-      expectedSeconds: 300,
       coveredSeconds: 240,
-      areas: const [core_domain.AreaActivityPayload(areaId: 1, areaName: 'Entrance', dwellMeanSeconds: 0)],
+      areas: const [core_domain.AreaActivity(areaId: 1, areaName: 'Entrance')],
     );
-    final router = _router(payload.payload.id.toString());
+    final router = _router(payload.observation.id.toString());
     final container = _container(
       const core_domain.AppState(dataServerSelection: core_domain.DataServerSelection.noDataServer),
       [payload],
@@ -131,21 +149,19 @@ void main() {
 }
 
 core_domain.QueuedObservation _queuedObservation({
-  double coverageRatio = 0,
-  int expectedSeconds = 0,
   int coveredSeconds = 0,
-  List<core_domain.AreaActivityPayload> areas = const [],
+  core_domain.Target target = core_domain.Target.people,
+  List<core_domain.AreaActivity> areas = const [],
 }) => core_domain.QueuedObservation(
-  payload: core_domain.ObservationPayload(
+  observation: core_domain.Observation(
+    target: target,
     year: 2026,
     month: 12,
     day: 18,
     hour: 15,
     minute: 25,
-    id: 202612181525,
-    coverageRatio: coverageRatio,
-    confidenceRatio: 0.98,
-    expectedSeconds: expectedSeconds,
+    confidenceSum: 0.98,
+    confidenceSampleCount: 1,
     coveredSeconds: coveredSeconds,
     areas: areas,
     frameCount: 600,

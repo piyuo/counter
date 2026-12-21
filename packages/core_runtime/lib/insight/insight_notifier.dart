@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_domain/model/observation_series.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -10,9 +12,10 @@ part 'insight_notifier.g.dart';
 
 @Riverpod(keepAlive: true)
 class InsightNotifier extends _$InsightNotifier implements core_domain.InsightService {
-  InsightNotifier({DateTime Function()? nowProvider}) : _nowProvider = nowProvider ?? DateTime.now;
+  InsightNotifier({DateTime Function()? nowProvider, this.targetProvider}) : _nowProvider = nowProvider ?? DateTime.now;
 
   final DateTime Function() _nowProvider;
+  final core_domain.Target Function()? targetProvider;
   int _refreshGeneration = 0;
   int _liveUpdateGeneration = 0;
   ObservationSeries? _todaySeries;
@@ -55,6 +58,21 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
 
   @override
   core_domain.InsightState build() {
+    if (targetProvider == null) {
+      ref.listen(core_domain.appProvider, (previous, next) {
+        final previousTarget = previous?.asData?.value.target;
+        final nextTarget = next.asData?.value.target;
+        if (nextTarget == null || nextTarget == previousTarget) return;
+        _todaySeries = null;
+        _currentBusinessDate = null;
+        _daySummaryCache.clear();
+        _monthSummaryCache.clear();
+        _yearSummaryCache.clear();
+        _refreshGeneration++;
+        _liveUpdateGeneration++;
+        unawaited(refresh());
+      });
+    }
     return core_domain.InsightState.empty(businessDate: _formatBusinessDate(_nowProvider()));
   }
 
@@ -73,7 +91,7 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
 
     final recentHourObservations = _recentHourSeries(_nowProvider());
     final recentHourTotal = _totalOf(recentHourObservations);
-    final filledRecentHour = fillRecentHour(recentHourObservations, now);
+    final filledRecentHour = fillRecentHour(recentHourObservations, now, target: _activeTarget());
     state = state.copyWith(recentHourTotal: recentHourTotal, recentHourObservations: filledRecentHour);
   }
 
@@ -94,14 +112,15 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
     final now = _nowProvider();
     final period = _comparisonPeriod;
     final businessDate = _formatBusinessDate(now);
+    final target = _activeTarget();
     if (_currentBusinessDate != businessDate) {
       _currentBusinessDate = businessDate;
       _todaySeries = null;
     }
 
     final analytics = ref.read(core_domain.analyticsServiceProvider);
-    final todaySummary = await analytics.getDaySummary(now.year, now.month, now.day);
-    if (!_isCurrentRefresh(refreshGeneration, period, businessDate)) return;
+    final todaySummary = await analytics.getDaySummary(now.year, now.month, now.day, target);
+    if (!_isCurrentRefresh(refreshGeneration, period, businessDate, target)) return;
 
     ObservationSeries? comparisonSeries;
     core_domain.Observation? comparisonTotal;
@@ -113,7 +132,7 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
       case core_domain.TrafficPeriod.sameDayLastWeek:
         final daysAgo = period == core_domain.TrafficPeriod.yesterday ? 1 : 7;
         final comparisonDate = DateTime(now.year, now.month, now.day - daysAgo);
-        final summary = await getCachedDaySummary(comparisonDate);
+        final summary = await getCachedDaySummary(comparisonDate, target);
         if (summary != null) {
           comparisonSeries = summary.fiveMinuteObservations;
           comparisonRecentHourObservations = sliceRecentHour(comparisonSeries, now.hour, now.minute);
@@ -123,7 +142,7 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
         break;
       case core_domain.TrafficPeriod.lastMonthAverage:
         final previousMonth = DateTime(now.year, now.month - 1);
-        final summary = await getCachedMonthSummary(previousMonth);
+        final summary = await getCachedMonthSummary(previousMonth, target);
         if (summary != null) {
           final isWeekend = now.weekday == DateTime.saturday || now.weekday == DateTime.sunday;
           comparisonSeries = isWeekend ? summary.weekendFiveMinuteObservation : summary.weekdayFiveMinuteObservation;
@@ -134,7 +153,7 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
         break;
       case core_domain.TrafficPeriod.lastYearAverage:
         final previousYear = DateTime(now.year - 1);
-        final summary = await getCachedYearSummary(previousYear);
+        final summary = await getCachedYearSummary(previousYear, target);
         if (summary != null) {
           final isWeekend = now.weekday == DateTime.saturday || now.weekday == DateTime.sunday;
           comparisonSeries = isWeekend ? summary.weekendFiveMinuteObservation : summary.weekdayFiveMinuteObservation;
@@ -151,11 +170,11 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
         throw UnsupportedError('TrafficPeriod $period is not supported in refresh.');
     }
 
-    if (!_isCurrentRefresh(refreshGeneration, period, businessDate)) return;
+    if (!_isCurrentRefresh(refreshGeneration, period, businessDate, target)) return;
     _todaySeries = todaySummary?.fiveMinuteObservations;
     final recentHourObservations = _recentHourSeries(_nowProvider());
     final recentHourTotal = _totalOf(recentHourObservations);
-    if (!_isCurrentRefresh(refreshGeneration, period, businessDate)) return;
+    if (!_isCurrentRefresh(refreshGeneration, period, businessDate, target)) return;
     final dashboard = core_domain.InsightState(
       businessDate: _formatBusinessDate(now),
       comparisonPeriod: period,
@@ -169,35 +188,44 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
     state = dashboard;
   }
 
-  Future<core_domain.DaySummary?> getCachedDaySummary(DateTime date) async {
+  Future<core_domain.DaySummary?> getCachedDaySummary(DateTime date, core_domain.Target target) async {
     _resetCachesIfNewEpoch();
     final analytics = ref.read(core_domain.analyticsServiceProvider);
     return await _daySummaryCache.get(
-      '${date.year}-${date.month}-${date.day}',
-      () => analytics.getDaySummary(date.year, date.month, date.day),
+      '${date.year}-${date.month}-${date.day}/${target.name}',
+      () => analytics.getDaySummary(date.year, date.month, date.day, target),
     );
   }
 
-  Future<core_domain.MonthSummary?> getCachedMonthSummary(DateTime date) async {
+  Future<core_domain.MonthSummary?> getCachedMonthSummary(DateTime date, core_domain.Target target) async {
     _resetCachesIfNewEpoch();
     final analytics = ref.read(core_domain.analyticsServiceProvider);
     return await _monthSummaryCache.get(
-      '${date.year}-${date.month}',
-      () => analytics.getMonthSummary(date.year, date.month),
+      '${date.year}-${date.month}/${target.name}',
+      () => analytics.getMonthSummary(date.year, date.month, target),
     );
   }
 
-  Future<core_domain.YearSummary?> getCachedYearSummary(DateTime date) async {
+  Future<core_domain.YearSummary?> getCachedYearSummary(DateTime date, core_domain.Target target) async {
     _resetCachesIfNewEpoch();
     final analytics = ref.read(core_domain.analyticsServiceProvider);
-    return await _yearSummaryCache.get('${date.year}', () => analytics.getYearSummary(date.year));
+    return await _yearSummaryCache.get('${date.year}/${target.name}', () => analytics.getYearSummary(date.year, target));
   }
 
-  bool _isCurrentRefresh(int generation, core_domain.TrafficPeriod period, String businessDate) =>
+  bool _isCurrentRefresh(
+    int generation,
+    core_domain.TrafficPeriod period,
+    String businessDate,
+    core_domain.Target target,
+  ) =>
       generation == _refreshGeneration &&
       _comparisonPeriod == period &&
+      _activeTarget() == target &&
       _currentBusinessDate == businessDate &&
       _formatBusinessDate(_nowProvider()) == businessDate;
+
+  core_domain.Target _activeTarget() =>
+      targetProvider?.call() ?? ref.read(core_domain.appProvider).asData?.value.target ?? core_domain.Target.people;
 
   String _formatBusinessDate(DateTime date) =>
       '${date.year.toString().padLeft(4, '0')}-'
@@ -235,7 +263,13 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
   /// Today's saved observations with the live slot overlaid, limited to the
   /// recent-hour window ending after the current 5-minute slot.
   ObservationSeries _recentHourSeries(DateTime now) {
-    final merged = _overlayLive(_savedToday(now), _getCurrentLiveObservation(now));
+    final target = _activeTarget();
+    final saved = _savedToday(now)?.where((observation) => observation.target == target);
+    final live = _getCurrentLiveObservation(now);
+    final merged = _overlayLive(
+      saved == null ? null : ObservationSeries.fromObservations(saved),
+      live.target == target ? live : null,
+    );
     final sliced = sliceRecentHour(merged, now.hour, now.minute);
     return sliced;
   }
@@ -266,7 +300,10 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
   @override
   Future<ObservationSeries?> getObservationsFromLiveToday() async {
     final now = _nowProvider();
-    final today = await ref.read(core_domain.analyticsServiceProvider).getDaySummary(now.year, now.month, now.day);
+    final target = _activeTarget();
+    final today = await ref
+        .read(core_domain.analyticsServiceProvider)
+        .getDaySummary(now.year, now.month, now.day, target);
 
     if (_formatBusinessDate(_nowProvider()) != _formatBusinessDate(now)) {
       return null;
@@ -281,7 +318,10 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
   @override
   Future<ObservationSeries?> getObservationsFromToday() async {
     final now = _nowProvider();
-    final summary = await ref.read(core_domain.analyticsServiceProvider).getDaySummary(now.year, now.month, now.day);
+    final target = _activeTarget();
+    final summary = await ref
+        .read(core_domain.analyticsServiceProvider)
+        .getDaySummary(now.year, now.month, now.day, target);
     return summary?.fiveMinuteObservations;
   }
 
@@ -290,7 +330,7 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
   Future<ObservationSeries?> getObservationsFromYesterday() async {
     final now = _nowProvider();
     final yesterday = now.copyWith(day: now.day - 1);
-    final summary = await getCachedDaySummary(yesterday);
+    final summary = await getCachedDaySummary(yesterday, _activeTarget());
     if (summary == null) return null;
     return summary.fiveMinuteObservations;
   }
@@ -300,7 +340,7 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
   Future<ObservationSeries?> getObservationsFromSameDayLastWeek() async {
     final now = _nowProvider();
     final sameDayLastWeek = now.copyWith(day: now.day - 7);
-    final summary = await getCachedDaySummary(sameDayLastWeek);
+    final summary = await getCachedDaySummary(sameDayLastWeek, _activeTarget());
     if (summary == null) return null;
     return summary.fiveMinuteObservations;
   }
@@ -313,7 +353,7 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
   Future<ObservationSeries?> getObservationsFromLastMonth() async {
     final now = _nowProvider();
     final previousMonth = DateTime(now.year, now.month - 1);
-    final summary = await getCachedMonthSummary(previousMonth);
+    final summary = await getCachedMonthSummary(previousMonth, _activeTarget());
     if (summary == null) return null;
     final isWeekend = now.weekday == DateTime.saturday || now.weekday == DateTime.sunday;
     return isWeekend ? summary.weekendFiveMinuteObservation : summary.weekdayFiveMinuteObservation;
@@ -327,7 +367,7 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
   Future<ObservationSeries?> getObservationsFromLastYear() async {
     final now = _nowProvider();
     final previousYear = DateTime(now.year - 1);
-    final summary = await getCachedYearSummary(previousYear);
+    final summary = await getCachedYearSummary(previousYear, _activeTarget());
     if (summary == null) return null;
     final isWeekend = now.weekday == DateTime.saturday || now.weekday == DateTime.sunday;
     return isWeekend ? summary.weekendFiveMinuteObservation : summary.weekdayFiveMinuteObservation;
@@ -340,7 +380,10 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
       DateTime(date.year, date.month, date.day).isBefore(DateTime(today.year, today.month, today.day)),
       'date must be before today; use getObservationsFromLiveToday() for today.',
     );
-    final summary = await ref.read(core_domain.analyticsServiceProvider).getDaySummary(date.year, date.month, date.day);
+    final target = _activeTarget();
+    final summary = await ref
+        .read(core_domain.analyticsServiceProvider)
+        .getDaySummary(date.year, date.month, date.day, target);
     return summary?.fiveMinuteObservations;
   }
 

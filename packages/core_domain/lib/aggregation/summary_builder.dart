@@ -14,15 +14,54 @@ import 'observation_rollup.dart';
 class SummaryBuilder {
   const SummaryBuilder();
 
+  /// Validates the identities and measurement granularity in a day summary.
+  void validateDaySummary(DaySummary summary) => _validateDaySources(summary);
+
+  /// Validates the identities and measurement granularity in a month summary.
+  void validateMonthSummary(MonthSummary summary) => _validateMonthSources(summary);
+
+  /// Validates the identities and measurement granularity in a year summary.
+  void validateYearSummary(YearSummary summary) {
+    final yearlyTotal = summary.yearlyTotal;
+    if (yearlyTotal.target != summary.target ||
+        yearlyTotal.granularity != ObservationGranularity.year ||
+        yearlyTotal.year != summary.year) {
+      throw ArgumentError.value(summary, 'summary', 'yearly observation must match its year summary');
+    }
+    for (final observation in summary.monthlyTotals) {
+      if (observation.target != summary.target ||
+          observation.granularity != ObservationGranularity.month ||
+          observation.year != summary.year) {
+        throw ArgumentError.value(summary, 'summary', 'monthly observations must match their year summary');
+      }
+    }
+    for (final observation in summary.dailyTotals) {
+      if (observation.target != summary.target ||
+          observation.granularity != ObservationGranularity.day ||
+          observation.year != summary.year) {
+        throw ArgumentError.value(summary, 'summary', 'daily observations must match their year summary');
+      }
+    }
+    for (final observation in summary.weekdayFiveMinuteObservation) {
+      _validateYearProfile(observation, summary, isWeekend: false);
+    }
+    for (final observation in summary.weekendFiveMinuteObservation) {
+      _validateYearProfile(observation, summary, isWeekend: true);
+    }
+  }
+
   /// Creates a day summary from its first five-minute observation.
   DaySummary createDaySummary(Observation observation) {
-    _assertFiveMinute(observation);
+    _requireFiveMinute(observation);
     return _buildDaySummary(observation.year, observation.month, observation.day, [observation]);
   }
 
   /// Adds a five-minute observation, retaining the first value for a duplicate slot.
   DaySummary addObservationToDay(DaySummary summary, Observation observation) {
-    _assertFiveMinute(observation);
+    _requireFiveMinute(observation);
+    if (observation.target != summary.target) {
+      throw ArgumentError.value(observation.target, 'observation', 'must match summary target ${summary.target.name}');
+    }
     if (observation.year != summary.year || observation.month != summary.month || observation.day != summary.day) {
       throw ArgumentError.value(observation, 'observation', 'must belong to the summary business date');
     }
@@ -50,6 +89,9 @@ class SummaryBuilder {
       if (day.year != first.year || day.month != first.month) {
         throw ArgumentError.value(day, 'sourceDays', 'must belong to the same business month');
       }
+      if (day.target != first.target) {
+        throw ArgumentError.value(day.target, 'sourceDays', 'must all have target ${first.target.name}');
+      }
       if (!seenDates.add(day.businessDate)) {
         throw ArgumentError.value(day.businessDate, 'sourceDays', 'must not contain duplicate days');
       }
@@ -59,6 +101,7 @@ class SummaryBuilder {
     final dailyTotals = [for (final day in days) day.dailyTotal];
     final hourlyTotals = [for (final day in days) ...day.hourlyTotals]..sort(_compareBusinessDateTime);
     return MonthSummary(
+      target: first.target,
       year: first.year,
       month: first.month,
       weekdayFiveMinuteObservation: ObservationSeries.fromObservations(
@@ -101,6 +144,9 @@ class SummaryBuilder {
       if (month.year != year) {
         throw ArgumentError.value(month, 'sourceMonths', 'must belong to the same business year');
       }
+      if (month.target != months.first.target) {
+        throw ArgumentError.value(month.target, 'sourceMonths', 'must all have target ${months.first.target.name}');
+      }
       if (!seenMonths.add(month.month)) {
         throw ArgumentError.value(month.month, 'sourceMonths', 'must not contain duplicate months');
       }
@@ -112,6 +158,7 @@ class SummaryBuilder {
     final monthlyWeekdayProfiles = [for (final month in months) month.weekdayFiveMinuteObservation];
     final monthlyWeekendProfiles = [for (final month in months) month.weekendFiveMinuteObservation];
     return YearSummary(
+      target: months.first.target,
       year: year,
       weekdayFiveMinuteObservation: ObservationSeries.fromObservations(
         averageFiveMinuteProfiles(monthlyWeekdayProfiles)
@@ -131,7 +178,7 @@ class SummaryBuilder {
     final observations = List<Observation>.of(sources)..sort((left, right) => left.timeKey.compareTo(right.timeKey));
     final observationsByHour = <int, List<Observation>>{};
     for (final observation in observations) {
-      _assertFiveMinute(observation);
+      _requireFiveMinute(observation);
       if (observation.year != year || observation.month != month || observation.day != day) {
         throw ArgumentError.value(observation, 'observations', 'must belong to the summary business date');
       }
@@ -142,6 +189,7 @@ class SummaryBuilder {
         .map((hourObservations) => aggregateObservations(hourObservations, granularity: ObservationGranularity.hour))
         .toList();
     return DaySummary(
+      target: observations.first.target,
       year: year,
       month: month,
       day: day,
@@ -153,14 +201,16 @@ class SummaryBuilder {
 
   void _validateDaySources(DaySummary summary) {
     final dailyTotal = summary.dailyTotal;
-    if (dailyTotal.granularity != ObservationGranularity.day ||
+    if (dailyTotal.target != summary.target ||
+        dailyTotal.granularity != ObservationGranularity.day ||
         dailyTotal.year != summary.year ||
         dailyTotal.month != summary.month ||
         dailyTotal.day != summary.day) {
       throw ArgumentError.value(summary, 'sourceDays', 'daily observation must match its day summary');
     }
     for (final observation in summary.hourlyTotals) {
-      if (observation.granularity != ObservationGranularity.hour ||
+      if (observation.target != summary.target ||
+          observation.granularity != ObservationGranularity.hour ||
           observation.year != summary.year ||
           observation.month != summary.month ||
           observation.day != summary.day) {
@@ -168,28 +218,34 @@ class SummaryBuilder {
       }
     }
     for (final observation in summary.fiveMinuteObservations) {
-      _assertFiveMinute(observation);
-      if (observation.year != summary.year || observation.month != summary.month || observation.day != summary.day) {
+      _requireFiveMinute(observation);
+      if (observation.target != summary.target ||
+          observation.year != summary.year ||
+          observation.month != summary.month ||
+          observation.day != summary.day) {
         throw ArgumentError.value(summary, 'sourceDays', 'five-minute observations must match their day summary');
       }
     }
   }
 
   void _validateMonthSources(MonthSummary summary) {
-    if (summary.monthlyTotal.granularity != ObservationGranularity.month ||
+    if (summary.monthlyTotal.target != summary.target ||
+        summary.monthlyTotal.granularity != ObservationGranularity.month ||
         summary.monthlyTotal.year != summary.year ||
         summary.monthlyTotal.month != summary.month) {
       throw ArgumentError.value(summary, 'sourceMonths', 'monthly observation must match its month summary');
     }
     for (final observation in summary.dailyTotals) {
-      if (observation.granularity != ObservationGranularity.day ||
+      if (observation.target != summary.target ||
+          observation.granularity != ObservationGranularity.day ||
           observation.year != summary.year ||
           observation.month != summary.month) {
         throw ArgumentError.value(summary, 'sourceMonths', 'daily observations must match their month summary');
       }
     }
     for (final observation in summary.hourlyTotals) {
-      if (observation.granularity != ObservationGranularity.hour ||
+      if (observation.target != summary.target ||
+          observation.granularity != ObservationGranularity.hour ||
           observation.year != summary.year ||
           observation.month != summary.month) {
         throw ArgumentError.value(summary, 'sourceMonths', 'hourly observations must match their month summary');
@@ -204,8 +260,9 @@ class SummaryBuilder {
   }
 
   void _validateMonthProfile(Observation observation, MonthSummary summary, {required bool isWeekend}) {
-    _assertFiveMinute(observation);
-    if (observation.year != summary.year ||
+    _requireFiveMinute(observation);
+    if (observation.target != summary.target ||
+        observation.year != summary.year ||
         observation.month != summary.month ||
         observation.day != 1 ||
         observation.isWeekend != isWeekend) {
@@ -218,11 +275,30 @@ class SummaryBuilder {
     }
   }
 
-  void _assertFiveMinute(Observation observation) {
-    assert(
-      observation.granularity == ObservationGranularity.minutes5,
-      'SummaryBuilder accepts only minutes5 source observations',
-    );
+  void _validateYearProfile(Observation observation, YearSummary summary, {required bool isWeekend}) {
+    _requireFiveMinute(observation);
+    if (observation.target != summary.target ||
+        observation.year != summary.year ||
+        observation.month != 1 ||
+        observation.day != 1 ||
+        observation.isWeekend != isWeekend) {
+      final category = isWeekend ? 'weekend' : 'weekday';
+      throw ArgumentError.value(
+        summary,
+        'summary',
+        'five-minute $category profile must use the normalized year date',
+      );
+    }
+  }
+
+  void _requireFiveMinute(Observation observation) {
+    if (observation.granularity != ObservationGranularity.minutes5) {
+      throw ArgumentError.value(
+        observation.granularity,
+        'observation',
+        'must be a minutes5 observation',
+      );
+    }
   }
 
   int _compareBusinessDateTime(Observation left, Observation right) {

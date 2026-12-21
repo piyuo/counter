@@ -7,6 +7,7 @@ part of 'day_summary.dart';
 // **************************************************************************
 
 _DaySummary _$DaySummaryFromJson(Map<String, dynamic> json) => _DaySummary(
+  target: $enumDecode(_$TargetEnumMap, json['target']),
   year: (json['year'] as num).toInt(),
   month: (json['month'] as num).toInt(),
   day: (json['day'] as num).toInt(),
@@ -21,6 +22,7 @@ _DaySummary _$DaySummaryFromJson(Map<String, dynamic> json) => _DaySummary(
 
 Map<String, dynamic> _$DaySummaryToJson(_DaySummary instance) =>
     <String, dynamic>{
+      'target': _$TargetEnumMap[instance.target]!,
       'year': instance.year,
       'month': instance.month,
       'day': instance.day,
@@ -30,3 +32,5 @@ Map<String, dynamic> _$DaySummaryToJson(_DaySummary instance) =>
       'hourlyTotals': instance.hourlyTotals,
       'dailyTotal': instance.dailyTotal,
     };
+
+const _$TargetEnumMap = {Target.people: 'people', Target.vehicle: 'vehicle'};

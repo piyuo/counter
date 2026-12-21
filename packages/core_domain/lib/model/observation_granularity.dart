@@ -4,6 +4,9 @@
 /// 5 minutes → hour → day → month → year.
 enum ObservationGranularity { minutes5, hour, day, month, year }
 
+/// Default duration of a raw Vision Engine observation.
+const Duration kWindowDuration = Duration(minutes: 5);
+
 extension ObservationGranularityDuration on ObservationGranularity {
   int expectedSecondsFor(int year, int month) => switch (this) {
     ObservationGranularity.minutes5 => 300,

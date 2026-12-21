@@ -118,6 +118,17 @@ class AppDatabase extends _$AppDatabase {
     onCreate: (migrator) async {
       await migrator.createAll();
     },
+    onUpgrade: (migrator, from, to) async {
+      if (from < 6) {
+        await migrator.deleteTable('day_file');
+        await migrator.deleteTable('month_file');
+        await migrator.deleteTable('year_file');
+        await migrator.createTable(dayFile);
+        await migrator.createTable(monthFile);
+        await migrator.createTable(yearFile);
+        await migrator.database.customStatement('DELETE FROM telemetry_queue');
+      }
+    },
   );
 
   /// Closes and deletes this database.
@@ -156,5 +167,5 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 }

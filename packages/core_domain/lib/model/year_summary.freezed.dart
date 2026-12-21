@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$YearSummary {
 
-/// for example: year=2026
+/// Target whose observations are represented by this summary.
+ Target get target;/// for example: year=2026
  int get year;/// Typical weekday 5-minute profile for this year, averaged across the
 /// available weekday profiles from each month. Missing slots are omitted.
 @ObservationSeriesConverter() ObservationSeries get weekdayFiveMinuteObservation;/// Typical weekend 5-minute profile for this year, averaged across the
@@ -42,14 +43,14 @@ $YearSummaryCopyWith<YearSummary> get copyWith => _$YearSummaryCopyWithImpl<Year
 @override
 bool operator ==(Object other) {
   final _this = this as YearSummary;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is YearSummary&&(identical(other.year, _this.year) || other.year == _this.year)&&const DeepCollectionEquality().equals(other.weekdayFiveMinuteObservation, _this.weekdayFiveMinuteObservation)&&const DeepCollectionEquality().equals(other.weekendFiveMinuteObservation, _this.weekendFiveMinuteObservation)&&const DeepCollectionEquality().equals(other.dailyTotals, _this.dailyTotals)&&const DeepCollectionEquality().equals(other.monthlyTotals, _this.monthlyTotals)&&(identical(other.yearlyTotal, _this.yearlyTotal) || other.yearlyTotal == _this.yearlyTotal));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is YearSummary&&(identical(other.target, _this.target) || other.target == _this.target)&&(identical(other.year, _this.year) || other.year == _this.year)&&const DeepCollectionEquality().equals(other.weekdayFiveMinuteObservation, _this.weekdayFiveMinuteObservation)&&const DeepCollectionEquality().equals(other.weekendFiveMinuteObservation, _this.weekendFiveMinuteObservation)&&const DeepCollectionEquality().equals(other.dailyTotals, _this.dailyTotals)&&const DeepCollectionEquality().equals(other.monthlyTotals, _this.monthlyTotals)&&(identical(other.yearlyTotal, _this.yearlyTotal) || other.yearlyTotal == _this.yearlyTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as YearSummary;
-  return Object.hash(runtimeType,_this.year,const DeepCollectionEquality().hash(_this.weekdayFiveMinuteObservation),const DeepCollectionEquality().hash(_this.weekendFiveMinuteObservation),const DeepCollectionEquality().hash(_this.dailyTotals),const DeepCollectionEquality().hash(_this.monthlyTotals),_this.yearlyTotal);
+  return Object.hash(runtimeType,_this.target,_this.year,const DeepCollectionEquality().hash(_this.weekdayFiveMinuteObservation),const DeepCollectionEquality().hash(_this.weekendFiveMinuteObservation),const DeepCollectionEquality().hash(_this.dailyTotals),const DeepCollectionEquality().hash(_this.monthlyTotals),_this.yearlyTotal);
 }
 
 
@@ -61,7 +62,7 @@ abstract mixin class $YearSummaryCopyWith<$Res>  {
   factory $YearSummaryCopyWith(YearSummary value, $Res Function(YearSummary) _then) = _$YearSummaryCopyWithImpl;
 @useResult
 $Res call({
- int year,@ObservationSeriesConverter() ObservationSeries weekdayFiveMinuteObservation,@ObservationSeriesConverter() ObservationSeries weekendFiveMinuteObservation, List<Observation> dailyTotals, List<Observation> monthlyTotals, Observation yearlyTotal
+ Target target, int year,@ObservationSeriesConverter() ObservationSeries weekdayFiveMinuteObservation,@ObservationSeriesConverter() ObservationSeries weekendFiveMinuteObservation, List<Observation> dailyTotals, List<Observation> monthlyTotals, Observation yearlyTotal
 });
 
 
@@ -78,9 +79,10 @@ class _$YearSummaryCopyWithImpl<$Res>
 
 /// Create a copy of YearSummary
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? year = null,Object? weekdayFiveMinuteObservation = null,Object? weekendFiveMinuteObservation = null,Object? dailyTotals = null,Object? monthlyTotals = null,Object? yearlyTotal = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? target = null,Object? year = null,Object? weekdayFiveMinuteObservation = null,Object? weekendFiveMinuteObservation = null,Object? dailyTotals = null,Object? monthlyTotals = null,Object? yearlyTotal = null,}) {
   return _then(YearSummary(
-year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
+target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
+as Target,year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
 as int,weekdayFiveMinuteObservation: null == weekdayFiveMinuteObservation ? _self.weekdayFiveMinuteObservation : weekdayFiveMinuteObservation // ignore: cast_nullable_to_non_nullable
 as ObservationSeries,weekendFiveMinuteObservation: null == weekendFiveMinuteObservation ? _self.weekendFiveMinuteObservation : weekendFiveMinuteObservation // ignore: cast_nullable_to_non_nullable
 as ObservationSeries,dailyTotals: null == dailyTotals ? _self.dailyTotals : dailyTotals // ignore: cast_nullable_to_non_nullable
@@ -177,10 +179,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int year, @ObservationSeriesConverter()  ObservationSeries weekdayFiveMinuteObservation, @ObservationSeriesConverter()  ObservationSeries weekendFiveMinuteObservation,  List<Observation> dailyTotals,  List<Observation> monthlyTotals,  Observation yearlyTotal)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Target target,  int year, @ObservationSeriesConverter()  ObservationSeries weekdayFiveMinuteObservation, @ObservationSeriesConverter()  ObservationSeries weekendFiveMinuteObservation,  List<Observation> dailyTotals,  List<Observation> monthlyTotals,  Observation yearlyTotal)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _YearSummary() when $default != null:
-return $default(_that.year,_that.weekdayFiveMinuteObservation,_that.weekendFiveMinuteObservation,_that.dailyTotals,_that.monthlyTotals,_that.yearlyTotal);case _:
+return $default(_that.target,_that.year,_that.weekdayFiveMinuteObservation,_that.weekendFiveMinuteObservation,_that.dailyTotals,_that.monthlyTotals,_that.yearlyTotal);case _:
   return orElse();
 
 }
@@ -198,10 +200,10 @@ return $default(_that.year,_that.weekdayFiveMinuteObservation,_that.weekendFiveM
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int year, @ObservationSeriesConverter()  ObservationSeries weekdayFiveMinuteObservation, @ObservationSeriesConverter()  ObservationSeries weekendFiveMinuteObservation,  List<Observation> dailyTotals,  List<Observation> monthlyTotals,  Observation yearlyTotal)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Target target,  int year, @ObservationSeriesConverter()  ObservationSeries weekdayFiveMinuteObservation, @ObservationSeriesConverter()  ObservationSeries weekendFiveMinuteObservation,  List<Observation> dailyTotals,  List<Observation> monthlyTotals,  Observation yearlyTotal)  $default,) {final _that = this;
 switch (_that) {
 case _YearSummary():
-return $default(_that.year,_that.weekdayFiveMinuteObservation,_that.weekendFiveMinuteObservation,_that.dailyTotals,_that.monthlyTotals,_that.yearlyTotal);}
+return $default(_that.target,_that.year,_that.weekdayFiveMinuteObservation,_that.weekendFiveMinuteObservation,_that.dailyTotals,_that.monthlyTotals,_that.yearlyTotal);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -215,10 +217,10 @@ return $default(_that.year,_that.weekdayFiveMinuteObservation,_that.weekendFiveM
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int year, @ObservationSeriesConverter()  ObservationSeries weekdayFiveMinuteObservation, @ObservationSeriesConverter()  ObservationSeries weekendFiveMinuteObservation,  List<Observation> dailyTotals,  List<Observation> monthlyTotals,  Observation yearlyTotal)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Target target,  int year, @ObservationSeriesConverter()  ObservationSeries weekdayFiveMinuteObservation, @ObservationSeriesConverter()  ObservationSeries weekendFiveMinuteObservation,  List<Observation> dailyTotals,  List<Observation> monthlyTotals,  Observation yearlyTotal)?  $default,) {final _that = this;
 switch (_that) {
 case _YearSummary() when $default != null:
-return $default(_that.year,_that.weekdayFiveMinuteObservation,_that.weekendFiveMinuteObservation,_that.dailyTotals,_that.monthlyTotals,_that.yearlyTotal);case _:
+return $default(_that.target,_that.year,_that.weekdayFiveMinuteObservation,_that.weekendFiveMinuteObservation,_that.dailyTotals,_that.monthlyTotals,_that.yearlyTotal);case _:
   return null;
 
 }
@@ -230,9 +232,11 @@ return $default(_that.year,_that.weekdayFiveMinuteObservation,_that.weekendFiveM
 @JsonSerializable()
 
 class _YearSummary extends YearSummary {
-  const _YearSummary({required this.year, @ObservationSeriesConverter() required this.weekdayFiveMinuteObservation, @ObservationSeriesConverter() required this.weekendFiveMinuteObservation, required  List<Observation> dailyTotals, required  List<Observation> monthlyTotals, required this.yearlyTotal}): _dailyTotals = dailyTotals,_monthlyTotals = monthlyTotals,super._();
+  const _YearSummary({required this.target, required this.year, @ObservationSeriesConverter() required this.weekdayFiveMinuteObservation, @ObservationSeriesConverter() required this.weekendFiveMinuteObservation, required  List<Observation> dailyTotals, required  List<Observation> monthlyTotals, required this.yearlyTotal}): _dailyTotals = dailyTotals,_monthlyTotals = monthlyTotals,super._();
   factory _YearSummary.fromJson(Map<String, dynamic> json) => _$YearSummaryFromJson(json);
 
+/// Target whose observations are represented by this summary.
+@override final  Target target;
 /// for example: year=2026
 @override final  int year;
 /// Typical weekday 5-minute profile for this year, averaged across the
@@ -283,13 +287,13 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _YearSummary&&(identical(other.year, year) || other.year == year)&&const DeepCollectionEquality().equals(other.weekdayFiveMinuteObservation, weekdayFiveMinuteObservation)&&const DeepCollectionEquality().equals(other.weekendFiveMinuteObservation, weekendFiveMinuteObservation)&&const DeepCollectionEquality().equals(other.dailyTotals, _dailyTotals)&&const DeepCollectionEquality().equals(other.monthlyTotals, _monthlyTotals)&&(identical(other.yearlyTotal, yearlyTotal) || other.yearlyTotal == yearlyTotal));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _YearSummary&&(identical(other.target, target) || other.target == target)&&(identical(other.year, year) || other.year == year)&&const DeepCollectionEquality().equals(other.weekdayFiveMinuteObservation, weekdayFiveMinuteObservation)&&const DeepCollectionEquality().equals(other.weekendFiveMinuteObservation, weekendFiveMinuteObservation)&&const DeepCollectionEquality().equals(other.dailyTotals, _dailyTotals)&&const DeepCollectionEquality().equals(other.monthlyTotals, _monthlyTotals)&&(identical(other.yearlyTotal, yearlyTotal) || other.yearlyTotal == yearlyTotal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,year,const DeepCollectionEquality().hash(weekdayFiveMinuteObservation),const DeepCollectionEquality().hash(weekendFiveMinuteObservation),const DeepCollectionEquality().hash(_dailyTotals),const DeepCollectionEquality().hash(_monthlyTotals),yearlyTotal);
+    return Object.hash(runtimeType,target,year,const DeepCollectionEquality().hash(weekdayFiveMinuteObservation),const DeepCollectionEquality().hash(weekendFiveMinuteObservation),const DeepCollectionEquality().hash(_dailyTotals),const DeepCollectionEquality().hash(_monthlyTotals),yearlyTotal);
 }
 
 
@@ -301,7 +305,7 @@ abstract mixin class _$YearSummaryCopyWith<$Res> implements $YearSummaryCopyWith
   factory _$YearSummaryCopyWith(_YearSummary value, $Res Function(_YearSummary) _then) = __$YearSummaryCopyWithImpl;
 @override @useResult
 $Res call({
- int year,@ObservationSeriesConverter() ObservationSeries weekdayFiveMinuteObservation,@ObservationSeriesConverter() ObservationSeries weekendFiveMinuteObservation, List<Observation> dailyTotals, List<Observation> monthlyTotals, Observation yearlyTotal
+ Target target, int year,@ObservationSeriesConverter() ObservationSeries weekdayFiveMinuteObservation,@ObservationSeriesConverter() ObservationSeries weekendFiveMinuteObservation, List<Observation> dailyTotals, List<Observation> monthlyTotals, Observation yearlyTotal
 });
 
 
@@ -318,9 +322,10 @@ class __$YearSummaryCopyWithImpl<$Res>
 
 /// Create a copy of YearSummary
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? year = null,Object? weekdayFiveMinuteObservation = null,Object? weekendFiveMinuteObservation = null,Object? dailyTotals = null,Object? monthlyTotals = null,Object? yearlyTotal = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? target = null,Object? year = null,Object? weekdayFiveMinuteObservation = null,Object? weekendFiveMinuteObservation = null,Object? dailyTotals = null,Object? monthlyTotals = null,Object? yearlyTotal = null,}) {
   return _then(_YearSummary(
-year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
+target: null == target ? _self.target : target // ignore: cast_nullable_to_non_nullable
+as Target,year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
 as int,weekdayFiveMinuteObservation: null == weekdayFiveMinuteObservation ? _self.weekdayFiveMinuteObservation : weekdayFiveMinuteObservation // ignore: cast_nullable_to_non_nullable
 as ObservationSeries,weekendFiveMinuteObservation: null == weekendFiveMinuteObservation ? _self.weekendFiveMinuteObservation : weekendFiveMinuteObservation // ignore: cast_nullable_to_non_nullable
 as ObservationSeries,dailyTotals: null == dailyTotals ? _self._dailyTotals : dailyTotals // ignore: cast_nullable_to_non_nullable

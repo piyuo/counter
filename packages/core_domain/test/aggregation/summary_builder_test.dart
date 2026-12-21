@@ -16,6 +16,7 @@ Observation _fiveMinute({
   List<AreaActivity> areas = const [],
 }) {
   return Observation(
+    target: Target.people,
     granularity: ObservationGranularity.minutes5,
     year: year,
     month: month,
@@ -77,6 +78,20 @@ void main() {
       expect(summary.monthlyTotal.day, -1);
       expect(summary.monthlyTotal.frameCount, 80);
       expect(summary.monthlyTotal.expectedSeconds, 31 * 86400);
+    });
+
+    test('rejects source days with different targets', () {
+      final people = _day(summaryBuilder, 1, 1, [10]);
+      final vehicle = summaryBuilder.createDaySummary(
+        _fiveMinute(
+          month: 1,
+          day: 2,
+          minute: 0,
+          frameCount: 20,
+        ).copyWith(target: Target.vehicle),
+      );
+
+      expect(() => summaryBuilder.createMonthSummary([people, vehicle]), throwsArgumentError);
     });
 
     test('derives typical event metrics from sums and sample counts', () {

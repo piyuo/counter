@@ -5,10 +5,12 @@ import 'package:core_domain/model/observation.dart';
 import 'package:core_domain/model/observation_series.dart';
 import 'package:core_domain/services/dashboard_metric_calculator.dart';
 import 'package:core_domain/services/dashboard_service.dart';
+import 'package:core_domain/state/models/detection_params.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Observation _observation(int hour, int minute, {required AreaActivity activity, int coveredSeconds = 300}) =>
     Observation(
+      target: Target.people,
       year: 2026,
       month: 10,
       day: 29,

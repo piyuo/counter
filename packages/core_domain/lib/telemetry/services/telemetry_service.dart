@@ -4,7 +4,7 @@
 
 import 'dart:async';
 
-import 'package:core_domain/model/observation_payload.dart';
+import 'package:core_domain/model/observation.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -13,8 +13,8 @@ import 'telemetry_transport.dart' as core_domain;
 part 'telemetry_service.g.dart';
 
 abstract class TelemetryService {
-  /// Adds [ObservationPayload] to the persistent queue.
-  Future<void> add(ObservationPayload observationPayload);
+  /// Adds [Observation] to the persistent queue.
+  Future<void> add(Observation observation);
 
   /// Current and future next scheduled upload times.
   ///
@@ -26,7 +26,7 @@ abstract class TelemetryService {
   /// Intended for explicit user-triggered resend actions from history views.
   /// This is a one-shot attempt and does not schedule automatic retries.
   /// Returns true when all payloads are uploaded successfully.
-  Future<bool> sendNow(List<ObservationPayload> payloads);
+  Future<bool> sendNow(List<Observation> observations);
 
   /// Runs one full upload pass: drains the queue in [UploadConfig.maxBatchSize]
   /// batches, Call on user press 'upload now' button.

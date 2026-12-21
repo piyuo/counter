@@ -7,6 +7,7 @@ part of 'observation.dart';
 // **************************************************************************
 
 _Observation _$ObservationFromJson(Map<String, dynamic> json) => _Observation(
+  target: $enumDecode(_$TargetEnumMap, json['target']),
   granularity:
       $enumDecodeNullable(
         _$ObservationGranularityEnumMap,
@@ -32,6 +33,7 @@ _Observation _$ObservationFromJson(Map<String, dynamic> json) => _Observation(
 
 Map<String, dynamic> _$ObservationToJson(_Observation instance) =>
     <String, dynamic>{
+      'target': _$TargetEnumMap[instance.target]!,
       'granularity': _$ObservationGranularityEnumMap[instance.granularity]!,
       'year': instance.year,
       'month': instance.month,
@@ -45,6 +47,8 @@ Map<String, dynamic> _$ObservationToJson(_Observation instance) =>
       'frameCount': instance.frameCount,
       'isWeekend': ?instance.weekendOverride,
     };
+
+const _$TargetEnumMap = {Target.people: 'people', Target.vehicle: 'vehicle'};
 
 const _$ObservationGranularityEnumMap = {
   ObservationGranularity.minutes5: 'minutes5',

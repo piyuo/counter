@@ -10,20 +10,18 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'analytics_notifier.g.dart';
 
+typedef _MonthSummaryResult = ({core_domain.MonthSummary? summary, bool sourceDataReadable});
+
 @Riverpod(keepAlive: true)
-class AnalyticsNotifier extends _$AnalyticsNotifier
-    implements core_domain.AnalyticsService {
-  AnalyticsNotifier({
-    AppDatabaseFun? databaseFactory,
-    DateTime Function()? nowProvider,
-  }) : _databaseFactory = databaseFactory ?? AppDatabase.dbFactory,
-       _nowProvider = nowProvider ?? DateTime.now;
+class AnalyticsNotifier extends _$AnalyticsNotifier implements core_domain.AnalyticsService {
+  AnalyticsNotifier({AppDatabaseFun? databaseFactory, DateTime Function()? nowProvider})
+    : _databaseFactory = databaseFactory ?? AppDatabase.dbFactory,
+      _nowProvider = nowProvider ?? DateTime.now;
 
   final AppDatabaseFun _databaseFactory;
   final DateTime Function() _nowProvider;
-  final core_domain.SummaryBuilder _summaryBuilder =
-      const core_domain.SummaryBuilder();
-  String? _todaySummaryBusinessDate;
+  final core_domain.SummaryBuilder _summaryBuilder = const core_domain.SummaryBuilder();
+  String? _todaySummaryKey;
   core_domain.DaySummary? _todaySummary;
   int _todaySummaryGeneration = 0;
 
@@ -34,64 +32,77 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
 
   @override
   Future<void> add(core_domain.Observation observation) async {
-    assert(
-      observation.granularity == core_domain.ObservationGranularity.minutes5,
-      'AnalyticsNotifier accepts only minutes5 observations',
-    );
+    if (observation.granularity != core_domain.ObservationGranularity.minutes5) {
+      throw ArgumentError.value(observation.granularity, 'observation', 'must be a minutes5 observation');
+    }
     final db = _databaseFactory();
     if (db == null) throw StateError('AppDatabase is not available');
 
     final businessDate = observation.businessDate;
-    final existing = await (db.select(
-      db.dayFile,
-    )..where((row) => row.businessDate.equals(businessDate))).getSingleOrNull();
-    final saved = existing == null
-        ? null
-        : _tryDecodeDay(existing.data, businessDate);
+    final persisted = await db.transaction(() async {
+      final existing =
+          await (db.select(db.dayFile)
+                ..where((row) => row.businessDate.equals(businessDate))
+                ..where((row) => row.target.equals(observation.target.name)))
+              .getSingleOrNull();
+      final saved = existing == null ? null : _tryDecodeDay(existing.data, businessDate, observation.target);
+      if (existing != null && saved == null) {
+        throw FormatException(
+          'Cannot add an observation because DayFile $businessDate/${observation.target.name} is unreadable',
+        );
+      }
 
-    final updated = saved == null
-        ? _summaryBuilder.createDaySummary(observation)
-        : _summaryBuilder.addObservationToDay(saved, observation);
-    if (identical(updated, saved)) return; // duplicate, keep the first one
+      if (saved?.fiveMinuteObservations.any((item) => item.timeKey == observation.timeKey) ?? false) {
+        return false;
+      }
 
-    final nowMs = _nowProvider().toUtc().millisecondsSinceEpoch;
-    final data = Uint8List.fromList(
-      GZipCodec(level: ZLibOption.maxLevel)
-          .encode(utf8.encode(jsonEncode(updated.toJson()))),
-    );
+      final updated = saved == null
+          ? _summaryBuilder.createDaySummary(observation)
+          : _summaryBuilder.addObservationToDay(saved, observation);
+      if (identical(updated, saved)) return false;
 
-    if (existing == null) {
-      await db
-          .into(db.dayFile)
-          .insert(
-            DayFileCompanion.insert(
-              businessDate: businessDate,
-              year: observation.year,
-              month: observation.month,
-              day: observation.day,
-              data: data,
-              schemaVersion: core_domain.kSchemaVersion,
-              createdAtMs: nowMs,
-              updatedAtMs: nowMs,
-            ),
-          );
-    } else {
-      await (db.update(
-        db.dayFile,
-      )..where((row) => row.businessDate.equals(businessDate))).write(
-        DayFileCompanion(
-          data: Value(data),
-          schemaVersion: const Value(core_domain.kSchemaVersion),
-          updatedAtMs: Value(nowMs),
-        ),
+      final nowMs = _nowProvider().toUtc().millisecondsSinceEpoch;
+      final data = Uint8List.fromList(
+        GZipCodec(level: ZLibOption.maxLevel).encode(utf8.encode(jsonEncode(updated.toJson()))),
       );
-    }
+
+      if (existing == null) {
+        await db
+            .into(db.dayFile)
+            .insert(
+              DayFileCompanion.insert(
+                businessDate: businessDate,
+                year: observation.year,
+                month: observation.month,
+                day: observation.day,
+                target: observation.target.name,
+                data: data,
+                schemaVersion: core_domain.kObservationStorageSchemaVersion,
+                createdAtMs: nowMs,
+                updatedAtMs: nowMs,
+              ),
+            );
+      } else {
+        await (db.update(db.dayFile)
+              ..where((row) => row.businessDate.equals(businessDate))
+              ..where((row) => row.target.equals(observation.target.name)))
+            .write(
+              DayFileCompanion(
+                data: Value(data),
+                schemaVersion: const Value(core_domain.kObservationStorageSchemaVersion),
+                updatedAtMs: Value(nowMs),
+              ),
+            );
+      }
+      return true;
+    });
+    if (!persisted) return;
 
     _invalidateTodaySummary();
     state = state.copyWith(lastUpdatedUtc: _nowProvider().toUtc());
   }
 
-  core_domain.DaySummary? _tryDecodeDay(Uint8List data, String businessDate) {
+  core_domain.DaySummary? _tryDecodeDay(Uint8List data, String businessDate, core_domain.Target target) {
     try {
       final decoded = jsonDecode(utf8.decode(GZipCodec().decode(data)));
       if (decoded is! Map<String, dynamic>) {
@@ -99,15 +110,15 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
       }
       final summary = core_domain.DaySummary.fromJson(decoded);
       if (summary.businessDate != businessDate) {
-        throw FormatException(
-          'DaySummary data date ${summary.businessDate} does not match its key',
-        );
+        throw FormatException('DaySummary data date ${summary.businessDate} does not match its key');
       }
+      if (summary.target != target) {
+        throw FormatException('DaySummary target ${summary.target.name} does not match its key');
+      }
+      _summaryBuilder.validateDaySummary(summary);
       return summary;
     } catch (error) {
-      appkit.logDebug(
-        '[AnalyticsNotifier] Invalid DaySummary for $businessDate: $error',
-      );
+      appkit.logDebug('[AnalyticsNotifier] Invalid DaySummary for $businessDate: $error');
       return null;
     }
   }
@@ -117,33 +128,20 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
   /// Returns the day summary if it exists, or `null` if no summary is available
   /// for the given business date.
   @override
-  Future<core_domain.DaySummary?> getDaySummary(
-    int year,
-    int month,
-    int day,
-  ) async {
+  Future<core_domain.DaySummary?> getDaySummary(int year, int month, int day, core_domain.Target target) async {
     _validateYear(year);
     if (month < 1 || month > 12) {
       throw ArgumentError.value(month, 'month', 'must be between 1 and 12');
     }
     final date = DateTime.utc(year, month, day);
-    if (day < 1 ||
-        date.year != year ||
-        date.month != month ||
-        date.day != day) {
-      throw ArgumentError.value(
-        day,
-        'day',
-        'must be valid for the specified month and year',
-      );
+    if (day < 1 || date.year != year || date.month != month || date.day != day) {
+      throw ArgumentError.value(day, 'day', 'must be valid for the specified month and year');
     }
     final businessDate = _formatBusinessDate(year, month, day);
+    final summaryKey = '$businessDate/${target.name}';
     final now = _nowProvider();
-    final isToday =
-        businessDate == _formatBusinessDate(now.year, now.month, now.day);
-    if (isToday &&
-        _todaySummary != null &&
-        _todaySummaryBusinessDate == businessDate) {
+    final isToday = businessDate == _formatBusinessDate(now.year, now.month, now.day);
+    if (isToday && _todaySummary != null && _todaySummaryKey == summaryKey) {
       return _todaySummary;
     }
     final cacheGeneration = _todaySummaryGeneration;
@@ -154,47 +152,34 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
         await (db.select(db.dayFile)
               ..where((dayFile) => dayFile.year.equals(year))
               ..where((dayFile) => dayFile.month.equals(month))
-              ..where((dayFile) => dayFile.day.equals(day)))
+              ..where((dayFile) => dayFile.day.equals(day))
+              ..where((dayFile) => dayFile.target.equals(target.name)))
             .getSingleOrNull();
     if (row == null) return null;
-
-    try {
-      final json = utf8.decode(GZipCodec().decode(row.data));
-      final decoded = jsonDecode(json);
-      if (decoded is! Map<String, dynamic>) {
-        throw FormatException('DayFile data must be a JSON object');
-      }
-      final summary = core_domain.DaySummary.fromJson(decoded);
-      if (summary.businessDate != businessDate) {
-        throw FormatException(
-          'DayFile data date ${summary.businessDate} does not match its key',
-        );
-      }
-      if (isToday && cacheGeneration == _todaySummaryGeneration) {
-        _cacheTodaySummary(businessDate, summary);
-      }
-      return summary;
-    } catch (error) {
-      appkit.logDebug(
-        '[AnalyticsNotifier] Unable to read DayFile for $businessDate: $error',
-      );
-      return null;
+    final summary = _tryDecodeDay(row.data, businessDate, target);
+    if (summary != null && isToday && cacheGeneration == _todaySummaryGeneration) {
+      _cacheTodaySummary(summaryKey, summary);
     }
+    return summary;
   }
 
-  void _cacheTodaySummary(String businessDate, core_domain.DaySummary summary) {
-    _todaySummaryBusinessDate = businessDate;
+  void _cacheTodaySummary(String cacheKey, core_domain.DaySummary summary) {
+    _todaySummaryKey = cacheKey;
     _todaySummary = summary;
   }
 
   void _invalidateTodaySummary() {
     _todaySummaryGeneration++;
-    _todaySummaryBusinessDate = null;
+    _todaySummaryKey = null;
     _todaySummary = null;
   }
 
   @override
-  Future<core_domain.MonthSummary?> getMonthSummary(int year, int month) async {
+  Future<core_domain.MonthSummary?> getMonthSummary(int year, int month, core_domain.Target target) async {
+    return (await _getMonthSummaryResult(year, month, target)).summary;
+  }
+
+  Future<_MonthSummaryResult> _getMonthSummaryResult(int year, int month, core_domain.Target target) async {
     _validateYear(year);
     if (month < 1 || month > 12) {
       throw ArgumentError.value(month, 'month', 'must be between 1 and 12');
@@ -202,15 +187,17 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
     final businessMonth = _formatBusinessMonth(year, month);
 
     final db = _databaseFactory();
-    if (db == null) return null;
+    if (db == null) return (summary: null, sourceDataReadable: true);
     final now = _nowProvider();
     final isCurrentMonth = year == now.year && month == now.month;
+    var unreadableSavedSummary = false;
 
     if (!isCurrentMonth) {
       final saved =
           await (db.select(db.monthFile)
                 ..where((row) => row.year.equals(year))
-                ..where((row) => row.month.equals(month)))
+                ..where((row) => row.month.equals(month))
+                ..where((row) => row.target.equals(target.name)))
               .getSingleOrNull();
       if (saved != null) {
         try {
@@ -221,15 +208,16 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
           }
           final summary = core_domain.MonthSummary.fromJson(decoded);
           if (summary.businessDate != businessMonth) {
-            throw FormatException(
-              'MonthFile data date ${summary.businessDate} does not match its key',
-            );
+            throw FormatException('MonthFile data date ${summary.businessDate} does not match its key');
           }
-          return summary;
+          if (summary.target != target) {
+            throw FormatException('MonthFile target ${summary.target.name} does not match its key');
+          }
+          _summaryBuilder.validateMonthSummary(summary);
+          return (summary: summary, sourceDataReadable: true);
         } catch (error) {
-          appkit.logDebug(
-            '[AnalyticsNotifier] Unable to read MonthFile for $businessMonth: $error',
-          );
+          unreadableSavedSummary = true;
+          appkit.logDebug('[AnalyticsNotifier] Unable to read MonthFile for $businessMonth: $error');
         }
       }
     }
@@ -238,42 +226,33 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
         await (db.select(db.dayFile)
               ..where((row) => row.year.equals(year))
               ..where((row) => row.month.equals(month))
+              ..where((row) => row.target.equals(target.name))
               ..orderBy([(row) => OrderingTerm.asc(row.day)]))
             .get();
     final days = <core_domain.DaySummary>[];
+    var sourceDataReadable = true;
     for (final row in dayRows) {
-      try {
-        final json = utf8.decode(GZipCodec().decode(row.data));
-        final decoded = jsonDecode(json);
-        if (decoded is! Map<String, dynamic>) {
-          throw FormatException('DayFile data must be a JSON object');
-        }
-        final summary = core_domain.DaySummary.fromJson(decoded);
-        if (summary.businessDate != row.businessDate) {
-          throw FormatException(
-            'DayFile data date ${summary.businessDate} does not match its key',
-          );
-        }
+      final summary = _tryDecodeDay(row.data, row.businessDate, target);
+      if (summary == null) {
+        sourceDataReadable = false;
+      } else {
         days.add(summary);
-      } catch (error) {
-        appkit.logDebug(
-          '[AnalyticsNotifier] Unable to read DayFile for ${row.businessDate}: $error',
-        );
       }
     }
-    if (days.isEmpty) return null;
+    if (days.isEmpty) {
+      return (summary: null, sourceDataReadable: sourceDataReadable && !unreadableSavedSummary);
+    }
 
     final summary = _summaryBuilder.createMonthSummary(days);
-    if (!isCurrentMonth) {
+    if (!isCurrentMonth && sourceDataReadable) {
       final nowMs = now.toUtc().millisecondsSinceEpoch;
       final encodedJson = jsonEncode(summary.toJson());
-      final encodedData = Uint8List.fromList(
-        GZipCodec(level: ZLibOption.maxLevel).encode(utf8.encode(encodedJson)),
-      );
+      final encodedData = Uint8List.fromList(GZipCodec(level: ZLibOption.maxLevel).encode(utf8.encode(encodedJson)));
       final existing =
           await (db.select(db.monthFile)
                 ..where((row) => row.year.equals(year))
-                ..where((row) => row.month.equals(month)))
+                ..where((row) => row.month.equals(month))
+                ..where((row) => row.target.equals(target.name)))
               .getSingleOrNull();
       if (existing == null) {
         await db
@@ -283,8 +262,9 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
                 businessDate: businessMonth,
                 year: year,
                 month: month,
+                target: target.name,
                 data: encodedData,
-                schemaVersion: core_domain.kSchemaVersion,
+                schemaVersion: core_domain.kObservationStorageSchemaVersion,
                 createdAtMs: nowMs,
                 updatedAtMs: nowMs,
               ),
@@ -293,21 +273,22 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
         /// Update existing month file with new data, the exists one may have format issues
         await (db.update(db.monthFile)
               ..where((row) => row.year.equals(year))
-              ..where((row) => row.month.equals(month)))
+              ..where((row) => row.month.equals(month))
+              ..where((row) => row.target.equals(target.name)))
             .write(
               MonthFileCompanion(
                 data: Value(encodedData),
-                schemaVersion: Value(core_domain.kSchemaVersion),
+                schemaVersion: Value(core_domain.kObservationStorageSchemaVersion),
                 updatedAtMs: Value(nowMs),
               ),
             );
       }
     }
-    return summary;
+    return (summary: summary, sourceDataReadable: sourceDataReadable);
   }
 
   @override
-  Future<core_domain.YearSummary?> getYearSummary(int year) async {
+  Future<core_domain.YearSummary?> getYearSummary(int year, core_domain.Target target) async {
     _validateYear(year);
     final businessYear = _formatBusinessYear(year);
     final db = _databaseFactory();
@@ -316,16 +297,13 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
     final isCurrentYear = year == now.year;
 
     if (!isCurrentYear) {
-      final saved = await (db.select(
-        db.yearFile,
-      )..where((row) => row.year.equals(year))).getSingleOrNull();
+      final saved =
+          await (db.select(db.yearFile)
+                ..where((row) => row.year.equals(year))
+                ..where((row) => row.target.equals(target.name)))
+              .getSingleOrNull();
       if (saved != null) {
         try {
-          if (saved.schemaVersion != core_domain.kSchemaVersion) {
-            throw FormatException(
-              'Unsupported YearFile schema version ${saved.schemaVersion}',
-            );
-          }
           final json = utf8.decode(GZipCodec().decode(saved.data));
           final decoded = jsonDecode(json);
           if (decoded is! Map<String, dynamic>) {
@@ -333,36 +311,39 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
           }
           final summary = core_domain.YearSummary.fromJson(decoded);
           if (summary.businessDate != businessYear) {
-            throw FormatException(
-              'YearFile data date ${summary.businessDate} does not match its key',
-            );
+            throw FormatException('YearFile data date ${summary.businessDate} does not match its key');
           }
+          if (summary.target != target) {
+            throw FormatException('YearFile target ${summary.target.name} does not match its key');
+          }
+          _summaryBuilder.validateYearSummary(summary);
           return summary;
         } catch (error) {
-          appkit.logDebug(
-            '[AnalyticsNotifier] Unable to read YearFile for $businessYear: $error',
-          );
+          appkit.logDebug('[AnalyticsNotifier] Unable to read YearFile for $businessYear: $error');
         }
       }
     }
 
     final months = <core_domain.MonthSummary>[];
+    var sourceDataReadable = true;
     for (var month = 1; month <= 12; month++) {
-      final monthSummary = await getMonthSummary(year, month);
+      final result = await _getMonthSummaryResult(year, month, target);
+      sourceDataReadable = sourceDataReadable && result.sourceDataReadable;
+      final monthSummary = result.summary;
       if (monthSummary != null) months.add(monthSummary);
     }
     if (months.isEmpty) return null;
 
     final summary = _summaryBuilder.createYearSummary(months);
-    if (!isCurrentYear) {
+    if (!isCurrentYear && sourceDataReadable) {
       final nowMs = now.toUtc().millisecondsSinceEpoch;
       final encodedJson = jsonEncode(summary.toJson());
-      final encodedData = Uint8List.fromList(
-        GZipCodec(level: ZLibOption.maxLevel).encode(utf8.encode(encodedJson)),
-      );
-      final existing = await (db.select(
-        db.yearFile,
-      )..where((row) => row.year.equals(year))).getSingleOrNull();
+      final encodedData = Uint8List.fromList(GZipCodec(level: ZLibOption.maxLevel).encode(utf8.encode(encodedJson)));
+      final existing =
+          await (db.select(db.yearFile)
+                ..where((row) => row.year.equals(year))
+                ..where((row) => row.target.equals(target.name)))
+              .getSingleOrNull();
       if (existing == null) {
         await db
             .into(db.yearFile)
@@ -370,22 +351,24 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
               YearFileCompanion.insert(
                 businessDate: businessYear,
                 year: year,
+                target: target.name,
                 data: encodedData,
-                schemaVersion: core_domain.kSchemaVersion,
+                schemaVersion: core_domain.kObservationStorageSchemaVersion,
                 createdAtMs: nowMs,
                 updatedAtMs: nowMs,
               ),
             );
       } else {
-        await (db.update(
-          db.yearFile,
-        )..where((row) => row.year.equals(year))).write(
-          YearFileCompanion(
-            data: Value(encodedData),
-            schemaVersion: Value(core_domain.kSchemaVersion),
-            updatedAtMs: Value(nowMs),
-          ),
-        );
+        await (db.update(db.yearFile)
+              ..where((row) => row.year.equals(year))
+              ..where((row) => row.target.equals(target.name)))
+            .write(
+              YearFileCompanion(
+                data: Value(encodedData),
+                schemaVersion: Value(core_domain.kObservationStorageSchemaVersion),
+                updatedAtMs: Value(nowMs),
+              ),
+            );
       }
     }
     return summary;
@@ -394,18 +377,13 @@ class AnalyticsNotifier extends _$AnalyticsNotifier
 
 void _validateYear(int year) {
   if (year < 1000 || year > 9999) {
-    throw ArgumentError.value(
-      year,
-      'year',
-      'must be a four-digit business year',
-    );
+    throw ArgumentError.value(year, 'year', 'must be a four-digit business year');
   }
 }
 
 String _formatBusinessYear(int year) => year.toString().padLeft(4, '0');
 
-String _formatBusinessMonth(int year, int month) =>
-    '${_formatBusinessYear(year)}-${month.toString().padLeft(2, '0')}';
+String _formatBusinessMonth(int year, int month) => '${_formatBusinessYear(year)}-${month.toString().padLeft(2, '0')}';
 
 String _formatBusinessDate(int year, int month, int day) =>
     '${_formatBusinessMonth(year, month)}-${day.toString().padLeft(2, '0')}';

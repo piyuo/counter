@@ -20,6 +20,7 @@ core_domain.Observation _observation(
   core_domain.ObservationGranularity granularity = core_domain.ObservationGranularity.minutes5,
 }) {
   return core_domain.Observation(
+    target: core_domain.Target.people,
     granularity: granularity,
     year: date.year,
     month: date.month,
@@ -41,6 +42,7 @@ ObservationSeries _series(DateTime date, int firstFrameCount) {
 
 core_domain.DaySummary _daySummary(DateTime date, int firstFrameCount) {
   return core_domain.DaySummary(
+    target: core_domain.Target.people,
     year: date.year,
     month: date.month,
     day: date.day,
@@ -58,6 +60,7 @@ core_domain.DaySummary _daySummary(DateTime date, int firstFrameCount) {
 
 core_domain.DaySummary _daySummaryWithObservations(DateTime date, List<core_domain.Observation> observations) {
   return core_domain.DaySummary(
+    target: core_domain.Target.people,
     year: date.year,
     month: date.month,
     day: date.day,
@@ -77,7 +80,11 @@ void main() {
   test('build starts with an empty state for today and compares to yesterday', () {
     final now = DateTime(2026, 10, 26, 11, 37);
     final container = ProviderContainer(
-      overrides: [insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now))],
+      overrides: [
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
+      ],
     );
     addTearDown(container.dispose);
 
@@ -100,6 +107,7 @@ void main() {
     final weekdaySeries = _series(now, 40);
     final weekendSeries = _series(DateTime(2026, 10, 25), 50);
     final monthSummary = core_domain.MonthSummary(
+      target: core_domain.Target.people,
       year: 2026,
       month: 9,
       weekdayFiveMinuteObservation: weekdaySeries,
@@ -115,6 +123,7 @@ void main() {
       ),
     );
     final yearSummary = core_domain.YearSummary(
+      target: core_domain.Target.people,
       year: 2025,
       weekdayFiveMinuteObservation: weekdaySeries,
       weekendFiveMinuteObservation: weekendSeries,
@@ -138,7 +147,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => _FakeObservationNotifier(liveObservation)),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -204,6 +215,7 @@ void main() {
     final analytics = _FakeAnalyticsService(
       daySummaries: {'2026-10-26': today, '2026-10-25': yesterday, '2026-10-19': lastWeek},
       monthSummary: core_domain.MonthSummary(
+        target: core_domain.Target.people,
         year: 2026,
         month: 9,
         weekdayFiveMinuteObservation: weekdaySeries,
@@ -219,6 +231,7 @@ void main() {
         ),
       ),
       yearSummary: core_domain.YearSummary(
+        target: core_domain.Target.people,
         year: 2025,
         weekdayFiveMinuteObservation: weekdaySeries,
         weekendFiveMinuteObservation: weekendSeries,
@@ -238,7 +251,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => _FakeObservationNotifier(liveObservation)),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -286,7 +301,9 @@ void main() {
         observation.observationProvider.overrideWith(
           () => _FakeObservationNotifier(_observation(now, hour: 11, minute: 35, frameCount: 99)),
         ),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -313,7 +330,9 @@ void main() {
         observation.observationProvider.overrideWith(
           () => _FakeObservationNotifier(_observation(now, hour: 11, minute: 35, frameCount: 99)),
         ),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -335,6 +354,7 @@ void main() {
     final analytics = _FakeAnalyticsService(
       daySummaries: {},
       monthSummary: core_domain.MonthSummary(
+        target: core_domain.Target.people,
         year: 2026,
         month: 9,
         weekdayFiveMinuteObservation: weekdaySeries,
@@ -350,6 +370,7 @@ void main() {
         ),
       ),
       yearSummary: core_domain.YearSummary(
+        target: core_domain.Target.people,
         year: 2025,
         weekdayFiveMinuteObservation: weekdaySeries,
         weekendFiveMinuteObservation: weekendSeries,
@@ -367,7 +388,9 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -383,6 +406,7 @@ void main() {
     final analytics = _FakeAnalyticsService(
       daySummaries: {},
       monthSummary: core_domain.MonthSummary(
+        target: core_domain.Target.people,
         year: 2026,
         month: 9,
         weekdayFiveMinuteObservation: series,
@@ -398,6 +422,7 @@ void main() {
         ),
       ),
       yearSummary: core_domain.YearSummary(
+        target: core_domain.Target.people,
         year: 2025,
         weekdayFiveMinuteObservation: series,
         weekendFiveMinuteObservation: series,
@@ -415,7 +440,9 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -455,6 +482,7 @@ void main() {
     final now = DateTime(2026, 10, 26, 11, 37);
     final series = _series(now, 40);
     final monthSummary = core_domain.MonthSummary(
+      target: core_domain.Target.people,
       year: 2026,
       month: 9,
       weekdayFiveMinuteObservation: series,
@@ -475,7 +503,7 @@ void main() {
       daySummaries: {},
       monthSummary: null,
       yearSummary: null,
-      monthSummaryLoader: (_, _) async {
+      monthSummaryLoader: (_, _, _) async {
         attempts++;
         if (attempts == 1) return null;
         if (attempts == 2) return failedLoad.future;
@@ -485,7 +513,9 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -510,6 +540,7 @@ void main() {
     final newLoad = Completer<core_domain.MonthSummary?>();
     final series = _series(now, 40);
     final monthSummary = core_domain.MonthSummary(
+      target: core_domain.Target.people,
       year: 2026,
       month: 9,
       weekdayFiveMinuteObservation: series,
@@ -529,7 +560,7 @@ void main() {
       daySummaries: {},
       monthSummary: null,
       yearSummary: null,
-      monthSummaryLoader: (_, _) {
+      monthSummaryLoader: (_, _, _) {
         attempts++;
         return attempts == 1 ? oldLoad.future : newLoad.future;
       },
@@ -537,7 +568,9 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -576,7 +609,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => _FakeObservationNotifier(liveObservation)),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -615,6 +650,7 @@ void main() {
         }(),
     ];
     final todaySummary = core_domain.DaySummary(
+      target: core_domain.Target.people,
       year: now.year,
       month: now.month,
       day: now.day,
@@ -640,7 +676,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => liveNotifier),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -687,7 +725,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => liveNotifier),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -752,7 +792,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => liveNotifier),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -781,7 +823,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => liveNotifier),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -811,7 +855,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => liveNotifier),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -848,7 +894,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => liveNotifier),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -883,7 +931,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => liveNotifier),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -894,6 +944,7 @@ void main() {
     now = DateTime(2026, 10, 26, 14, 25);
     liveNotifier.emit(
       core_domain.Observation.missing(
+        target: core_domain.Target.people,
         year: now.year,
         month: now.month,
         day: now.day,
@@ -930,7 +981,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => liveNotifier),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -942,7 +995,10 @@ void main() {
     analytics.pendingDaySummaries.remove(dateKey);
     pendingToday.complete(initialSummary);
     await refreshDuringSave;
-    expect(notifier.state.todaySeries, fillSeriesHours(initialSummary.fiveMinuteObservations, now: now));
+    expect(
+      notifier.state.todaySeries,
+      fillSeriesHours(initialSummary.fiveMinuteObservations, now: now, target: core_domain.Target.people),
+    );
 
     await notifier.refresh();
 
@@ -954,6 +1010,7 @@ void main() {
     final delayedYesterday = Completer<core_domain.DaySummary?>();
     final weekdaySeries = _series(now, 40);
     final monthSummary = core_domain.MonthSummary(
+      target: core_domain.Target.people,
       year: 2026,
       month: 9,
       weekdayFiveMinuteObservation: weekdaySeries,
@@ -979,7 +1036,9 @@ void main() {
       overrides: [
         core_domain.analyticsServiceProvider.overrideWithValue(analytics),
         observation.observationProvider.overrideWith(() => _FakeObservationNotifier(liveObservation)),
-        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        insightProvider.overrideWith(
+          () => InsightNotifier(nowProvider: () => now, targetProvider: () => core_domain.Target.people),
+        ),
       ],
     );
     addTearDown(container.dispose);
@@ -1032,7 +1091,7 @@ class _FakeAnalyticsService implements core_domain.AnalyticsService {
   final core_domain.MonthSummary? monthSummary;
   final core_domain.YearSummary? yearSummary;
   final Map<String, Completer<core_domain.DaySummary?>> pendingDaySummaries;
-  final Future<core_domain.MonthSummary?> Function(int year, int month)? monthSummaryLoader;
+  final Future<core_domain.MonthSummary?> Function(int year, int month, core_domain.Target target)? monthSummaryLoader;
   final dayRequests = <String>[];
   final monthRequests = <String>[];
   final yearRequests = <int>[];
@@ -1041,7 +1100,12 @@ class _FakeAnalyticsService implements core_domain.AnalyticsService {
   Future<void> add(core_domain.Observation observation) async {}
 
   @override
-  Future<core_domain.DaySummary?> getDaySummary(int year, int month, int day) async {
+  Future<core_domain.DaySummary?> getDaySummary(
+    int year,
+    int month,
+    int day,
+    core_domain.Target target,
+  ) async {
     final key =
         '${year.toString().padLeft(4, '0')}-${month.toString().padLeft(2, '0')}-${day.toString().padLeft(2, '0')}';
     dayRequests.add(key);
@@ -1051,15 +1115,15 @@ class _FakeAnalyticsService implements core_domain.AnalyticsService {
   }
 
   @override
-  Future<core_domain.MonthSummary?> getMonthSummary(int year, int month) async {
+  Future<core_domain.MonthSummary?> getMonthSummary(int year, int month, core_domain.Target target) async {
     monthRequests.add('$year-${month.toString().padLeft(2, '0')}');
     final loader = monthSummaryLoader;
-    if (loader != null) return loader(year, month);
+    if (loader != null) return loader(year, month, target);
     return monthSummary;
   }
 
   @override
-  Future<core_domain.YearSummary?> getYearSummary(int year) async {
+  Future<core_domain.YearSummary?> getYearSummary(int year, core_domain.Target target) async {
     yearRequests.add(year);
     return yearSummary;
   }

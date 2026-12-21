@@ -2,9 +2,9 @@
 // 1. Observation derived date/time getters
 
 import 'package:core_domain/model/area_activity.dart';
-import 'package:core_domain/model/area_activity_payload.dart';
 import 'package:core_domain/model/observation.dart';
 import 'package:core_domain/model/observation_granularity.dart';
+import 'package:core_domain/state/models/detection_params.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Observation _observation({
@@ -16,6 +16,7 @@ Observation _observation({
   int minute = 0,
 }) {
   return Observation(
+    target: Target.people,
     granularity: granularity,
     year: year,
     month: month,
@@ -46,7 +47,14 @@ const _baseAreaMetrics = AreaActivity(
 void main() {
   group('Observation missing state', () {
     test('creates a missing five-minute observation', () {
-      final observation = Observation.missing(year: 2026, month: 8, day: 26, hour: 11, minute: 15);
+      final observation = Observation.missing(
+        target: Target.people,
+        year: 2026,
+        month: 8,
+        day: 26,
+        hour: 11,
+        minute: 15,
+      );
 
       expect(observation.granularity, ObservationGranularity.minutes5);
       expect(observation.year, 2026);
@@ -101,7 +109,7 @@ void main() {
       expect(hourly.isOngoing, isFalse);
     });
 
-    test('identifies weekends from the business-local date and payload', () {
+    test('identifies weekends from the business-local date', () {
       final friday = _observation(year: 2026, month: 8, day: 28);
       final saturday = _observation(year: 2026, month: 8, day: 29);
       final sunday = _observation(year: 2026, month: 8, day: 30);
@@ -109,8 +117,6 @@ void main() {
       expect(friday.isWeekend, isFalse);
       expect(saturday.isWeekend, isTrue);
       expect(sunday.isWeekend, isTrue);
-      expect(saturday.toPayload().isWeekend, isTrue);
-      expect(sunday.toPayload().isWeekend, isTrue);
     });
 
     test('derives expected seconds from granularity and calendar date', () {
@@ -123,6 +129,7 @@ void main() {
 
     test('derives confidence and coverage from sums and counts without serializing them', () {
       const observation = Observation(
+        target: Target.people,
         granularity: ObservationGranularity.minutes5,
         year: 2026,
         month: 1,
@@ -170,46 +177,9 @@ void main() {
       expect(metrics.presenceMeanSeconds, 0);
     });
 
-    test('converts area metrics to a payload with derived means', () {
-      const metrics = AreaActivity(
-        areaId: 2,
-        areaName: 'Lobby',
-        passBy: 1,
-        stagnant: 2,
-        entry: 3,
-        exit: 4,
-        appear: 5,
-        disappear: 6,
-        occupancySampleCount: 2,
-        occupancySum: 5,
-        occupancySumSquares: 13,
-        occupancyMax: 4,
-        occupancyLast: 3,
-        dwellSampleCount: 2,
-        dwellSumSeconds: 7,
-        dwellMaxSeconds: 5,
-        presenceSampleCount: 2,
-        presenceSumSeconds: 9,
-      );
-
-      final payload = metrics.toPayload();
-
-      expect(payload.areaId, 2);
-      expect(payload.areaName, 'Lobby');
-      expect(payload.passBy, 1);
-      expect(payload.stagnant, 2);
-      expect(payload.entry, 3);
-      expect(payload.exit, 4);
-      expect(payload.appear, 5);
-      expect(payload.disappear, 6);
-      expect(payload.occupancyMean, 2.5);
-      expect(payload.occupancyVariance, 0.25);
-      expect(payload.dwellMeanSeconds, 3.5);
-      expect(payload.presenceMeanSeconds, 4.5);
-    });
-
-    test('converts observations to payloads with converted area metrics', () {
+    test('serializes the canonical target and area metrics', () {
       const observation = Observation(
+        target: Target.vehicle,
         granularity: ObservationGranularity.hour,
         year: 2026,
         month: 8,
@@ -223,20 +193,20 @@ void main() {
         frameCount: 10,
       );
 
-      final payload = observation.toPayload();
+      final json = observation.toJson();
 
-      expect(payload.granularity, 'hour');
-      expect(payload.businessDate, '2026-08-26');
-      expect(payload.confidenceRatio, 0.75);
-      expect(payload.expectedSeconds, 3600);
-      expect(payload.coverageRatio, 0.5);
-      expect(payload.areas.single, isA<AreaActivityPayload>());
-      expect(payload.areas.single.occupancyMean, 3);
-      expect(payload.frameCount, 10);
+      expect(json['target'], 'vehicle');
+      expect(json['granularity'], 'hour');
+      expect(json['frameCount'], 10);
+      expect(
+        ((json['areas'] as List).single as AreaActivity).toJson(),
+        containsPair('occupancySum', 3),
+      );
     });
 
     test('reads sums and counts from JSON and derives convenience metrics', () {
       final observation = Observation.fromJson({
+        'target': 'people',
         'granularity': 'minutes5',
         'year': 2026,
         'month': 1,
@@ -267,6 +237,7 @@ void main() {
 
       final metrics = observation.areas.single;
       expect(observation.year, 2026);
+      expect(observation.target, Target.people);
       expect(observation.month, 1);
       expect(observation.day, 1);
       expect(observation.hour, 10);

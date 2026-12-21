@@ -19,13 +19,13 @@ class _StubQueue implements core_domain.TelemetryQueue {
   final _rows = <core_domain.QueuedObservation>[];
   int fetchReadyCalls = 0;
 
-  void seed(core_domain.ObservationPayload payload) {
-    _rows.add(core_domain.QueuedObservation(payload: payload, createdAtUtc: DateTime.utc(2099, 1, 1)));
+  void seed(core_domain.Observation observation) {
+    _rows.add(core_domain.QueuedObservation(observation: observation, createdAtUtc: DateTime.utc(2099, 1, 1)));
   }
 
   @override
-  Future<void> add(core_domain.ObservationPayload payload) async {
-    seed(payload);
+  Future<void> add(core_domain.Observation observation) async {
+    seed(observation);
   }
 
   @override
@@ -55,7 +55,7 @@ class _StubQueue implements core_domain.TelemetryQueue {
 
   @override
   Future<void> markUploadedBatch(List<int> observationIds) async {
-    _rows.removeWhere((row) => observationIds.contains(row.payload.id));
+    _rows.removeWhere((row) => observationIds.contains(row.observation.id));
   }
 
   @override
@@ -71,19 +71,6 @@ class _StubQueue implements core_domain.TelemetryQueue {
     _rows.clear();
     fetchReadyCalls = 0;
   }
-}
-
-class _StubSerializer implements core_domain.PayloadSerializer {
-  @override
-  String get contentType => 'application/json';
-
-  @override
-  List<int> serialize(
-    List<core_domain.ObservationPayload> observations, {
-    required String deviceId,
-    String? projectId,
-    String? assignId,
-  }) => [1, 2, 3];
 }
 
 class _NeverTransport implements core_domain.TelemetryTransport {
@@ -127,19 +114,16 @@ void main() {
   group('NativeTelemetryService', () {
     _StubQueue makeQueue() => _StubQueue();
 
-    core_domain.ObservationPayload makePayload() {
-      return core_domain.ObservationPayload(
-        granularity: 'minutes5',
+    core_domain.Observation makePayload() {
+      return core_domain.Observation(
+        target: core_domain.Target.people,
+        granularity: core_domain.ObservationGranularity.minutes5,
         year: 2026,
         month: 1,
         day: 1,
         hour: 0,
         minute: 0,
-        id: 202601010000,
-        businessDate: '2026-01-01',
         frameCount: 0,
-        confidenceRatio: 0,
-        expectedSeconds: 300,
         coveredSeconds: 0,
         areas: const [],
       );
@@ -164,7 +148,6 @@ void main() {
         uploadConfigResolver: () async => config?.config ?? const core_domain.UploadConfig(),
         sessionResolver: () async => config,
         queue: queue ?? makeQueue(),
-        serializer: _StubSerializer(),
         transport: transport ?? _NeverTransport(),
         nowProvider: nowProvider ?? DateTime.now,
       );
@@ -287,7 +270,6 @@ void main() {
         uploadConfigResolver: () async => core_domain.UploadConfig(wallClockCadenceMin: cadenceMin),
         sessionResolver: () async => makeRuntimeConfig(wallClockCadenceMin: cadenceMin),
         queue: makeQueue(),
-        serializer: _StubSerializer(),
         transport: _NeverTransport(),
         nowProvider: () => DateTime(2026, 1, 1, 1, 30),
       );
@@ -307,7 +289,6 @@ void main() {
         uploadConfigResolver: () async => core_domain.UploadConfig(wallClockCadenceMin: cadenceMin),
         sessionResolver: () async => makeRuntimeConfig(wallClockCadenceMin: cadenceMin),
         queue: makeQueue(),
-        serializer: _StubSerializer(),
         transport: _NeverTransport(),
         nowProvider: () => DateTime(2026, 1, 1, 1, 30),
       );

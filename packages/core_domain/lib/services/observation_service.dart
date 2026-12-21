@@ -29,6 +29,9 @@ abstract class ObservationService {
 
   /// Sets the threshold durations for stay and disappear events.
   void setThresholdSeconds({int? stagnantThresholdSeconds, int? disappearThresholdSeconds});
+
+  /// Resets the unfinished observation when the measured target changes.
+  void setTarget(core_domain.Target target);
 }
 
 @riverpod

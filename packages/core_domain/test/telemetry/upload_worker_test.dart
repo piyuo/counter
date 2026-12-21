@@ -3,24 +3,28 @@
 //  - UploadWorker — run(): no-op when configResolver returns null
 //  - UploadWorker — run(): prunes expired items before delivery
 //  - UploadWorker — run(): delivers a single batch and marks success
-//  - UploadWorker — run(): drains multiple batches until queue is empty
+//  - UploadWorker — run(): uploads ready observations and empties the queue
 //  - UploadWorker — run(): keeps failed items pending for later attempts
 //  - UploadWorker — run(): stops after first transport failure
 //  - UploadWorker — run(): groups payloads by business date
 //  - UploadWorker — run(): processes date groups in order
 //  - UploadWorker — run(): stops on first date group failure
-//  - UploadWorker — sendPayloadsDirect(): sends selected payloads immediately
+//  - UploadWorker — sendObservationDirect(): groups and sends selected observations
 //  - UploadWorker — status attributes: initial state, success, rejection, exception, discard
 
-import 'package:core_domain/model/observation_payload.dart';
+import 'dart:convert';
+
+import 'package:core_domain/model/area_activity.dart';
+import 'package:core_domain/model/observation.dart';
+import 'package:core_domain/model/observation_granularity.dart';
 import 'package:core_domain/state/models/data_server.dart';
+import 'package:core_domain/state/models/detection_params.dart';
 import 'package:core_domain/state/models/upload_config.dart';
 import 'package:core_domain/telemetry/models/queued_observation.dart';
 import 'package:core_domain/telemetry/models/telemetry_response.dart';
 import 'package:core_domain/telemetry/models/upload_log.dart';
 import 'package:core_domain/telemetry/models/upload_log_list.dart';
 import 'package:core_domain/telemetry/models/upload_session.dart';
-import 'package:core_domain/telemetry/services/payload_serializer.dart';
 import 'package:core_domain/telemetry/services/telemetry_queue.dart';
 import 'package:core_domain/telemetry/services/telemetry_transport.dart';
 import 'package:core_domain/telemetry/upload_worker.dart';
@@ -30,46 +34,47 @@ import 'package:flutter_test/flutter_test.dart';
 // Helpers
 // ---------------------------------------------------------------------------
 
-/// Creates a minimal [ObservationPayload] for the given integer business date.
-ObservationPayload _observation({int date = 20260101, int time = 0}) {
-  final year = date ~/ 10000;
+/// Creates a minimal [Observation] for the given integer business date.
+Observation _observation({
+  Target target = Target.people,
+  int date = 20260101,
+  int time = 0,
+  List<AreaActivity> areas = const [],
+}) {
   final month = date ~/ 100 % 100;
   final day = date % 100;
-  return ObservationPayload(
-    granularity: 'minutes5',
-    id: date * 10000 + time,
-    businessDate:
-        '${year.toString().padLeft(4, '0')}-${month.toString().padLeft(2, '0')}-${day.toString().padLeft(2, '0')}',
-    expectedSeconds: 300,
+  return Observation(
+    target: target,
+    granularity: ObservationGranularity.minutes5,
     year: date ~/ 10000,
     month: month,
     day: day,
     hour: time ~/ 100,
     minute: time % 100,
-    confidenceRatio: 0,
+    confidenceSampleCount: 0,
     coveredSeconds: 0,
-    areas: const [],
+    areas: areas,
     frameCount: 0,
   );
 }
 
 /// [createdAt] defaults to a far-future date (2099) so it is never pruned by
 /// [TelemetryQueue.pruneExpired] in tests that use [_config] defaults.
-QueuedObservation _pending(String testSeed, {DateTime? createdAt, ObservationPayload? payload}) {
+QueuedObservation _pending(String testSeed, {DateTime? createdAt, Observation? payload}) {
   final seedMinutes = testSeed.codeUnits.fold<int>(0, (total, unit) => total + unit) % 1440;
   final time = (seedMinutes ~/ 60) * 100 + seedMinutes % 60;
   return QueuedObservation(
-    payload: payload ?? _observation(time: time),
+    observation: payload ?? _observation(time: time),
     createdAtUtc: createdAt ?? DateTime.utc(2099, 1, 1),
   );
 }
 
-/// A persisted [UploadConfig] with small limits to keep tests concise.
+/// A default [UploadConfig] for worker tests.
 UploadConfig _deliveryConfig() => UploadConfig();
 
-UploadSession _config() => UploadSession(
+UploadSession _config({DataServer? dataServer}) => UploadSession(
   config: _deliveryConfig(),
-  dataServer: const DataServer.personalCustom(url: 'https://example.com/api'),
+  dataServer: dataServer ?? const DataServer.personalCustom(url: 'https://example.com/api'),
   deviceId: 'device-1',
   bearerToken: 'tok_test',
 );
@@ -88,8 +93,8 @@ class _StubQueue implements TelemetryQueue {
   void seed(QueuedObservation row) => _rows.add(row);
 
   @override
-  Future<void> add(ObservationPayload payload) async {
-    _rows.add(_pending(payload.id.toString(), payload: payload));
+  Future<void> add(Observation observation) async {
+    _rows.add(_pending(observation.id.toString(), payload: observation));
   }
 
   @override
@@ -135,7 +140,8 @@ class _StubQueue implements TelemetryQueue {
   @override
   Future<void> markUploadedBatch(List<int> ids) async {
     _successfulIds.addAll(ids);
-    _rows.removeWhere((p) => ids.contains(p.payload.id));
+    final idSet = ids.toSet();
+    _rows.removeWhere((p) => idSet.contains(p.observation.id));
   }
 
   @override
@@ -174,26 +180,6 @@ class _ThrowingTransport implements TelemetryTransport {
   }
 }
 
-class _StubSerializer implements PayloadSerializer {
-  final List<List<ObservationPayload>> serializedObservations = [];
-  String? lastDeviceId;
-
-  @override
-  String get contentType => 'application/json';
-
-  @override
-  List<int> serialize(
-    List<ObservationPayload> observations, {
-    required String deviceId,
-    String? projectId,
-    String? assignId,
-  }) {
-    serializedObservations.add(observations);
-    lastDeviceId = deviceId;
-    return [1, 2, 3];
-  }
-}
-
 class _StubTransport implements TelemetryTransport {
   int callCount = 0;
   bool shouldFail = false;
@@ -223,17 +209,12 @@ class _StubTransport implements TelemetryTransport {
 }
 
 /// Builds a [UploadWorker] with the given collaborators.
-UploadWorker _worker(
-  _StubQueue queue,
-  _StubSerializer serializer,
-  TelemetryTransport transport, {
-  UploadSession? config,
-}) => UploadWorker(
-  queue: queue,
-  serializer: serializer,
-  transport: transport,
-  sessionResolver: () async => config ?? _config(),
-);
+UploadWorker _worker(_StubQueue queue, TelemetryTransport transport, {UploadSession? config}) =>
+    UploadWorker(queue: queue, transport: transport, sessionResolver: () async => config ?? _config());
+
+Map<String, dynamic> _decodeBody(List<int> body) {
+  return jsonDecode(utf8.decode(body)) as Map<String, dynamic>;
+}
 
 // ---------------------------------------------------------------------------
 // Tests
@@ -241,7 +222,7 @@ UploadWorker _worker(
 
 void main() {
   group('UploadWorker.splitByDate', () {
-    final worker = _worker(_StubQueue(), _StubSerializer(), _StubTransport());
+    final worker = _worker(_StubQueue(), _StubTransport());
 
     test('returns no groups for empty input', () {
       expect(worker.splitByDate([]), isEmpty);
@@ -257,21 +238,44 @@ void main() {
 
       final groups = worker.splitByDate(items);
 
-      expect(groups.map((group) => group.map((item) => item.payload.id).toList()).toList(), [
-        [items[1].payload.id, items[3].payload.id],
-        [items[2].payload.id],
-        [items[0].payload.id],
+      expect(groups.map((group) => group.map((item) => item.observation.id).toList()).toList(), [
+        [items[1].observation.id, items[3].observation.id],
+        [items[2].observation.id],
+        [items[0].observation.id],
       ]);
     });
   });
 
   group('UploadWorker.deliverBatch', () {
-    test('serializes and sends the batch, then runs onSuccess', () async {
+    test('encodes and sends canonical JSON, then runs onSuccess', () async {
       final queue = _StubQueue();
-      final serializer = _StubSerializer();
       final transport = _StubTransport();
-      final worker = _worker(queue, serializer, transport);
-      final observations = [_observation(date: 20260101, time: 100)];
+      final worker = _worker(queue, transport);
+      final observations = [
+        _observation(
+          target: Target.people,
+          date: 20260101,
+          time: 100,
+          areas: const [
+            AreaActivity(
+              areaId: 1,
+              areaName: 'Entrée',
+              passBy: 2,
+              occupancySampleCount: 1,
+              occupancySum: 1,
+              occupancySumSquares: 1,
+              occupancyMax: 1,
+              occupancyLast: 1,
+              dwellSumSeconds: 0,
+              dwellSampleCount: 0,
+              dwellMaxSeconds: 0,
+              presenceSampleCount: 1,
+              presenceSumSeconds: 5,
+            ),
+          ],
+        ),
+        _observation(target: Target.vehicle, date: 20260101, time: 105),
+      ];
       var onSuccessCalled = false;
 
       final uploaded = await worker.deliverBatch(
@@ -281,22 +285,55 @@ void main() {
       );
 
       expect(uploaded, isTrue);
-      expect(serializer.serializedObservations.single, observations);
-      expect(serializer.lastDeviceId, 'device-1');
       expect(transport.callCount, 1);
       expect(transport.lastUrl, 'https://example.com/api');
       expect(transport.lastBearerToken, 'tok_test');
-      expect(transport.receivedBodies.single, [1, 2, 3]);
+      final body = transport.receivedBodies.single;
+      final envelope = _decodeBody(body);
+      expect(envelope, contains('schema'));
+      expect(envelope['deviceId'], 'device-1');
+      expect(envelope, isNot(contains('projectId')));
+      expect(envelope, isNot(contains('assignId')));
+      final expectedObservations = observations.map((observation) {
+        return Map<String, dynamic>.from(observation.toJson())
+          ..['areas'] = observation.areas.map((area) => area.toJson()).toList();
+      }).toList();
+      expect(envelope['observations'], expectedObservations);
+      expect(envelope['observations'][0]['target'], 'people');
+      expect(envelope['observations'][1]['target'], 'vehicle');
+      expect(utf8.decode(body), contains('Entrée'));
       expect(transport.lastContentType, 'application/json');
       expect(onSuccessCalled, isTrue);
       expect(worker.isLastUploadSuccess, isTrue);
-      expect(queue._deliveryLogsById.values.single.payloadCount, 1);
+      final log = queue._deliveryLogsById.values.single;
+      expect(log.payloadCount, observations.length);
+      expect(log.payloadSizeKb, (body.length / 1024).round());
+    });
+
+    test('includes optional business IDs when configured', () async {
+      const businessServer = DataServer.businessCustom(
+        url: 'https://example.com/api',
+        projectId: 'project-1',
+        projectName: 'Project',
+        assignedId: 'assign-1',
+        assignedName: 'Device',
+      );
+      final transport = _StubTransport();
+      final session = _config(dataServer: businessServer);
+      final worker = _worker(_StubQueue(), transport);
+
+      final uploaded = await worker.deliverBatch(session: session, observations: [_observation()]);
+
+      expect(uploaded, isTrue);
+      final envelope = _decodeBody(transport.receivedBodies.single);
+      expect(envelope['projectId'], 'project-1');
+      expect(envelope['assignId'], 'assign-1');
     });
 
     test('does not run onSuccess and records the failure when transport rejects', () async {
       final queue = _StubQueue();
       final transport = _StubTransport()..shouldFail = true;
-      final worker = _worker(queue, _StubSerializer(), transport);
+      final worker = _worker(queue, transport);
       var onSuccessCalled = false;
 
       final uploaded = await worker.deliverBatch(
@@ -312,6 +349,28 @@ void main() {
       expect(queue._deliveryLogsById.values.single.success, isFalse);
       expect(queue._deliveryLogsById.values.single.payloadCount, 1);
     });
+
+    test('records failure state when the data server has no URL', () async {
+      final queue = _StubQueue();
+      final transport = _StubTransport();
+      final worker = _worker(queue, transport);
+
+      expect(await worker.deliverBatch(session: _config(), observations: [_observation()]), isTrue);
+
+      final uploaded = await worker.deliverBatch(
+        session: _config(dataServer: const DataServer.noDataServer()),
+        observations: [_observation()],
+      );
+
+      expect(uploaded, isFalse);
+      expect(transport.callCount, 1);
+      expect(worker.lastUrl, isNull);
+      expect(worker.isLastUploadSuccess, isFalse);
+      expect(worker.lastErrorCode, TelemetryErrorCode.invalidUrl);
+      expect(worker.lastError, 'No URL is configured for the data server');
+      expect(worker.lastUploadTimeUtc, isNotNull);
+      expect(queue._deliveryLogsById.values.where((log) => !log.success).single.payloadCount, 1);
+    });
   });
 
   group('UploadWorker', () {
@@ -322,12 +381,7 @@ void main() {
     test('run() is a no-op when configResolver returns null', () async {
       final queue = _StubQueue()..seed(_pending('p1'));
       final transport = _StubTransport();
-      final worker = UploadWorker(
-        queue: queue,
-        serializer: _StubSerializer(),
-        transport: transport,
-        sessionResolver: () async => null,
-      );
+      final worker = UploadWorker(queue: queue, transport: transport, sessionResolver: () async => null);
 
       final success = await worker.run();
 
@@ -343,7 +397,7 @@ void main() {
     test('run() calls pruneExpired with the configured payload retention cutoff', () async {
       final queue = _StubQueue();
       final before = DateTime.now().toUtc();
-      final worker = _worker(queue, _StubSerializer(), _StubTransport(), config: _config());
+      final worker = _worker(queue, _StubTransport(), config: _config());
 
       final success = await worker.run();
 
@@ -356,7 +410,7 @@ void main() {
 
     test('run() calls pruneUploadLogs with the configured delivery-log retention cutoff', () async {
       final queue = _StubQueue();
-      final worker = _worker(queue, _StubSerializer(), _StubTransport(), config: _config());
+      final worker = _worker(queue, _StubTransport(), config: _config());
 
       final success = await worker.run();
 
@@ -371,7 +425,7 @@ void main() {
       // Item created 10 days ago — older than the fixed 7-day retention window.
       queue.seed(_pending('expired', createdAt: DateTime.now().toUtc().subtract(const Duration(days: 10))));
       final transport = _StubTransport();
-      final worker = _worker(queue, _StubSerializer(), transport, config: _config());
+      final worker = _worker(queue, transport, config: _config());
 
       final success = await worker.run();
 
@@ -387,7 +441,7 @@ void main() {
     test('run() delivers a single ready payload and removes it', () async {
       final queue = _StubQueue()..seed(_pending('p1'));
       final transport = _StubTransport();
-      final worker = _worker(queue, _StubSerializer(), transport);
+      final worker = _worker(queue, transport);
 
       final success = await worker.run();
 
@@ -396,14 +450,13 @@ void main() {
       expect(await queue.pendingCount(), 0);
     });
 
-    test('run() drains multiple batches until the queue is empty', () async {
+    test('run() uploads ready observations and empties the queue', () async {
       final queue = _StubQueue()
         ..seed(_pending('p1'))
         ..seed(_pending('p2'))
         ..seed(_pending('p3'));
       final transport = _StubTransport();
-      // batchSize=2 forces two transport calls for 3 items.
-      final worker = _worker(queue, _StubSerializer(), transport, config: _config());
+      final worker = _worker(queue, transport, config: _config());
 
       final success = await worker.run();
 
@@ -419,7 +472,7 @@ void main() {
     test('run() keeps failed payload pending on wrapped error response', () async {
       final queue = _StubQueue()..seed(_pending('p1'));
       final transport = _StubTransport()..shouldFail = true;
-      final worker = _worker(queue, _StubSerializer(), transport);
+      final worker = _worker(queue, transport);
 
       final success = await worker.run();
 
@@ -428,13 +481,12 @@ void main() {
       expect(await queue.pendingCount(), 1);
     });
 
-    test('run() stops processing after the first transport failure', () async {
+    test('run() stops after the first failed date group', () async {
       final queue = _StubQueue()
         ..seed(_pending('p1'))
         ..seed(_pending('p2'));
       final transport = _StubTransport()..shouldFail = true;
-      // batchSize=1 so each item is its own batch.
-      final worker = _worker(queue, _StubSerializer(), transport, config: _config());
+      final worker = _worker(queue, transport, config: _config());
 
       final success = await worker.run();
 
@@ -454,7 +506,7 @@ void main() {
         ..seed(_pending('p3', payload: _observation(date: 20260102)))
         ..seed(_pending('p4', payload: _observation(date: 20260103)));
       final transport = _StubTransport();
-      final worker = _worker(queue, _StubSerializer(), transport);
+      final worker = _worker(queue, transport);
 
       final success = await worker.run();
 
@@ -472,17 +524,30 @@ void main() {
         ..seed(_pending('p2', payload: _observation(date: 20260102, time: 200)))
         ..seed(_pending('p1b', payload: _observation(date: 20260101, time: 105)));
       final transport = _StubTransport();
-      final serializer = _StubSerializer();
-      final worker = _worker(queue, serializer, transport);
+      final worker = _worker(queue, transport);
 
       final success = await worker.run();
 
       expect(success, isTrue);
       expect(transport.callCount, 3);
-      expect(serializer.serializedObservations.map((group) => group.first.dateKey), [20260101, 20260102, 20260103]);
+      final requestObservations = transport.receivedBodies
+          .map((body) => _decodeBody(body)['observations'] as List)
+          .toList();
       expect(
-        serializer.serializedObservations
-            .map((group) => group.map((observation) => observation.timeKey).toList())
+        requestObservations.map((group) {
+          final observation = group.first as Map<String, dynamic>;
+          return observation['year'] * 10000 + observation['month'] * 100 + observation['day'];
+        }).toList(),
+        [20260101, 20260102, 20260103],
+      );
+      expect(
+        requestObservations
+            .map(
+              (group) => group.map((observation) {
+                final fields = observation as Map<String, dynamic>;
+                return fields['hour'] * 100 + fields['minute'];
+              }).toList(),
+            )
             .toList(),
         [
           [100, 105],
@@ -499,7 +564,7 @@ void main() {
         ..seed(_pending('p1', payload: _observation(date: 20260101)))
         ..seed(_pending('p2', payload: _observation(date: 20260102)));
       final transport = _StubTransport()..failOnCallNumber = 1; // Fail on first call
-      final worker = _worker(queue, _StubSerializer(), transport);
+      final worker = _worker(queue, transport);
 
       final success = await worker.run();
 
@@ -514,7 +579,7 @@ void main() {
         ..seed(_pending('p2', payload: _observation(date: 20260101, time: 1)))
         ..seed(_pending('p3', payload: _observation(date: 20260101, time: 2)));
       final transport = _StubTransport();
-      final worker = _worker(queue, _StubSerializer(), transport);
+      final worker = _worker(queue, transport);
 
       final success = await worker.run();
 
@@ -528,20 +593,48 @@ void main() {
     // sendPayloadsDirect
     // -----------------------------------------------------------------------
 
-    test('sendPayloadsDirect() sends in config-sized batches and returns true on success', () async {
+    test('sendObservationDirect() groups dates chronologically and preserves observation order', () async {
       final transport = _StubTransport();
-      final worker = _worker(_StubQueue(), _StubSerializer(), transport, config: _config());
+      final queue = _StubQueue();
+      final worker = _worker(queue, transport, config: _config());
+      final observations = [
+        _observation(target: Target.vehicle, date: 20260102, time: 200),
+        _observation(target: Target.vehicle, date: 20260101, time: 105),
+        _observation(target: Target.people, date: 20260101, time: 100),
+      ];
 
-      final success = await worker.sendObservationDirect([_observation(), _observation(), _observation()]);
+      final success = await worker.sendObservationDirect(observations);
 
       expect(success, isTrue);
-      expect(transport.callCount, 1);
+      expect(transport.callCount, 2);
+      final sentGroups = transport.receivedBodies.map((body) => _decodeBody(body)['observations'] as List).toList();
+      expect(sentGroups.map((group) => (group.first as Map<String, dynamic>)['day']).toList(), [1, 2]);
+      expect(sentGroups.first.map((observation) => (observation as Map<String, dynamic>)['target']).toList(), [
+        'vehicle',
+        'people',
+      ]);
+      expect(await queue.pendingCount(), 0);
+    });
+
+    test('sendObservationDirect() respects the maximum batch size', () async {
+      final transport = _StubTransport();
+      final worker = _worker(_StubQueue(), transport, config: _config());
+      final observations = List.generate(kMaxBatchSize + 1, (_) => _observation());
+
+      final success = await worker.sendObservationDirect(observations);
+
+      expect(success, isTrue);
+      expect(transport.callCount, 2);
+      expect(transport.receivedBodies.map((body) => (_decodeBody(body)['observations'] as List).length), [
+        kMaxBatchSize,
+        1,
+      ]);
       expect(worker.isLastUploadSuccess, isTrue);
     });
 
-    test('sendPayloadsDirect() stops at first failure and returns false', () async {
+    test('sendObservationDirect() stops at first failure and returns false', () async {
       final transport = _StubTransport()..shouldFail = true;
-      final worker = _worker(_StubQueue(), _StubSerializer(), transport, config: _config());
+      final worker = _worker(_StubQueue(), transport, config: _config());
 
       final success = await worker.sendObservationDirect([_observation(), _observation(), _observation()]);
 
@@ -551,13 +644,27 @@ void main() {
       expect(worker.lastError, 'transport_exception');
     });
 
+    test('sendObservationDirect() returns false with failure state when backend is missing', () async {
+      final queue = _StubQueue();
+      final transport = _StubTransport();
+      final worker = UploadWorker(queue: queue, transport: transport, sessionResolver: () async => null);
+
+      final success = await worker.sendObservationDirect([_observation()]);
+
+      expect(success, isFalse);
+      expect(transport.callCount, 0);
+      expect(worker.isLastUploadSuccess, isFalse);
+      expect(worker.lastError, 'No backend is configured');
+      expect(await queue.pendingCount(), 0);
+    });
+
     // -----------------------------------------------------------------------
     // status attributes
     // -----------------------------------------------------------------------
 
     group('status attributes', () {
       test('all fields are null before any run', () async {
-        final worker = _worker(_StubQueue(), _StubSerializer(), _StubTransport());
+        final worker = _worker(_StubQueue(), _StubTransport());
 
         expect(worker.lastUploadTimeUtc, isNull);
         expect(worker.isLastUploadSuccess, isNull);
@@ -567,7 +674,6 @@ void main() {
       test('session unavailable sets failure status fields', () async {
         final worker = UploadWorker(
           queue: _StubQueue()..seed(_pending('p1')),
-          serializer: _StubSerializer(),
           transport: _StubTransport(),
           sessionResolver: () async => null,
         );
@@ -582,7 +688,7 @@ void main() {
       test('successful delivery sets isLastUploadSuccess=true and clears error fields', () async {
         final queue = _StubQueue()..seed(_pending('p1'));
         final before = DateTime.now().toUtc();
-        final worker = _worker(queue, _StubSerializer(), _StubTransport());
+        final worker = _worker(queue, _StubTransport());
 
         await worker.run();
 
@@ -598,7 +704,7 @@ void main() {
       test('server rejection sets isLastUploadSuccess=false', () async {
         final queue = _StubQueue()..seed(_pending('p1'));
         final before = DateTime.now().toUtc();
-        final worker = _worker(queue, _StubSerializer(), _StubTransport()..shouldFail = true);
+        final worker = _worker(queue, _StubTransport()..shouldFail = true);
 
         await worker.run();
 
@@ -610,19 +716,20 @@ void main() {
         expect(queue._deliveryLogsById.values.single.success, isFalse);
       });
 
-      test('transport exception sets lastError=transport_exception and lastClientError=false', () async {
+      test('transport exception records unknownError and fails the run', () async {
         final queue = _StubQueue()..seed(_pending('p1'));
-        final worker = _worker(queue, _StubSerializer(), _ThrowingTransport());
+        final worker = _worker(queue, _ThrowingTransport());
 
         await worker.run();
 
         expect(worker.isLastUploadSuccess, isFalse);
         expect(worker.lastError!.isNotEmpty, true);
+        expect(worker.lastErrorCode, TelemetryErrorCode.unknownError);
       });
 
       test('retryCount increments on repeated attempts within the same hour', () async {
         final queue = _StubQueue()..seed(_pending('p1'));
-        final worker = _worker(queue, _StubSerializer(), _StubTransport()..shouldFail = true);
+        final worker = _worker(queue, _StubTransport()..shouldFail = true);
 
         final first = await worker.run();
         final second = await worker.run();
@@ -638,7 +745,7 @@ void main() {
           ..seed(_pending('p1'))
           ..seed(_pending('p2'));
         // batchSize=1 forces two separate successful transport calls.
-        final worker = _worker(queue, _StubSerializer(), _StubTransport(), config: _config());
+        final worker = _worker(queue, _StubTransport(), config: _config());
         final before = DateTime.now().toUtc();
 
         await worker.run();

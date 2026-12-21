@@ -22,6 +22,7 @@ class FlutterVisionNotifier extends _$FlutterVisionNotifier implements core_doma
   FlutterVisionNotifier();
 
   vision.VisionController? _activeController;
+  int _callbackGeneration = 0;
   bool _telemetryUploadStarted = false;
 
   List<core_domain.InterestArea> _interestAreas = const [];
@@ -36,6 +37,7 @@ class FlutterVisionNotifier extends _$FlutterVisionNotifier implements core_doma
 
   @override
   Future<void> stop() async {
+    _callbackGeneration++;
     final controller = _activeController;
     _activeController = null;
     ref.read(observationProvider.notifier).stop();
@@ -112,6 +114,7 @@ class FlutterVisionNotifier extends _$FlutterVisionNotifier implements core_doma
       stagnantThresholdSeconds: detectionParams.stagnantThresholdSeconds,
       disappearThresholdSeconds: detectionParams.disappearThresholdSeconds,
     );
+    observationService.setTarget(detection);
     observationService.start();
 
     ref
@@ -138,10 +141,13 @@ class FlutterVisionNotifier extends _$FlutterVisionNotifier implements core_doma
     _activeController = ref.read(vision.visionProvider.notifier);
     final visionInput = await _buildVisionInput(videoSource);
     final observationEventHandler = VisionObservationEventHandler(observationService);
+    final callbackGeneration = _callbackGeneration;
     _activeController!.setEventCallback((event) {
+      if (callbackGeneration != _callbackGeneration) return;
       observationEventHandler.handleEvent(event);
     });
     _activeController!.setTrackedObjectsCallback((List<vision.TrackedObject> trackedObjects, double rotationDegrees) {
+      if (callbackGeneration != _callbackGeneration) return;
       observationEventHandler.handleFrame(trackedObjects, rotationDegrees);
     });
 

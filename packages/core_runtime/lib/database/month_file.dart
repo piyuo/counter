@@ -12,6 +12,9 @@ class MonthFile extends Table {
   /// Business month, stored separately for date-based queries.
   IntColumn get month => integer()();
 
+  /// Target whose observations are stored in this summary.
+  TextColumn get target => text()();
+
   /// Gzip-compressed UTF-8 JSON for the serialized MonthSummary.
   BlobColumn get data => blob()();
 
@@ -25,5 +28,5 @@ class MonthFile extends Table {
   IntColumn get updatedAtMs => integer()();
 
   @override
-  Set<Column> get primaryKey => {businessDate};
+  Set<Column> get primaryKey => {businessDate, target};
 }

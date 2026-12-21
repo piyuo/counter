@@ -3,27 +3,25 @@
 
 import 'package:core_domain/model/day_summary.dart';
 import 'package:core_domain/model/observation.dart';
-import 'package:core_domain/model/observation_granularity.dart';
 import 'package:core_domain/model/observation_series.dart';
 import 'package:core_domain/model/observation_time_query.dart';
+import 'package:core_domain/state/models/detection_params.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Observation _observation(int hour, int minute) =>
-    Observation(year: 2026, month: 1, day: 1, hour: hour, minute: minute, areas: const [], frameCount: 0);
-
-Observation _observationAt(DateTime time, {int frameCount = 1, int coveredSeconds = 300}) => Observation(
-  granularity: ObservationGranularity.minutes5,
-  year: time.year,
-  month: time.month,
-  day: time.day,
-  hour: time.hour,
-  minute: time.minute,
-  coveredSeconds: coveredSeconds,
-  areas: const [],
-  frameCount: frameCount,
-);
+    Observation(
+      target: Target.people,
+      year: 2026,
+      month: 1,
+      day: 1,
+      hour: hour,
+      minute: minute,
+      areas: const [],
+      frameCount: 0,
+    );
 
 DaySummary _summary(List<Observation> observations) => DaySummary(
+  target: Target.people,
   year: 2026,
   month: 1,
   day: 1,

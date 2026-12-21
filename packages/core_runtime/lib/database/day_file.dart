@@ -15,6 +15,9 @@ class DayFile extends Table {
   /// Business day of month, stored separately for date-based queries.
   IntColumn get day => integer()();
 
+  /// Target whose observations are stored in this summary.
+  TextColumn get target => text()();
+
   /// Gzip-compressed UTF-8 JSON for the serialized DaySummary.
   BlobColumn get data => blob()();
 
@@ -28,5 +31,5 @@ class DayFile extends Table {
   IntColumn get updatedAtMs => integer()();
 
   @override
-  Set<Column> get primaryKey => {businessDate};
+  Set<Column> get primaryKey => {businessDate, target};
 }

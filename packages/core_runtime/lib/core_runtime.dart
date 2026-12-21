@@ -16,5 +16,4 @@ export 'services/secure_auth_storage_service.dart';
 export 'services/shared_prefs_repository.dart';
 export 'telemetry/drift_telemetry_queue.dart';
 export 'telemetry/http_telemetry_transport.dart';
-export 'telemetry/json_payload_serializer.dart';
 export 'telemetry/native_telemetry_service.dart';

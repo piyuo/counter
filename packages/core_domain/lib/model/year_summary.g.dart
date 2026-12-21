@@ -7,6 +7,7 @@ part of 'year_summary.dart';
 // **************************************************************************
 
 _YearSummary _$YearSummaryFromJson(Map<String, dynamic> json) => _YearSummary(
+  target: $enumDecode(_$TargetEnumMap, json['target']),
   year: (json['year'] as num).toInt(),
   weekdayFiveMinuteObservation: const ObservationSeriesConverter().fromJson(
     json['weekdayFiveMinuteObservation'] as List,
@@ -27,6 +28,7 @@ _YearSummary _$YearSummaryFromJson(Map<String, dynamic> json) => _YearSummary(
 
 Map<String, dynamic> _$YearSummaryToJson(_YearSummary instance) =>
     <String, dynamic>{
+      'target': _$TargetEnumMap[instance.target]!,
       'year': instance.year,
       'weekdayFiveMinuteObservation': const ObservationSeriesConverter().toJson(
         instance.weekdayFiveMinuteObservation,
@@ -38,3 +40,5 @@ Map<String, dynamic> _$YearSummaryToJson(_YearSummary instance) =>
       'monthlyTotals': instance.monthlyTotals,
       'yearlyTotal': instance.yearlyTotal,
     };
+
+const _$TargetEnumMap = {Target.people: 'people', Target.vehicle: 'vehicle'};

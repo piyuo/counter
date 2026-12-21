@@ -42,7 +42,7 @@ final class FlutterVisionNotifierProvider
 }
 
 String _$flutterVisionNotifierHash() =>
-    r'2110a7ccc6f42c7313b6a4b0b8ed04a66e2a1a9b';
+    r'c7554d5ed667ec087954c524eba0abd27d18a760';
 
 abstract class _$FlutterVisionNotifier
     extends $Notifier<core_domain.VisionState> {

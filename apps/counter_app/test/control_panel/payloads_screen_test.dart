@@ -43,14 +43,13 @@ void main() {
 }
 
 core_domain.QueuedObservation _queuedObservation() => core_domain.QueuedObservation(
-  payload: const core_domain.ObservationPayload(
+  observation: const core_domain.Observation(
+    target: core_domain.Target.people,
     year: 2026,
     month: 12,
     day: 18,
     hour: 15,
     minute: 25,
-    id: 202612181525,
-    confidenceRatio: 0.98,
     frameCount: 600,
     areas: [],
   ),

@@ -28,10 +28,13 @@ class DriftTelemetryQueue implements core_domain.TelemetryQueue {
   /// Idempotent on duplicate [core_domain.Observation.id].
   /// Duplicate rows are ignored to preserve existing upload state.
   @override
-  Future<void> add(core_domain.ObservationPayload payload) async {
+  Future<void> add(core_domain.Observation observation) async {
+    if (observation.granularity != core_domain.ObservationGranularity.minutes5) {
+      throw ArgumentError.value(observation.granularity, 'observation', 'must be a minutes5 observation');
+    }
     final nowMs = DateTime.now().toUtc().millisecondsSinceEpoch;
-    final id = payload.id;
-    final encodedJson = jsonEncode(payload.toJson());
+    final id = observation.id;
+    final encodedJson = jsonEncode(observation.toJson());
     final db = _dbFactory();
     if (db == null) {
       return; // db is not available , probably in reset state, ignore operation
@@ -207,31 +210,18 @@ class DriftTelemetryQueue implements core_domain.TelemetryQueue {
 
   /// Converts a Drift row to a domain [core_domain.QueuedObservation].
   core_domain.QueuedObservation _toModel(TelemetryQueueData row) {
+    if (row.schemaVersion != kTelemetryQueueSchemaVersion) {
+      throw FormatException('Unsupported telemetry queue schema version ${row.schemaVersion}');
+    }
     final storedJson = jsonDecode(row.data) as Map<String, dynamic>;
-    final observationJson = storedJson['observation'] as Map<String, dynamic>?;
-    final observation = observationJson == null
-        ? core_domain.ObservationPayload.fromJson(storedJson)
-        : _decodeLegacyObservation(observationJson, storedJson['occupancies'] as Map<String, dynamic>?);
+    final observation = core_domain.Observation.fromJson(storedJson);
     return core_domain.QueuedObservation(
-      payload: observation,
+      observation: observation,
       createdAtUtc: DateTime.fromMillisecondsSinceEpoch(row.createdAtMs, isUtc: true),
       uploadedAtUtc: row.uploadedAtMs == null
           ? null
           : DateTime.fromMillisecondsSinceEpoch(row.uploadedAtMs!, isUtc: true),
     );
-  }
-
-  core_domain.ObservationPayload _decodeLegacyObservation(
-    Map<String, dynamic> json,
-    Map<String, dynamic>? occupancies,
-  ) {
-    final areas = (json['areas'] as List<dynamic>).map((value) {
-      final area = Map<String, dynamic>.from(value as Map);
-      final areaId = area['areaId'].toString();
-      area.putIfAbsent('lastOccupancy', () => (occupancies?[areaId] as num?)?.toInt() ?? 0);
-      return area;
-    }).toList();
-    return core_domain.ObservationPayload.fromJson({...json, 'areas': areas});
   }
 
   core_domain.UploadLog _toUploadLog(TelemetryUploadLogData row) {

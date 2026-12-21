@@ -15,6 +15,7 @@ Observation _observation({
   List<AreaActivity> areas = const [],
 }) {
   return Observation(
+    target: Target.people,
     granularity: granularity,
     year: year,
     month: month,
@@ -86,6 +87,7 @@ Observation _minute({required int minute, required AreaActivity metrics, int day
 
 Observation _partialMinute({required int minute, required int coveredSeconds, int day = 1}) {
   return Observation(
+    target: Target.people,
     granularity: ObservationGranularity.minutes5,
     year: 2026,
     month: 1,

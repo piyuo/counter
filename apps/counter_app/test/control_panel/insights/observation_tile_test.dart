@@ -51,6 +51,7 @@ void main() {
   testWidgets('shows covered seconds only for non-empty observations', (tester) async {
     final observations = [
       core_domain.Observation(
+        target: core_domain.Target.people,
         year: 2026,
         month: 10,
         day: 26,
@@ -61,6 +62,7 @@ void main() {
         frameCount: 1,
       ),
       core_domain.Observation(
+        target: core_domain.Target.people,
         year: 2026,
         month: 10,
         day: 26,
@@ -70,7 +72,14 @@ void main() {
         areas: const [],
         frameCount: 1,
       ),
-      core_domain.Observation.missing(year: 2026, month: 10, day: 26, hour: 10, minute: 10),
+      core_domain.Observation.missing(
+        target: core_domain.Target.people,
+        year: 2026,
+        month: 10,
+        day: 26,
+        hour: 10,
+        minute: 10,
+      ),
     ];
 
     await tester.pumpWidget(_tileApp(observations, showInProgress: true));
@@ -96,6 +105,7 @@ void main() {
     final observations = List.generate(
       12,
       (index) => core_domain.Observation(
+        target: core_domain.Target.people,
         year: 2026,
         month: 10,
         day: 26,
@@ -116,6 +126,7 @@ void main() {
   testWidgets('allows completed short periods to hide the in-progress label', (tester) async {
     final observations = [
       core_domain.Observation(
+        target: core_domain.Target.people,
         year: 2026,
         month: 10,
         day: 26,

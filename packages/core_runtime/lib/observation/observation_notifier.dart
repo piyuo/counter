@@ -93,6 +93,7 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
   /// Minimum continuous absence duration, in seconds, before a previously
   /// in-area track contributes to `disappear` in observation.
   Duration _disappearThreshold;
+  core_domain.Target _target = core_domain.Target.people;
 
   /// Keep-alive link to prevent the notifier from being disposed while the camera is active.
   // ignore: strict_top_level_inference, prefer_typing_uninitialized_variables
@@ -131,6 +132,8 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
   DateTime? _lastStateEmittedAtUtc;
 
   bool _isPaused = false;
+  bool _targetResetAwaitingFrame = false;
+  bool _targetResetRequiresStartupCoverage = false;
   bool _forceNextFrameBroadcast = false;
   DateTime? _pausedAtUtc;
   Duration? _pausedAtMonotonic;
@@ -150,6 +153,7 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
   /// Called once when the provider is first accessed.
   @override
   core_domain.ObservationState build() {
+    _target = ref.read(core_domain.appProvider).asData?.value.target ?? core_domain.Target.people;
     _currentAggregator = _buildDefaultAggregator();
     _scheduler = _createScheduler();
 
@@ -183,10 +187,20 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
       _lastActualFrameAtUtc = null;
     },
     onWindowStart: (startBusiness, missingDuration) {
+      final startupMissing = (_nowProvider?.call() ?? DateTime.now()).toUtc().difference(startBusiness.toUtc());
+      final initialMissing = _targetResetRequiresStartupCoverage
+          ? startupMissing.isNegative
+                ? Duration.zero
+                : startupMissing > core_domain.kWindowDuration
+                ? core_domain.kWindowDuration
+                : startupMissing
+          : missingDuration;
+      _targetResetRequiresStartupCoverage = false;
       _currentAggregator = ObservationAggregator(
         areaNameResolver: areaNameResolver,
         startBusiness: startBusiness,
-        missingDuration: missingDuration,
+        missingDuration: initialMissing,
+        target: _target,
       );
 
       // currently configured local areas, even before any frame arrives.
@@ -194,7 +208,7 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
       for (final areaId in _areaTrackers.keys) {
         _currentAggregator.ensureStateSample(areaId);
       }
-      _frameGapTracker.advanceTo(startBusiness.toUtc().add(missingDuration));
+      _frameGapTracker.advanceTo(startBusiness.toUtc().add(initialMissing));
     },
     onWindowEnd: (_) {
       _accountFrameTailAtWindowBoundary();
@@ -243,6 +257,7 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
   /// closed at a boundary are emitted, so consumers never see a partial one.
   @override
   void stop() {
+    if (_targetResetAwaitingFrame) _targetResetRequiresStartupCoverage = true;
     _stopSourceIssueTimer();
     _isPaused = false;
     _forceNextFrameBroadcast = false;
@@ -284,6 +299,48 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     for (final tracker in _areaTrackers.values) {
       tracker.configureThresholds(stagnantThreshold: _stagnantThreshold, disappearThreshold: _disappearThreshold);
     }
+  }
+
+  @override
+  void setTarget(core_domain.Target target) {
+    if (_target == target) return;
+    if (_scheduler.isRunning) _scheduler.ensureWindowActive();
+
+    final now = _nowProvider?.call() ?? DateTime.now();
+    final windowStart = _scheduler.windowStartUtc?.toLocal() ?? ObservationScheduler.createStartLocal(now);
+    final elapsed = now.toUtc().difference(windowStart.toUtc());
+    final missing = elapsed.isNegative
+        ? Duration.zero
+        : elapsed > core_domain.kWindowDuration
+        ? core_domain.kWindowDuration
+        : elapsed;
+
+    _closeOpenVisits();
+    _globalTracker.reset();
+    _areaTrackers.clear();
+    _frameGapTracker.reset();
+    _frameGapTracker.advanceTo(now.toUtc());
+    _lastActualFrameAtUtc = null;
+    _target = target;
+    _targetResetAwaitingFrame = true;
+    _targetResetRequiresStartupCoverage = !_scheduler.isRunning;
+    _currentAggregator = ObservationAggregator(
+      areaNameResolver: areaNameResolver,
+      startBusiness: windowStart,
+      missingDuration: missing,
+      target: target,
+    );
+    _currentAggregator.ensureStateSample(core_domain.kGlobalAreaId);
+    for (final area in _activeAreasCache) {
+      _areaTrackers[area.id] = AreaTracker.local(
+        area.id,
+        stagnantThreshold: _stagnantThreshold,
+        disappearThreshold: _disappearThreshold,
+      );
+      _currentAggregator.ensureStateSample(area.id);
+    }
+
+    if (!_isDisposed) state = state.copyWith(liveObservation: _snapshotCurrentWindow());
   }
 
   /// Updates only the stagnant threshold at runtime.
@@ -435,6 +492,8 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     _scheduler.ensureWindowActive();
 
     final aggregator = _currentAggregator;
+    _targetResetAwaitingFrame = false;
+    _targetResetRequiresStartupCoverage = false;
     _lastActualFrameAtUtc = actualFrameAtUtc;
 
     final frameTiming = _frameGapTracker.consumeFrameTiming(now);
@@ -603,6 +662,7 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
           areaNameResolver: areaNameResolver,
           startBusiness: currentWindowStart,
           missingDuration: now.toUtc().difference(currentWindowStart.toUtc()),
+          target: _target,
         );
         _currentAggregator.ensureStateSample(core_domain.kGlobalAreaId);
         for (final areaId in _areaTrackers.keys) {
@@ -670,6 +730,7 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
       areaNameResolver: areaNameResolver,
       startBusiness: now.isUtc ? now.toLocal() : now,
       missingDuration: Duration.zero,
+      target: _target,
     );
   }
 }

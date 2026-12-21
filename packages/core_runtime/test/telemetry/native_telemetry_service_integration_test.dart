@@ -34,28 +34,23 @@ Future<AppDatabaseFun> _openTempTelemetryDb() async {
   return db;
 }
 
-core_domain.ObservationPayload _observation({required DateTime startUtc}) {
+core_domain.Observation _observation({required DateTime startUtc}) {
   final startBusiness = startUtc.toLocal();
   final year = startBusiness.year;
   final month = startBusiness.month;
   final day = startBusiness.day;
   final hour = startBusiness.hour;
   final minute = startBusiness.minute;
-  return core_domain.ObservationPayload(
-    granularity: 'minutes5',
+  return core_domain.Observation(
+    target: core_domain.Target.people,
+    granularity: core_domain.ObservationGranularity.minutes5,
     year: year,
     month: month,
     day: day,
     hour: hour,
     minute: minute,
-    id: core_domain.keyFromComponents([year, month, day, hour, minute]),
-    businessDate:
-        '${year.toString().padLeft(4, '0')}-${month.toString().padLeft(2, '0')}-${day.toString().padLeft(2, '0')}',
     frameCount: 0,
-    confidenceRatio: 0,
-    expectedSeconds: 300,
     coveredSeconds: 1,
-    coverageRatio: 1 / 300,
     areas: const [],
   );
 }
@@ -68,17 +63,19 @@ void main() {
   group('NativeTelemetryService integration', () {
     test('flush applies server detection/detectionParams/deliveryConfig overrides to AppState', () async {
       final repo = _FakeAppStateRepository(const core_domain.AppState(deviceId: 'device-1'));
+      final observationService = _FakeObservationService();
       final container = ProviderContainer(
         overrides: [
           core_domain.appStateRepositoryProvider.overrideWith((ref) => repo),
           core_domain.hardwareCapabilityServiceProvider.overrideWith((ref) => _FakeHardwareCapabilityService()),
           core_domain.authStorageServiceProvider.overrideWith((ref) => _FakeAuthStorageService()),
+          core_domain.observationServiceProvider.overrideWithValue(observationService),
         ],
       );
       addTearDown(container.dispose);
       final queue = _ReadyOnceQueue(
         core_domain.QueuedObservation(
-          payload: _observation(startUtc: DateTime.utc(2026, 1, 1, 0, 0)),
+          observation: _observation(startUtc: DateTime.utc(2026, 1, 1, 0, 0)),
           createdAtUtc: DateTime.utc(2026, 1, 1, 0, 0),
         ),
       );
@@ -102,7 +99,6 @@ void main() {
           bearerToken: 'tok',
         ),
         queue: queue,
-        serializer: const _JsonSerializer(),
         transport: transport,
         responseWorker: core_domain.ResponseWorker(
           onServerConfigOverride: ({detectionType, detectionParams, deliveryConfig}) async {
@@ -121,6 +117,7 @@ void main() {
 
       final state = await container.read(core_domain.appProvider.future);
       expect(state.target, core_domain.Target.vehicle);
+      expect(observationService.target, core_domain.Target.vehicle);
       expect(state.detectionParams.trackHighThresh, 0.77);
       expect(state.uploadConfig.wallClockCadenceMin, 15);
       expect(queue.markedSuccessIds, [_observationId(startUtc: DateTime.utc(2026, 1, 1, 0, 0))]);
@@ -140,7 +137,7 @@ void main() {
 
       final queue = _ReadyOnceQueue(
         core_domain.QueuedObservation(
-          payload: _observation(startUtc: DateTime.utc(2026, 1, 1, 0, 5)),
+          observation: _observation(startUtc: DateTime.utc(2026, 1, 1, 0, 5)),
           createdAtUtc: DateTime.utc(2026, 1, 1, 0, 0),
         ),
       );
@@ -157,7 +154,6 @@ void main() {
           bearerToken: 'tok',
         ),
         queue: queue,
-        serializer: const _JsonSerializer(),
         transport: transport,
         responseWorker: core_domain.ResponseWorker(
           onServerConfigOverride: ({detectionType, detectionParams, deliveryConfig}) async {
@@ -192,7 +188,6 @@ void main() {
           bearerToken: 'tok',
         ),
         queue: queue,
-        serializer: const _JsonSerializer(),
         transport: const _NoopSuccessTransport(),
       );
 
@@ -202,7 +197,7 @@ void main() {
 
       final availableBeforePrune = await queue.fetchRecent(daysBack: 7);
       final payloadId = _payloadId(startUtc: DateTime.utc(2026, 1, 1, 0, 0));
-      expect(availableBeforePrune.map((p) => p.payload.id), contains(payloadId));
+      expect(availableBeforePrune.map((p) => p.observation.id), contains(payloadId));
       expect(await queue.pendingCount(), 0);
 
       final oldCreatedMs = DateTime.now().toUtc().subtract(const Duration(days: 11)).millisecondsSinceEpoch;
@@ -213,7 +208,7 @@ void main() {
       await queue.pruneExpired(DateTime.now().toUtc().subtract(const Duration(days: 10)));
 
       final availableAfterPrune = await queue.fetchRecent(daysBack: 7);
-      expect(availableAfterPrune.map((p) => p.payload.id), isNot(contains(payloadId)));
+      expect(availableAfterPrune.map((p) => p.observation.id), isNot(contains(payloadId)));
     });
 
     test('repeated flush does not resend already-delivered payload', () async {
@@ -230,7 +225,6 @@ void main() {
           bearerToken: 'tok',
         ),
         queue: queue,
-        serializer: const _JsonSerializer(),
         transport: transport,
       );
 
@@ -242,7 +236,7 @@ void main() {
       expect(transport.sendCount, 1);
       expect(await queue.pendingCount(), 0);
       final available = await queue.fetchRecent(daysBack: 7);
-      final delivered = available.where((p) => p.uploadedAtUtc != null).map((p) => p.payload.id);
+      final delivered = available.where((p) => p.uploadedAtUtc != null).map((p) => p.observation.id);
       expect(delivered, contains(_payloadId(startUtc: DateTime.utc(2026, 1, 1, 0, 0))));
     });
 
@@ -258,7 +252,6 @@ void main() {
           bearerToken: 'tok',
         ),
         queue: queue,
-        serializer: const _JsonSerializer(),
         transport: const _NoopSuccessTransport(),
       );
 
@@ -273,8 +266,8 @@ void main() {
 
       final available = await queue.fetchRecent(daysBack: 7);
       final pending = await queue.fetchReady(limit: 10);
-      expect(available.map((p) => p.payload.id), contains(_payloadId(startUtc: DateTime.utc(2026, 1, 1, 0, 0))));
-      expect(pending.map((p) => p.payload.id), contains(_payloadId(startUtc: DateTime.utc(2026, 1, 1, 1, 0))));
+      expect(available.map((p) => p.observation.id), contains(_payloadId(startUtc: DateTime.utc(2026, 1, 1, 0, 0))));
+      expect(pending.map((p) => p.observation.id), contains(_payloadId(startUtc: DateTime.utc(2026, 1, 1, 1, 0))));
       expect(await queue.pendingCount(), 1);
     });
   });
@@ -319,6 +312,37 @@ class _FakeHardwareCapabilityService implements core_domain.HardwareCapabilitySe
 
   @override
   Future<bool> isVideoSourceValid(core_domain.VideoSource videoSource) async => false;
+}
+
+class _FakeObservationService implements core_domain.ObservationService {
+  core_domain.Target? target;
+
+  @override
+  Stream<core_domain.Observation> get fiveMinuteObservations => const Stream.empty();
+
+  @override
+  core_domain.Observation liveObservation() => throw UnimplementedError();
+
+  @override
+  void pause() {}
+
+  @override
+  void processFrame<T>(List<T> tracks, double rotationDegrees) {}
+
+  @override
+  void resume() {}
+
+  @override
+  void setTarget(core_domain.Target target) => this.target = target;
+
+  @override
+  void setThresholdSeconds({int? stagnantThresholdSeconds, int? disappearThresholdSeconds}) {}
+
+  @override
+  void start() {}
+
+  @override
+  void stop() {}
 }
 
 class _FakeAuthStorageService implements core_domain.AuthStorageService {
@@ -373,7 +397,7 @@ class _ReadyOnceQueue implements core_domain.TelemetryQueue {
   final List<int> markedSuccessIds = [];
 
   @override
-  Future<void> add(core_domain.ObservationPayload payload) async {}
+  Future<void> add(core_domain.Observation observation) async {}
 
   @override
   Future<List<core_domain.QueuedObservation>> fetchReady({int limit = 10}) async {
@@ -416,28 +440,6 @@ class _ReadyOnceQueue implements core_domain.TelemetryQueue {
 
   @override
   Future<void> reset() async {}
-}
-
-class _JsonSerializer implements core_domain.PayloadSerializer {
-  const _JsonSerializer();
-
-  @override
-  String get contentType => 'application/json';
-
-  @override
-  List<int> serialize(
-    List<core_domain.ObservationPayload> observations, {
-    required String deviceId,
-    String? projectId,
-    String? assignId,
-  }) {
-    final body = <String, Object?>{
-      'schema': core_domain.kSchemaVersion,
-      'deviceId': deviceId,
-      'observations': observations.map((p) => p.toJson()).toList(growable: false),
-    };
-    return utf8.encode(jsonEncode(body));
-  }
 }
 
 class _FakeHttpClient extends http.BaseClient {

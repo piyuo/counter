@@ -108,7 +108,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
   ) {
     if (observations == null || observations.isEmpty) return [];
     final now = DateTime.now();
-    final filledObservations = fillSeriesHours(observations, now: now);
+    final filledObservations = fillSeriesHours(observations, now: now, target: detectionType);
 
     final byHour = <int, List<core_domain.Observation>>{};
     for (final observation in filledObservations) {
@@ -153,6 +153,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
       observations ?? core_domain.ObservationSeries.empty,
       now: now,
       businessPeriods: businessPeriods,
+      target: detectionType,
       dateWhenEmpty: _dateForEmptyObservations(now),
     );
     final groups = groupDashboardObservationsByBusinessPeriod(filledObservations, businessPeriods);
@@ -358,7 +359,13 @@ class _PrimaryMetricDetailState extends ConsumerState<_PrimaryMetricDetail> {
         final now = DateTime.now();
         final windowEnd = now.hour * 60 + (now.minute ~/ 5 + 1) * 5;
         final windowStart = (windowEnd - 60).clamp(0, 1440).toInt();
-        recentHourObservations = fillSlots(observations, observations.first.dateTime, windowStart, windowEnd);
+        recentHourObservations = fillSlots(
+          observations,
+          observations.first.dateTime,
+          windowStart,
+          windowEnd,
+          target: observations.first.target,
+        );
       }
     }
     if (recentHourObservations == null || recentHourObservations.isEmpty) {
