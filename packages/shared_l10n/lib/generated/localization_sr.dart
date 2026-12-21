@@ -786,6 +786,10 @@ class LocalizationSr extends Localization {
       'Prvo izaberite barem jedan datum ili sat.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Svaki paket podataka obuhvata 5 minuta posmatranja. Paketi se čuvaju na ovom uređaju 7 dana.';
+
+  @override
   String get payloads_screen_title => 'Payloadi';
 
   @override

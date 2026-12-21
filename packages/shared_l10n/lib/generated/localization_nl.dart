@@ -787,6 +787,10 @@ class LocalizationNl extends Localization {
       'Selecteer eerst minimaal één datum of uur.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Elke payload bevat een observatie van 5 minuten. Payloads worden 7 dagen op dit apparaat bewaard.';
+
+  @override
   String get payloads_screen_title => 'Payloads';
 
   @override

@@ -1521,6 +1521,12 @@ abstract class Localization {
   /// **'Select at least one date or hour first.'**
   String get payloads_screen_select_first;
 
+  /// No description provided for @payloads_screen_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Each payload covers a 5-minute observation. Payloads are stored on this device for 7 days.'**
+  String get payloads_screen_subtitle;
+
   /// No description provided for @payloads_screen_title.
   ///
   /// In en, this message translates to:

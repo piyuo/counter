@@ -779,6 +779,10 @@ class LocalizationTh extends Localization {
       'กรุณาเลือกวันที่หรือชั่วโมงอย่างน้อยหนึ่งรายการก่อน';
 
   @override
+  String get payloads_screen_subtitle =>
+      'เพย์โหลดแต่ละรายการครอบคลุมการสังเกตการณ์ 5 นาที เพย์โหลดจะเก็บไว้ในอุปกรณ์นี้เป็นเวลา 7 วัน';
+
+  @override
   String get payloads_screen_title => 'เพย์โหลด';
 
   @override

@@ -786,6 +786,10 @@ class LocalizationPl extends Localization {
       'Najpierw wybierz co najmniej jedną datę lub godzinę.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Każdy pakiet danych obejmuje 5 minut obserwacji. Pakiety są przechowywane na tym urządzeniu przez 7 dni.';
+
+  @override
   String get payloads_screen_title => 'Payloady';
 
   @override

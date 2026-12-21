@@ -791,6 +791,10 @@ class LocalizationEl extends Localization {
       'Επιλέξτε πρώτα τουλάχιστον μία ημερομηνία ή ώρα.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Κάθε φορτίο καλύπτει μια παρατήρηση διάρκειας 5 λεπτών. Τα φορτία αποθηκεύονται σε αυτήν τη συσκευή για 7 ημέρες.';
+
+  @override
   String get payloads_screen_title => 'Φορτία';
 
   @override

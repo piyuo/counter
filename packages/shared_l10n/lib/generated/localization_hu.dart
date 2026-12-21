@@ -791,6 +791,10 @@ class LocalizationHu extends Localization {
       'Először válasszon ki legalább egy dátumot vagy órát.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Minden payload egy 5 perces megfigyelést tartalmaz. A payloadok 7 napig maradnak ezen az eszközön.';
+
+  @override
   String get payloads_screen_title => 'Payloadok';
 
   @override

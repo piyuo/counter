@@ -781,6 +781,10 @@ class LocalizationVi extends Localization {
       'Hãy chọn ít nhất một ngày hoặc giờ trước.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Mỗi gói dữ liệu ghi lại 5 phút quan sát. Các gói dữ liệu được lưu trên thiết bị này trong 7 ngày.';
+
+  @override
   String get payloads_screen_title => 'Dữ liệu';
 
   @override

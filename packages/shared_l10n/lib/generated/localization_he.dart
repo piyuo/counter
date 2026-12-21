@@ -775,6 +775,10 @@ class LocalizationHe extends Localization {
       'בחר תחילה לפחות תאריך או שעה אחת.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'כל מטען כולל תצפית של 5 דקות. המטענים נשמרים במכשיר זה למשך 7 ימים.';
+
+  @override
   String get payloads_screen_title => 'מטענים';
 
   @override

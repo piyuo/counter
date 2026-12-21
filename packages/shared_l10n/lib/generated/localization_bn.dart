@@ -782,6 +782,10 @@ class LocalizationBn extends Localization {
       'আগে অন্তত একটি তারিখ বা ঘণ্টা নির্বাচন করুন।';
 
   @override
+  String get payloads_screen_subtitle =>
+      'প্রতিটি পেলোডে ৫ মিনিটের পর্যবেক্ষণ থাকে। পেলোডগুলো এই ডিভাইসে ৭ দিন সংরক্ষণ করা হয়।';
+
+  @override
   String get payloads_screen_title => 'পেলোড';
 
   @override

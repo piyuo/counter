@@ -1,4 +1,6 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
+import 'package:counter_app/control_panel/utils/telemetry_error_code_helper.dart';
+import 'package:counter_app/control_panel/utils/upload_time.dart';
 import 'package:counter_app/control_panel/widgets/payloads_screen_helper.dart';
 import 'package:counter_app/control_panel/widgets/selection_checkbox.dart';
 import 'package:counter_app/providers/payloads_provider.dart';
@@ -103,6 +105,7 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
     final dayFmt = DateFormat.yMMMMd(locale);
     final hourFmt = DateFormat('HH:mm', locale);
     final selectedGroupCount = _selectionCount(dateGroups);
+    final showUploadStatus = appState.hasDataServerSelectionMade && appState.hasDataServer;
 
     return feature_pip.PipScaffold(
       action: appState.isLocalDeviceOnly
@@ -123,7 +126,7 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
         ),
         data: (payloads) {
           final dateGroups = core_domain.groupByDeliveryDate(payloads);
-          if (dateGroups.isEmpty) {
+          if (dateGroups.isEmpty && !showUploadStatus) {
             return Center(child: Text(context.l.payloads_screen_no_payloads));
           }
 
@@ -132,7 +135,14 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
             padding: const EdgeInsets.symmetric(vertical: feature_pip.kScrollContentAppbarPadding),
             child: Column(
               children: [
-                feature_pip.PipHeader(icon: Icons.bar_chart, title: context.l.payloads_screen_title),
+                feature_pip.PipHeader(
+                  icon: Icons.bar_chart,
+                  title: context.l.payloads_screen_title,
+                  subtitle: context.l.payloads_screen_subtitle,
+                ),
+                if (showUploadStatus) _PayloadUploadStatus(dataServer: appState.currentDataServer),
+                if (dateGroups.isEmpty)
+                  Padding(padding: const EdgeInsets.all(16), child: Text(context.l.payloads_screen_no_payloads)),
                 for (var i = 0; i < dateGroups.length; i++) ...[
                   feature_pip.PipPanel(
                     child: ExpansionTile(
@@ -197,5 +207,50 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
         if (payloadIndex < sortedPayloads.length - 1) const Divider(height: 1),
       ],
     ];
+  }
+}
+
+class _PayloadUploadStatus extends ConsumerWidget {
+  const _PayloadUploadStatus({required this.dataServer});
+
+  final core_domain.DataServer? dataServer;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final latestUpload = ref.watch(latestUploadLogProvider);
+    final nextUploadTime = ref.watch(core_domain.telemetryServiceProvider).nextUploadTimeListenable;
+    final server = dataServer;
+    final remoteUrl = server == null ? null : core_domain.getUrlFromDataServer(server)?.trim();
+    final title = switch (latestUpload) {
+      AsyncData(value: final log?) => [
+        context.l.main_screen_latest_upload,
+        formatUploadTime(context, log.datetime, showDate: !DateUtils.isSameDay(log.datetime.toLocal(), DateTime.now())),
+        log.success ? context.l.upload_screen_success : context.l.upload_screen_failed,
+      ].join(' · '),
+      AsyncData(value: null) => context.l.upload_screen_no_logs,
+      AsyncError() => context.l.upload_screen_load_error,
+      _ => context.l.main_screen_latest_upload,
+    };
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      child: SizedBox(
+        width: double.infinity,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 4,
+          children: [
+            Text(title),
+            if (remoteUrl != null && remoteUrl.isNotEmpty) Text(remoteUrl),
+            if (latestUpload case AsyncData(value: final log?) when !log.success)
+              Text(localizedUploadFailure(context, log.error)),
+            ValueListenableBuilder<DateTime?>(
+              valueListenable: nextUploadTime,
+              builder: (context, nextUpload, child) => Text(nextUploadLabel(context, nextUpload)),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

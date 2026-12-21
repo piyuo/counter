@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Posmatranje saobraćaja",
   "payloads_screen_resend": "Ponovo pošalji",
   "payloads_screen_select_first": "Prvo izaberite barem jedan datum ili sat.",
+  "payloads_screen_subtitle": "Svaki paket podataka obuhvata 5 minuta posmatranja. Paketi se čuvaju na ovom uređaju 7 dana.",
   "payloads_screen_title": "Payloadi",
   "payloads_screen_traffic_group": "Saobraćaj",
   "personal_custom_screen_api_documentation_action": "API dokumentacija",

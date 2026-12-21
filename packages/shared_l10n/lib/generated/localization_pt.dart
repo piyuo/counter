@@ -789,6 +789,10 @@ class LocalizationPt extends Localization {
       'Selecione primeiro pelo menos uma data ou hora.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Cada payload abrange uma observação de 5 minutos. Os payloads são armazenados neste dispositivo por 7 dias.';
+
+  @override
   String get payloads_screen_title => 'Payloads';
 
   @override

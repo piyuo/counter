@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 void main() {
-  testWidgets('shows the latest upload above Target and opens Payloads', (tester) async {
+  testWidgets('shows the latest upload on Main and Payloads', (tester) async {
     final now = DateTime.now();
     final lastUpload = DateTime(now.year, now.month, now.day, 15, 25);
     final logs = StreamController<core_domain.UploadLogList?>();
@@ -35,7 +35,7 @@ void main() {
 
     logs.add(null);
     await tester.pumpAndSettle();
-    expect(find.text('No upload logs yet.'), findsOneWidget);
+    expect(find.text('No uploads yet.'), findsOneWidget);
     expect(find.text('Next upload at 16:00'), findsOneWidget);
     expect(tester.getBottomLeft(find.byType(InsightDisplay)).dy, lessThanOrEqualTo(tester.getTopLeft(tile).dy));
     expect(tester.getTopLeft(tile).dy, lessThan(tester.getTopLeft(find.text('Target')).dy));
@@ -53,6 +53,7 @@ void main() {
         datetime: lastUpload.add(const Duration(minutes: 5)),
         payloadSizeKb: 2,
         payloadCount: 1,
+        error: 'connectionTimeout',
       ),
     );
     nextUpload.value = DateTime(now.year, now.month, now.day, 17);
@@ -64,7 +65,45 @@ void main() {
     await tester.tap(find.text('Latest upload · 15:30'));
     await tester.pumpAndSettle();
     expect(router.state.uri.path, '/payloads');
-    expect(find.byType(PayloadsScreen), findsOneWidget);
+    final payloads = find.byType(PayloadsScreen);
+    Finder payloadText(String text) => find.descendant(of: payloads, matching: find.text(text));
+    final failureTime = payloadText('Latest upload · 15:30 · Failed');
+    const timeoutReason =
+        'The connection took too long to respond. Please check your internet connection and try again.';
+    final reason = payloadText(timeoutReason);
+    final remoteUrl = payloadText('https://counter.example');
+    final schedule = payloadText('Next upload at 17:00');
+    expect(failureTime, findsOneWidget);
+    expect(reason, findsOneWidget);
+    expect(schedule, findsOneWidget);
+    expect(tester.getBottomLeft(failureTime).dy, lessThan(tester.getTopLeft(remoteUrl).dy));
+    expect(tester.getBottomLeft(remoteUrl).dy, lessThan(tester.getTopLeft(reason).dy));
+    expect(tester.getBottomLeft(reason).dy, lessThan(tester.getTopLeft(schedule).dy));
+    expect(payloadText('No payloads yet.'), findsOneWidget);
+    expect(find.descendant(of: payloads, matching: find.byType(LatestUploadTile)), findsNothing);
+
+    logs.add(
+      core_domain.UploadLogList(
+        id: 2,
+        success: false,
+        datetime: lastUpload.add(const Duration(minutes: 10)),
+        payloadSizeKb: 2,
+        payloadCount: 1,
+        error: 'http_non_success',
+      ),
+    );
+    await tester.pumpAndSettle();
+    const rejectedReason = 'The server rejected the request. Please try again later.';
+    expect(payloadText(rejectedReason), findsOneWidget);
+    expect(find.text(timeoutReason), findsNothing);
+
+    logs.add(core_domain.UploadLogList(id: 3, success: true, datetime: lastUpload, payloadSizeKb: 2, payloadCount: 1));
+    nextUpload.value = DateTime(now.year, now.month, now.day, 18, 5);
+    await tester.pumpAndSettle();
+    expect(payloadText('Latest upload · 15:25 · Success'), findsOneWidget);
+    expect(remoteUrl, findsOneWidget);
+    expect(payloadText('Next upload at 18:05'), findsOneWidget);
+    expect(find.text(rejectedReason), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 

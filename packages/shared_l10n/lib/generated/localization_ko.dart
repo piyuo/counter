@@ -759,6 +759,10 @@ class LocalizationKo extends Localization {
   String get payloads_screen_select_first => '먼저 날짜 또는 시간을 하나 이상 선택하세요.';
 
   @override
+  String get payloads_screen_subtitle =>
+      '각 페이로드에는 5분간의 관측 데이터가 포함됩니다. 페이로드는 이 기기에 7일 동안 저장됩니다.';
+
+  @override
   String get payloads_screen_title => '페이로드';
 
   @override

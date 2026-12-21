@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Observasi Lalu Lintas",
   "payloads_screen_resend": "Kirim ulang",
   "payloads_screen_select_first": "Pilih sekurang-kurangnya satu tarikh atau jam terlebih dahulu.",
+  "payloads_screen_subtitle": "Setiap payload mencakup pengamatan selama 5 menit. Payload disimpan di perangkat ini selama 7 hari.",
   "payloads_screen_title": "Payload",
   "payloads_screen_traffic_group": "Lalu Lintas",
   "personal_custom_screen_api_documentation_action": "Dokumentasi API",

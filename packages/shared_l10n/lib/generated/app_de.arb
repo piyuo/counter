@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Verkehrsbeobachtung",
   "payloads_screen_resend": "Erneut senden",
   "payloads_screen_select_first": "Wählen Sie zuerst mindestens ein Datum oder eine Stunde aus.",
+  "payloads_screen_subtitle": "Jede Payload umfasst eine Beobachtung von 5 Minuten. Payloads werden 7 Tage lang auf diesem Gerät gespeichert.",
   "payloads_screen_title": "Payloads",
   "payloads_screen_traffic_group": "Verkehr",
   "personal_custom_screen_api_documentation_action": "API-Dokumentation",

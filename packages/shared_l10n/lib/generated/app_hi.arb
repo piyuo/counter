@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "यातायात अवलोकन",
   "payloads_screen_resend": "फिर भेजें",
   "payloads_screen_select_first": "पहले कम से कम एक तारीख या घंटा चुनें।",
+  "payloads_screen_subtitle": "हर पेलोड में 5 मिनट का अवलोकन होता है। पेलोड इस डिवाइस पर 7 दिनों तक रखे जाते हैं।",
   "payloads_screen_title": "पेलोड",
   "payloads_screen_traffic_group": "यातायात",
   "personal_custom_screen_api_documentation_action": "API दस्तावेज़",

@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Verkeersobservatie",
   "payloads_screen_resend": "Opnieuw verzenden",
   "payloads_screen_select_first": "Selecteer eerst minimaal één datum of uur.",
+  "payloads_screen_subtitle": "Elke payload bevat een observatie van 5 minuten. Payloads worden 7 dagen op dit apparaat bewaard.",
   "payloads_screen_title": "Payloads",
   "payloads_screen_traffic_group": "Verkeer",
   "personal_custom_screen_api_documentation_action": "API-documentatie",

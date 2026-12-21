@@ -757,6 +757,10 @@ class LocalizationJa extends Localization {
   String get payloads_screen_select_first => '最初に少なくとも1つの日付または時間を選択してください。';
 
   @override
+  String get payloads_screen_subtitle =>
+      '各ペイロードには5分間の観測データが含まれます。ペイロードはこの端末に7日間保存されます。';
+
+  @override
   String get payloads_screen_title => 'ペイロード';
 
   @override

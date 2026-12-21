@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Observación del tráfico",
   "payloads_screen_resend": "Reenviar",
   "payloads_screen_select_first": "Seleccione primero al menos una fecha u hora.",
+  "payloads_screen_subtitle": "Cada carga útil abarca una observación de 5 minutos. Las cargas útiles se guardan en este dispositivo durante 7 días.",
   "payloads_screen_title": "Cargas útiles",
   "payloads_screen_traffic_group": "Tráfico",
   "personal_custom_screen_api_documentation_action": "Documentación de la API",

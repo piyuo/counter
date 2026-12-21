@@ -785,6 +785,10 @@ class LocalizationId extends Localization {
       'Pilih sekurang-kurangnya satu tarikh atau jam terlebih dahulu.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Setiap payload mencakup pengamatan selama 5 menit. Payload disimpan di perangkat ini selama 7 hari.';
+
+  @override
   String get payloads_screen_title => 'Payload';
 
   @override

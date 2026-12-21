@@ -782,6 +782,10 @@ class LocalizationMs extends Localization {
       'Pilih sekurang-kurangnya satu tarikh atau jam terlebih dahulu.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Setiap payload merangkumi pemerhatian selama 5 minit. Payload disimpan pada peranti ini selama 7 hari.';
+
+  @override
   String get payloads_screen_title => 'Payload';
 
   @override

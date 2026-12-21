@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "ট্রাফিক পর্যবেক্ষণ",
   "payloads_screen_resend": "পুনরায় পাঠান",
   "payloads_screen_select_first": "আগে অন্তত একটি তারিখ বা ঘণ্টা নির্বাচন করুন।",
+  "payloads_screen_subtitle": "প্রতিটি পেলোডে ৫ মিনিটের পর্যবেক্ষণ থাকে। পেলোডগুলো এই ডিভাইসে ৭ দিন সংরক্ষণ করা হয়।",
   "payloads_screen_title": "পেলোড",
   "payloads_screen_traffic_group": "ট্রাফিক",
   "personal_custom_screen_api_documentation_action": "API ডকুমেন্টেশন",

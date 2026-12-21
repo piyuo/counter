@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Quan sát lưu lượng giao thông",
   "payloads_screen_resend": "Gửi lại",
   "payloads_screen_select_first": "Hãy chọn ít nhất một ngày hoặc giờ trước.",
+  "payloads_screen_subtitle": "Mỗi gói dữ liệu ghi lại 5 phút quan sát. Các gói dữ liệu được lưu trên thiết bị này trong 7 ngày.",
   "payloads_screen_title": "Dữ liệu",
   "payloads_screen_traffic_group": "Giao thông",
   "personal_custom_screen_api_documentation_action": "Tài liệu API",

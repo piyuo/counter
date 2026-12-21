@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Trafik Gözlemi",
   "payloads_screen_resend": "Yeniden gönder",
   "payloads_screen_select_first": "Önce en az bir tarih veya saat seçin.",
+  "payloads_screen_subtitle": "Her payload 5 dakikalık bir gözlemi kapsar. Payload’lar bu cihazda 7 gün boyunca saklanır.",
   "payloads_screen_title": "Payload'lar",
   "payloads_screen_traffic_group": "Trafik",
   "personal_custom_screen_api_documentation_action": "API Belgeleri",

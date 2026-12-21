@@ -788,6 +788,10 @@ class LocalizationEs extends Localization {
       'Seleccione primero al menos una fecha u hora.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Cada carga útil abarca una observación de 5 minutos. Las cargas útiles se guardan en este dispositivo durante 7 días.';
+
+  @override
   String get payloads_screen_title => 'Cargas útiles';
 
   @override

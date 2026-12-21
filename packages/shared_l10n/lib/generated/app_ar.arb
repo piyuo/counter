@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "تقرير رصد الحركة",
   "payloads_screen_resend": "إعادة الإرسال",
   "payloads_screen_select_first": "يرجى تحديد تاريخ أو ساعة واحدة على الأقل أولاً.",
+  "payloads_screen_subtitle": "تغطي كل حمولة فترة رصد مدتها 5 دقائق. تُحفظ الحمولات على هذا الجهاز لمدة 7 أيام.",
   "payloads_screen_title": "الحمولات",
   "payloads_screen_traffic_group": "حركة المرور",
   "personal_custom_screen_api_documentation_action": "وثائق API",

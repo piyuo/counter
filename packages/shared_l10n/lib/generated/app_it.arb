@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Osservazione del traffico",
   "payloads_screen_resend": "Invia di nuovo",
   "payloads_screen_select_first": "Seleziona prima almeno una data o un'ora.",
+  "payloads_screen_subtitle": "Ogni payload copre un’osservazione di 5 minuti. I payload vengono conservati su questo dispositivo per 7 giorni.",
   "payloads_screen_title": "Payload",
   "payloads_screen_traffic_group": "Traffico",
   "personal_custom_screen_api_documentation_action": "Documentazione API",

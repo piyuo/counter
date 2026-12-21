@@ -778,6 +778,10 @@ class LocalizationEn extends Localization {
       'Select at least one date or hour first.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Each payload covers a 5-minute observation. Payloads are stored on this device for 7 days.';
+
+  @override
   String get payloads_screen_title => 'Payloads';
 
   @override

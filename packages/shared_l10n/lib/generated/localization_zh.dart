@@ -745,6 +745,9 @@ class LocalizationZh extends Localization {
   String get payloads_screen_select_first => '請先選擇至少一個日期或小時。';
 
   @override
+  String get payloads_screen_subtitle => '每筆資料涵蓋 5 分鐘的觀測。資料會在此裝置上保留 7 天。';
+
+  @override
   String get payloads_screen_title => '資料';
 
   @override
@@ -1814,6 +1817,9 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get payloads_screen_select_first => '请先选择至少一个日期或小时。';
+
+  @override
+  String get payloads_screen_subtitle => '每个数据包涵盖 5 分钟的观测。数据包会在此设备上保留 7 天。';
 
   @override
   String get payloads_screen_title => '数据';

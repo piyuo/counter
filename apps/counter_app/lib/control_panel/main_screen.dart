@@ -51,11 +51,19 @@ class MainScreen extends ConsumerWidget {
                 ),
               ),
               InsightDisplay(),
+              if (appState.hasDataServerSelectionMade && appState.hasDataServer)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10.0),
+                  child: feature_pip.PipPanel(
+                    margin: EdgeInsets.symmetric(horizontal: 10.0),
+                    child: const LatestUploadTile(),
+                  ),
+                ),
+
               feature_pip.PipPanel(
                 margin: EdgeInsets.symmetric(horizontal: 10.0),
                 child: Column(
                   children: [
-                    if (appState.hasDataServerSelectionMade && appState.hasDataServer) const LatestUploadTile(),
                     ListTile(
                       leading: Icon(
                         appState.target == core_domain.Target.people ? Icons.directions_walk : Icons.directions_car,

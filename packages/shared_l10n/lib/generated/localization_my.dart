@@ -786,6 +786,10 @@ class LocalizationMy extends Localization {
       'အနည်းဆုံး ရက်စွဲ သို့မဟုတ် အချိန်တစ်ခုကို အရင်ရွေးပါ။';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Payload တစ်ခုစီတွင် ၅ မိနစ်စာ စောင့်ကြည့်မှု ပါဝင်ပါသည်။ Payload များကို ဤစက်တွင် ၇ ရက်ကြာ သိမ်းဆည်းထားပါသည်။';
+
+  @override
   String get payloads_screen_title => 'Payload များ';
 
   @override

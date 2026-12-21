@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "교통 관측",
   "payloads_screen_resend": "다시 보내기",
   "payloads_screen_select_first": "먼저 날짜 또는 시간을 하나 이상 선택하세요.",
+  "payloads_screen_subtitle": "각 페이로드에는 5분간의 관측 데이터가 포함됩니다. 페이로드는 이 기기에 7일 동안 저장됩니다.",
   "payloads_screen_title": "페이로드",
   "payloads_screen_traffic_group": "교통",
   "personal_custom_screen_api_documentation_action": "API 문서",

@@ -794,6 +794,10 @@ class LocalizationFr extends Localization {
       'Sélectionnez d\'abord au moins une date ou une heure.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Chaque charge utile couvre une observation de 5 minutes. Les charges utiles sont conservées sur cet appareil pendant 7 jours.';
+
+  @override
   String get payloads_screen_title => 'Charges utiles';
 
   @override

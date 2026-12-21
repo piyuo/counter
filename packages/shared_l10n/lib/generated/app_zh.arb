@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "交通觀測報告",
   "payloads_screen_resend": "重新傳送",
   "payloads_screen_select_first": "請先選擇至少一個日期或小時。",
+  "payloads_screen_subtitle": "每筆資料涵蓋 5 分鐘的觀測。資料會在此裝置上保留 7 天。",
   "payloads_screen_title": "資料",
   "payloads_screen_traffic_group": "車流",
   "personal_custom_screen_api_documentation_action": "API 文件",

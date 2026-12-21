@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "ယာဉ်အသွားအလာ စောင့်ကြည့်မှု",
   "payloads_screen_resend": "ပြန်ပို့ရန်",
   "payloads_screen_select_first": "အနည်းဆုံး ရက်စွဲ သို့မဟုတ် အချိန်တစ်ခုကို အရင်ရွေးပါ။",
+  "payloads_screen_subtitle": "Payload တစ်ခုစီတွင် ၅ မိနစ်စာ စောင့်ကြည့်မှု ပါဝင်ပါသည်။ Payload များကို ဤစက်တွင် ၇ ရက်ကြာ သိမ်းဆည်းထားပါသည်။",
   "payloads_screen_title": "Payload များ",
   "payloads_screen_traffic_group": "ယာဉ်အသွားအလာ",
   "personal_custom_screen_api_documentation_action": "API စာတမ်း",

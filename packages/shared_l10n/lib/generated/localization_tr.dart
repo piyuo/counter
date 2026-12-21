@@ -782,6 +782,10 @@ class LocalizationTr extends Localization {
       'Önce en az bir tarih veya saat seçin.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Her payload 5 dakikalık bir gözlemi kapsar. Payload’lar bu cihazda 7 gün boyunca saklanır.';
+
+  @override
   String get payloads_screen_title => 'Payload\'lar';
 
   @override

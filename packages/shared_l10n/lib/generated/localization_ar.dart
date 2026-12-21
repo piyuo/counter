@@ -775,6 +775,10 @@ class LocalizationAr extends Localization {
       'يرجى تحديد تاريخ أو ساعة واحدة على الأقل أولاً.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'تغطي كل حمولة فترة رصد مدتها 5 دقائق. تُحفظ الحمولات على هذا الجهاز لمدة 7 أيام.';
+
+  @override
   String get payloads_screen_title => 'الحمولات';
 
   @override

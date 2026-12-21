@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "תצפית תנועה",
   "payloads_screen_resend": "שלח שוב",
   "payloads_screen_select_first": "בחר תחילה לפחות תאריך או שעה אחת.",
+  "payloads_screen_subtitle": "כל מטען כולל תצפית של 5 דקות. המטענים נשמרים במכשיר זה למשך 7 ימים.",
   "payloads_screen_title": "מטענים",
   "payloads_screen_traffic_group": "תנועה",
   "personal_custom_screen_api_documentation_action": "תיעוד API",

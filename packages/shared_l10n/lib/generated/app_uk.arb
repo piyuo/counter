@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Спостереження за рухом",
   "payloads_screen_resend": "Надіслати повторно",
   "payloads_screen_select_first": "Спочатку виберіть принаймні одну дату або годину.",
+  "payloads_screen_subtitle": "Кожен пакет даних охоплює 5 хвилин спостереження. Пакети зберігаються на цьому пристрої протягом 7 днів.",
   "payloads_screen_title": "Payload-и",
   "payloads_screen_traffic_group": "Рух",
   "personal_custom_screen_api_documentation_action": "Документація API",

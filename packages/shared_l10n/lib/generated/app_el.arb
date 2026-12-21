@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Παρατήρηση κυκλοφορίας",
   "payloads_screen_resend": "Επανάληψη αποστολής",
   "payloads_screen_select_first": "Επιλέξτε πρώτα τουλάχιστον μία ημερομηνία ή ώρα.",
+  "payloads_screen_subtitle": "Κάθε φορτίο καλύπτει μια παρατήρηση διάρκειας 5 λεπτών. Τα φορτία αποθηκεύονται σε αυτήν τη συσκευή για 7 ημέρες.",
   "payloads_screen_title": "Φορτία",
   "payloads_screen_traffic_group": "Κυκλοφορία",
   "personal_custom_screen_api_documentation_action": "Τεκμηρίωση API",

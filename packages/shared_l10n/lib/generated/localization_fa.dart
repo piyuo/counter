@@ -782,6 +782,10 @@ class LocalizationFa extends Localization {
       'ابتدا حداقل یک تاریخ یا ساعت را انتخاب کنید.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'هر بسته شامل یک مشاهدهٔ ۵ دقیقه‌ای است. بسته‌ها به مدت ۷ روز روی این دستگاه نگهداری می‌شوند.';
+
+  @override
   String get payloads_screen_title => 'بسته‌ها';
 
   @override

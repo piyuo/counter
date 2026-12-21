@@ -279,6 +279,11 @@ class UploadWorker {
     }
 
     // Persist the outcome to the queue for diagnostics/UI history.
+    // Store the specific code when the transport supplies only a generic reason.
+    final loggedError = switch (error?.trim()) {
+      null || '' || 'http_non_success' || 'transport_exception' => errorCode?.name ?? error,
+      _ => error,
+    };
     try {
       await queue.appendUploadLog(
         UploadLog(
@@ -288,7 +293,7 @@ class UploadWorker {
           payloadSizeKb: payloadSizeKb,
           payloadCount: payloadCount,
           retryCount: retryCount,
-          error: error,
+          error: loggedError,
         ),
       );
     } catch (error) {

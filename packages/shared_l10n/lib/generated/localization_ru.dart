@@ -787,6 +787,10 @@ class LocalizationRu extends Localization {
       'Сначала выберите хотя бы одну дату или час.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Каждый пакет содержит данные за 5 минут наблюдения. Пакеты хранятся на этом устройстве 7 дней.';
+
+  @override
   String get payloads_screen_title => 'Данные';
 
   @override

@@ -16,7 +16,7 @@ void main() {
       createdAtUtc: DateTime.utc(2026, 12, 18, 13),
       uploadedAtUtc: DateTime.utc(2026, 12, 18, 13, 5),
     );
-    final appState = const core_domain.AppState(dataServerSelection: core_domain.DataServerSelection.personalCustom);
+    final appState = const core_domain.AppState(dataServerSelection: core_domain.DataServerSelection.noDataServer);
     final router = GoRouter(
       routes: [GoRoute(path: '/', builder: (context, state) => const PayloadsScreen())],
     );
@@ -41,6 +41,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.textContaining('Next upload at'), findsNothing);
+    expect(
+      find.text('Each payload covers a 5-minute observation. Payloads are stored on this device for 7 days.'),
+      findsOneWidget,
+    );
     expect(find.text('December 18, 2026'), findsOneWidget);
     expect(find.text('15:00 - 15:05'), findsOneWidget);
     expect(find.text('15:05 - 15:10'), findsOneWidget);

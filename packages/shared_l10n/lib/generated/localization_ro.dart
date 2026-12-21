@@ -789,6 +789,10 @@ class LocalizationRo extends Localization {
       'Selectați mai întâi cel puțin o dată sau o oră.';
 
   @override
+  String get payloads_screen_subtitle =>
+      'Fiecare pachet de date acoperă o observație de 5 minute. Pachetele sunt păstrate pe acest dispozitiv timp de 7 zile.';
+
+  @override
   String get payloads_screen_title => 'Payload-uri';
 
   @override

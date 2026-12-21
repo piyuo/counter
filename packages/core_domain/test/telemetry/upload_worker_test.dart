@@ -193,6 +193,7 @@ class _ThrowingTransport implements TelemetryTransport {
 class _StubTransport implements TelemetryTransport {
   int callCount = 0;
   bool shouldFail = false;
+  TelemetryErrorCode? errorCode;
   int? failOnCallNumber;
   final List<List<int>> receivedBodies = [];
   String? lastUrl;
@@ -212,7 +213,7 @@ class _StubTransport implements TelemetryTransport {
     lastBearerToken = bearerToken;
     lastContentType = contentType;
     if (shouldFail || (failOnCallNumber != null && callCount == failOnCallNumber)) {
-      return const TelemetryResponse(v: 1, ok: false, error: 'transport_exception', data: null);
+      return TelemetryResponse(v: 1, ok: false, errorCode: errorCode, error: 'transport_exception', data: null);
     }
     return const TelemetryResponse(v: 1, ok: true, data: ServerData());
   }
@@ -342,7 +343,9 @@ void main() {
 
     test('does not run onSuccess and records the failure when transport rejects', () async {
       final queue = _StubQueue();
-      final transport = _StubTransport()..shouldFail = true;
+      final transport = _StubTransport()
+        ..shouldFail = true
+        ..errorCode = TelemetryErrorCode.connectionTimeout;
       final worker = _worker(queue, transport);
       var onSuccessCalled = false;
 
@@ -357,6 +360,7 @@ void main() {
       expect(worker.isLastUploadSuccess, isFalse);
       expect(worker.lastError, 'transport_exception');
       expect(queue._deliveryLogsById.values.single.success, isFalse);
+      expect(queue._deliveryLogsById.values.single.error, 'connectionTimeout');
       expect(queue._deliveryLogsById.values.single.payloadCount, 1);
     });
 
@@ -380,6 +384,10 @@ void main() {
       expect(worker.lastError, 'No URL is configured for the data server');
       expect(worker.lastUploadTimeUtc, isNotNull);
       expect(queue._deliveryLogsById.values.where((log) => !log.success).single.payloadCount, 1);
+      expect(
+        queue._deliveryLogsById.values.where((log) => !log.success).single.error,
+        'No URL is configured for the data server',
+      );
     });
   });
 

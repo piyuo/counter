@@ -784,6 +784,10 @@ class LocalizationHi extends Localization {
       'पहले कम से कम एक तारीख या घंटा चुनें।';
 
   @override
+  String get payloads_screen_subtitle =>
+      'हर पेलोड में 5 मिनट का अवलोकन होता है। पेलोड इस डिवाइस पर 7 दिनों तक रखे जाते हैं।';
+
+  @override
   String get payloads_screen_title => 'पेलोड';
 
   @override

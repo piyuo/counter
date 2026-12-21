@@ -228,6 +228,7 @@
   "payloads_screen_report_title": "Observarea traficului",
   "payloads_screen_resend": "Retrimite",
   "payloads_screen_select_first": "Selectați mai întâi cel puțin o dată sau o oră.",
+  "payloads_screen_subtitle": "Fiecare pachet de date acoperă o observație de 5 minute. Pachetele sunt păstrate pe acest dispozitiv timp de 7 zile.",
   "payloads_screen_title": "Payload-uri",
   "payloads_screen_traffic_group": "Trafic",
   "personal_custom_screen_api_documentation_action": "Documentație API",
