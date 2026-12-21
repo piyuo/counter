@@ -892,6 +892,18 @@ class LocalizationFr extends Localization {
   String get settings_screen_data_server_label => 'Serveur de données';
 
   @override
+  String get settings_screen_delete_upload_logs =>
+      'Supprimer les journaux de téléversement';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Cela supprime définitivement uniquement l’historique des téléversements. Les données de trafic en attente seront conservées.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Journaux de téléversement supprimés.';
+
+  @override
   String get settings_screen_language_title => 'Langue';
 
   @override

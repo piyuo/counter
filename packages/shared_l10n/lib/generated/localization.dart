@@ -1689,6 +1689,24 @@ abstract class Localization {
   /// **'Data Server'**
   String get settings_screen_data_server_label;
 
+  /// No description provided for @settings_screen_delete_upload_logs.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete upload logs'**
+  String get settings_screen_delete_upload_logs;
+
+  /// No description provided for @settings_screen_delete_upload_logs_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes upload history only. Queued traffic data will be kept.'**
+  String get settings_screen_delete_upload_logs_body;
+
+  /// No description provided for @settings_screen_delete_upload_logs_success.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload logs deleted.'**
+  String get settings_screen_delete_upload_logs_success;
+
   /// No description provided for @settings_screen_language_title.
   ///
   /// In en, this message translates to:

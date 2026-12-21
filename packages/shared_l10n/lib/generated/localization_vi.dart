@@ -878,6 +878,17 @@ class LocalizationVi extends Localization {
   String get settings_screen_data_server_label => 'Máy chủ dữ liệu';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Xóa nhật ký tải lên';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Thao tác này chỉ xóa vĩnh viễn lịch sử tải lên. Dữ liệu lưu lượng đang chờ sẽ được giữ lại.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Đã xóa nhật ký tải lên.';
+
+  @override
   String get settings_screen_language_title => 'Ngôn ngữ';
 
   @override

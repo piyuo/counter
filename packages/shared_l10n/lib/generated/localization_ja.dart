@@ -849,6 +849,16 @@ class LocalizationJa extends Localization {
   String get settings_screen_data_server_label => 'データサーバー';
 
   @override
+  String get settings_screen_delete_upload_logs => 'アップロード履歴を削除';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'アップロード履歴のみを完全に削除します。キュー内の交通データは保持されます。';
+
+  @override
+  String get settings_screen_delete_upload_logs_success => 'アップロード履歴を削除しました。';
+
+  @override
   String get settings_screen_language_title => '言語';
 
   @override

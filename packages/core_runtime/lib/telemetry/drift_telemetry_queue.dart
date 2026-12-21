@@ -162,6 +162,15 @@ class DriftTelemetryQueue implements core_domain.TelemetryQueue {
     await (db.delete(db.telemetryUploadLog)..where((t) => t.isAttemptedBefore(beforeMs))).go();
   }
 
+  @override
+  Future<void> deleteAllUploadLogs() async {
+    final db = _dbFactory();
+    if (db == null) {
+      return; // db is not available, ignore operation
+    }
+    await db.delete(db.telemetryUploadLog).go();
+  }
+
   /// Removes all payload rows enqueued before [before].
   /// Deletes all queued payloads created before [before].
   ///

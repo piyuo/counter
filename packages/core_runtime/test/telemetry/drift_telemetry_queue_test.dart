@@ -563,5 +563,23 @@ void main() {
       expect(rows.length, 1);
       expect(rows.single.attemptedAtMs, isNot(oldAttemptMs));
     });
+
+    test('deleteAllUploadLogs removes logs without changing queued payloads', () async {
+      final attempt = DateTime.now().toUtc();
+      await repo.add(_observation('pending'));
+      await repo.appendUploadLog(
+        core_domain.UploadLog(
+          id: core_domain.UploadLog.generateIdFromUtcTime(attempt, success: true),
+          attemptedAtUtc: attempt,
+          success: true,
+          payloadSizeKb: 1,
+        ),
+      );
+
+      await repo.deleteAllUploadLogs();
+
+      expect(await repo.fetchRecentUploadLogs(), isEmpty);
+      expect(await repo.pendingCount(), 1);
+    });
   });
 }

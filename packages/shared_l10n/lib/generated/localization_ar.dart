@@ -870,6 +870,17 @@ class LocalizationAr extends Localization {
   String get settings_screen_data_server_label => 'خادم البيانات';
 
   @override
+  String get settings_screen_delete_upload_logs => 'حذف سجلات الرفع';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'سيؤدي هذا إلى حذف سجل الرفع نهائيًا فقط. ستبقى بيانات المرور في قائمة الانتظار.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'تم حذف سجلات الرفع.';
+
+  @override
   String get settings_screen_language_title => 'اللغة';
 
   @override

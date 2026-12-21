@@ -884,6 +884,17 @@ class LocalizationPl extends Localization {
   String get settings_screen_data_server_label => 'Serwer danych';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Usuń dzienniki przesyłania';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Spowoduje to trwałe usunięcie tylko historii przesyłania. Dane o ruchu w kolejce zostaną zachowane.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Dzienniki przesyłania usunięte.';
+
+  @override
   String get settings_screen_language_title => 'Język';
 
   @override

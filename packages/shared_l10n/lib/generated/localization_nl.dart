@@ -884,6 +884,18 @@ class LocalizationNl extends Localization {
   String get settings_screen_data_server_label => 'Gegevensserver';
 
   @override
+  String get settings_screen_delete_upload_logs =>
+      'Uploadlogboeken verwijderen';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Hiermee wordt alleen de uploadgeschiedenis permanent verwijderd. Verkeersgegevens in de wachtrij blijven behouden.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Uploadlogboeken verwijderd.';
+
+  @override
   String get settings_screen_language_title => 'Taal';
 
   @override

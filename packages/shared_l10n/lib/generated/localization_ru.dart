@@ -885,6 +885,17 @@ class LocalizationRu extends Localization {
   String get settings_screen_data_server_label => 'Сервер данных';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Удалить журналы загрузки';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Это навсегда удалит только историю загрузок. Данные о трафике в очереди сохранятся.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Журналы загрузки удалены.';
+
+  @override
   String get settings_screen_language_title => 'Язык';
 
   @override

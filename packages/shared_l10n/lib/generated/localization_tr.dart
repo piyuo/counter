@@ -878,6 +878,17 @@ class LocalizationTr extends Localization {
   String get settings_screen_data_server_label => 'Veri Sunucusu';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Yükleme kayıtlarını sil';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Yalnızca yükleme geçmişi kalıcı olarak silinir. Kuyruktaki trafik verileri korunur.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Yükleme kayıtları silindi.';
+
+  @override
   String get settings_screen_language_title => 'Dil';
 
   @override

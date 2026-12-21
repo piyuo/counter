@@ -889,6 +889,17 @@ class LocalizationHu extends Localization {
   String get settings_screen_data_server_label => 'Adatszerver';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Feltöltési naplók törlése';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Ez véglegesen csak a feltöltési előzményeket törli. A sorban lévő forgalmi adatok megmaradnak.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'A feltöltési naplók törölve.';
+
+  @override
   String get settings_screen_language_title => 'Nyelv';
 
   @override

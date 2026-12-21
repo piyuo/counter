@@ -879,6 +879,17 @@ class LocalizationMs extends Localization {
   String get settings_screen_data_server_label => 'Pelayan Data';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Padam log muat naik';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Tindakan ini hanya memadam sejarah muat naik secara kekal. Data trafik dalam barisan akan dikekalkan.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Log muat naik dipadamkan.';
+
+  @override
   String get settings_screen_language_title => 'Bahasa';
 
   @override

@@ -890,6 +890,17 @@ class LocalizationDe extends Localization {
   String get settings_screen_data_server_label => 'Datenserver';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Upload-Protokolle löschen';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Dadurch wird nur der Upload-Verlauf dauerhaft gelöscht. Wartende Verkehrsdaten bleiben erhalten.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Upload-Protokolle gelöscht.';
+
+  @override
   String get settings_screen_language_title => 'Sprache';
 
   @override

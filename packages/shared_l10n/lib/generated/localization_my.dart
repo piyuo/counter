@@ -883,6 +883,18 @@ class LocalizationMy extends Localization {
   String get settings_screen_data_server_label => 'ဒေတာဆာဗာ';
 
   @override
+  String get settings_screen_delete_upload_logs =>
+      'အပ်လုဒ်မှတ်တမ်းများ ဖျက်ရန်';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'ဤလုပ်ဆောင်ချက်သည် အပ်လုဒ်မှတ်တမ်းကိုသာ အပြီးတိုင်ဖျက်မည်ဖြစ်သည်။ တန်းစီထားသော သွားလာမှုဒေတာကို ဆက်လက်ထားရှိမည်။';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'အပ်လုဒ်မှတ်တမ်းများကို ဖျက်ပြီးပါပြီ။';
+
+  @override
   String get settings_screen_language_title => 'ဘာသာစကား';
 
   @override

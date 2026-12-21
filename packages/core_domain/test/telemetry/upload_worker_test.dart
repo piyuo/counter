@@ -143,6 +143,11 @@ class _StubQueue implements TelemetryQueue {
   }
 
   @override
+  Future<void> deleteAllUploadLogs() async {
+    _deliveryLogsById.clear();
+  }
+
+  @override
   Future<void> markUploadedBatch(List<int> ids) async {
     _successfulIds.addAll(ids);
     final idSet = ids.toSet();

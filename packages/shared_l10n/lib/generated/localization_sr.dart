@@ -884,6 +884,17 @@ class LocalizationSr extends Localization {
   String get settings_screen_data_server_label => 'Server podataka';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Obriši dnevnike otpremanja';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Ovo trajno briše samo istoriju otpremanja. Podaci o saobraćaju u redu čekanja biće sačuvani.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Dnevnici otpremanja su obrisani.';
+
+  @override
   String get settings_screen_language_title => 'Jezik';
 
   @override

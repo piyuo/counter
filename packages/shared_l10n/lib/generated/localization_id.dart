@@ -882,6 +882,17 @@ class LocalizationId extends Localization {
   String get settings_screen_data_server_label => 'Server Data';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Hapus log unggahan';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Ini hanya akan menghapus riwayat unggahan secara permanen. Data lalu lintas dalam antrean akan tetap ada.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Log unggahan dihapus.';
+
+  @override
   String get settings_screen_language_title => 'Bahasa';
 
   @override

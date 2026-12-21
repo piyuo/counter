@@ -54,6 +54,9 @@ class _StubQueue implements core_domain.TelemetryQueue {
   Future<void> pruneUploadLogs(DateTime before) async {}
 
   @override
+  Future<void> deleteAllUploadLogs() async {}
+
+  @override
   Future<void> pruneExpired(DateTime before) async {}
 
   @override

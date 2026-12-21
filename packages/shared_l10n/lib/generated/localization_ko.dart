@@ -851,6 +851,16 @@ class LocalizationKo extends Localization {
   String get settings_screen_data_server_label => '데이터 서버';
 
   @override
+  String get settings_screen_delete_upload_logs => '업로드 기록 삭제';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      '업로드 기록만 영구적으로 삭제합니다. 대기열의 통행 데이터는 유지됩니다.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success => '업로드 기록을 삭제했습니다.';
+
+  @override
   String get settings_screen_language_title => '언어';
 
   @override

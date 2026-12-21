@@ -888,6 +888,18 @@ class LocalizationRo extends Localization {
   String get settings_screen_data_server_label => 'Server de date';
 
   @override
+  String get settings_screen_delete_upload_logs =>
+      'Ștergeți jurnalele de încărcare';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Aceasta șterge definitiv doar istoricul încărcărilor. Datele de trafic din coadă vor fi păstrate.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Jurnalele de încărcare au fost șterse.';
+
+  @override
   String get settings_screen_language_title => 'Limbă';
 
   @override

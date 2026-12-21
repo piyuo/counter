@@ -870,6 +870,17 @@ class LocalizationHe extends Localization {
   String get settings_screen_data_server_label => 'שרת נתונים';
 
   @override
+  String get settings_screen_delete_upload_logs => 'מחיקת יומני העלאה';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'פעולה זו תמחק לצמיתות את היסטוריית ההעלאות בלבד. נתוני התנועה שבתור יישמרו.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'יומני ההעלאה נמחקו.';
+
+  @override
   String get settings_screen_language_title => 'שפה';
 
   @override

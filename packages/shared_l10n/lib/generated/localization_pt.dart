@@ -886,6 +886,17 @@ class LocalizationPt extends Localization {
   String get settings_screen_data_server_label => 'Servidor de dados';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Excluir registros de envio';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Isso excluirá permanentemente apenas o histórico de envios. Os dados de tráfego na fila serão mantidos.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Registros de envio excluídos.';
+
+  @override
   String get settings_screen_language_title => 'Idioma';
 
   @override

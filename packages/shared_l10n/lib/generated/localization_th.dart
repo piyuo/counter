@@ -877,6 +877,17 @@ class LocalizationTh extends Localization {
   String get settings_screen_data_server_label => 'เซิร์ฟเวอร์ข้อมูล';
 
   @override
+  String get settings_screen_delete_upload_logs => 'ลบบันทึกการอัปโหลด';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'การดำเนินการนี้จะลบเฉพาะประวัติการอัปโหลดอย่างถาวร โดยจะเก็บข้อมูลการสัญจรที่อยู่ในคิวไว้';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'ลบบันทึกการอัปโหลดแล้ว';
+
+  @override
   String get settings_screen_language_title => 'ภาษา';
 
   @override

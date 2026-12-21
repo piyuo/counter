@@ -878,6 +878,17 @@ class LocalizationFa extends Localization {
   String get settings_screen_data_server_label => 'سرور داده';
 
   @override
+  String get settings_screen_delete_upload_logs => 'حذف گزارش‌های بارگذاری';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'این کار فقط سابقه بارگذاری را برای همیشه حذف می‌کند. داده‌های تردد در صف باقی می‌مانند.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'گزارش‌های بارگذاری حذف شدند.';
+
+  @override
   String get settings_screen_language_title => 'زبان';
 
   @override

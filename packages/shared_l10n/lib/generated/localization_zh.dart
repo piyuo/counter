@@ -833,6 +833,16 @@ class LocalizationZh extends Localization {
   String get settings_screen_data_server_label => '資料伺服器';
 
   @override
+  String get settings_screen_delete_upload_logs => '刪除上傳記錄';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      '這只會永久刪除上傳記錄。佇列中的流量資料會保留。';
+
+  @override
+  String get settings_screen_delete_upload_logs_success => '已刪除上傳記錄。';
+
+  @override
   String get settings_screen_language_title => '語言';
 
   @override
@@ -1892,6 +1902,16 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get settings_screen_data_server_label => '数据服务器';
+
+  @override
+  String get settings_screen_delete_upload_logs => '删除上传记录';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      '此操作只会永久删除上传历史。队列中的流量数据将保留。';
+
+  @override
+  String get settings_screen_delete_upload_logs_success => '已删除上传记录。';
 
   @override
   String get settings_screen_language_title => '语言';

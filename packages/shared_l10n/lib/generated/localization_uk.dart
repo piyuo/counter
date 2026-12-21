@@ -884,6 +884,18 @@ class LocalizationUk extends Localization {
   String get settings_screen_data_server_label => 'Сервер даних';
 
   @override
+  String get settings_screen_delete_upload_logs =>
+      'Видалити журнали завантаження';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Це назавжди видалить лише історію завантажень. Дані про трафік у черзі буде збережено.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Журнали завантаження видалено.';
+
+  @override
   String get settings_screen_language_title => 'Мова';
 
   @override

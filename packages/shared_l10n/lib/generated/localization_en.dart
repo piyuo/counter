@@ -875,6 +875,17 @@ class LocalizationEn extends Localization {
   String get settings_screen_data_server_label => 'Data Server';
 
   @override
+  String get settings_screen_delete_upload_logs => 'Delete upload logs';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'This permanently deletes upload history only. Queued traffic data will be kept.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Upload logs deleted.';
+
+  @override
   String get settings_screen_language_title => 'Language';
 
   @override

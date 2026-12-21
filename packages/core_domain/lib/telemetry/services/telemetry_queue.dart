@@ -54,6 +54,9 @@ abstract class TelemetryQueue {
   /// Removes upload-attempt logs older than [before].
   Future<void> pruneUploadLogs(DateTime before);
 
+  /// Removes all upload-attempt logs without changing queued payloads.
+  Future<void> deleteAllUploadLogs();
+
   /// Marks multiple payloads as successfully uploaded in a single batch operation.
   /// Efficiently handles typical batches (1008 items) using SQL WHERE IN clause.
   Future<void> markUploadedBatch(List<int> observationIds);

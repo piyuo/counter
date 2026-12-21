@@ -880,6 +880,17 @@ class LocalizationHi extends Localization {
   String get settings_screen_data_server_label => 'डेटा सर्वर';
 
   @override
+  String get settings_screen_delete_upload_logs => 'अपलोड लॉग हटाएं';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'इससे केवल अपलोड इतिहास स्थायी रूप से हटेगा। कतार में मौजूद ट्रैफ़िक डेटा सुरक्षित रहेगा।';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'अपलोड लॉग हटा दिए गए।';
+
+  @override
   String get settings_screen_language_title => 'भाषा';
 
   @override

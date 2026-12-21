@@ -157,6 +157,35 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             Padding(
+              padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+              child: SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () async {
+                    final confirmed = await appkit.showConfirm(
+                      title: context.l.settings_screen_delete_upload_logs,
+                      message: context.l.settings_screen_delete_upload_logs_body,
+                    );
+                    if (confirmed != true || !context.mounted) return;
+                    try {
+                      await ref.read(core_domain.telemetryQueueProvider).deleteAllUploadLogs();
+                      if (!context.mounted) return;
+                      appkit.showMessage(message: context.l.settings_screen_delete_upload_logs_success);
+                    } catch (error) {
+                      if (!context.mounted) return;
+                      appkit.showMessage(message: '$error');
+                    }
+                  },
+                  icon: const Icon(Icons.delete_outline),
+                  label: Text(context.l.settings_screen_delete_upload_logs),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.red,
+                    minimumSize: const Size.fromHeight(52),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
               padding: const EdgeInsets.fromLTRB(16, 32, 16, 16),
               child: SizedBox(
                 width: double.infinity,

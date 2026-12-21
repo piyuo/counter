@@ -886,6 +886,18 @@ class LocalizationEs extends Localization {
   String get settings_screen_data_server_label => 'Servidor de datos';
 
   @override
+  String get settings_screen_delete_upload_logs =>
+      'Eliminar registros de carga';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Esto elimina permanentemente solo el historial de carga. Se conservarán los datos de tráfico en cola.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Se eliminaron los registros de carga.';
+
+  @override
   String get settings_screen_language_title => 'Idioma';
 
   @override

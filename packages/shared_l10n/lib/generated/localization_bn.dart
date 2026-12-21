@@ -879,6 +879,17 @@ class LocalizationBn extends Localization {
   String get settings_screen_data_server_label => 'ডেটা সার্ভার';
 
   @override
+  String get settings_screen_delete_upload_logs => 'আপলোড লগ মুছুন';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'এতে শুধু আপলোডের ইতিহাস স্থায়ীভাবে মুছে যাবে। সারিতে থাকা ট্রাফিক ডেটা অক্ষত থাকবে।';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'আপলোড লগ মুছে ফেলা হয়েছে।';
+
+  @override
   String get settings_screen_language_title => 'ভাষা';
 
   @override

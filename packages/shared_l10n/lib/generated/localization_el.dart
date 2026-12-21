@@ -891,6 +891,18 @@ class LocalizationEl extends Localization {
   String get settings_screen_data_server_label => 'Διακομιστής δεδομένων';
 
   @override
+  String get settings_screen_delete_upload_logs =>
+      'Διαγραφή αρχείων καταγραφής μεταφόρτωσης';
+
+  @override
+  String get settings_screen_delete_upload_logs_body =>
+      'Αυτό διαγράφει οριστικά μόνο το ιστορικό μεταφόρτωσης. Τα δεδομένα κίνησης στην ουρά θα διατηρηθούν.';
+
+  @override
+  String get settings_screen_delete_upload_logs_success =>
+      'Τα αρχεία καταγραφής μεταφόρτωσης διαγράφηκαν.';
+
+  @override
   String get settings_screen_language_title => 'Γλώσσα';
 
   @override
