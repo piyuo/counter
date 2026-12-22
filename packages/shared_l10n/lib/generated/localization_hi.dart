@@ -381,6 +381,29 @@ class LocalizationHi extends Localization {
       'वर्तमान गणना अवधि के दौरान इस क्षेत्र से बाहर जाने वाले लोगों या वाहनों की संख्या गिनता है।\\n\\nजब कोई व्यक्ति या वाहन क्षेत्र के अंदर से बाहर जाता है, तो एक निकास गिना जाता है।';
 
   @override
+  String get export_observations_action => 'निर्यात करें';
+
+  @override
+  String get export_observations_empty =>
+      'इस तारीख सीमा में कोई अवलोकन नहीं मिला।';
+
+  @override
+  String get export_observations_failed =>
+      'अवलोकन निर्यात नहीं हो सके। फिर से कोशिश करें।';
+
+  @override
+  String get export_observations_format => 'प्रारूप';
+
+  @override
+  String get export_observations_from => 'शुरू की तारीख';
+
+  @override
+  String get export_observations_title => 'अवलोकन निर्यात करें';
+
+  @override
+  String get export_observations_to => 'अंत की तारीख';
+
+  @override
   String get insight_average_short => 'औसत';
 
   @override

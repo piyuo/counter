@@ -364,6 +364,27 @@ class LocalizationKo extends Localization {
       '현재 집계 시간 동안 이 영역을 벗어난 사람이나 차량의 수를 계산합니다.\\n\\n사람이나 차량이 영역 안에서 밖으로 이동하면 한 번의 이탈로 계산됩니다.';
 
   @override
+  String get export_observations_action => '내보내기';
+
+  @override
+  String get export_observations_empty => '이 기간의 관측 데이터가 없습니다.';
+
+  @override
+  String get export_observations_failed => '관측 데이터를 내보낼 수 없습니다. 다시 시도해 주세요.';
+
+  @override
+  String get export_observations_format => '형식';
+
+  @override
+  String get export_observations_from => '시작일';
+
+  @override
+  String get export_observations_title => '관측 데이터 내보내기';
+
+  @override
+  String get export_observations_to => '종료일';
+
+  @override
   String get insight_average_short => '평균';
 
   @override

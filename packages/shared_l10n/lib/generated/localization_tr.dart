@@ -379,6 +379,29 @@ class LocalizationTr extends Localization {
       'Bu alandan geçerli sayım penceresi sırasında çıkan kişi veya araçları sayar.\\n\\nBir kişi veya araç alanın içinden dışına geçtiğinde bir çıkış sayılır.';
 
   @override
+  String get export_observations_action => 'Dışa aktar';
+
+  @override
+  String get export_observations_empty =>
+      'Bu tarih aralığında gözlem bulunamadı.';
+
+  @override
+  String get export_observations_failed =>
+      'Gözlemler dışa aktarılamadı. Tekrar deneyin.';
+
+  @override
+  String get export_observations_format => 'Biçim';
+
+  @override
+  String get export_observations_from => 'Başlangıç tarihi';
+
+  @override
+  String get export_observations_title => 'Gözlemleri dışa aktar';
+
+  @override
+  String get export_observations_to => 'Bitiş tarihi';
+
+  @override
   String get insight_average_short => 'ort.';
 
   @override

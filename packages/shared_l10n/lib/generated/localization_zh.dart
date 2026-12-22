@@ -355,6 +355,27 @@ class LocalizationZh extends Localization {
       '統計目前計數期間內離開此區域的人員或車輛數量。\\n\\n當人員或車輛從區域內移動到區域外時，會計為一次離開。';
 
   @override
+  String get export_observations_action => '匯出';
+
+  @override
+  String get export_observations_empty => '這個日期範圍內沒有觀測資料。';
+
+  @override
+  String get export_observations_failed => '無法匯出觀測資料。請再試一次。';
+
+  @override
+  String get export_observations_format => '格式';
+
+  @override
+  String get export_observations_from => '開始日期';
+
+  @override
+  String get export_observations_title => '匯出觀測資料';
+
+  @override
+  String get export_observations_to => '結束日期';
+
+  @override
   String get insight_average_short => '平均';
 
   @override
@@ -1434,6 +1455,27 @@ class LocalizationZhCn extends LocalizationZh {
   @override
   String get exit_help =>
       '统计当前计数窗口期间离开此区域的人员或车辆数量。\\n\\n当人员或车辆从区域内移动到区域外时，计为一次离开。';
+
+  @override
+  String get export_observations_action => '导出';
+
+  @override
+  String get export_observations_empty => '此日期范围内没有观测数据。';
+
+  @override
+  String get export_observations_failed => '无法导出观测数据。请重试。';
+
+  @override
+  String get export_observations_format => '格式';
+
+  @override
+  String get export_observations_from => '开始日期';
+
+  @override
+  String get export_observations_title => '导出观测数据';
+
+  @override
+  String get export_observations_to => '结束日期';
 
   @override
   String get insight_average_short => '平均';

@@ -381,6 +381,29 @@ class LocalizationEl extends Localization {
       'Μετρά τα άτομα ή τα οχήματα που εξήλθαν από αυτή την περιοχή κατά τη διάρκεια του τρέχοντος παραθύρου καταμέτρησης.\\n\\nΜια έξοδος καταγράφεται όταν ένα άτομο ή όχημα μετακινείται από το εσωτερικό προς το εξωτερικό της περιοχής.';
 
   @override
+  String get export_observations_action => 'Εξαγωγή';
+
+  @override
+  String get export_observations_empty =>
+      'Δεν βρέθηκαν παρατηρήσεις για αυτό το διάστημα.';
+
+  @override
+  String get export_observations_failed =>
+      'Η εξαγωγή των παρατηρήσεων απέτυχε. Δοκιμάστε ξανά.';
+
+  @override
+  String get export_observations_format => 'Μορφή';
+
+  @override
+  String get export_observations_from => 'Από';
+
+  @override
+  String get export_observations_title => 'Εξαγωγή παρατηρήσεων';
+
+  @override
+  String get export_observations_to => 'Έως';
+
+  @override
   String get insight_average_short => 'μ.ό.';
 
   @override

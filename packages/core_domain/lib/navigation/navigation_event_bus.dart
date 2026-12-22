@@ -66,6 +66,12 @@ class OpenSettingsLocal extends NavigationEvent {
   String? get path => '/settings/local';
 }
 
+class OpenExportObservations extends NavigationEvent {
+  const OpenExportObservations();
+  @override
+  String? get path => '/settings/export-observations';
+}
+
 /// Request to navigate to the detection parameters screen.
 class OpenDetection extends NavigationEvent {
   const OpenDetection();

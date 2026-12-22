@@ -375,6 +375,28 @@ class LocalizationHe extends Localization {
       'סופר אנשים או כלי רכב שיצאו מאזור זה במהלך חלון הספירה הנוכחי.\\n\\nיציאה נספרת כאשר אדם או כלי רכב עוברים מתוך האזור אל מחוצה לו.';
 
   @override
+  String get export_observations_action => 'ייצוא';
+
+  @override
+  String get export_observations_empty => 'לא נמצאו תצפיות בטווח תאריכים זה.';
+
+  @override
+  String get export_observations_failed =>
+      'לא ניתן לייצא את התצפיות. אפשר לנסות שוב.';
+
+  @override
+  String get export_observations_format => 'פורמט';
+
+  @override
+  String get export_observations_from => 'מתאריך';
+
+  @override
+  String get export_observations_title => 'ייצוא תצפיות';
+
+  @override
+  String get export_observations_to => 'עד תאריך';
+
+  @override
   String get insight_average_short => 'ממוצע';
 
   @override

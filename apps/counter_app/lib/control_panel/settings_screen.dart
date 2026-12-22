@@ -73,27 +73,6 @@ class SettingsScreen extends ConsumerWidget {
                       ref.push(const core_domain.OpenSettingsLocal());
                     },
                   ),
-                  if (appState.hasDataServer)
-                    ListTile(
-                      leading: const Icon(Icons.timelapse),
-                      title: Text(context.l.main_screen_upload_logs),
-                      trailing: ValueListenableBuilder<DateTime?>(
-                        valueListenable: telemetry.nextUploadTimeListenable,
-                        builder: (context, nextUpload, child) => Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _StatusIconWithTime(
-                              icon: Icons.schedule,
-                              color: Colors.blueGrey,
-                              timeLabel: _formatVeryShortLocalTime(context, nextUpload),
-                            ),
-                            const SizedBox(width: 10),
-                            const Icon(Icons.arrow_forward_ios),
-                          ],
-                        ),
-                      ),
-                      onTap: () => ref.push(const core_domain.OpenUploadLogs()),
-                    ),
                 ],
               ),
             ),
@@ -115,6 +94,12 @@ class SettingsScreen extends ConsumerWidget {
                     onTap: () {
                       ref.push(const core_domain.OpenDetection());
                     },
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.save_alt),
+                    title: Text(context.l.export_observations_title),
+                    trailing: const Icon(Icons.arrow_forward_ios),
+                    onTap: () => ref.push(const core_domain.OpenExportObservations()),
                   ),
                 ],
               ),
@@ -178,10 +163,7 @@ class SettingsScreen extends ConsumerWidget {
                   },
                   icon: const Icon(Icons.delete_outline),
                   label: Text(context.l.settings_screen_delete_upload_logs),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.red,
-                    minimumSize: const Size.fromHeight(52),
-                  ),
+                  style: OutlinedButton.styleFrom(foregroundColor: Colors.red, minimumSize: const Size.fromHeight(52)),
                 ),
               ),
             ),

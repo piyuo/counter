@@ -379,6 +379,28 @@ class LocalizationTh extends Localization {
       'นับจำนวนคนหรือยานพาหนะที่ออกจากพื้นที่นี้ในช่วงหน้าต่างการนับปัจจุบัน\\n\\nจะนับ 1 ครั้งเมื่อคนหรือยานพาหนะเคลื่อนที่จากภายในพื้นที่ออกไปภายนอก';
 
   @override
+  String get export_observations_action => 'ส่งออก';
+
+  @override
+  String get export_observations_empty => 'ไม่พบข้อมูลการสังเกตในช่วงวันที่นี้';
+
+  @override
+  String get export_observations_failed =>
+      'ไม่สามารถส่งออกข้อมูลการสังเกตได้ โปรดลองอีกครั้ง';
+
+  @override
+  String get export_observations_format => 'รูปแบบ';
+
+  @override
+  String get export_observations_from => 'ตั้งแต่';
+
+  @override
+  String get export_observations_title => 'ส่งออกข้อมูลการสังเกต';
+
+  @override
+  String get export_observations_to => 'ถึง';
+
+  @override
   String get insight_average_short => 'เฉลี่ย';
 
   @override

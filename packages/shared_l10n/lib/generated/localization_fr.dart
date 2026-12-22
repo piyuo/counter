@@ -382,6 +382,29 @@ class LocalizationFr extends Localization {
       'Compte les personnes ou les véhicules qui sont sortis de cette zone pendant la fenêtre de comptage en cours.\\n\\nUne sortie est comptabilisée lorsqu\'une personne ou un véhicule passe de l\'intérieur vers l\'extérieur de la zone.';
 
   @override
+  String get export_observations_action => 'Exporter';
+
+  @override
+  String get export_observations_empty =>
+      'Aucune observation pour cette période.';
+
+  @override
+  String get export_observations_failed =>
+      'Impossible d’exporter les observations. Réessayez.';
+
+  @override
+  String get export_observations_format => 'Format';
+
+  @override
+  String get export_observations_from => 'Du';
+
+  @override
+  String get export_observations_title => 'Exporter les observations';
+
+  @override
+  String get export_observations_to => 'Au';
+
+  @override
   String get insight_average_short => 'moy.';
 
   @override

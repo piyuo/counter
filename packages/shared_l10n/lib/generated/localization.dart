@@ -777,6 +777,48 @@ abstract class Localization {
   /// **'Counts people or vehicles that left this area during the current counting window.\\n\\nAn exit is counted when a person or vehicle moves from inside the area to outside.'**
   String get exit_help;
 
+  /// No description provided for @export_observations_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get export_observations_action;
+
+  /// No description provided for @export_observations_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No observations found for this date range.'**
+  String get export_observations_empty;
+
+  /// No description provided for @export_observations_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not export observations. Try again.'**
+  String get export_observations_failed;
+
+  /// No description provided for @export_observations_format.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get export_observations_format;
+
+  /// No description provided for @export_observations_from.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get export_observations_from;
+
+  /// No description provided for @export_observations_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Export observations'**
+  String get export_observations_title;
+
+  /// No description provided for @export_observations_to.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get export_observations_to;
+
   /// No description provided for @insight_average_short.
   ///
   /// In en, this message translates to:

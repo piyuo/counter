@@ -382,6 +382,29 @@ class LocalizationHu extends Localization {
       'Megszámolja azokat az embereket vagy járműveket, amelyek az aktuális számlálási időszak alatt elhagyták ezt a területet.\\n\\nKilépés akkor kerül számításra, amikor egy személy vagy jármű a területen belülről kifelé mozog.';
 
   @override
+  String get export_observations_action => 'Exportálás';
+
+  @override
+  String get export_observations_empty =>
+      'Ebben az időszakban nem található megfigyelés.';
+
+  @override
+  String get export_observations_failed =>
+      'A megfigyelések exportálása sikertelen. Próbáld újra.';
+
+  @override
+  String get export_observations_format => 'Formátum';
+
+  @override
+  String get export_observations_from => 'Kezdődátum';
+
+  @override
+  String get export_observations_title => 'Megfigyelések exportálása';
+
+  @override
+  String get export_observations_to => 'Záródátum';
+
+  @override
   String get insight_average_short => 'átl.';
 
   @override

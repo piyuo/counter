@@ -379,6 +379,29 @@ class LocalizationId extends Localization {
       'Menghitung orang atau kendaraan yang keluar dari area ini selama jendela penghitungan saat ini.\\n\\nSatu keluar dihitung saat seseorang atau kendaraan berpindah dari dalam area ke luar area.';
 
   @override
+  String get export_observations_action => 'Ekspor';
+
+  @override
+  String get export_observations_empty =>
+      'Tidak ada pengamatan dalam rentang tanggal ini.';
+
+  @override
+  String get export_observations_failed =>
+      'Pengamatan tidak dapat diekspor. Coba lagi.';
+
+  @override
+  String get export_observations_format => 'Format';
+
+  @override
+  String get export_observations_from => 'Dari';
+
+  @override
+  String get export_observations_title => 'Ekspor pengamatan';
+
+  @override
+  String get export_observations_to => 'Hingga';
+
+  @override
   String get insight_average_short => 'rata-rata';
 
   @override

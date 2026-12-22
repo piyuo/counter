@@ -112,6 +112,7 @@ StreamSubscription<core_domain.NavigationAction> _subscribeRouter(core_domain.Na
   return bus.stream.listen((action) {
     final path = switch (action.event) {
       core_domain.OpenSettings() => '/settings',
+      core_domain.OpenExportObservations() => '/settings/export-observations',
       core_domain.OpenBusinessPeriods() => '/settings/business-periods',
       core_domain.OpenSettingsPiyuo() => '/settings/piyuo',
       core_domain.OpenSettingsServer() => '/settings/server',

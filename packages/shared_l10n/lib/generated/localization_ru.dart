@@ -377,6 +377,28 @@ class LocalizationRu extends Localization {
       'Подсчитывает людей или транспортные средства, покинувших эту область в течение текущего окна подсчета.\\n\\nВыход учитывается, когда человек или транспортное средство перемещается изнутри области наружу.';
 
   @override
+  String get export_observations_action => 'Экспортировать';
+
+  @override
+  String get export_observations_empty => 'За этот период наблюдений нет.';
+
+  @override
+  String get export_observations_failed =>
+      'Не удалось экспортировать наблюдения. Попробуйте ещё раз.';
+
+  @override
+  String get export_observations_format => 'Формат';
+
+  @override
+  String get export_observations_from => 'С';
+
+  @override
+  String get export_observations_title => 'Экспорт наблюдений';
+
+  @override
+  String get export_observations_to => 'По';
+
+  @override
   String get insight_average_short => 'ср.';
 
   @override

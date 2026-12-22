@@ -380,6 +380,29 @@ class LocalizationMy extends Localization {
       'လက်ရှိရေတွက်သည့်အချိန်အတွင်း ဤဧရိယာမှ ထွက်သွားသော လူများ သို့မဟုတ် ယာဉ်များကို ရေတွက်သည်။\\n\\nလူတစ်ဦး သို့မဟုတ် ယာဉ်တစ်စီးသည် ဧရိယာအတွင်းမှ အပြင်သို့ ရွှေ့လျားသောအခါ ထွက်ခွာမှုတစ်ကြိမ်အဖြစ် ရေတွက်သည်။';
 
   @override
+  String get export_observations_action => 'ထုတ်ယူရန်';
+
+  @override
+  String get export_observations_empty =>
+      'ဤရက်အပိုင်းအခြားတွင် လေ့လာမှတ်တမ်း မတွေ့ပါ။';
+
+  @override
+  String get export_observations_failed =>
+      'လေ့လာမှတ်တမ်းများကို ထုတ်ယူ၍မရပါ။ ထပ်မံကြိုးစားပါ။';
+
+  @override
+  String get export_observations_format => 'ဖိုင်ပုံစံ';
+
+  @override
+  String get export_observations_from => 'စတင်ရက်';
+
+  @override
+  String get export_observations_title => 'လေ့လာမှတ်တမ်းများ ထုတ်ယူရန်';
+
+  @override
+  String get export_observations_to => 'ပြီးဆုံးရက်';
+
+  @override
   String get insight_average_short => 'ပျမ်းမျှ';
 
   @override

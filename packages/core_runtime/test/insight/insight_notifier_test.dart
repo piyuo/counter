@@ -1100,6 +1100,10 @@ class _FakeAnalyticsService implements core_domain.AnalyticsService {
   Future<void> add(core_domain.Observation observation) async {}
 
   @override
+  Future<List<core_domain.Observation>> getObservationsForDateRange({required DateTime from, required DateTime to}) =>
+      throw UnimplementedError();
+
+  @override
   Future<core_domain.DaySummary?> getDaySummary(
     int year,
     int month,

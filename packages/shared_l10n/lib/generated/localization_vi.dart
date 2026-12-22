@@ -375,6 +375,29 @@ class LocalizationVi extends Localization {
       'Đếm số người hoặc phương tiện rời khỏi khu vực này trong cửa sổ đếm hiện tại.\\n\\nMột lượt ra được tính khi người hoặc phương tiện di chuyển từ trong khu vực ra bên ngoài.';
 
   @override
+  String get export_observations_action => 'Xuất';
+
+  @override
+  String get export_observations_empty =>
+      'Không có dữ liệu quan sát trong khoảng ngày này.';
+
+  @override
+  String get export_observations_failed =>
+      'Không thể xuất dữ liệu quan sát. Hãy thử lại.';
+
+  @override
+  String get export_observations_format => 'Định dạng';
+
+  @override
+  String get export_observations_from => 'Từ ngày';
+
+  @override
+  String get export_observations_title => 'Xuất dữ liệu quan sát';
+
+  @override
+  String get export_observations_to => 'Đến ngày';
+
+  @override
   String get insight_average_short => 'TB';
 
   @override

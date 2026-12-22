@@ -380,6 +380,28 @@ class LocalizationPl extends Localization {
       'Zlicza osoby lub pojazdy, które opuściły ten obszar podczas bieżącego okna zliczania.\\n\\nWyjście jest liczone, gdy osoba lub pojazd przemieszcza się z wnętrza obszaru na zewnątrz.';
 
   @override
+  String get export_observations_action => 'Eksportuj';
+
+  @override
+  String get export_observations_empty => 'Brak obserwacji w tym zakresie dat.';
+
+  @override
+  String get export_observations_failed =>
+      'Nie udało się wyeksportować obserwacji. Spróbuj ponownie.';
+
+  @override
+  String get export_observations_format => 'Format';
+
+  @override
+  String get export_observations_from => 'Od';
+
+  @override
+  String get export_observations_title => 'Eksportuj obserwacje';
+
+  @override
+  String get export_observations_to => 'Do';
+
+  @override
   String get insight_average_short => 'śr.';
 
   @override

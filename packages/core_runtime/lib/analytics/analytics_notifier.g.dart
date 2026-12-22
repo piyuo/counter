@@ -41,7 +41,7 @@ final class AnalyticsNotifierProvider
   }
 }
 
-String _$analyticsNotifierHash() => r'b25c286b8cfd4ef4cefee9ca05738845f0adc30b';
+String _$analyticsNotifierHash() => r'8ebe2ddeaee9fc9add3994c917a4178ceb51f574';
 
 abstract class _$AnalyticsNotifier
     extends $Notifier<core_domain.AnalyticsState> {

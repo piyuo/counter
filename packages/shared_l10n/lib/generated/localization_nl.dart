@@ -378,6 +378,29 @@ class LocalizationNl extends Localization {
       'Telt mensen of voertuigen die tijdens het huidige telvenster dit gebied hebben verlaten.\\n\\nEen vertrek wordt geteld wanneer een persoon of voertuig van binnen het gebied naar buiten beweegt.';
 
   @override
+  String get export_observations_action => 'Exporteren';
+
+  @override
+  String get export_observations_empty =>
+      'Er zijn geen waarnemingen in deze periode.';
+
+  @override
+  String get export_observations_failed =>
+      'De waarnemingen konden niet worden geëxporteerd. Probeer het opnieuw.';
+
+  @override
+  String get export_observations_format => 'Indeling';
+
+  @override
+  String get export_observations_from => 'Van';
+
+  @override
+  String get export_observations_title => 'Waarnemingen exporteren';
+
+  @override
+  String get export_observations_to => 'Tot en met';
+
+  @override
   String get insight_average_short => 'gem.';
 
   @override

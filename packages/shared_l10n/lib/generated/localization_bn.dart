@@ -378,6 +378,29 @@ class LocalizationBn extends Localization {
       'বর্তমান গণনা সময়সীমায় এই এলাকা থেকে বের হয়ে যাওয়া মানুষ বা যানবাহনের সংখ্যা গণনা করে。\\n\\nকোনো ব্যক্তি বা যানবাহন এলাকার ভেতর থেকে বাইরে গেলে একটি প্রস্থান গণনা করা হয়।';
 
   @override
+  String get export_observations_action => 'রপ্তানি করুন';
+
+  @override
+  String get export_observations_empty =>
+      'এই তারিখের পরিসরে কোনো পর্যবেক্ষণ পাওয়া যায়নি।';
+
+  @override
+  String get export_observations_failed =>
+      'পর্যবেক্ষণ রপ্তানি করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
+  String get export_observations_format => 'ফরম্যাট';
+
+  @override
+  String get export_observations_from => 'শুরুর তারিখ';
+
+  @override
+  String get export_observations_title => 'পর্যবেক্ষণ রপ্তানি করুন';
+
+  @override
+  String get export_observations_to => 'শেষের তারিখ';
+
+  @override
   String get insight_average_short => 'গড়';
 
   @override

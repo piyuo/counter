@@ -379,6 +379,29 @@ class LocalizationPt extends Localization {
       'Conta pessoas ou veículos que saíram desta área durante a janela de contagem atual.\\n\\nUma saída é registrada quando uma pessoa ou veículo passa de dentro para fora da área.';
 
   @override
+  String get export_observations_action => 'Exportar';
+
+  @override
+  String get export_observations_empty =>
+      'Nenhuma observação neste intervalo de datas.';
+
+  @override
+  String get export_observations_failed =>
+      'Não foi possível exportar as observações. Tente novamente.';
+
+  @override
+  String get export_observations_format => 'Formato';
+
+  @override
+  String get export_observations_from => 'De';
+
+  @override
+  String get export_observations_title => 'Exportar observações';
+
+  @override
+  String get export_observations_to => 'Até';
+
+  @override
   String get insight_average_short => 'méd.';
 
   @override

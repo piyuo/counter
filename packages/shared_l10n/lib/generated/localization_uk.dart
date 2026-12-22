@@ -378,6 +378,28 @@ class LocalizationUk extends Localization {
       'Підраховує людей або транспортні засоби, які вийшли з цієї зони під час поточного вікна підрахунку.\\n\\nВихід враховується, коли людина або транспортний засіб переміщується зсередини зони назовні.';
 
   @override
+  String get export_observations_action => 'Експортувати';
+
+  @override
+  String get export_observations_empty => 'За цей період спостережень немає.';
+
+  @override
+  String get export_observations_failed =>
+      'Не вдалося експортувати спостереження. Спробуйте ще раз.';
+
+  @override
+  String get export_observations_format => 'Формат';
+
+  @override
+  String get export_observations_from => 'З';
+
+  @override
+  String get export_observations_title => 'Експорт спостережень';
+
+  @override
+  String get export_observations_to => 'До';
+
+  @override
   String get insight_average_short => 'сер.';
 
   @override

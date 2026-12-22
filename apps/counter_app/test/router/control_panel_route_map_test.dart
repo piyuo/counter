@@ -50,6 +50,10 @@ void main() {
       );
     });
 
+    test('contains the export observations route used by Settings', () {
+      expect(routes.whereType<GoRoute>().map((r) => r.path), contains(const core_domain.OpenExportObservations().path));
+    });
+
     test('contains a route for business periods', () {
       expect(
         routes.whereType<GoRoute>().map((r) => r.path),

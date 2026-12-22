@@ -378,6 +378,29 @@ class LocalizationMs extends Localization {
       'Mengira bilangan orang atau kenderaan yang keluar dari kawasan ini semasa tetingkap pengiraan semasa.\\n\\nSatu keluar dikira apabila seseorang atau kenderaan bergerak dari dalam kawasan ke luar kawasan.';
 
   @override
+  String get export_observations_action => 'Eksport';
+
+  @override
+  String get export_observations_empty =>
+      'Tiada pemerhatian dalam julat tarikh ini.';
+
+  @override
+  String get export_observations_failed =>
+      'Pemerhatian tidak dapat dieksport. Cuba lagi.';
+
+  @override
+  String get export_observations_format => 'Format';
+
+  @override
+  String get export_observations_from => 'Dari';
+
+  @override
+  String get export_observations_title => 'Eksport pemerhatian';
+
+  @override
+  String get export_observations_to => 'Hingga';
+
+  @override
   String get insight_average_short => 'purata';
 
   @override

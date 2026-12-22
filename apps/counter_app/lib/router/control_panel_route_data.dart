@@ -30,6 +30,7 @@ import 'package:counter_app/control_panel/business_period/business_periods_scree
 import 'package:counter_app/control_panel/custom_server_screen.dart';
 import 'package:counter_app/control_panel/detection_screen.dart';
 import 'package:counter_app/control_panel/device_not_supported_screen.dart';
+import 'package:counter_app/control_panel/export_observations_screen.dart';
 import 'package:counter_app/control_panel/insights/details/metric_detail_screen.dart';
 import 'package:counter_app/control_panel/interest_area_screen.dart';
 import 'package:counter_app/control_panel/language_screen.dart';
@@ -83,6 +84,14 @@ class SettingsRouteData extends CupertinoRouteData with $SettingsRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) => const SettingsScreen();
+}
+
+@TypedGoRoute<ExportObservationsRouteData>(path: '/settings/export-observations')
+class ExportObservationsRouteData extends CupertinoRouteData with $ExportObservationsRouteData {
+  const ExportObservationsRouteData();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const ExportObservationsScreen();
 }
 
 @TypedGoRoute<BusinessPeriodsRouteData>(path: BusinessPeriodRoutes.list)

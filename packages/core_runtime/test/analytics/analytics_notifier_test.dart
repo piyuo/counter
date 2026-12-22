@@ -93,6 +93,54 @@ void main() {
   }
 
   group('AnalyticsNotifier', () {
+    test('reads original five-minute observations from both targets across an inclusive date range', () async {
+      final first = _observation(day: 13, hour: 23, minute: 55, frameCount: 29);
+      final vehicle = _observation(day: 15, hour: 0, minute: 0, target: core_domain.Target.vehicle);
+      final person = _observation(day: 15, hour: 0, minute: 5);
+      for (final observation in [
+        person,
+        vehicle,
+        first,
+        _observation(day: 12, hour: 23, minute: 55),
+        _observation(day: 16, hour: 0, minute: 0),
+      ]) {
+        await notifier.add(observation);
+      }
+
+      expect(await notifier.getObservationsForDateRange(from: DateTime(2026, 10, 13, 23), to: DateTime(2026, 10, 15)), [
+        first,
+        vehicle,
+        person,
+      ]);
+      expect(
+        await notifier.getObservationsForDateRange(from: DateTime(2026, 10, 14), to: DateTime(2026, 10, 14)),
+        isEmpty,
+      );
+    });
+
+    test('rejects a reversed or future observation export range', () async {
+      final today = DateTime(2026, 10, 16);
+      final tomorrow = DateTime(2026, 10, 17);
+      await expectLater(notifier.getObservationsForDateRange(from: today, to: tomorrow), throwsArgumentError);
+      await expectLater(
+        notifier.getObservationsForDateRange(from: today, to: DateTime(2026, 10, 15)),
+        throwsArgumentError,
+      );
+    });
+
+    test('fails the export if a matching DayFile is unreadable', () async {
+      await notifier.add(_observation(day: 15, hour: 0, minute: 0));
+      await notifier.add(_observation(hour: 0, minute: 0));
+      await (database.update(
+        database.dayFile,
+      )..where((row) => row.businessDate.equals('2026-10-16'))).write(DayFileCompanion(data: Value(_gzipJson('{}'))));
+
+      await expectLater(
+        notifier.getObservationsForDateRange(from: DateTime(2026, 10, 15), to: DateTime(2026, 10, 16)),
+        throwsFormatException,
+      );
+    });
+
     test('creates a DayFile for a valid five-minute observation', () async {
       await notifier.add(_observation(hour: 10, minute: 0));
 

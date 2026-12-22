@@ -376,6 +376,28 @@ class LocalizationAr extends Localization {
       'يحسب عدد الأشخاص أو المركبات التي غادرت هذه المنطقة خلال نافذة العد الحالية.\\n\\nيتم احتساب الخروج عندما ينتقل شخص أو مركبة من داخل المنطقة إلى خارجها.';
 
   @override
+  String get export_observations_action => 'تصدير';
+
+  @override
+  String get export_observations_empty => 'لا توجد بيانات رصد في هذه الفترة.';
+
+  @override
+  String get export_observations_failed =>
+      'تعذر تصدير بيانات الرصد. حاول مرة أخرى.';
+
+  @override
+  String get export_observations_format => 'التنسيق';
+
+  @override
+  String get export_observations_from => 'من';
+
+  @override
+  String get export_observations_title => 'تصدير بيانات الرصد';
+
+  @override
+  String get export_observations_to => 'إلى';
+
+  @override
   String get insight_average_short => 'متوسط';
 
   @override

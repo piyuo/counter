@@ -376,6 +376,29 @@ class LocalizationIt extends Localization {
       'Conta le persone o i veicoli che sono usciti da quest\'area durante l\'attuale finestra di conteggio.\\n\\nUn\'uscita viene conteggiata quando una persona o un veicolo si sposta dall\'interno verso l\'esterno dell\'area.';
 
   @override
+  String get export_observations_action => 'Esporta';
+
+  @override
+  String get export_observations_empty =>
+      'Nessuna osservazione in questo intervallo di date.';
+
+  @override
+  String get export_observations_failed =>
+      'Impossibile esportare le osservazioni. Riprova.';
+
+  @override
+  String get export_observations_format => 'Formato';
+
+  @override
+  String get export_observations_from => 'Da';
+
+  @override
+  String get export_observations_title => 'Esporta osservazioni';
+
+  @override
+  String get export_observations_to => 'A';
+
+  @override
   String get insight_average_short => 'media';
 
   @override

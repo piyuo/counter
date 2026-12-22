@@ -123,6 +123,44 @@ class AnalyticsNotifier extends _$AnalyticsNotifier implements core_domain.Analy
     }
   }
 
+  @override
+  Future<List<core_domain.Observation>> getObservationsForDateRange({
+    required DateTime from,
+    required DateTime to,
+  }) async {
+    _validateYear(from.year);
+    _validateYear(to.year);
+    final firstDate = _formatBusinessDate(from.year, from.month, from.day);
+    final lastDate = _formatBusinessDate(to.year, to.month, to.day);
+    final now = _nowProvider();
+    final today = _formatBusinessDate(now.year, now.month, now.day);
+    if (firstDate.compareTo(lastDate) > 0 || lastDate.compareTo(today) > 0) {
+      throw ArgumentError('The observation date range must be in order and end on or before today');
+    }
+
+    final db = _databaseFactory();
+    if (db == null) throw StateError('AppDatabase is not available');
+    final query = db.select(db.dayFile)..where((row) => row.businessDate.isBetweenValues(firstDate, lastDate));
+    final rows = await query.get();
+    final observations = <core_domain.Observation>[];
+    for (final row in rows) {
+      final target = core_domain.Target.values.byName(row.target);
+      final summary = _tryDecodeDay(row.data, row.businessDate, target);
+      if (summary == null) {
+        throw FormatException('Cannot export unreadable DayFile ${row.businessDate}/${row.target}');
+      }
+      observations.addAll(summary.fiveMinuteObservations);
+    }
+    observations.sort((a, b) {
+      final dateOrder = a.dateKey.compareTo(b.dateKey);
+      if (dateOrder != 0) return dateOrder;
+      final timeOrder = a.timeKey.compareTo(b.timeKey);
+      if (timeOrder != 0) return timeOrder;
+      return a.target.index.compareTo(b.target.index);
+    });
+    return observations;
+  }
+
   /// Retrieves a day summary for the specified business date components.
   ///
   /// Returns the day summary if it exists, or `null` if no summary is available

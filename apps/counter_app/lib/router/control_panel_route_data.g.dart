@@ -11,6 +11,7 @@ List<RouteBase> get $appRoutes => [
   $startRouteData,
   $interestAreasRouteData,
   $settingsRouteData,
+  $exportObservationsRouteData,
   $businessPeriodsRouteData,
   $businessPeriodDetailRouteData,
   $settingsPiyuoRouteData,
@@ -124,6 +125,33 @@ mixin $SettingsRouteData on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/settings');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $exportObservationsRouteData => GoRouteData.$route(
+  path: '/settings/export-observations',
+  hasOverriddenOnExit: false,
+  factory: $ExportObservationsRouteData._fromState,
+);
+
+mixin $ExportObservationsRouteData on GoRouteData {
+  static ExportObservationsRouteData _fromState(GoRouterState state) =>
+      const ExportObservationsRouteData();
+
+  @override
+  String get location => GoRouteData.$location('/settings/export-observations');
 
   @override
   void go(BuildContext context) => context.go(location);

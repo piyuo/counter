@@ -380,6 +380,29 @@ class LocalizationRo extends Localization {
       'Numără persoanele sau vehiculele care au ieșit din această zonă în timpul ferestrei curente de numărare.\\n\\nO ieșire este înregistrată atunci când o persoană sau un vehicul se deplasează din interiorul zonei spre exterior.';
 
   @override
+  String get export_observations_action => 'Exportă';
+
+  @override
+  String get export_observations_empty =>
+      'Nu există observații în acest interval.';
+
+  @override
+  String get export_observations_failed =>
+      'Observațiile nu au putut fi exportate. Încearcă din nou.';
+
+  @override
+  String get export_observations_format => 'Format';
+
+  @override
+  String get export_observations_from => 'De la';
+
+  @override
+  String get export_observations_title => 'Exportă observațiile';
+
+  @override
+  String get export_observations_to => 'Până la';
+
+  @override
   String get insight_average_short => 'med.';
 
   @override

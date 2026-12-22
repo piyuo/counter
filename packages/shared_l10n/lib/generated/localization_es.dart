@@ -380,6 +380,29 @@ class LocalizationEs extends Localization {
       'Cuenta las personas o vehículos que salieron de esta área durante la ventana de conteo actual.\\n\\nSe cuenta una salida cuando una persona o vehículo pasa del interior al exterior del área.';
 
   @override
+  String get export_observations_action => 'Exportar';
+
+  @override
+  String get export_observations_empty =>
+      'No hay observaciones en este intervalo de fechas.';
+
+  @override
+  String get export_observations_failed =>
+      'No se pudieron exportar las observaciones. Inténtalo de nuevo.';
+
+  @override
+  String get export_observations_format => 'Formato';
+
+  @override
+  String get export_observations_from => 'Desde';
+
+  @override
+  String get export_observations_title => 'Exportar observaciones';
+
+  @override
+  String get export_observations_to => 'Hasta';
+
+  @override
   String get insight_average_short => 'prom.';
 
   @override

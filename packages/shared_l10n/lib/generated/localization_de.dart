@@ -382,6 +382,29 @@ class LocalizationDe extends Localization {
       'Zählt Personen oder Fahrzeuge, die diesen Bereich während des aktuellen Zählfensters verlassen haben.\\n\\nEin Austritt wird gezählt, wenn sich eine Person oder ein Fahrzeug von innerhalb des Bereichs nach außerhalb bewegt.';
 
   @override
+  String get export_observations_action => 'Exportieren';
+
+  @override
+  String get export_observations_empty =>
+      'Für diesen Zeitraum wurden keine Beobachtungen gefunden.';
+
+  @override
+  String get export_observations_failed =>
+      'Die Beobachtungen konnten nicht exportiert werden. Versuche es erneut.';
+
+  @override
+  String get export_observations_format => 'Format';
+
+  @override
+  String get export_observations_from => 'Von';
+
+  @override
+  String get export_observations_title => 'Beobachtungen exportieren';
+
+  @override
+  String get export_observations_to => 'Bis';
+
+  @override
   String get insight_average_short => 'Ø';
 
   @override

@@ -377,6 +377,29 @@ class LocalizationEn extends Localization {
       'Counts people or vehicles that left this area during the current counting window.\\n\\nAn exit is counted when a person or vehicle moves from inside the area to outside.';
 
   @override
+  String get export_observations_action => 'Export';
+
+  @override
+  String get export_observations_empty =>
+      'No observations found for this date range.';
+
+  @override
+  String get export_observations_failed =>
+      'Could not export observations. Try again.';
+
+  @override
+  String get export_observations_format => 'Format';
+
+  @override
+  String get export_observations_from => 'From';
+
+  @override
+  String get export_observations_title => 'Export observations';
+
+  @override
+  String get export_observations_to => 'To';
+
+  @override
   String get insight_average_short => 'avg.';
 
   @override

@@ -377,6 +377,29 @@ class LocalizationFa extends Localization {
       'تعداد افراد یا وسایل نقلیه‌ای را که در طول پنجره شمارش فعلی از این ناحیه خارج شده‌اند محاسبه می‌کند.\\n\\nخروج زمانی شمارش می‌شود که یک فرد یا وسیله نقلیه از داخل ناحیه به خارج آن حرکت کند.';
 
   @override
+  String get export_observations_action => 'صدور';
+
+  @override
+  String get export_observations_empty =>
+      'هیچ مشاهده‌ای در این بازهٔ زمانی یافت نشد.';
+
+  @override
+  String get export_observations_failed =>
+      'داده‌های مشاهده صادر نشدند. دوباره تلاش کنید.';
+
+  @override
+  String get export_observations_format => 'قالب';
+
+  @override
+  String get export_observations_from => 'از';
+
+  @override
+  String get export_observations_title => 'صدور داده‌های مشاهده';
+
+  @override
+  String get export_observations_to => 'تا';
+
+  @override
   String get insight_average_short => 'میانگین';
 
   @override

@@ -364,6 +364,27 @@ class LocalizationJa extends Localization {
       '現在の集計時間内にこのエリアから出た人や車両をカウントします。\\n\\n人や車両がエリア内から外へ移動したときに1回カウントされます。';
 
   @override
+  String get export_observations_action => 'エクスポート';
+
+  @override
+  String get export_observations_empty => 'この期間の観測データはありません。';
+
+  @override
+  String get export_observations_failed => '観測データをエクスポートできませんでした。もう一度お試しください。';
+
+  @override
+  String get export_observations_format => '形式';
+
+  @override
+  String get export_observations_from => '開始日';
+
+  @override
+  String get export_observations_title => '観測データをエクスポート';
+
+  @override
+  String get export_observations_to => '終了日';
+
+  @override
   String get insight_average_short => '平均';
 
   @override

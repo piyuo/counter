@@ -379,6 +379,28 @@ class LocalizationSr extends Localization {
       'Broji ljude ili vozila koja su izašla iz ove oblasti tokom trenutnog perioda brojanja.\\n\\nIzlazak se računa kada se osoba ili vozilo kreće iz unutrašnjosti oblasti ka spolja.';
 
   @override
+  String get export_observations_action => 'Извези';
+
+  @override
+  String get export_observations_empty => 'Нема посматрања у овом периоду.';
+
+  @override
+  String get export_observations_failed =>
+      'Извоз посматрања није успео. Покушајте поново.';
+
+  @override
+  String get export_observations_format => 'Формат';
+
+  @override
+  String get export_observations_from => 'Од';
+
+  @override
+  String get export_observations_title => 'Извоз посматрања';
+
+  @override
+  String get export_observations_to => 'До';
+
+  @override
   String get insight_average_short => 'pros.';
 
   @override
