@@ -739,7 +739,7 @@ class LocalizationUk extends Localization {
 
   @override
   String get payloads_screen_failed_load =>
-      'Не вдалося завантажити останні payload-и';
+      'Не вдалося завантажити останні спостереження';
 
   @override
   String get payloads_screen_footer_period => 'Спостереження за 5 хвилин';
@@ -754,7 +754,7 @@ class LocalizationUk extends Localization {
   String get payloads_screen_missing_time => 'Втрачений час';
 
   @override
-  String get payloads_screen_no_payloads => 'Поки немає payload-ів.';
+  String get payloads_screen_no_payloads => 'Спостережень ще немає.';
 
   @override
   String get payloads_screen_observation_quality => 'Якість спостереження';
@@ -763,14 +763,16 @@ class LocalizationUk extends Localization {
   String get payloads_screen_occupancy_group => 'Заповненість';
 
   @override
-  String get payloads_screen_partially => 'Доставлено частково';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Цей payload більше не існує.';
+      'Цього спостереження більше немає.';
 
   @override
-  String get payloads_screen_pending => 'Очікує доставлення';
+  String get payloads_screen_pending => 'Очікує надсилання';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return 'Очікують надсилання: $count';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS обробки';
@@ -783,17 +785,15 @@ class LocalizationUk extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Спочатку виберіть принаймні одну дату або годину.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Кожен пакет даних охоплює 5 хвилин спостереження. Пакети зберігаються на цьому пристрої протягом 7 днів.';
-
-  @override
-  String get payloads_screen_title => 'Payload-и';
+      'Спершу виберіть принаймні одне спостереження.';
 
   @override
   String get payloads_screen_traffic_group => 'Рух';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return 'Надіслано: $count';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action =>
@@ -1045,13 +1045,13 @@ class LocalizationUk extends Localization {
   String get upload_screen_no_logs => 'Поки немає завантажень.';
 
   @override
-  String get upload_screen_payload_count => 'Кількість payload-ів';
+  String get upload_screen_payload_count => 'Кількість спостережень';
 
   @override
-  String get upload_screen_payload_count_label => 'Кількість payload-ів:';
+  String get upload_screen_payload_count_label => 'Кількість спостережень:';
 
   @override
-  String get upload_screen_payload_size => 'Розмір payload-а:';
+  String get upload_screen_payload_size => 'Розмір даних:';
 
   @override
   String get upload_screen_result => 'Результат:';
@@ -1079,6 +1079,13 @@ class LocalizationUk extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Учора';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Спостереження можна надсилати й повторювати спроби надсилання протягом 7 днів.';
+
+  @override
+  String get uploads_screen_title => 'Надсилання';
 
   @override
   String get url_screen_invalid_rtsp_error =>

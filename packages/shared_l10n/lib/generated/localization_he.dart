@@ -729,7 +729,7 @@ class LocalizationHe extends Localization {
   String get payloads_screen_dwell_time_group => 'זמן שהייה';
 
   @override
-  String get payloads_screen_failed_load => 'טעינת המטענים האחרונים נכשלה';
+  String get payloads_screen_failed_load => 'לא ניתן לטעון את התצפיות האחרונות';
 
   @override
   String get payloads_screen_footer_period => 'תצפית של 5 דקות';
@@ -744,7 +744,7 @@ class LocalizationHe extends Localization {
   String get payloads_screen_missing_time => 'זמן חסר';
 
   @override
-  String get payloads_screen_no_payloads => 'אין עדיין מטענים.';
+  String get payloads_screen_no_payloads => 'אין עדיין תצפיות.';
 
   @override
   String get payloads_screen_observation_quality => 'איכות התצפית';
@@ -753,13 +753,15 @@ class LocalizationHe extends Localization {
   String get payloads_screen_occupancy_group => 'תפוסה';
 
   @override
-  String get payloads_screen_partially => 'נמסר חלקית';
+  String get payloads_screen_payload_not_exists => 'התצפית הזו כבר אינה קיימת.';
 
   @override
-  String get payloads_screen_payload_not_exists => 'מטען זה כבר אינו קיים.';
+  String get payloads_screen_pending => 'בהמתנה להעלאה';
 
   @override
-  String get payloads_screen_pending => 'ממתין למסירה';
+  String payloads_screen_pending_count(Object count) {
+    return '$count בהמתנה להעלאה';
+  }
 
   @override
   String get payloads_screen_process_fps => 'עיבוד FPS';
@@ -771,18 +773,15 @@ class LocalizationHe extends Localization {
   String get payloads_screen_resend => 'שלח שוב';
 
   @override
-  String get payloads_screen_select_first =>
-      'בחר תחילה לפחות תאריך או שעה אחת.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'כל מטען כולל תצפית של 5 דקות. המטענים נשמרים במכשיר זה למשך 7 ימים.';
-
-  @override
-  String get payloads_screen_title => 'מטענים';
+  String get payloads_screen_select_first => 'יש לבחור תחילה לפחות תצפית אחת.';
 
   @override
   String get payloads_screen_traffic_group => 'תנועה';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count הועלו';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'תיעוד API';
@@ -1026,13 +1025,13 @@ class LocalizationHe extends Localization {
   String get upload_screen_no_logs => 'אין עדיין העלאות.';
 
   @override
-  String get upload_screen_payload_count => 'מספר מטענים';
+  String get upload_screen_payload_count => 'מספר התצפיות';
 
   @override
-  String get upload_screen_payload_count_label => 'מספר מטענים:';
+  String get upload_screen_payload_count_label => 'מספר התצפיות:';
 
   @override
-  String get upload_screen_payload_size => 'גודל המטען:';
+  String get upload_screen_payload_size => 'גודל הנתונים:';
 
   @override
   String get upload_screen_result => 'תוצאה:';
@@ -1060,6 +1059,13 @@ class LocalizationHe extends Localization {
 
   @override
   String get upload_screen_yesterday => 'אתמול';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'אפשר להעלות תצפיות ולנסות שוב במשך 7 ימים.';
+
+  @override
+  String get uploads_screen_title => 'העלאות';
 
   @override
   String get url_screen_invalid_rtsp_error =>

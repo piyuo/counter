@@ -729,7 +729,7 @@ class LocalizationAr extends Localization {
   String get payloads_screen_dwell_time_group => 'مدة الإقامة';
 
   @override
-  String get payloads_screen_failed_load => 'فشل تحميل الحمولات الأخيرة';
+  String get payloads_screen_failed_load => 'تعذر تحميل المشاهدات الأخيرة';
 
   @override
   String get payloads_screen_footer_period => 'رصد لمدة 5 دقائق';
@@ -744,7 +744,7 @@ class LocalizationAr extends Localization {
   String get payloads_screen_missing_time => 'الوقت المفقود';
 
   @override
-  String get payloads_screen_no_payloads => 'لا توجد حمولات بعد.';
+  String get payloads_screen_no_payloads => 'لا توجد مشاهدات بعد.';
 
   @override
   String get payloads_screen_observation_quality => 'جودة الرصد';
@@ -753,13 +753,16 @@ class LocalizationAr extends Localization {
   String get payloads_screen_occupancy_group => 'الإشغال';
 
   @override
-  String get payloads_screen_partially => 'تم التسليم جزئيًا';
+  String get payloads_screen_payload_not_exists =>
+      'هذه المشاهدة لم تعد موجودة.';
 
   @override
-  String get payloads_screen_payload_not_exists => 'هذه الحمولة لم تعد موجودة.';
+  String get payloads_screen_pending => 'بانتظار الرفع';
 
   @override
-  String get payloads_screen_pending => 'قيد التسليم';
+  String payloads_screen_pending_count(Object count) {
+    return '$count بانتظار الرفع';
+  }
 
   @override
   String get payloads_screen_process_fps => 'معدل المعالجة FPS';
@@ -772,17 +775,15 @@ class LocalizationAr extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'يرجى تحديد تاريخ أو ساعة واحدة على الأقل أولاً.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'تغطي كل حمولة فترة رصد مدتها 5 دقائق. تُحفظ الحمولات على هذا الجهاز لمدة 7 أيام.';
-
-  @override
-  String get payloads_screen_title => 'الحمولات';
+      'يرجى اختيار مشاهدة واحدة على الأقل أولًا.';
 
   @override
   String get payloads_screen_traffic_group => 'حركة المرور';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return 'تم رفع $count';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'وثائق API';
@@ -1028,13 +1029,13 @@ class LocalizationAr extends Localization {
   String get upload_screen_no_logs => 'لا توجد عمليات رفع بعد.';
 
   @override
-  String get upload_screen_payload_count => 'عدد الحمولات';
+  String get upload_screen_payload_count => 'عدد المشاهدات';
 
   @override
-  String get upload_screen_payload_count_label => 'عدد الحمولات:';
+  String get upload_screen_payload_count_label => 'عدد المشاهدات:';
 
   @override
-  String get upload_screen_payload_size => 'حجم الحمولة:';
+  String get upload_screen_payload_size => 'حجم البيانات:';
 
   @override
   String get upload_screen_result => 'النتيجة:';
@@ -1062,6 +1063,13 @@ class LocalizationAr extends Localization {
 
   @override
   String get upload_screen_yesterday => 'أمس';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'يمكن رفع المشاهدات وإعادة محاولة رفعها خلال 7 أيام.';
+
+  @override
+  String get uploads_screen_title => 'عمليات الرفع';
 
   @override
   String get url_screen_invalid_rtsp_error =>

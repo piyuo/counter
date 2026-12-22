@@ -42,7 +42,7 @@ void main() {
     expect(find.text('Traffic Observation'), findsOneWidget);
     expect(find.text('December 18, 2026'), findsOneWidget);
     expect(find.text('15:25–15:30'), findsOneWidget);
-    expect(find.text('Pending delivery'), findsOneWidget);
+    expect(find.text('Pending upload'), findsOneWidget);
     expect(find.text('ID 202612181525'), findsOneWidget);
     expect(find.text('Target'), findsOneWidget);
     expect(find.text('People'), findsOneWidget);
@@ -130,11 +130,12 @@ void main() {
 
     expect(find.text('Piyuo Counter'), findsOneWidget);
     expect(Directionality.of(tester.element(find.text('Piyuo Counter'))), TextDirection.rtl);
+    expect(find.text('Pending upload'), findsNothing);
     expect(find.byWidgetPredicate((widget) => widget is Material && widget.color == Colors.white), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('shows the localized missing-payload message and hides resend in local-only mode', (tester) async {
+  testWidgets('shows the localized missing-observation message and hides resend in local-only mode', (tester) async {
     final router = _router('missing');
     final container = _container(
       const core_domain.AppState(dataServerSelection: core_domain.DataServerSelection.noDataServer),
@@ -146,7 +147,7 @@ void main() {
     await tester.pumpWidget(_app(container, router));
     await tester.pumpAndSettle();
 
-    expect(find.text('This payload no longer exists.'), findsOneWidget);
+    expect(find.text('This observation no longer exists.'), findsOneWidget);
     expect(find.byType(feature_pip.PipActionButton), findsNothing);
     expect(tester.takeException(), isNull);
   });

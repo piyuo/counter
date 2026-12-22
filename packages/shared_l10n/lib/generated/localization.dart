@@ -1434,7 +1434,7 @@ abstract class Localization {
   /// No description provided for @payloads_screen_failed_load.
   ///
   /// In en, this message translates to:
-  /// **'Failed to load recent payloads'**
+  /// **'Failed to load recent observations'**
   String get payloads_screen_failed_load;
 
   /// No description provided for @payloads_screen_footer_period.
@@ -1464,7 +1464,7 @@ abstract class Localization {
   /// No description provided for @payloads_screen_no_payloads.
   ///
   /// In en, this message translates to:
-  /// **'No payloads yet.'**
+  /// **'No observations yet.'**
   String get payloads_screen_no_payloads;
 
   /// No description provided for @payloads_screen_observation_quality.
@@ -1479,23 +1479,23 @@ abstract class Localization {
   /// **'Occupancy'**
   String get payloads_screen_occupancy_group;
 
-  /// No description provided for @payloads_screen_partially.
-  ///
-  /// In en, this message translates to:
-  /// **'Partially delivered'**
-  String get payloads_screen_partially;
-
   /// No description provided for @payloads_screen_payload_not_exists.
   ///
   /// In en, this message translates to:
-  /// **'This payload no longer exists.'**
+  /// **'This observation no longer exists.'**
   String get payloads_screen_payload_not_exists;
 
   /// No description provided for @payloads_screen_pending.
   ///
   /// In en, this message translates to:
-  /// **'Pending delivery'**
+  /// **'Pending upload'**
   String get payloads_screen_pending;
+
+  /// No description provided for @payloads_screen_pending_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pending upload'**
+  String payloads_screen_pending_count(Object count);
 
   /// No description provided for @payloads_screen_process_fps.
   ///
@@ -1518,26 +1518,20 @@ abstract class Localization {
   /// No description provided for @payloads_screen_select_first.
   ///
   /// In en, this message translates to:
-  /// **'Select at least one date or hour first.'**
+  /// **'Select at least one observation first.'**
   String get payloads_screen_select_first;
-
-  /// No description provided for @payloads_screen_subtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Each payload covers a 5-minute observation. Payloads are stored on this device for 7 days.'**
-  String get payloads_screen_subtitle;
-
-  /// No description provided for @payloads_screen_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Payloads'**
-  String get payloads_screen_title;
 
   /// No description provided for @payloads_screen_traffic_group.
   ///
   /// In en, this message translates to:
   /// **'Traffic'**
   String get payloads_screen_traffic_group;
+
+  /// No description provided for @payloads_screen_uploaded_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} uploaded'**
+  String payloads_screen_uploaded_count(Object count);
 
   /// No description provided for @personal_custom_screen_api_documentation_action.
   ///
@@ -1968,19 +1962,19 @@ abstract class Localization {
   /// No description provided for @upload_screen_payload_count.
   ///
   /// In en, this message translates to:
-  /// **'Payload Count'**
+  /// **'Observation count'**
   String get upload_screen_payload_count;
 
   /// No description provided for @upload_screen_payload_count_label.
   ///
   /// In en, this message translates to:
-  /// **'Payload Count:'**
+  /// **'Observation count:'**
   String get upload_screen_payload_count_label;
 
   /// No description provided for @upload_screen_payload_size.
   ///
   /// In en, this message translates to:
-  /// **'Payload Size:'**
+  /// **'Data size:'**
   String get upload_screen_payload_size;
 
   /// No description provided for @upload_screen_result.
@@ -2036,6 +2030,18 @@ abstract class Localization {
   /// In en, this message translates to:
   /// **'Yesterday'**
   String get upload_screen_yesterday;
+
+  /// No description provided for @uploads_screen_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Observations are available for upload and retry for 7 days'**
+  String get uploads_screen_subtitle;
+
+  /// No description provided for @uploads_screen_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploads'**
+  String get uploads_screen_title;
 
   /// No description provided for @url_screen_invalid_rtsp_error.
   ///

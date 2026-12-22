@@ -738,7 +738,7 @@ class LocalizationIt extends Localization {
 
   @override
   String get payloads_screen_failed_load =>
-      'Impossibile caricare i payload recenti';
+      'Impossibile caricare le osservazioni recenti';
 
   @override
   String get payloads_screen_footer_period => 'Osservazione di 5 minuti';
@@ -753,7 +753,7 @@ class LocalizationIt extends Localization {
   String get payloads_screen_missing_time => 'Tempo mancante';
 
   @override
-  String get payloads_screen_no_payloads => 'Nessun payload disponibile.';
+  String get payloads_screen_no_payloads => 'Non ci sono ancora osservazioni.';
 
   @override
   String get payloads_screen_observation_quality => 'Qualità dell’osservazione';
@@ -762,14 +762,16 @@ class LocalizationIt extends Localization {
   String get payloads_screen_occupancy_group => 'Occupazione';
 
   @override
-  String get payloads_screen_partially => 'Consegnato parzialmente';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Questo payload non esiste più.';
+      'Questa osservazione non esiste più.';
 
   @override
-  String get payloads_screen_pending => 'In attesa di consegna';
+  String get payloads_screen_pending => 'In attesa di invio';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count in attesa di invio';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS di elaborazione';
@@ -782,17 +784,15 @@ class LocalizationIt extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Seleziona prima almeno una data o un\'ora.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Ogni payload copre un’osservazione di 5 minuti. I payload vengono conservati su questo dispositivo per 7 giorni.';
-
-  @override
-  String get payloads_screen_title => 'Payload';
+      'Seleziona prima almeno un’osservazione.';
 
   @override
   String get payloads_screen_traffic_group => 'Traffico';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count con invio completato';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action =>
@@ -1044,13 +1044,13 @@ class LocalizationIt extends Localization {
   String get upload_screen_no_logs => 'Ancora nessun caricamento.';
 
   @override
-  String get upload_screen_payload_count => 'Numero di payload';
+  String get upload_screen_payload_count => 'Numero di osservazioni';
 
   @override
-  String get upload_screen_payload_count_label => 'Numero di payload:';
+  String get upload_screen_payload_count_label => 'Numero di osservazioni:';
 
   @override
-  String get upload_screen_payload_size => 'Dimensione payload:';
+  String get upload_screen_payload_size => 'Dimensione dei dati:';
 
   @override
   String get upload_screen_result => 'Risultato:';
@@ -1078,6 +1078,13 @@ class LocalizationIt extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Ieri';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Puoi inviare le osservazioni o riprovare l’invio per 7 giorni.';
+
+  @override
+  String get uploads_screen_title => 'Invii';
 
   @override
   String get url_screen_invalid_rtsp_error =>

@@ -700,7 +700,7 @@ class LocalizationZh extends Localization {
   String get payloads_screen_dwell_time_group => '停留時間';
 
   @override
-  String get payloads_screen_failed_load => '無法載入最近資料';
+  String get payloads_screen_failed_load => '無法載入最近的觀測資料';
 
   @override
   String get payloads_screen_footer_period => '5 分鐘觀測';
@@ -715,7 +715,7 @@ class LocalizationZh extends Localization {
   String get payloads_screen_missing_time => '缺失時間';
 
   @override
-  String get payloads_screen_no_payloads => '尚無資料。';
+  String get payloads_screen_no_payloads => '尚無觀測資料。';
 
   @override
   String get payloads_screen_observation_quality => '觀測品質';
@@ -724,13 +724,15 @@ class LocalizationZh extends Localization {
   String get payloads_screen_occupancy_group => '佔用情況';
 
   @override
-  String get payloads_screen_partially => '部分送達';
+  String get payloads_screen_payload_not_exists => '此筆觀測資料已不存在。';
 
   @override
-  String get payloads_screen_payload_not_exists => '此資料已不存在。';
+  String get payloads_screen_pending => '等待上傳';
 
   @override
-  String get payloads_screen_pending => '等待傳送';
+  String payloads_screen_pending_count(Object count) {
+    return '$count 筆等待上傳';
+  }
 
   @override
   String get payloads_screen_process_fps => '處理 FPS';
@@ -742,16 +744,15 @@ class LocalizationZh extends Localization {
   String get payloads_screen_resend => '重新傳送';
 
   @override
-  String get payloads_screen_select_first => '請先選擇至少一個日期或小時。';
-
-  @override
-  String get payloads_screen_subtitle => '每筆資料涵蓋 5 分鐘的觀測。資料會在此裝置上保留 7 天。';
-
-  @override
-  String get payloads_screen_title => '資料';
+  String get payloads_screen_select_first => '請先選擇至少一筆觀測資料。';
 
   @override
   String get payloads_screen_traffic_group => '車流';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count 筆已上傳';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API 文件';
@@ -975,10 +976,10 @@ class LocalizationZh extends Localization {
   String get upload_screen_no_logs => '尚未上傳。';
 
   @override
-  String get upload_screen_payload_count => '資料數量';
+  String get upload_screen_payload_count => '觀測筆數';
 
   @override
-  String get upload_screen_payload_count_label => '資料數量:';
+  String get upload_screen_payload_count_label => '觀測筆數:';
 
   @override
   String get upload_screen_payload_size => '資料大小:';
@@ -1009,6 +1010,12 @@ class LocalizationZh extends Localization {
 
   @override
   String get upload_screen_yesterday => '昨天';
+
+  @override
+  String get uploads_screen_subtitle => '觀測資料可在 7 天內上傳或重試。';
+
+  @override
+  String get uploads_screen_title => '上傳';
 
   @override
   String get url_screen_invalid_rtsp_error => 'RTSP URL 必須包含主機名稱。';
@@ -1774,7 +1781,7 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_dwell_time_group => '停留时间';
 
   @override
-  String get payloads_screen_failed_load => '无法加载最近数据';
+  String get payloads_screen_failed_load => '无法加载最近的观测数据';
 
   @override
   String get payloads_screen_footer_period => '5分钟观察';
@@ -1789,7 +1796,7 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_missing_time => '缺失时间';
 
   @override
-  String get payloads_screen_no_payloads => '暂无数据。';
+  String get payloads_screen_no_payloads => '暂无观测数据。';
 
   @override
   String get payloads_screen_observation_quality => '观察质量';
@@ -1798,13 +1805,15 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_occupancy_group => '占用情况';
 
   @override
-  String get payloads_screen_partially => '部分送达';
+  String get payloads_screen_payload_not_exists => '此条观测记录已不存在。';
 
   @override
-  String get payloads_screen_payload_not_exists => '此数据已不存在。';
+  String get payloads_screen_pending => '等待上传';
 
   @override
-  String get payloads_screen_pending => '等待发送';
+  String payloads_screen_pending_count(Object count) {
+    return '$count 条等待上传';
+  }
 
   @override
   String get payloads_screen_process_fps => '处理 FPS';
@@ -1816,16 +1825,15 @@ class LocalizationZhCn extends LocalizationZh {
   String get payloads_screen_resend => '重新发送';
 
   @override
-  String get payloads_screen_select_first => '请先选择至少一个日期或小时。';
-
-  @override
-  String get payloads_screen_subtitle => '每个数据包涵盖 5 分钟的观测。数据包会在此设备上保留 7 天。';
-
-  @override
-  String get payloads_screen_title => '数据';
+  String get payloads_screen_select_first => '请先选择至少一条观测记录。';
 
   @override
   String get payloads_screen_traffic_group => '交通';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count 条已上传';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API 文档';
@@ -2049,10 +2057,10 @@ class LocalizationZhCn extends LocalizationZh {
   String get upload_screen_no_logs => '尚未上传。';
 
   @override
-  String get upload_screen_payload_count => '数据数量';
+  String get upload_screen_payload_count => '观测条数';
 
   @override
-  String get upload_screen_payload_count_label => '数据数量:';
+  String get upload_screen_payload_count_label => '观测条数:';
 
   @override
   String get upload_screen_payload_size => '数据大小:';
@@ -2083,6 +2091,12 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get upload_screen_yesterday => '昨天';
+
+  @override
+  String get uploads_screen_subtitle => '观测数据可在 7 天内上传或重试。';
+
+  @override
+  String get uploads_screen_title => '上传';
 
   @override
   String get url_screen_invalid_rtsp_error => 'RTSP URL 必须包含主机名。';

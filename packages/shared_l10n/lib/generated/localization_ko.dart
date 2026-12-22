@@ -714,7 +714,7 @@ class LocalizationKo extends Localization {
   String get payloads_screen_dwell_time_group => '체류 시간';
 
   @override
-  String get payloads_screen_failed_load => '최근 페이로드를 불러오지 못했습니다';
+  String get payloads_screen_failed_load => '최근 관측 데이터를 불러오지 못했습니다';
 
   @override
   String get payloads_screen_footer_period => '5분 관측';
@@ -729,7 +729,7 @@ class LocalizationKo extends Localization {
   String get payloads_screen_missing_time => '누락된 시간';
 
   @override
-  String get payloads_screen_no_payloads => '아직 페이로드가 없습니다.';
+  String get payloads_screen_no_payloads => '아직 관측 데이터가 없습니다.';
 
   @override
   String get payloads_screen_observation_quality => '관측 품질';
@@ -738,13 +738,15 @@ class LocalizationKo extends Localization {
   String get payloads_screen_occupancy_group => '점유';
 
   @override
-  String get payloads_screen_partially => '일부 전송 완료';
+  String get payloads_screen_payload_not_exists => '이 관측 데이터는 더 이상 존재하지 않습니다.';
 
   @override
-  String get payloads_screen_payload_not_exists => '이 페이로드는 더 이상 존재하지 않습니다.';
+  String get payloads_screen_pending => '업로드 대기 중';
 
   @override
-  String get payloads_screen_pending => '전송 대기 중';
+  String payloads_screen_pending_count(Object count) {
+    return '$count건 업로드 대기 중';
+  }
 
   @override
   String get payloads_screen_process_fps => '처리 FPS';
@@ -756,17 +758,15 @@ class LocalizationKo extends Localization {
   String get payloads_screen_resend => '다시 보내기';
 
   @override
-  String get payloads_screen_select_first => '먼저 날짜 또는 시간을 하나 이상 선택하세요.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      '각 페이로드에는 5분간의 관측 데이터가 포함됩니다. 페이로드는 이 기기에 7일 동안 저장됩니다.';
-
-  @override
-  String get payloads_screen_title => '페이로드';
+  String get payloads_screen_select_first => '먼저 관측 데이터를 하나 이상 선택하세요.';
 
   @override
   String get payloads_screen_traffic_group => '교통';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count건 업로드 완료';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API 문서';
@@ -1004,13 +1004,13 @@ class LocalizationKo extends Localization {
   String get upload_screen_no_logs => '아직 업로드가 없습니다.';
 
   @override
-  String get upload_screen_payload_count => '페이로드 수';
+  String get upload_screen_payload_count => '관측 건수';
 
   @override
-  String get upload_screen_payload_count_label => '페이로드 수:';
+  String get upload_screen_payload_count_label => '관측 건수:';
 
   @override
-  String get upload_screen_payload_size => '페이로드 크기:';
+  String get upload_screen_payload_size => '데이터 크기:';
 
   @override
   String get upload_screen_result => '결과:';
@@ -1038,6 +1038,12 @@ class LocalizationKo extends Localization {
 
   @override
   String get upload_screen_yesterday => '어제';
+
+  @override
+  String get uploads_screen_subtitle => '관측 데이터는 7일 동안 업로드하거나 다시 시도할 수 있습니다.';
+
+  @override
+  String get uploads_screen_title => '업로드';
 
   @override
   String get url_screen_invalid_rtsp_error => 'RTSP URL에는 호스트 이름이 포함되어야 합니다.';

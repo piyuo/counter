@@ -712,7 +712,7 @@ class LocalizationJa extends Localization {
   String get payloads_screen_dwell_time_group => '滞在時間';
 
   @override
-  String get payloads_screen_failed_load => '最近のペイロードを読み込めませんでした';
+  String get payloads_screen_failed_load => '最近の観測データを読み込めませんでした';
 
   @override
   String get payloads_screen_footer_period => '5分間の観測';
@@ -727,7 +727,7 @@ class LocalizationJa extends Localization {
   String get payloads_screen_missing_time => '不足時間';
 
   @override
-  String get payloads_screen_no_payloads => 'まだペイロードはありません。';
+  String get payloads_screen_no_payloads => '観測データはまだありません。';
 
   @override
   String get payloads_screen_observation_quality => '観測品質';
@@ -736,13 +736,15 @@ class LocalizationJa extends Localization {
   String get payloads_screen_occupancy_group => '在場状況';
 
   @override
-  String get payloads_screen_partially => '一部配信済み';
+  String get payloads_screen_payload_not_exists => 'この観測データはもう存在しません。';
 
   @override
-  String get payloads_screen_payload_not_exists => 'このペイロードは存在しません。';
+  String get payloads_screen_pending => 'アップロード待ち';
 
   @override
-  String get payloads_screen_pending => '配信待ち';
+  String payloads_screen_pending_count(Object count) {
+    return '$count 件がアップロード待ち';
+  }
 
   @override
   String get payloads_screen_process_fps => '処理FPS';
@@ -754,17 +756,15 @@ class LocalizationJa extends Localization {
   String get payloads_screen_resend => '再送信';
 
   @override
-  String get payloads_screen_select_first => '最初に少なくとも1つの日付または時間を選択してください。';
-
-  @override
-  String get payloads_screen_subtitle =>
-      '各ペイロードには5分間の観測データが含まれます。ペイロードはこの端末に7日間保存されます。';
-
-  @override
-  String get payloads_screen_title => 'ペイロード';
+  String get payloads_screen_select_first => '先に観測データを1件以上選択してください。';
 
   @override
   String get payloads_screen_traffic_group => '交通';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count 件をアップロード済み';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'APIドキュメント';
@@ -1001,13 +1001,13 @@ class LocalizationJa extends Localization {
   String get upload_screen_no_logs => 'アップロードはまだありません。';
 
   @override
-  String get upload_screen_payload_count => 'ペイロード数';
+  String get upload_screen_payload_count => '観測件数';
 
   @override
-  String get upload_screen_payload_count_label => 'ペイロード数:';
+  String get upload_screen_payload_count_label => '観測件数:';
 
   @override
-  String get upload_screen_payload_size => 'ペイロードサイズ:';
+  String get upload_screen_payload_size => 'データサイズ:';
 
   @override
   String get upload_screen_result => '結果:';
@@ -1035,6 +1035,12 @@ class LocalizationJa extends Localization {
 
   @override
   String get upload_screen_yesterday => '昨日';
+
+  @override
+  String get uploads_screen_subtitle => '観測データは7日間、アップロードや再試行ができます。';
+
+  @override
+  String get uploads_screen_title => 'アップロード';
 
   @override
   String get url_screen_invalid_rtsp_error => 'RTSP URLにはホスト名が必要です。';

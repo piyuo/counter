@@ -733,7 +733,8 @@ class LocalizationVi extends Localization {
   String get payloads_screen_dwell_time_group => 'Thời gian lưu lại';
 
   @override
-  String get payloads_screen_failed_load => 'Không thể tải dữ liệu gần đây';
+  String get payloads_screen_failed_load =>
+      'Không thể tải các quan sát gần đây';
 
   @override
   String get payloads_screen_footer_period => 'Quan sát trong 5 phút';
@@ -749,7 +750,7 @@ class LocalizationVi extends Localization {
   String get payloads_screen_missing_time => 'Thời gian bị thiếu';
 
   @override
-  String get payloads_screen_no_payloads => 'Chưa có dữ liệu.';
+  String get payloads_screen_no_payloads => 'Chưa có quan sát nào.';
 
   @override
   String get payloads_screen_observation_quality => 'Chất lượng quan sát';
@@ -758,14 +759,16 @@ class LocalizationVi extends Localization {
   String get payloads_screen_occupancy_group => 'Số lượng hiện diện';
 
   @override
-  String get payloads_screen_partially => 'Gửi thành công một phần';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Payload này không còn tồn tại.';
+      'Quan sát này không còn tồn tại.';
 
   @override
-  String get payloads_screen_pending => 'Đang chờ gửi';
+  String get payloads_screen_pending => 'Đang chờ tải lên';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count đang chờ tải lên';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS xử lý';
@@ -778,17 +781,15 @@ class LocalizationVi extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Hãy chọn ít nhất một ngày hoặc giờ trước.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Mỗi gói dữ liệu ghi lại 5 phút quan sát. Các gói dữ liệu được lưu trên thiết bị này trong 7 ngày.';
-
-  @override
-  String get payloads_screen_title => 'Dữ liệu';
+      'Trước tiên, hãy chọn ít nhất một quan sát.';
 
   @override
   String get payloads_screen_traffic_group => 'Giao thông';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count đã tải lên';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'Tài liệu API';
@@ -1037,10 +1038,10 @@ class LocalizationVi extends Localization {
   String get upload_screen_no_logs => 'Chưa có lượt tải lên nào.';
 
   @override
-  String get upload_screen_payload_count => 'Số lượng dữ liệu';
+  String get upload_screen_payload_count => 'Số lượt quan sát';
 
   @override
-  String get upload_screen_payload_count_label => 'Số lượng dữ liệu:';
+  String get upload_screen_payload_count_label => 'Số lượt quan sát:';
 
   @override
   String get upload_screen_payload_size => 'Kích thước dữ liệu:';
@@ -1071,6 +1072,13 @@ class LocalizationVi extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Hôm qua';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Bạn có thể tải các quan sát lên hoặc thử lại trong vòng 7 ngày.';
+
+  @override
+  String get uploads_screen_title => 'Tải lên';
 
   @override
   String get url_screen_invalid_rtsp_error => 'URL RTSP phải có tên máy chủ.';

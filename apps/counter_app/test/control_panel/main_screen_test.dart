@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/insights/insight_display.dart';
 import 'package:counter_app/control_panel/main_screen.dart';
-import 'package:counter_app/control_panel/payloads_screen.dart';
+import 'package:counter_app/control_panel/uploads_screen.dart';
 import 'package:counter_app/control_panel/widgets/latest_upload_tile.dart';
 import 'package:counter_app/providers/app_version_provider.dart';
 import 'package:counter_app/providers/payloads_provider.dart';
@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
 void main() {
-  testWidgets('shows the latest upload on Main and Payloads', (tester) async {
+  testWidgets('opens Uploads from the next upload tile on Main', (tester) async {
     final now = DateTime.now();
     final lastUpload = DateTime(now.year, now.month, now.day, 15, 25);
     final logs = StreamController<core_domain.UploadLogList?>();
@@ -32,10 +32,11 @@ void main() {
     );
     final router = await _pumpMain(tester, container);
     final tile = find.byType(LatestUploadTile);
+    final uploadsTitle = find.descendant(of: tile, matching: find.text('Uploads'));
 
     logs.add(null);
     await tester.pumpAndSettle();
-    expect(find.text('No uploads yet.'), findsOneWidget);
+    expect(uploadsTitle, findsOneWidget);
     expect(find.text('Next upload at 16:00'), findsOneWidget);
     expect(tester.getBottomLeft(find.byType(InsightDisplay)).dy, lessThanOrEqualTo(tester.getTopLeft(tile).dy));
     expect(tester.getTopLeft(tile).dy, lessThan(tester.getTopLeft(find.text('Target')).dy));
@@ -43,7 +44,8 @@ void main() {
 
     logs.add(core_domain.UploadLogList(id: 1, success: true, datetime: lastUpload, payloadSizeKb: 2, payloadCount: 1));
     await tester.pumpAndSettle();
-    expect(find.text('Latest upload · 15:25'), findsOneWidget);
+    expect(uploadsTitle, findsOneWidget);
+    expect(find.textContaining('Latest upload'), findsNothing);
     expect(find.descendant(of: tile, matching: find.byIcon(Icons.check_circle)), findsOneWidget);
 
     logs.add(
@@ -58,14 +60,15 @@ void main() {
     );
     nextUpload.value = DateTime(now.year, now.month, now.day, 17);
     await tester.pumpAndSettle();
-    expect(find.text('Latest upload · 15:30'), findsOneWidget);
+    expect(uploadsTitle, findsOneWidget);
+    expect(find.textContaining('Latest upload'), findsNothing);
     expect(find.text('Next upload at 17:00'), findsOneWidget);
     expect(find.descendant(of: tile, matching: find.byIcon(Icons.error_outline)), findsOneWidget);
 
-    await tester.tap(find.text('Latest upload · 15:30'));
+    await tester.tap(uploadsTitle);
     await tester.pumpAndSettle();
     expect(router.state.uri.path, '/payloads');
-    final payloads = find.byType(PayloadsScreen);
+    final payloads = find.byType(UploadsScreen);
     Finder payloadText(String text) => find.descendant(of: payloads, matching: find.text(text));
     final failureTime = payloadText('Latest upload · 15:30 · Failed');
     const timeoutReason =
@@ -79,7 +82,7 @@ void main() {
     expect(tester.getBottomLeft(failureTime).dy, lessThan(tester.getTopLeft(remoteUrl).dy));
     expect(tester.getBottomLeft(remoteUrl).dy, lessThan(tester.getTopLeft(reason).dy));
     expect(tester.getBottomLeft(reason).dy, lessThan(tester.getTopLeft(schedule).dy));
-    expect(payloadText('No payloads yet.'), findsOneWidget);
+    expect(payloadText('No observations yet.'), findsOneWidget);
     expect(find.descendant(of: payloads, matching: find.byType(LatestUploadTile)), findsNothing);
 
     logs.add(
@@ -153,7 +156,7 @@ Future<GoRouter> _pumpMain(WidgetTester tester, ProviderContainer container) asy
   final router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (context, state) => const MainScreen()),
-      GoRoute(path: '/payloads', builder: (context, state) => const PayloadsScreen()),
+      GoRoute(path: '/payloads', builder: (context, state) => const UploadsScreen()),
     ],
   );
   final subscription = container.read(core_domain.navigationEventBusProvider).stream.listen((action) {

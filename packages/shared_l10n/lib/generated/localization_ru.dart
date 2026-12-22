@@ -739,7 +739,7 @@ class LocalizationRu extends Localization {
 
   @override
   String get payloads_screen_failed_load =>
-      'Не удалось загрузить последние данные';
+      'Не удалось загрузить недавние наблюдения';
 
   @override
   String get payloads_screen_footer_period => 'Наблюдение за 5 минут';
@@ -755,7 +755,7 @@ class LocalizationRu extends Localization {
   String get payloads_screen_missing_time => 'Пропущенное время';
 
   @override
-  String get payloads_screen_no_payloads => 'Пока нет данных.';
+  String get payloads_screen_no_payloads => 'Наблюдений пока нет.';
 
   @override
   String get payloads_screen_observation_quality => 'Качество наблюдения';
@@ -764,14 +764,16 @@ class LocalizationRu extends Localization {
   String get payloads_screen_occupancy_group => 'Заполняемость';
 
   @override
-  String get payloads_screen_partially => 'Доставлено частично';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Эти данные больше не существуют.';
+      'Этого наблюдения больше нет.';
 
   @override
-  String get payloads_screen_pending => 'Ожидает доставки';
+  String get payloads_screen_pending => 'Ожидает отправки';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return 'Ожидают отправки: $count';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS обработки';
@@ -784,17 +786,15 @@ class LocalizationRu extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Сначала выберите хотя бы одну дату или час.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Каждый пакет содержит данные за 5 минут наблюдения. Пакеты хранятся на этом устройстве 7 дней.';
-
-  @override
-  String get payloads_screen_title => 'Данные';
+      'Сначала выберите хотя бы одно наблюдение.';
 
   @override
   String get payloads_screen_traffic_group => 'Поток';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return 'Отправлено: $count';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action =>
@@ -1045,10 +1045,10 @@ class LocalizationRu extends Localization {
   String get upload_screen_no_logs => 'Пока нет загрузок.';
 
   @override
-  String get upload_screen_payload_count => 'Количество данных';
+  String get upload_screen_payload_count => 'Количество наблюдений';
 
   @override
-  String get upload_screen_payload_count_label => 'Количество данных:';
+  String get upload_screen_payload_count_label => 'Количество наблюдений:';
 
   @override
   String get upload_screen_payload_size => 'Размер данных:';
@@ -1079,6 +1079,13 @@ class LocalizationRu extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Вчера';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Наблюдения можно отправлять и повторно пытаться отправить в течение 7 дней.';
+
+  @override
+  String get uploads_screen_title => 'Отправка';
 
   @override
   String get url_screen_invalid_rtsp_error =>

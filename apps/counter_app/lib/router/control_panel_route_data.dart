@@ -36,12 +36,12 @@ import 'package:counter_app/control_panel/language_screen.dart';
 import 'package:counter_app/control_panel/loading_screen.dart';
 import 'package:counter_app/control_panel/main_screen.dart';
 import 'package:counter_app/control_panel/payload_detail_screen.dart';
-import 'package:counter_app/control_panel/payloads_screen.dart';
 import 'package:counter_app/control_panel/piyuo_server_screen.dart';
 import 'package:counter_app/control_panel/settings_screen.dart';
 import 'package:counter_app/control_panel/target_screen.dart';
 import 'package:counter_app/control_panel/upload_detail_screen.dart';
 import 'package:counter_app/control_panel/upload_logs_screen.dart';
+import 'package:counter_app/control_panel/uploads_screen.dart';
 import 'package:counter_app/control_panel/url_screen.dart';
 import 'package:counter_app/control_panel/video_sources_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -186,7 +186,7 @@ class PayloadsRouteData extends CupertinoRouteData with $PayloadsRouteData {
   const PayloadsRouteData();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const PayloadsScreen();
+  Widget build(BuildContext context, GoRouterState state) => const UploadsScreen();
 }
 
 @TypedGoRoute<MetricDetailRouteData>(path: '/metric-detail/:areaId/:metric')

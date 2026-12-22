@@ -733,7 +733,7 @@ class LocalizationTh extends Localization {
   String get payloads_screen_dwell_time_group => 'ระยะเวลาที่อยู่';
 
   @override
-  String get payloads_screen_failed_load => 'โหลดเพย์โหลดล่าสุดไม่สำเร็จ';
+  String get payloads_screen_failed_load => 'โหลดการสังเกตการณ์ล่าสุดไม่ได้';
 
   @override
   String get payloads_screen_footer_period => 'การสังเกต 5 นาที';
@@ -748,7 +748,7 @@ class LocalizationTh extends Localization {
   String get payloads_screen_missing_time => 'เวลาที่ขาดหายไป';
 
   @override
-  String get payloads_screen_no_payloads => 'ยังไม่มีเพย์โหลด';
+  String get payloads_screen_no_payloads => 'ยังไม่มีการสังเกตการณ์';
 
   @override
   String get payloads_screen_observation_quality => 'คุณภาพการสังเกต';
@@ -757,13 +757,15 @@ class LocalizationTh extends Localization {
   String get payloads_screen_occupancy_group => 'จำนวนผู้ใช้พื้นที่';
 
   @override
-  String get payloads_screen_partially => 'ส่งสำเร็จบางส่วน';
+  String get payloads_screen_payload_not_exists => 'ไม่มีการสังเกตการณ์นี้แล้ว';
 
   @override
-  String get payloads_screen_payload_not_exists => 'เพย์โหลดนี้ไม่มีอยู่แล้ว';
+  String get payloads_screen_pending => 'รออัปโหลด';
 
   @override
-  String get payloads_screen_pending => 'รอการส่ง';
+  String payloads_screen_pending_count(Object count) {
+    return 'รออัปโหลด $count รายการ';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS การประมวลผล';
@@ -776,17 +778,15 @@ class LocalizationTh extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'กรุณาเลือกวันที่หรือชั่วโมงอย่างน้อยหนึ่งรายการก่อน';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'เพย์โหลดแต่ละรายการครอบคลุมการสังเกตการณ์ 5 นาที เพย์โหลดจะเก็บไว้ในอุปกรณ์นี้เป็นเวลา 7 วัน';
-
-  @override
-  String get payloads_screen_title => 'เพย์โหลด';
+      'เลือกการสังเกตการณ์อย่างน้อยหนึ่งรายการก่อน';
 
   @override
   String get payloads_screen_traffic_group => 'การจราจร';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return 'อัปโหลดแล้ว $count รายการ';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'เอกสาร API';
@@ -1035,13 +1035,13 @@ class LocalizationTh extends Localization {
   String get upload_screen_no_logs => 'ยังไม่มีการอัปโหลด';
 
   @override
-  String get upload_screen_payload_count => 'จำนวนเพย์โหลด';
+  String get upload_screen_payload_count => 'จำนวนการสังเกตการณ์';
 
   @override
-  String get upload_screen_payload_count_label => 'จำนวนเพย์โหลด:';
+  String get upload_screen_payload_count_label => 'จำนวนการสังเกตการณ์:';
 
   @override
-  String get upload_screen_payload_size => 'ขนาดเพย์โหลด:';
+  String get upload_screen_payload_size => 'ขนาดข้อมูล:';
 
   @override
   String get upload_screen_result => 'ผลลัพธ์:';
@@ -1069,6 +1069,13 @@ class LocalizationTh extends Localization {
 
   @override
   String get upload_screen_yesterday => 'เมื่อวาน';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'คุณสามารถอัปโหลดข้อมูลการสังเกตการณ์และลองอัปโหลดอีกครั้งได้ภายใน 7 วัน';
+
+  @override
+  String get uploads_screen_title => 'การอัปโหลด';
 
   @override
   String get url_screen_invalid_rtsp_error => 'RTSP URL ต้องมีชื่อโฮสต์';

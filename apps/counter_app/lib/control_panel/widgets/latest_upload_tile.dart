@@ -10,18 +10,8 @@ class LatestUploadTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final latestUpload = ref.watch(latestUploadLogProvider);
     final nextUploadTime = ref.watch(core_domain.telemetryServiceProvider).nextUploadTimeListenable;
-    final log = latestUpload.asData?.value;
-    final title = switch (latestUpload) {
-      AsyncData(value: final log?) => [
-        context.l.main_screen_latest_upload,
-        formatUploadTime(context, log.datetime, showDate: !DateUtils.isSameDay(log.datetime.toLocal(), DateTime.now())),
-      ].join(' · '),
-      AsyncData(value: null) => context.l.upload_screen_no_logs,
-      AsyncError() => context.l.upload_screen_load_error,
-      _ => context.l.main_screen_latest_upload,
-    };
+    final log = ref.watch(latestUploadLogProvider).asData?.value;
 
     return ListTile(
       leading: switch (log?.success) {
@@ -29,7 +19,7 @@ class LatestUploadTile extends ConsumerWidget {
         false => Icon(Icons.error_outline, color: Colors.red, semanticLabel: context.l.upload_screen_failed),
         null => const Icon(Icons.timelapse),
       },
-      title: Text(title),
+      title: Text(context.l.uploads_screen_title),
       subtitle: ValueListenableBuilder<DateTime?>(
         valueListenable: nextUploadTime,
         builder: (context, nextUpload, child) => Text(nextUploadLabel(context, nextUpload)),

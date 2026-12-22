@@ -735,7 +735,7 @@ class LocalizationTr extends Localization {
   String get payloads_screen_dwell_time_group => 'Kalma Süresi';
 
   @override
-  String get payloads_screen_failed_load => 'Son payload\'lar yüklenemedi';
+  String get payloads_screen_failed_load => 'Son gözlemler yüklenemedi';
 
   @override
   String get payloads_screen_footer_period => '5 dakikalık gözlem';
@@ -750,7 +750,7 @@ class LocalizationTr extends Localization {
   String get payloads_screen_missing_time => 'Eksik süre';
 
   @override
-  String get payloads_screen_no_payloads => 'Daha payload yok.';
+  String get payloads_screen_no_payloads => 'Henüz gözlem yok.';
 
   @override
   String get payloads_screen_observation_quality => 'Gözlem Kalitesi';
@@ -759,14 +759,16 @@ class LocalizationTr extends Localization {
   String get payloads_screen_occupancy_group => 'Doluluk';
 
   @override
-  String get payloads_screen_partially => 'Kısmen teslim edildi';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Bu payload artık mevcut değil.';
+      'Bu gözlem artık mevcut değil.';
 
   @override
-  String get payloads_screen_pending => 'Teslimat bekliyor';
+  String get payloads_screen_pending => 'Yükleme bekleniyor';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count yükleme bekliyor';
+  }
 
   @override
   String get payloads_screen_process_fps => 'İşleme FPS';
@@ -778,18 +780,15 @@ class LocalizationTr extends Localization {
   String get payloads_screen_resend => 'Yeniden gönder';
 
   @override
-  String get payloads_screen_select_first =>
-      'Önce en az bir tarih veya saat seçin.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Her payload 5 dakikalık bir gözlemi kapsar. Payload’lar bu cihazda 7 gün boyunca saklanır.';
-
-  @override
-  String get payloads_screen_title => 'Payload\'lar';
+  String get payloads_screen_select_first => 'Önce en az bir gözlem seçin.';
 
   @override
   String get payloads_screen_traffic_group => 'Trafik';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count yüklendi';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API Belgeleri';
@@ -1038,13 +1037,13 @@ class LocalizationTr extends Localization {
   String get upload_screen_no_logs => 'Henüz yükleme yok.';
 
   @override
-  String get upload_screen_payload_count => 'Payload Sayısı';
+  String get upload_screen_payload_count => 'Gözlem sayısı';
 
   @override
-  String get upload_screen_payload_count_label => 'Payload sayısı:';
+  String get upload_screen_payload_count_label => 'Gözlem sayısı:';
 
   @override
-  String get upload_screen_payload_size => 'Payload boyutu:';
+  String get upload_screen_payload_size => 'Veri boyutu:';
 
   @override
   String get upload_screen_result => 'Sonuç:';
@@ -1072,6 +1071,13 @@ class LocalizationTr extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Dün';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Gözlemler 7 gün boyunca yüklenebilir ve başarısız yüklemeler yeniden denenebilir.';
+
+  @override
+  String get uploads_screen_title => 'Yüklemeler';
 
   @override
   String get url_screen_invalid_rtsp_error =>

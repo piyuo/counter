@@ -11,14 +11,14 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
-class PayloadsScreen extends ConsumerStatefulWidget {
-  const PayloadsScreen({super.key});
+class UploadsScreen extends ConsumerStatefulWidget {
+  const UploadsScreen({super.key});
 
   @override
-  ConsumerState<PayloadsScreen> createState() => _PayloadsScreenState();
+  ConsumerState<UploadsScreen> createState() => _UploadsScreenState();
 }
 
-class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
+class _UploadsScreenState extends ConsumerState<UploadsScreen> {
   final Set<int> _selectedPayloadIds = <int>{};
   bool _isResending = false;
 
@@ -74,7 +74,6 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
         context: context,
         telemetryService: ref.read(core_domain.telemetryServiceProvider),
         observations: selectedPayloads,
-        emptySelectionMessage: context.l.payloads_screen_select_first,
       );
       if (!mounted || !resent) return;
 
@@ -137,8 +136,8 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
               children: [
                 feature_pip.PipHeader(
                   icon: Icons.bar_chart,
-                  title: context.l.payloads_screen_title,
-                  subtitle: context.l.payloads_screen_subtitle,
+                  title: context.l.uploads_screen_title,
+                  subtitle: context.l.uploads_screen_subtitle,
                 ),
                 if (showUploadStatus) _PayloadUploadStatus(dataServer: appState.currentDataServer),
                 if (dateGroups.isEmpty)
@@ -162,7 +161,7 @@ class _PayloadsScreenState extends ConsumerState<PayloadsScreen> {
                           Expanded(child: Text(dayFmt.format(dateGroups[i].datetime))),
                         ],
                       ),
-                      subtitle: Text(dayDeliveryStatusDescription(context, dateGroups[i])),
+                      subtitle: showUploadStatus ? Text(dayDeliveryStatusDescription(context, dateGroups[i])) : null,
                       children: _payloadRows(_payloadsForDate(dateGroups[i]), hourFmt),
                     ),
                   ),

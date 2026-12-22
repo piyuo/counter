@@ -736,7 +736,7 @@ class LocalizationFa extends Localization {
   String get payloads_screen_dwell_time_group => 'مدت ماندگاری';
 
   @override
-  String get payloads_screen_failed_load => 'بارگیری بسته‌های اخیر ناموفق بود';
+  String get payloads_screen_failed_load => 'بارگیری مشاهده‌های اخیر ممکن نبود';
 
   @override
   String get payloads_screen_footer_period => 'مشاهده ۵ دقیقه‌ای';
@@ -751,7 +751,7 @@ class LocalizationFa extends Localization {
   String get payloads_screen_missing_time => 'زمان از دست‌رفته';
 
   @override
-  String get payloads_screen_no_payloads => 'هنوز بسته‌ای وجود ندارد.';
+  String get payloads_screen_no_payloads => 'هنوز مشاهده‌ای وجود ندارد.';
 
   @override
   String get payloads_screen_observation_quality => 'کیفیت مشاهده';
@@ -760,13 +760,16 @@ class LocalizationFa extends Localization {
   String get payloads_screen_occupancy_group => 'اشغال';
 
   @override
-  String get payloads_screen_partially => 'تحویل جزئی';
+  String get payloads_screen_payload_not_exists =>
+      'این مشاهده دیگر وجود ندارد.';
 
   @override
-  String get payloads_screen_payload_not_exists => 'این بسته دیگر وجود ندارد.';
+  String get payloads_screen_pending => 'در انتظار بارگذاری';
 
   @override
-  String get payloads_screen_pending => 'در انتظار ارسال';
+  String payloads_screen_pending_count(Object count) {
+    return '$count در انتظار بارگذاری';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS پردازش';
@@ -779,17 +782,15 @@ class LocalizationFa extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'ابتدا حداقل یک تاریخ یا ساعت را انتخاب کنید.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'هر بسته شامل یک مشاهدهٔ ۵ دقیقه‌ای است. بسته‌ها به مدت ۷ روز روی این دستگاه نگهداری می‌شوند.';
-
-  @override
-  String get payloads_screen_title => 'بسته‌ها';
+      'ابتدا دست‌کم یک مشاهده را انتخاب کنید.';
 
   @override
   String get payloads_screen_traffic_group => 'تردد';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count بارگذاری شده';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'مستندات API';
@@ -1039,13 +1040,13 @@ class LocalizationFa extends Localization {
   String get upload_screen_no_logs => 'هنوز بارگذاری‌ای وجود ندارد.';
 
   @override
-  String get upload_screen_payload_count => 'تعداد بسته‌ها';
+  String get upload_screen_payload_count => 'تعداد مشاهده‌ها';
 
   @override
-  String get upload_screen_payload_count_label => 'تعداد بسته‌ها:';
+  String get upload_screen_payload_count_label => 'تعداد مشاهده‌ها:';
 
   @override
-  String get upload_screen_payload_size => 'اندازه بسته:';
+  String get upload_screen_payload_size => 'حجم داده‌ها:';
 
   @override
   String get upload_screen_result => 'نتیجه:';
@@ -1073,6 +1074,13 @@ class LocalizationFa extends Localization {
 
   @override
   String get upload_screen_yesterday => 'دیروز';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'مشاهده‌ها تا ۷ روز برای بارگذاری و تلاش مجدد در دسترس هستند.';
+
+  @override
+  String get uploads_screen_title => 'بارگذاری‌ها';
 
   @override
   String get url_screen_invalid_rtsp_error =>

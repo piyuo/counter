@@ -744,7 +744,7 @@ class LocalizationEl extends Localization {
 
   @override
   String get payloads_screen_failed_load =>
-      'Αποτυχία φόρτωσης πρόσφατων φορτίων';
+      'Δεν ήταν δυνατή η φόρτωση των πρόσφατων παρατηρήσεων';
 
   @override
   String get payloads_screen_footer_period => 'Παρατήρηση 5 λεπτών';
@@ -759,7 +759,7 @@ class LocalizationEl extends Localization {
   String get payloads_screen_missing_time => 'Χαμένος χρόνος';
 
   @override
-  String get payloads_screen_no_payloads => 'Δεν υπάρχουν ακόμη φορτία.';
+  String get payloads_screen_no_payloads => 'Δεν υπάρχουν ακόμη παρατηρήσεις.';
 
   @override
   String get payloads_screen_observation_quality => 'Ποιότητα παρατήρησης';
@@ -768,14 +768,16 @@ class LocalizationEl extends Localization {
   String get payloads_screen_occupancy_group => 'Πληρότητα χώρου';
 
   @override
-  String get payloads_screen_partially => 'Μερική παράδοση';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Αυτό το φορτίο δεν υπάρχει πλέον.';
+      'Αυτή η παρατήρηση δεν υπάρχει πλέον.';
 
   @override
-  String get payloads_screen_pending => 'Σε αναμονή παράδοσης';
+  String get payloads_screen_pending => 'Σε αναμονή μεταφόρτωσης';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count σε αναμονή μεταφόρτωσης';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS επεξεργασίας';
@@ -788,17 +790,15 @@ class LocalizationEl extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Επιλέξτε πρώτα τουλάχιστον μία ημερομηνία ή ώρα.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Κάθε φορτίο καλύπτει μια παρατήρηση διάρκειας 5 λεπτών. Τα φορτία αποθηκεύονται σε αυτήν τη συσκευή για 7 ημέρες.';
-
-  @override
-  String get payloads_screen_title => 'Φορτία';
+      'Επιλέξτε πρώτα τουλάχιστον μία παρατήρηση.';
 
   @override
   String get payloads_screen_traffic_group => 'Κυκλοφορία';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count μεταφορτώθηκαν';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action =>
@@ -1054,13 +1054,13 @@ class LocalizationEl extends Localization {
   String get upload_screen_no_logs => 'Δεν υπάρχουν ακόμη μεταφορτώσεις.';
 
   @override
-  String get upload_screen_payload_count => 'Αριθμός φορτίων';
+  String get upload_screen_payload_count => 'Πλήθος παρατηρήσεων';
 
   @override
-  String get upload_screen_payload_count_label => 'Αριθμός φορτίων:';
+  String get upload_screen_payload_count_label => 'Πλήθος παρατηρήσεων:';
 
   @override
-  String get upload_screen_payload_size => 'Μέγεθος φορτίου:';
+  String get upload_screen_payload_size => 'Μέγεθος δεδομένων:';
 
   @override
   String get upload_screen_result => 'Αποτέλεσμα:';
@@ -1088,6 +1088,13 @@ class LocalizationEl extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Χθες';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Οι παρατηρήσεις είναι διαθέσιμες για μεταφόρτωση και επανάληψη της προσπάθειας για 7 ημέρες.';
+
+  @override
+  String get uploads_screen_title => 'Μεταφορτώσεις';
 
   @override
   String get url_screen_invalid_rtsp_error =>

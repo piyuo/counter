@@ -744,7 +744,7 @@ class LocalizationDe extends Localization {
 
   @override
   String get payloads_screen_failed_load =>
-      'Letzte Payloads konnten nicht geladen werden';
+      'Die letzten Beobachtungen konnten nicht geladen werden';
 
   @override
   String get payloads_screen_footer_period => '5-Minuten-Beobachtung';
@@ -760,7 +760,8 @@ class LocalizationDe extends Localization {
   String get payloads_screen_missing_time => 'Fehlende Zeit';
 
   @override
-  String get payloads_screen_no_payloads => 'Noch keine Payloads vorhanden.';
+  String get payloads_screen_no_payloads =>
+      'Noch keine Beobachtungen vorhanden.';
 
   @override
   String get payloads_screen_observation_quality => 'Beobachtungsqualität';
@@ -769,14 +770,16 @@ class LocalizationDe extends Localization {
   String get payloads_screen_occupancy_group => 'Belegung';
 
   @override
-  String get payloads_screen_partially => 'Teilweise zugestellt';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Diese Payload existiert nicht mehr.';
+      'Diese Beobachtung ist nicht mehr vorhanden.';
 
   @override
-  String get payloads_screen_pending => 'Ausstehend';
+  String get payloads_screen_pending => 'Upload ausstehend';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count warten auf Upload';
+  }
 
   @override
   String get payloads_screen_process_fps => 'Verarbeitungs-FPS';
@@ -789,17 +792,15 @@ class LocalizationDe extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Wählen Sie zuerst mindestens ein Datum oder eine Stunde aus.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Jede Payload umfasst eine Beobachtung von 5 Minuten. Payloads werden 7 Tage lang auf diesem Gerät gespeichert.';
-
-  @override
-  String get payloads_screen_title => 'Payloads';
+      'Wählen Sie zuerst mindestens eine Beobachtung aus.';
 
   @override
   String get payloads_screen_traffic_group => 'Verkehr';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count hochgeladen';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action =>
@@ -1051,13 +1052,13 @@ class LocalizationDe extends Localization {
   String get upload_screen_no_logs => 'Noch keine Uploads.';
 
   @override
-  String get upload_screen_payload_count => 'Anzahl der Payloads';
+  String get upload_screen_payload_count => 'Anzahl der Beobachtungen';
 
   @override
-  String get upload_screen_payload_count_label => 'Anzahl der Payloads:';
+  String get upload_screen_payload_count_label => 'Anzahl der Beobachtungen:';
 
   @override
-  String get upload_screen_payload_size => 'Payload-Größe:';
+  String get upload_screen_payload_size => 'Datengröße:';
 
   @override
   String get upload_screen_result => 'Ergebnis:';
@@ -1085,6 +1086,13 @@ class LocalizationDe extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Gestern';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Beobachtungen können 7 Tage lang hochgeladen werden. Fehlgeschlagene Uploads lassen sich in diesem Zeitraum wiederholen.';
+
+  @override
+  String get uploads_screen_title => 'Uploads';
 
   @override
   String get url_screen_invalid_rtsp_error =>

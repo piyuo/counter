@@ -735,7 +735,8 @@ class LocalizationMs extends Localization {
   String get payloads_screen_dwell_time_group => 'Tempoh Kunjungan';
 
   @override
-  String get payloads_screen_failed_load => 'Gagal memuat payload terkini';
+  String get payloads_screen_failed_load =>
+      'Gagal memuatkan pemerhatian terkini';
 
   @override
   String get payloads_screen_footer_period => 'Pemerhatian 5 minit';
@@ -750,7 +751,7 @@ class LocalizationMs extends Localization {
   String get payloads_screen_missing_time => 'Masa yang hilang';
 
   @override
-  String get payloads_screen_no_payloads => 'Belum ada payload.';
+  String get payloads_screen_no_payloads => 'Belum ada pemerhatian.';
 
   @override
   String get payloads_screen_observation_quality => 'Kualiti Pemerhatian';
@@ -759,14 +760,16 @@ class LocalizationMs extends Localization {
   String get payloads_screen_occupancy_group => 'Penghunian';
 
   @override
-  String get payloads_screen_partially => 'Sebahagian berjaya dihantar';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Payload ini tidak lagi wujud.';
+      'Pemerhatian ini tidak lagi wujud.';
 
   @override
-  String get payloads_screen_pending => 'Menunggu penghantaran';
+  String get payloads_screen_pending => 'Menunggu muat naik';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count menunggu muat naik';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS pemprosesan';
@@ -779,17 +782,15 @@ class LocalizationMs extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Pilih sekurang-kurangnya satu tarikh atau jam terlebih dahulu.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Setiap payload merangkumi pemerhatian selama 5 minit. Payload disimpan pada peranti ini selama 7 hari.';
-
-  @override
-  String get payloads_screen_title => 'Payload';
+      'Pilih sekurang-kurangnya satu pemerhatian dahulu.';
 
   @override
   String get payloads_screen_traffic_group => 'Trafik';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count telah dimuat naik';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action =>
@@ -1039,13 +1040,13 @@ class LocalizationMs extends Localization {
   String get upload_screen_no_logs => 'Belum ada muat naik.';
 
   @override
-  String get upload_screen_payload_count => 'Bilangan Payload';
+  String get upload_screen_payload_count => 'Bilangan pemerhatian';
 
   @override
-  String get upload_screen_payload_count_label => 'Bilangan payload:';
+  String get upload_screen_payload_count_label => 'Bilangan pemerhatian:';
 
   @override
-  String get upload_screen_payload_size => 'Saiz payload:';
+  String get upload_screen_payload_size => 'Saiz data:';
 
   @override
   String get upload_screen_result => 'Keputusan:';
@@ -1073,6 +1074,13 @@ class LocalizationMs extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Semalam';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Pemerhatian boleh dimuat naik dan percubaan boleh diulang dalam tempoh 7 hari.';
+
+  @override
+  String get uploads_screen_title => 'Muat naik';
 
   @override
   String get url_screen_invalid_rtsp_error =>

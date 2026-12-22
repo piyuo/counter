@@ -740,7 +740,7 @@ class LocalizationNl extends Localization {
 
   @override
   String get payloads_screen_failed_load =>
-      'Recente payloads konden niet worden geladen';
+      'Recente waarnemingen konden niet worden geladen';
 
   @override
   String get payloads_screen_footer_period => 'Observatie van 5 minuten';
@@ -755,7 +755,7 @@ class LocalizationNl extends Localization {
   String get payloads_screen_missing_time => 'Ontbrekende tijd';
 
   @override
-  String get payloads_screen_no_payloads => 'Nog geen payloads.';
+  String get payloads_screen_no_payloads => 'Nog geen waarnemingen.';
 
   @override
   String get payloads_screen_observation_quality => 'Observatiekwaliteit';
@@ -764,14 +764,16 @@ class LocalizationNl extends Localization {
   String get payloads_screen_occupancy_group => 'Bezetting';
 
   @override
-  String get payloads_screen_partially => 'Gedeeltelijk geleverd';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Deze payload bestaat niet meer.';
+      'Deze waarneming bestaat niet meer.';
 
   @override
-  String get payloads_screen_pending => 'In afwachting van levering';
+  String get payloads_screen_pending => 'Wacht op upload';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count wachten op upload';
+  }
 
   @override
   String get payloads_screen_process_fps => 'Verwerkings-FPS';
@@ -784,17 +786,15 @@ class LocalizationNl extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Selecteer eerst minimaal één datum of uur.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Elke payload bevat een observatie van 5 minuten. Payloads worden 7 dagen op dit apparaat bewaard.';
-
-  @override
-  String get payloads_screen_title => 'Payloads';
+      'Selecteer eerst minstens één waarneming.';
 
   @override
   String get payloads_screen_traffic_group => 'Verkeer';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count geüpload';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action =>
@@ -1045,13 +1045,13 @@ class LocalizationNl extends Localization {
   String get upload_screen_no_logs => 'Nog geen uploads.';
 
   @override
-  String get upload_screen_payload_count => 'Aantal payloads';
+  String get upload_screen_payload_count => 'Aantal waarnemingen';
 
   @override
-  String get upload_screen_payload_count_label => 'Aantal payloads:';
+  String get upload_screen_payload_count_label => 'Aantal waarnemingen:';
 
   @override
-  String get upload_screen_payload_size => 'Payloadgrootte:';
+  String get upload_screen_payload_size => 'Gegevensgrootte:';
 
   @override
   String get upload_screen_result => 'Resultaat:';
@@ -1079,6 +1079,13 @@ class LocalizationNl extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Gisteren';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Waarnemingen kunnen 7 dagen lang worden geüpload. Mislukte uploads kunnen binnen die periode opnieuw worden geprobeerd.';
+
+  @override
+  String get uploads_screen_title => 'Uploads';
 
   @override
   String get url_screen_invalid_rtsp_error =>

@@ -740,7 +740,8 @@ class LocalizationMy extends Localization {
   String get payloads_screen_dwell_time_group => 'နေထိုင်ချိန်';
 
   @override
-  String get payloads_screen_failed_load => 'လတ်တလော Payload များကို ဖွင့်မရပါ';
+  String get payloads_screen_failed_load =>
+      'မကြာသေးမီက စောင့်ကြည့်မှုများကို ဖွင့်၍မရပါ';
 
   @override
   String get payloads_screen_footer_period => '၅ မိနစ် စောင့်ကြည့်မှု';
@@ -755,7 +756,7 @@ class LocalizationMy extends Localization {
   String get payloads_screen_missing_time => 'ပျောက်ဆုံးသောအချိန်';
 
   @override
-  String get payloads_screen_no_payloads => 'Payload မရှိသေးပါ။';
+  String get payloads_screen_no_payloads => 'စောင့်ကြည့်မှု မရှိသေးပါ။';
 
   @override
   String get payloads_screen_observation_quality => 'စောင့်ကြည့်မှု အရည်အသွေး';
@@ -764,13 +765,16 @@ class LocalizationMy extends Localization {
   String get payloads_screen_occupancy_group => 'နေရာအတွင်းရှိအရေအတွက်';
 
   @override
-  String get payloads_screen_partially => 'တစ်စိတ်တစ်ပိုင်းပို့ပြီး';
+  String get payloads_screen_payload_not_exists =>
+      'ဤစောင့်ကြည့်မှု မရှိတော့ပါ။';
 
   @override
-  String get payloads_screen_payload_not_exists => 'ဤ Payload မရှိတော့ပါ။';
+  String get payloads_screen_pending => 'အပ်လုဒ်လုပ်ရန် စောင့်ဆိုင်းနေသည်';
 
   @override
-  String get payloads_screen_pending => 'ပို့ရန်စောင့်ဆိုင်းနေသည်';
+  String payloads_screen_pending_count(Object count) {
+    return '$count ခု အပ်လုဒ်လုပ်ရန် စောင့်ဆိုင်းနေသည်';
+  }
 
   @override
   String get payloads_screen_process_fps => 'လုပ်ဆောင်မှု FPS';
@@ -783,17 +787,15 @@ class LocalizationMy extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'အနည်းဆုံး ရက်စွဲ သို့မဟုတ် အချိန်တစ်ခုကို အရင်ရွေးပါ။';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Payload တစ်ခုစီတွင် ၅ မိနစ်စာ စောင့်ကြည့်မှု ပါဝင်ပါသည်။ Payload များကို ဤစက်တွင် ၇ ရက်ကြာ သိမ်းဆည်းထားပါသည်။';
-
-  @override
-  String get payloads_screen_title => 'Payload များ';
+      'အနည်းဆုံး စောင့်ကြည့်မှုတစ်ခုကို အရင်ရွေးပါ။';
 
   @override
   String get payloads_screen_traffic_group => 'ယာဉ်အသွားအလာ';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count ခု အပ်လုဒ်လုပ်ပြီး';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API စာတမ်း';
@@ -1044,13 +1046,13 @@ class LocalizationMy extends Localization {
   String get upload_screen_no_logs => 'အပ်လုဒ် မရှိသေးပါ။';
 
   @override
-  String get upload_screen_payload_count => 'Payload အရေအတွက်';
+  String get upload_screen_payload_count => 'စောင့်ကြည့်မှု အရေအတွက်';
 
   @override
-  String get upload_screen_payload_count_label => 'Payload အရေအတွက်:';
+  String get upload_screen_payload_count_label => 'စောင့်ကြည့်မှု အရေအတွက်:';
 
   @override
-  String get upload_screen_payload_size => 'Payload အရွယ်အစား:';
+  String get upload_screen_payload_size => 'ဒေတာအရွယ်အစား:';
 
   @override
   String get upload_screen_result => 'ရလဒ်:';
@@ -1078,6 +1080,13 @@ class LocalizationMy extends Localization {
 
   @override
   String get upload_screen_yesterday => 'မနေ့က';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'စောင့်ကြည့်မှုများကို ၇ ရက်အတွင်း အပ်လုဒ်လုပ်နိုင်သလို မအောင်မြင်ပါက ထပ်မံကြိုးစားနိုင်ပါသည်။';
+
+  @override
+  String get uploads_screen_title => 'အပ်လုဒ်များ';
 
   @override
   String get url_screen_invalid_rtsp_error =>

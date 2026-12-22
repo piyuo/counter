@@ -738,7 +738,7 @@ class LocalizationHi extends Localization {
   String get payloads_screen_dwell_time_group => 'ठहरने का समय';
 
   @override
-  String get payloads_screen_failed_load => 'हाल के पेलोड लोड करने में विफल';
+  String get payloads_screen_failed_load => 'हाल के अवलोकन लोड नहीं हो सके';
 
   @override
   String get payloads_screen_footer_period => '5 मिनट का अवलोकन';
@@ -753,7 +753,7 @@ class LocalizationHi extends Localization {
   String get payloads_screen_missing_time => 'छूटा हुआ समय';
 
   @override
-  String get payloads_screen_no_payloads => 'अभी तक कोई पेलोड नहीं।';
+  String get payloads_screen_no_payloads => 'अभी तक कोई अवलोकन नहीं है।';
 
   @override
   String get payloads_screen_observation_quality => 'अवलोकन गुणवत्ता';
@@ -762,13 +762,16 @@ class LocalizationHi extends Localization {
   String get payloads_screen_occupancy_group => 'अधिभोग';
 
   @override
-  String get payloads_screen_partially => 'आंशिक रूप से वितरित';
+  String get payloads_screen_payload_not_exists =>
+      'यह अवलोकन अब मौजूद नहीं है।';
 
   @override
-  String get payloads_screen_payload_not_exists => 'यह पेलोड अब मौजूद नहीं है।';
+  String get payloads_screen_pending => 'अपलोड बाकी है';
 
   @override
-  String get payloads_screen_pending => 'प्रेषण लंबित';
+  String payloads_screen_pending_count(Object count) {
+    return '$count का अपलोड बाकी है';
+  }
 
   @override
   String get payloads_screen_process_fps => 'प्रोसेस FPS';
@@ -780,18 +783,15 @@ class LocalizationHi extends Localization {
   String get payloads_screen_resend => 'फिर भेजें';
 
   @override
-  String get payloads_screen_select_first =>
-      'पहले कम से कम एक तारीख या घंटा चुनें।';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'हर पेलोड में 5 मिनट का अवलोकन होता है। पेलोड इस डिवाइस पर 7 दिनों तक रखे जाते हैं।';
-
-  @override
-  String get payloads_screen_title => 'पेलोड';
+  String get payloads_screen_select_first => 'पहले कम से कम एक अवलोकन चुनें।';
 
   @override
   String get payloads_screen_traffic_group => 'यातायात';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count अपलोड हो चुके हैं';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action => 'API दस्तावेज़';
@@ -1037,13 +1037,13 @@ class LocalizationHi extends Localization {
   String get upload_screen_no_logs => 'अभी तक कोई अपलोड नहीं।';
 
   @override
-  String get upload_screen_payload_count => 'पेलोड की संख्या';
+  String get upload_screen_payload_count => 'अवलोकनों की संख्या';
 
   @override
-  String get upload_screen_payload_count_label => 'पेलोड की संख्या:';
+  String get upload_screen_payload_count_label => 'अवलोकनों की संख्या:';
 
   @override
-  String get upload_screen_payload_size => 'पेलोड आकार:';
+  String get upload_screen_payload_size => 'डेटा का आकार:';
 
   @override
   String get upload_screen_result => 'परिणाम:';
@@ -1071,6 +1071,13 @@ class LocalizationHi extends Localization {
 
   @override
   String get upload_screen_yesterday => 'कल';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'अवलोकन 7 दिनों तक अपलोड करने और फिर से कोशिश करने के लिए उपलब्ध रहते हैं।';
+
+  @override
+  String get uploads_screen_title => 'अपलोड';
 
   @override
   String get url_screen_invalid_rtsp_error =>

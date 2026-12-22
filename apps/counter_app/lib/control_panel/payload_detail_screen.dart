@@ -91,6 +91,8 @@ class _PayloadDetailScreenState extends ConsumerState<PayloadDetailScreen> {
           final hourFmt = DateFormat('HH:mm', locale);
           final coveragePercent = (observation.coverageRatio * 100.0).clamp(0.0, 100.0);
           final missingSeconds = observation.missingSeconds;
+          final showDeliveryStatus =
+              pendingPayload.isUploaded || (appState.hasDataServerSelectionMade && appState.hasDataServer);
 
           return ListView(
             controller: scrollController,
@@ -112,7 +114,9 @@ class _PayloadDetailScreenState extends ConsumerState<PayloadDetailScreen> {
                             date: dayFmt.format(start),
                             timeRange:
                                 '${hourFmt.format(start)}–${hourFmt.format(start.add(core_domain.kWindowDuration))}',
-                            deliveryStatus: payloadDeliveryStatusDescription(context, pendingPayload, hourFmt),
+                            deliveryStatus: showDeliveryStatus
+                                ? payloadDeliveryStatusDescription(context, pendingPayload, hourFmt)
+                                : null,
                             observationId: '${observation.id}',
                           ),
                           const _ReportDivider(),
@@ -194,7 +198,7 @@ class _ReportHeader extends StatelessWidget {
 
   final String date;
   final String timeRange;
-  final String deliveryStatus;
+  final String? deliveryStatus;
   final String observationId;
 
   @override
@@ -224,8 +228,10 @@ class _ReportHeader extends StatelessWidget {
           timeRange,
           style: const TextStyle(color: _reportInk, fontSize: 16, fontFeatures: [FontFeature.tabularFigures()]),
         ),
-        const SizedBox(height: 6),
-        Text(deliveryStatus, style: const TextStyle(color: _reportSecondaryInk, fontSize: 13)),
+        if (deliveryStatus case final status?) ...[
+          const SizedBox(height: 6),
+          Text(status, style: const TextStyle(color: _reportSecondaryInk, fontSize: 13)),
+        ],
         const SizedBox(height: 2),
         Text(
           'ID $observationId',

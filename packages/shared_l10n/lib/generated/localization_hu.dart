@@ -744,7 +744,7 @@ class LocalizationHu extends Localization {
 
   @override
   String get payloads_screen_failed_load =>
-      'Nem sikerült betölteni a legutóbbi payloadokat';
+      'A legutóbbi megfigyeléseket nem sikerült betölteni';
 
   @override
   String get payloads_screen_footer_period => '5 perces megfigyelés';
@@ -759,7 +759,7 @@ class LocalizationHu extends Localization {
   String get payloads_screen_missing_time => 'Hiányzó idő';
 
   @override
-  String get payloads_screen_no_payloads => 'Még nincsenek payloadok.';
+  String get payloads_screen_no_payloads => 'Még nincsenek megfigyelések.';
 
   @override
   String get payloads_screen_observation_quality => 'Megfigyelés minősége';
@@ -768,14 +768,16 @@ class LocalizationHu extends Localization {
   String get payloads_screen_occupancy_group => 'Foglaltság';
 
   @override
-  String get payloads_screen_partially => 'Részben kézbesítve';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Ez a payload már nem létezik.';
+      'Ez a megfigyelés már nem létezik.';
 
   @override
-  String get payloads_screen_pending => 'Függőben lévő kézbesítés';
+  String get payloads_screen_pending => 'Feltöltésre vár';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count vár feltöltésre';
+  }
 
   @override
   String get payloads_screen_process_fps => 'Feldolgozási FPS';
@@ -788,17 +790,15 @@ class LocalizationHu extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Először válasszon ki legalább egy dátumot vagy órát.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Minden payload egy 5 perces megfigyelést tartalmaz. A payloadok 7 napig maradnak ezen az eszközön.';
-
-  @override
-  String get payloads_screen_title => 'Payloadok';
+      'Először válasszon ki legalább egy megfigyelést.';
 
   @override
   String get payloads_screen_traffic_group => 'Forgalom';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count feltöltve';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action =>
@@ -1050,13 +1050,13 @@ class LocalizationHu extends Localization {
   String get upload_screen_no_logs => 'Még nincsenek feltöltések.';
 
   @override
-  String get upload_screen_payload_count => 'Payloadok száma';
+  String get upload_screen_payload_count => 'Megfigyelések száma';
 
   @override
-  String get upload_screen_payload_count_label => 'Payloadok száma:';
+  String get upload_screen_payload_count_label => 'Megfigyelések száma:';
 
   @override
-  String get upload_screen_payload_size => 'Payload mérete:';
+  String get upload_screen_payload_size => 'Adatméret:';
 
   @override
   String get upload_screen_result => 'Eredmény:';
@@ -1084,6 +1084,13 @@ class LocalizationHu extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Tegnap';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'A megfigyelések 7 napig feltölthetők. Ez idő alatt a sikertelen feltöltések újrapróbálhatók.';
+
+  @override
+  String get uploads_screen_title => 'Feltöltések';
 
   @override
   String get url_screen_invalid_rtsp_error =>

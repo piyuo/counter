@@ -1,5 +1,5 @@
 // TOC:
-// - resendQueuedObservations: shared resend flow for queued telemetry payloads
+// - resendQueuedObservations: shared resend flow for queued observations
 
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:counter_app/control_panel/utils/telemetry_error_code_helper.dart';
@@ -8,15 +8,13 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
 
-//todo: localize messages
 Future<bool> resendQueuedObservations({
   required BuildContext context,
   required core_domain.TelemetryService telemetryService,
   required List<core_domain.QueuedObservation> observations,
-  String emptySelectionMessage = 'Select at least one payload first.',
 }) async {
   if (observations.isEmpty) {
-    appkit.showMessage(message: emptySelectionMessage);
+    appkit.showMessage(message: context.l.payloads_screen_select_first);
     return false;
   }
 
@@ -61,30 +59,12 @@ String payloadDeliveryStatusDescription(
   return context.l.payloads_screen_pending;
 }
 
-String hourDeliveryStatusDescription(BuildContext context, core_domain.DeliveryHourGroup hourGroup) {
-  final deliveredCount = hourGroup.deliveredCount;
-  final totalCount = hourGroup.totalCount;
-
-  switch (hourGroup.deliveryStatus) {
-    case core_domain.DeliveryStatus.allDelivered:
-      return '${context.l.payloads_screen_delivered} ($deliveredCount/$totalCount)';
-    case core_domain.DeliveryStatus.partiallyDelivered:
-      return '${context.l.payloads_screen_partially} ($deliveredCount/$totalCount)';
-    case core_domain.DeliveryStatus.noneDelivered:
-      return '${context.l.payloads_screen_pending} (0/$totalCount)';
-  }
-}
-
 String dayDeliveryStatusDescription(BuildContext context, core_domain.DeliveryDateGroup dateGroup) {
-  final deliveredCount = dateGroup.deliveredCount;
-  final totalCount = dateGroup.totalCount;
-
-  switch (dateGroup.deliveryStatus) {
-    case core_domain.DeliveryStatus.allDelivered:
-      return '${context.l.payloads_screen_delivered} ($deliveredCount/$totalCount)';
-    case core_domain.DeliveryStatus.partiallyDelivered:
-      return '${context.l.payloads_screen_partially} ($deliveredCount/$totalCount)';
-    case core_domain.DeliveryStatus.noneDelivered:
-      return '${context.l.payloads_screen_pending} (0/$totalCount)';
-  }
+  final uploadedCount = dateGroup.deliveredCount;
+  final pendingCount = dateGroup.totalCount - uploadedCount;
+  final countFormat = NumberFormat.decimalPattern(Localizations.localeOf(context).toString());
+  return [
+    if (uploadedCount > 0) context.l.payloads_screen_uploaded_count(countFormat.format(uploadedCount)),
+    if (pendingCount > 0) context.l.payloads_screen_pending_count(countFormat.format(pendingCount)),
+  ].join(' · ');
 }

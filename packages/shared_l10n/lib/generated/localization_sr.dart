@@ -739,7 +739,7 @@ class LocalizationSr extends Localization {
 
   @override
   String get payloads_screen_failed_load =>
-      'Neuspešno učitavanje nedavnih payload-a';
+      'Nije moguće učitati nedavna posmatranja';
 
   @override
   String get payloads_screen_footer_period => 'Posmatranje od 5 minuta';
@@ -754,7 +754,7 @@ class LocalizationSr extends Localization {
   String get payloads_screen_missing_time => 'Nedostajuće vreme';
 
   @override
-  String get payloads_screen_no_payloads => 'Još nema payload-a.';
+  String get payloads_screen_no_payloads => 'Još nema posmatranja.';
 
   @override
   String get payloads_screen_observation_quality => 'Kvalitet posmatranja';
@@ -763,14 +763,16 @@ class LocalizationSr extends Localization {
   String get payloads_screen_occupancy_group => 'Zauzetost';
 
   @override
-  String get payloads_screen_partially => 'Delimično dostavljeno';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Ovaj payload više ne postoji.';
+      'Ovo posmatranje više ne postoji.';
 
   @override
-  String get payloads_screen_pending => 'Čeka isporuku';
+  String get payloads_screen_pending => 'Čeka na slanje';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return 'Čeka na slanje: $count';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS obrade';
@@ -783,17 +785,15 @@ class LocalizationSr extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Prvo izaberite barem jedan datum ili sat.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Svaki paket podataka obuhvata 5 minuta posmatranja. Paketi se čuvaju na ovom uređaju 7 dana.';
-
-  @override
-  String get payloads_screen_title => 'Payloadi';
+      'Prvo izaberite bar jedno posmatranje.';
 
   @override
   String get payloads_screen_traffic_group => 'Saobraćaj';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return 'Poslato: $count';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action =>
@@ -1043,13 +1043,13 @@ class LocalizationSr extends Localization {
   String get upload_screen_no_logs => 'Још nema otpremanja.';
 
   @override
-  String get upload_screen_payload_count => 'Broj payload-a';
+  String get upload_screen_payload_count => 'Broj posmatranja';
 
   @override
-  String get upload_screen_payload_count_label => 'Broj payload-a:';
+  String get upload_screen_payload_count_label => 'Broj posmatranja:';
 
   @override
-  String get upload_screen_payload_size => 'Veličina payload-a:';
+  String get upload_screen_payload_size => 'Veličina podataka:';
 
   @override
   String get upload_screen_result => 'Rezultat:';
@@ -1077,6 +1077,13 @@ class LocalizationSr extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Juče';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Posmatranja se mogu slati i ponovo pokušati poslati tokom 7 dana.';
+
+  @override
+  String get uploads_screen_title => 'Slanje';
 
   @override
   String get url_screen_invalid_rtsp_error =>

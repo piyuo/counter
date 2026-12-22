@@ -742,7 +742,7 @@ class LocalizationRo extends Localization {
 
   @override
   String get payloads_screen_failed_load =>
-      'Încărcarea payload-urilor recente a eșuat';
+      'Observațiile recente nu au putut fi încărcate';
 
   @override
   String get payloads_screen_footer_period => 'Observație de 5 minute';
@@ -757,7 +757,7 @@ class LocalizationRo extends Localization {
   String get payloads_screen_missing_time => 'Timp lipsă';
 
   @override
-  String get payloads_screen_no_payloads => 'Încă nu există payload-uri.';
+  String get payloads_screen_no_payloads => 'Nu există încă observații.';
 
   @override
   String get payloads_screen_observation_quality => 'Calitatea observării';
@@ -766,14 +766,16 @@ class LocalizationRo extends Localization {
   String get payloads_screen_occupancy_group => 'Ocupare';
 
   @override
-  String get payloads_screen_partially => 'Livrat parțial';
-
-  @override
   String get payloads_screen_payload_not_exists =>
-      'Acest payload nu mai există.';
+      'Această observație nu mai există.';
 
   @override
-  String get payloads_screen_pending => 'În așteptarea livrării';
+  String get payloads_screen_pending => 'În așteptarea trimiterii';
+
+  @override
+  String payloads_screen_pending_count(Object count) {
+    return '$count în așteptarea trimiterii';
+  }
 
   @override
   String get payloads_screen_process_fps => 'FPS procesare';
@@ -786,17 +788,15 @@ class LocalizationRo extends Localization {
 
   @override
   String get payloads_screen_select_first =>
-      'Selectați mai întâi cel puțin o dată sau o oră.';
-
-  @override
-  String get payloads_screen_subtitle =>
-      'Fiecare pachet de date acoperă o observație de 5 minute. Pachetele sunt păstrate pe acest dispozitiv timp de 7 zile.';
-
-  @override
-  String get payloads_screen_title => 'Payload-uri';
+      'Selectează mai întâi cel puțin o observație.';
 
   @override
   String get payloads_screen_traffic_group => 'Trafic';
+
+  @override
+  String payloads_screen_uploaded_count(Object count) {
+    return '$count cu trimitere finalizată';
+  }
 
   @override
   String get personal_custom_screen_api_documentation_action =>
@@ -1049,13 +1049,13 @@ class LocalizationRo extends Localization {
   String get upload_screen_no_logs => 'Nu există încă încărcări.';
 
   @override
-  String get upload_screen_payload_count => 'Număr de payload-uri';
+  String get upload_screen_payload_count => 'Număr de observații';
 
   @override
-  String get upload_screen_payload_count_label => 'Număr de payload-uri:';
+  String get upload_screen_payload_count_label => 'Număr de observații:';
 
   @override
-  String get upload_screen_payload_size => 'Dimensiune payload:';
+  String get upload_screen_payload_size => 'Dimensiunea datelor:';
 
   @override
   String get upload_screen_result => 'Rezultat:';
@@ -1083,6 +1083,13 @@ class LocalizationRo extends Localization {
 
   @override
   String get upload_screen_yesterday => 'Ieri';
+
+  @override
+  String get uploads_screen_subtitle =>
+      'Observațiile pot fi încărcate timp de 7 zile. În acest interval poți reîncerca încărcările nereușite.';
+
+  @override
+  String get uploads_screen_title => 'Încărcări';
 
   @override
   String get url_screen_invalid_rtsp_error =>
