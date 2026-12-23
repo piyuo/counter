@@ -397,6 +397,10 @@ class LocalizationRo extends Localization {
   String get export_observations_from => 'De la';
 
   @override
+  String get export_observations_subtitle =>
+      'Exportă datele brute despre trafic pentru analize externe, rapoarte personalizate sau utilizarea cu instrumente de inteligență artificială.';
+
+  @override
   String get export_observations_title => 'Exportă observațiile';
 
   @override

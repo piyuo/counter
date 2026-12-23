@@ -109,6 +109,7 @@
   "export_observations_failed": "Не удалось экспортировать наблюдения. Попробуйте ещё раз.",
   "export_observations_format": "Формат",
   "export_observations_from": "С",
+  "export_observations_subtitle": "Экспортируйте необработанные данные о трафике для внешнего анализа, подготовки собственных отчётов или использования с инструментами ИИ.",
   "export_observations_title": "Экспорт наблюдений",
   "export_observations_to": "По",
   "insight_average_short": "ср.",

@@ -109,6 +109,7 @@
   "export_observations_failed": "Không thể xuất dữ liệu quan sát. Hãy thử lại.",
   "export_observations_format": "Định dạng",
   "export_observations_from": "Từ ngày",
+  "export_observations_subtitle": "Xuất dữ liệu lưu lượng thô để phân tích bên ngoài, tạo báo cáo tùy chỉnh hoặc sử dụng với các công cụ AI.",
   "export_observations_title": "Xuất dữ liệu quan sát",
   "export_observations_to": "Đến ngày",
   "insight_average_short": "TB",

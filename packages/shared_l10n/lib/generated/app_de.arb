@@ -109,6 +109,7 @@
   "export_observations_failed": "Die Beobachtungen konnten nicht exportiert werden. Versuche es erneut.",
   "export_observations_format": "Format",
   "export_observations_from": "Von",
+  "export_observations_subtitle": "Exportiere Rohdaten zum Verkehrsaufkommen für externe Analysen, individuelle Berichte oder die Nutzung mit KI-Tools.",
   "export_observations_title": "Beobachtungen exportieren",
   "export_observations_to": "Bis",
   "insight_average_short": "Ø",

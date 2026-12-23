@@ -97,7 +97,11 @@ class _ExportObservationsScreenState extends ConsumerState<ExportObservationsScr
         controller: scrollController,
         padding: const EdgeInsets.symmetric(vertical: feature_pip.kScrollContentAppbarPadding),
         children: [
-          feature_pip.PipHeader(icon: Icons.save_alt, title: strings.export_observations_title),
+          feature_pip.PipHeader(
+            icon: Icons.save_alt,
+            title: strings.export_observations_title,
+            subtitle: strings.export_observations_subtitle,
+          ),
           feature_pip.PipPanel(
             child: Column(
               children: [

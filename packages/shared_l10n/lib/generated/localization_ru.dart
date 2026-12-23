@@ -393,6 +393,10 @@ class LocalizationRu extends Localization {
   String get export_observations_from => 'С';
 
   @override
+  String get export_observations_subtitle =>
+      'Экспортируйте необработанные данные о трафике для внешнего анализа, подготовки собственных отчётов или использования с инструментами ИИ.';
+
+  @override
   String get export_observations_title => 'Экспорт наблюдений';
 
   @override

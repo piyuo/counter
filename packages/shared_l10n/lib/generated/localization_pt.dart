@@ -396,6 +396,10 @@ class LocalizationPt extends Localization {
   String get export_observations_from => 'De';
 
   @override
+  String get export_observations_subtitle =>
+      'Exporte dados brutos de tráfego para análise externa, relatórios personalizados ou uso com ferramentas de IA.';
+
+  @override
   String get export_observations_title => 'Exportar observações';
 
   @override

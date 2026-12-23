@@ -39,6 +39,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('shows the export subtitle', (tester) async {
+    await openScreen(tester, _AnalyticsService([]));
+    expect(
+      find.text('Export raw traffic data for external analysis, custom reports, or use with AI tools.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('both date fields allow today and block later dates', (tester) async {
     await openScreen(tester, _AnalyticsService([]));
     final today = DateUtils.dateOnly(DateTime.now());

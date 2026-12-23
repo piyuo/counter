@@ -109,6 +109,7 @@
   "export_observations_failed": "تعذر تصدير بيانات الرصد. حاول مرة أخرى.",
   "export_observations_format": "التنسيق",
   "export_observations_from": "من",
+  "export_observations_subtitle": "صدّر بيانات الحركة الخام لتحليلها خارجيًا أو إعداد تقارير مخصصة أو استخدامها مع أدوات الذكاء الاصطناعي.",
   "export_observations_title": "تصدير بيانات الرصد",
   "export_observations_to": "إلى",
   "insight_average_short": "متوسط",

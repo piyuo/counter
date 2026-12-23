@@ -109,6 +109,7 @@
   "export_observations_failed": "Observațiile nu au putut fi exportate. Încearcă din nou.",
   "export_observations_format": "Format",
   "export_observations_from": "De la",
+  "export_observations_subtitle": "Exportă datele brute despre trafic pentru analize externe, rapoarte personalizate sau utilizarea cu instrumente de inteligență artificială.",
   "export_observations_title": "Exportă observațiile",
   "export_observations_to": "Până la",
   "insight_average_short": "med.",

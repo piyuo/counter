@@ -395,6 +395,10 @@ class LocalizationMs extends Localization {
   String get export_observations_from => 'Dari';
 
   @override
+  String get export_observations_subtitle =>
+      'Eksport data trafik mentah untuk analisis luaran, laporan tersuai atau penggunaan dengan alat AI.';
+
+  @override
   String get export_observations_title => 'Eksport pemerhatian';
 
   @override

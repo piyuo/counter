@@ -109,6 +109,7 @@
   "export_observations_failed": "ไม่สามารถส่งออกข้อมูลการสังเกตได้ โปรดลองอีกครั้ง",
   "export_observations_format": "รูปแบบ",
   "export_observations_from": "ตั้งแต่",
+  "export_observations_subtitle": "ส่งออกข้อมูลการสัญจรดิบเพื่อวิเคราะห์ภายนอก จัดทำรายงานแบบกำหนดเอง หรือใช้กับเครื่องมือ AI",
   "export_observations_title": "ส่งออกข้อมูลการสังเกต",
   "export_observations_to": "ถึง",
   "insight_average_short": "เฉลี่ย",

@@ -807,6 +807,12 @@ abstract class Localization {
   /// **'From'**
   String get export_observations_from;
 
+  /// No description provided for @export_observations_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export raw traffic data for external analysis, custom reports, or use with AI tools.'**
+  String get export_observations_subtitle;
+
   /// No description provided for @export_observations_title.
   ///
   /// In en, this message translates to:

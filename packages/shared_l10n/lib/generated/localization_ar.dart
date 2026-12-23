@@ -392,6 +392,10 @@ class LocalizationAr extends Localization {
   String get export_observations_from => 'من';
 
   @override
+  String get export_observations_subtitle =>
+      'صدّر بيانات الحركة الخام لتحليلها خارجيًا أو إعداد تقارير مخصصة أو استخدامها مع أدوات الذكاء الاصطناعي.';
+
+  @override
   String get export_observations_title => 'تصدير بيانات الرصد';
 
   @override

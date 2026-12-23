@@ -395,6 +395,10 @@ class LocalizationBn extends Localization {
   String get export_observations_from => 'শুরুর তারিখ';
 
   @override
+  String get export_observations_subtitle =>
+      'বাহ্যিক বিশ্লেষণ, কাস্টম প্রতিবেদন তৈরি বা এআই টুলের সঙ্গে ব্যবহারের জন্য কাঁচা ট্রাফিক ডেটা রপ্তানি করুন।';
+
+  @override
   String get export_observations_title => 'পর্যবেক্ষণ রপ্তানি করুন';
 
   @override

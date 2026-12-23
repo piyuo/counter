@@ -396,6 +396,10 @@ class LocalizationTr extends Localization {
   String get export_observations_from => 'Başlangıç tarihi';
 
   @override
+  String get export_observations_subtitle =>
+      'Ham trafik verilerini harici analiz, özel raporlar veya yapay zekâ araçlarıyla kullanım için dışa aktarın.';
+
+  @override
   String get export_observations_title => 'Gözlemleri dışa aktar';
 
   @override

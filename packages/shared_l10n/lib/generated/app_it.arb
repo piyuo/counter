@@ -109,6 +109,7 @@
   "export_observations_failed": "Impossibile esportare le osservazioni. Riprova.",
   "export_observations_format": "Formato",
   "export_observations_from": "Da",
+  "export_observations_subtitle": "Esporta i dati grezzi sul traffico per analisi esterne, report personalizzati o per usarli con strumenti di IA.",
   "export_observations_title": "Esporta osservazioni",
   "export_observations_to": "A",
   "insight_average_short": "media",

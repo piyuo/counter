@@ -396,6 +396,10 @@ class LocalizationId extends Localization {
   String get export_observations_from => 'Dari';
 
   @override
+  String get export_observations_subtitle =>
+      'Ekspor data lalu lintas mentah untuk analisis eksternal, laporan khusus, atau untuk digunakan dengan alat AI.';
+
+  @override
   String get export_observations_title => 'Ekspor pengamatan';
 
   @override

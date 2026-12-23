@@ -393,6 +393,10 @@ class LocalizationIt extends Localization {
   String get export_observations_from => 'Da';
 
   @override
+  String get export_observations_subtitle =>
+      'Esporta i dati grezzi sul traffico per analisi esterne, report personalizzati o per usarli con strumenti di IA.';
+
+  @override
   String get export_observations_title => 'Esporta osservazioni';
 
   @override

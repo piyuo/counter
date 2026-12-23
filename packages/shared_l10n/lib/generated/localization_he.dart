@@ -391,6 +391,10 @@ class LocalizationHe extends Localization {
   String get export_observations_from => 'מתאריך';
 
   @override
+  String get export_observations_subtitle =>
+      'ייצאו נתוני תנועה גולמיים לניתוח חיצוני, להכנת דוחות מותאמים אישית או לשימוש בכלי בינה מלאכותית.';
+
+  @override
   String get export_observations_title => 'ייצוא תצפיות';
 
   @override

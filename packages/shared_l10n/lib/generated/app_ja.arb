@@ -109,6 +109,7 @@
   "export_observations_failed": "観測データをエクスポートできませんでした。もう一度お試しください。",
   "export_observations_format": "形式",
   "export_observations_from": "開始日",
+  "export_observations_subtitle": "外部での分析、カスタムレポートの作成、AI ツールでの利用のために、未加工の通行データをエクスポートできます。",
   "export_observations_title": "観測データをエクスポート",
   "export_observations_to": "終了日",
   "insight_average_short": "平均",

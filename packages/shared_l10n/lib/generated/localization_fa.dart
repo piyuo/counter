@@ -394,6 +394,10 @@ class LocalizationFa extends Localization {
   String get export_observations_from => 'از';
 
   @override
+  String get export_observations_subtitle =>
+      'داده‌های خام تردد را برای تحلیل در ابزارهای دیگر، تهیهٔ گزارش‌های سفارشی یا استفاده با ابزارهای هوش مصنوعی صادر کنید.';
+
+  @override
   String get export_observations_title => 'صدور داده‌های مشاهده';
 
   @override

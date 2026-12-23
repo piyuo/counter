@@ -109,6 +109,7 @@
   "export_observations_failed": "無法匯出觀測資料。請再試一次。",
   "export_observations_format": "格式",
   "export_observations_from": "開始日期",
+  "export_observations_subtitle": "匯出原始流量資料，以便進行外部分析、製作自訂報告或搭配 AI 工具使用。",
   "export_observations_title": "匯出觀測資料",
   "export_observations_to": "結束日期",
   "insight_average_short": "平均",

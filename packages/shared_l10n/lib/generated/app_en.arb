@@ -109,6 +109,7 @@
   "export_observations_failed": "Could not export observations. Try again.",
   "export_observations_format": "Format",
   "export_observations_from": "From",
+  "export_observations_subtitle": "Export raw traffic data for external analysis, custom reports, or use with AI tools.",
   "export_observations_title": "Export observations",
   "export_observations_to": "To",
   "insight_average_short": "avg.",

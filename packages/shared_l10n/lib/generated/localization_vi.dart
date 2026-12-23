@@ -392,6 +392,10 @@ class LocalizationVi extends Localization {
   String get export_observations_from => 'Từ ngày';
 
   @override
+  String get export_observations_subtitle =>
+      'Xuất dữ liệu lưu lượng thô để phân tích bên ngoài, tạo báo cáo tùy chỉnh hoặc sử dụng với các công cụ AI.';
+
+  @override
   String get export_observations_title => 'Xuất dữ liệu quan sát';
 
   @override

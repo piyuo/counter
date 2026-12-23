@@ -379,6 +379,10 @@ class LocalizationJa extends Localization {
   String get export_observations_from => '開始日';
 
   @override
+  String get export_observations_subtitle =>
+      '外部での分析、カスタムレポートの作成、AI ツールでの利用のために、未加工の通行データをエクスポートできます。';
+
+  @override
   String get export_observations_title => '観測データをエクスポート';
 
   @override

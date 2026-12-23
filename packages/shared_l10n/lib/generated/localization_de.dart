@@ -399,6 +399,10 @@ class LocalizationDe extends Localization {
   String get export_observations_from => 'Von';
 
   @override
+  String get export_observations_subtitle =>
+      'Exportiere Rohdaten zum Verkehrsaufkommen für externe Analysen, individuelle Berichte oder die Nutzung mit KI-Tools.';
+
+  @override
   String get export_observations_title => 'Beobachtungen exportieren';
 
   @override

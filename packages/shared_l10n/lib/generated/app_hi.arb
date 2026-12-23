@@ -109,6 +109,7 @@
   "export_observations_failed": "अवलोकन निर्यात नहीं हो सके। फिर से कोशिश करें।",
   "export_observations_format": "प्रारूप",
   "export_observations_from": "शुरू की तारीख",
+  "export_observations_subtitle": "बाहरी विश्लेषण, कस्टम रिपोर्ट या एआई टूल में उपयोग के लिए कच्चा ट्रैफ़िक डेटा निर्यात करें।",
   "export_observations_title": "अवलोकन निर्यात करें",
   "export_observations_to": "अंत की तारीख",
   "insight_average_short": "औसत",

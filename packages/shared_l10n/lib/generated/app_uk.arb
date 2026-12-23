@@ -109,6 +109,7 @@
   "export_observations_failed": "Не вдалося експортувати спостереження. Спробуйте ще раз.",
   "export_observations_format": "Формат",
   "export_observations_from": "З",
+  "export_observations_subtitle": "Експортуйте необроблені дані про рух для зовнішнього аналізу, створення власних звітів або використання з інструментами ШІ.",
   "export_observations_title": "Експорт спостережень",
   "export_observations_to": "До",
   "insight_average_short": "сер.",

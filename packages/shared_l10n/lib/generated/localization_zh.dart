@@ -370,6 +370,10 @@ class LocalizationZh extends Localization {
   String get export_observations_from => '開始日期';
 
   @override
+  String get export_observations_subtitle =>
+      '匯出原始流量資料，以便進行外部分析、製作自訂報告或搭配 AI 工具使用。';
+
+  @override
   String get export_observations_title => '匯出觀測資料';
 
   @override
@@ -1470,6 +1474,10 @@ class LocalizationZhCn extends LocalizationZh {
 
   @override
   String get export_observations_from => '开始日期';
+
+  @override
+  String get export_observations_subtitle =>
+      '导出原始流量数据，用于外部分析、制作自定义报告或搭配 AI 工具使用。';
 
   @override
   String get export_observations_title => '导出观测数据';

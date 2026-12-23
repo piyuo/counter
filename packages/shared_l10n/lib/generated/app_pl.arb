@@ -109,6 +109,7 @@
   "export_observations_failed": "Nie udało się wyeksportować obserwacji. Spróbuj ponownie.",
   "export_observations_format": "Format",
   "export_observations_from": "Od",
+  "export_observations_subtitle": "Eksportuj surowe dane o ruchu do zewnętrznej analizy, tworzenia własnych raportów lub pracy z narzędziami AI.",
   "export_observations_title": "Eksportuj obserwacje",
   "export_observations_to": "Do",
   "insight_average_short": "śr.",

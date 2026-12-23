@@ -109,6 +109,7 @@
   "export_observations_failed": "לא ניתן לייצא את התצפיות. אפשר לנסות שוב.",
   "export_observations_format": "פורמט",
   "export_observations_from": "מתאריך",
+  "export_observations_subtitle": "ייצאו נתוני תנועה גולמיים לניתוח חיצוני, להכנת דוחות מותאמים אישית או לשימוש בכלי בינה מלאכותית.",
   "export_observations_title": "ייצוא תצפיות",
   "export_observations_to": "עד תאריך",
   "insight_average_short": "ממוצע",

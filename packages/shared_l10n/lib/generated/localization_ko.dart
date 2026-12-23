@@ -379,6 +379,10 @@ class LocalizationKo extends Localization {
   String get export_observations_from => '시작일';
 
   @override
+  String get export_observations_subtitle =>
+      '외부 분석, 맞춤 보고서 작성 또는 AI 도구 활용을 위해 원본 통행 데이터를 내보냅니다.';
+
+  @override
   String get export_observations_title => '관측 데이터 내보내기';
 
   @override

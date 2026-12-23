@@ -395,6 +395,10 @@ class LocalizationSr extends Localization {
   String get export_observations_from => 'Од';
 
   @override
+  String get export_observations_subtitle =>
+      'Извезите сирове податке о саобраћају за спољну анализу, прилагођене извештаје или коришћење са алатима вештачке интелигенције.';
+
+  @override
   String get export_observations_title => 'Извоз посматрања';
 
   @override

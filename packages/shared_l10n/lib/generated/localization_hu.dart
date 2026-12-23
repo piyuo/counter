@@ -399,6 +399,10 @@ class LocalizationHu extends Localization {
   String get export_observations_from => 'Kezdődátum';
 
   @override
+  String get export_observations_subtitle =>
+      'Exportáld a nyers forgalmi adatokat külső elemzéshez, egyéni jelentésekhez vagy MI-eszközökkel való használatra.';
+
+  @override
   String get export_observations_title => 'Megfigyelések exportálása';
 
   @override

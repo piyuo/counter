@@ -396,6 +396,10 @@ class LocalizationPl extends Localization {
   String get export_observations_from => 'Od';
 
   @override
+  String get export_observations_subtitle =>
+      'Eksportuj surowe dane o ruchu do zewnętrznej analizy, tworzenia własnych raportów lub pracy z narzędziami AI.';
+
+  @override
   String get export_observations_title => 'Eksportuj obserwacje';
 
   @override

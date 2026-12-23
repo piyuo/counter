@@ -394,6 +394,10 @@ class LocalizationUk extends Localization {
   String get export_observations_from => 'З';
 
   @override
+  String get export_observations_subtitle =>
+      'Експортуйте необроблені дані про рух для зовнішнього аналізу, створення власних звітів або використання з інструментами ШІ.';
+
+  @override
   String get export_observations_title => 'Експорт спостережень';
 
   @override

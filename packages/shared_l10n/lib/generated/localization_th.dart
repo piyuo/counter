@@ -395,6 +395,10 @@ class LocalizationTh extends Localization {
   String get export_observations_from => 'ตั้งแต่';
 
   @override
+  String get export_observations_subtitle =>
+      'ส่งออกข้อมูลการสัญจรดิบเพื่อวิเคราะห์ภายนอก จัดทำรายงานแบบกำหนดเอง หรือใช้กับเครื่องมือ AI';
+
+  @override
   String get export_observations_title => 'ส่งออกข้อมูลการสังเกต';
 
   @override

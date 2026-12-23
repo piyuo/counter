@@ -109,6 +109,7 @@
   "export_observations_failed": "A megfigyelések exportálása sikertelen. Próbáld újra.",
   "export_observations_format": "Formátum",
   "export_observations_from": "Kezdődátum",
+  "export_observations_subtitle": "Exportáld a nyers forgalmi adatokat külső elemzéshez, egyéni jelentésekhez vagy MI-eszközökkel való használatra.",
   "export_observations_title": "Megfigyelések exportálása",
   "export_observations_to": "Záródátum",
   "insight_average_short": "átl.",

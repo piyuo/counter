@@ -395,6 +395,10 @@ class LocalizationNl extends Localization {
   String get export_observations_from => 'Van';
 
   @override
+  String get export_observations_subtitle =>
+      'Exporteer onbewerkte verkeersgegevens voor externe analyses, aangepaste rapporten of gebruik met AI-tools.';
+
+  @override
   String get export_observations_title => 'Waarnemingen exporteren';
 
   @override

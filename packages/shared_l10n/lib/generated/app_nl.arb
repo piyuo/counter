@@ -109,6 +109,7 @@
   "export_observations_failed": "De waarnemingen konden niet worden geëxporteerd. Probeer het opnieuw.",
   "export_observations_format": "Indeling",
   "export_observations_from": "Van",
+  "export_observations_subtitle": "Exporteer onbewerkte verkeersgegevens voor externe analyses, aangepaste rapporten of gebruik met AI-tools.",
   "export_observations_title": "Waarnemingen exporteren",
   "export_observations_to": "Tot en met",
   "insight_average_short": "gem.",

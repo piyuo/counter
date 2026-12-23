@@ -394,6 +394,10 @@ class LocalizationEn extends Localization {
   String get export_observations_from => 'From';
 
   @override
+  String get export_observations_subtitle =>
+      'Export raw traffic data for external analysis, custom reports, or use with AI tools.';
+
+  @override
   String get export_observations_title => 'Export observations';
 
   @override

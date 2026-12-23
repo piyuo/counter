@@ -398,6 +398,10 @@ class LocalizationEl extends Localization {
   String get export_observations_from => 'Από';
 
   @override
+  String get export_observations_subtitle =>
+      'Εξαγάγετε ακατέργαστα δεδομένα κίνησης για εξωτερική ανάλυση, προσαρμοσμένες αναφορές ή χρήση με εργαλεία τεχνητής νοημοσύνης.';
+
+  @override
   String get export_observations_title => 'Εξαγωγή παρατηρήσεων';
 
   @override

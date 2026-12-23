@@ -109,6 +109,7 @@
   "export_observations_failed": "Извоз посматрања није успео. Покушајте поново.",
   "export_observations_format": "Формат",
   "export_observations_from": "Од",
+  "export_observations_subtitle": "Извезите сирове податке о саобраћају за спољну анализу, прилагођене извештаје или коришћење са алатима вештачке интелигенције.",
   "export_observations_title": "Извоз посматрања",
   "export_observations_to": "До",
   "insight_average_short": "pros.",

@@ -399,6 +399,10 @@ class LocalizationFr extends Localization {
   String get export_observations_from => 'Du';
 
   @override
+  String get export_observations_subtitle =>
+      'Exportez les données brutes de trafic pour les analyser ailleurs, créer des rapports personnalisés ou les utiliser avec des outils d’IA.';
+
+  @override
   String get export_observations_title => 'Exporter les observations';
 
   @override

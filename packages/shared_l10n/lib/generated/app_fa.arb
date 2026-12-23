@@ -109,6 +109,7 @@
   "export_observations_failed": "داده‌های مشاهده صادر نشدند. دوباره تلاش کنید.",
   "export_observations_format": "قالب",
   "export_observations_from": "از",
+  "export_observations_subtitle": "داده‌های خام تردد را برای تحلیل در ابزارهای دیگر، تهیهٔ گزارش‌های سفارشی یا استفاده با ابزارهای هوش مصنوعی صادر کنید.",
   "export_observations_title": "صدور داده‌های مشاهده",
   "export_observations_to": "تا",
   "insight_average_short": "میانگین",

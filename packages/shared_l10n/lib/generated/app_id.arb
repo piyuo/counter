@@ -109,6 +109,7 @@
   "export_observations_failed": "Pengamatan tidak dapat diekspor. Coba lagi.",
   "export_observations_format": "Format",
   "export_observations_from": "Dari",
+  "export_observations_subtitle": "Ekspor data lalu lintas mentah untuk analisis eksternal, laporan khusus, atau untuk digunakan dengan alat AI.",
   "export_observations_title": "Ekspor pengamatan",
   "export_observations_to": "Hingga",
   "insight_average_short": "rata-rata",

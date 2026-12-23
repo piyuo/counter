@@ -398,6 +398,10 @@ class LocalizationHi extends Localization {
   String get export_observations_from => 'शुरू की तारीख';
 
   @override
+  String get export_observations_subtitle =>
+      'बाहरी विश्लेषण, कस्टम रिपोर्ट या एआई टूल में उपयोग के लिए कच्चा ट्रैफ़िक डेटा निर्यात करें।';
+
+  @override
   String get export_observations_title => 'अवलोकन निर्यात करें';
 
   @override

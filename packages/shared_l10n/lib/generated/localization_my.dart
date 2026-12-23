@@ -397,6 +397,10 @@ class LocalizationMy extends Localization {
   String get export_observations_from => 'စတင်ရက်';
 
   @override
+  String get export_observations_subtitle =>
+      'ပြင်ပတွင် ခွဲခြမ်းစိတ်ဖြာရန်၊ စိတ်ကြိုက်အစီရင်ခံစာများ ပြုစုရန် သို့မဟုတ် AI ကိရိယာများနှင့် အသုံးပြုရန် မပြုပြင်ရသေးသော သွားလာမှုဒေတာကို ထုတ်ယူပါ။';
+
+  @override
   String get export_observations_title => 'လေ့လာမှတ်တမ်းများ ထုတ်ယူရန်';
 
   @override

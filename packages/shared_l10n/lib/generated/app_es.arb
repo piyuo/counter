@@ -109,6 +109,7 @@
   "export_observations_failed": "No se pudieron exportar las observaciones. Inténtalo de nuevo.",
   "export_observations_format": "Formato",
   "export_observations_from": "Desde",
+  "export_observations_subtitle": "Exporta los datos de tráfico sin procesar para analizarlos externamente, crear informes personalizados o utilizarlos con herramientas de IA.",
   "export_observations_title": "Exportar observaciones",
   "export_observations_to": "Hasta",
   "insight_average_short": "prom.",

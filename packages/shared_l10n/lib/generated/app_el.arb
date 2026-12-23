@@ -109,6 +109,7 @@
   "export_observations_failed": "Η εξαγωγή των παρατηρήσεων απέτυχε. Δοκιμάστε ξανά.",
   "export_observations_format": "Μορφή",
   "export_observations_from": "Από",
+  "export_observations_subtitle": "Εξαγάγετε ακατέργαστα δεδομένα κίνησης για εξωτερική ανάλυση, προσαρμοσμένες αναφορές ή χρήση με εργαλεία τεχνητής νοημοσύνης.",
   "export_observations_title": "Εξαγωγή παρατηρήσεων",
   "export_observations_to": "Έως",
   "insight_average_short": "μ.ό.",

@@ -109,6 +109,7 @@
   "export_observations_failed": "Impossible d’exporter les observations. Réessayez.",
   "export_observations_format": "Format",
   "export_observations_from": "Du",
+  "export_observations_subtitle": "Exportez les données brutes de trafic pour les analyser ailleurs, créer des rapports personnalisés ou les utiliser avec des outils d’IA.",
   "export_observations_title": "Exporter les observations",
   "export_observations_to": "Au",
   "insight_average_short": "moy.",
