@@ -3,15 +3,12 @@ import 'dart:math' as math;
 
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'interest_area_notifier.g.dart';
 
 abstract interface class InterestAreaController {
-  /// Loads [areas]. After the user edits them, [onPersist] is called (debounced, so
-  /// effectively once dragging stops) with the latest list. This replaces the old
-  /// "save" step: put your storage/upload code in the callback.
+  /// Loads [areas] and calls [onPersist] with the latest edits after a debounce.
   void start(List<core_domain.InterestArea> areas, {void Function(List<core_domain.InterestArea> areas)? onPersist});
   void stop();
   void reset();
@@ -21,13 +18,10 @@ abstract interface class InterestAreaController {
 class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAreaController {
   static const int maxEditingAreas = 2;
 
-  /// Edits are applied to `state.areas` instantly; persistence waits this long after the
-  /// last change so a drag produces one write, not hundreds.
   static const Duration _persistDebounce = Duration(milliseconds: 400);
 
   final _random = math.Random();
 
-  /// Keep-alive link to prevent the notifier from being disposed while the camera is active.
   // ignore: strict_top_level_inference, prefer_typing_uninitialized_variables
   var _keepAliveLink; // KeepAliveLink — not exported from flutter_riverpod barrel
 
@@ -45,10 +39,6 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
 
     return const core_domain.InterestAreaState.initial();
   }
-
-  // ---------------------------------------------------------------------------
-  // Lifecycle
-  // ---------------------------------------------------------------------------
 
   @override
   void start(List<core_domain.InterestArea> areas, {void Function(List<core_domain.InterestArea> areas)? onPersist}) {
@@ -70,7 +60,6 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     }
     _started = false;
 
-    // Don't lose the last edit if we stop within the debounce window.
     flushPersist();
     _onPersist = null;
 
@@ -78,7 +67,6 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     _keepAliveLink = null;
   }
 
-  /// Lifecycle reset (not the user-facing "start over", see [resetAreas]).
   @override
   void reset() {
     core_domain.InterestArea.resetNextId();
@@ -86,18 +74,13 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     _schedulePersist();
   }
 
-  // ---------------------------------------------------------------------------
-  // Persistence
-  // ---------------------------------------------------------------------------
-
   void _schedulePersist() {
     _pendingPersist = state.areas;
     _persistTimer?.cancel();
     _persistTimer = Timer(_persistDebounce, flushPersist);
   }
 
-  /// Writes any pending change right now. Safe to call at any time (e.g. when the app is
-  /// sent to the background).
+  /// Flushes pending edits before events such as app backgrounding.
   void flushPersist() {
     _persistTimer?.cancel();
     _persistTimer = null;
@@ -113,10 +96,6 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     flushPersist();
   }
 
-  // ---------------------------------------------------------------------------
-  // Editing mode (UI only: shows handles and gestures. There is no draft any more.)
-  // ---------------------------------------------------------------------------
-
   void startEditing({required int videoWidth, required int videoHeight}) {
     final areas = state.areas;
     final firstPoints = areas.isNotEmpty ? areas.first.points : const <core_domain.PointData>[];
@@ -127,19 +106,13 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     );
   }
 
-  /// Leaves editing mode and writes immediately. Returns the current areas so existing
-  /// callers keep compiling, but persistence now happens through `onPersist`.
   List<core_domain.InterestArea> finishEditing() {
     state = state.copyWith(isEditing: false, selectedAreaId: null, selectedPointIndex: null);
     flushPersist();
     return state.areas;
   }
 
-  // ---------------------------------------------------------------------------
-  // Bulk operations
-  // ---------------------------------------------------------------------------
-
-  /// Replaces all areas from an external source (e.g. loading saved config). Does NOT persist.
+  /// Replaces the areas from external configuration and discards pending writes.
   void setAreas(List<core_domain.InterestArea> areas) {
     _persistTimer?.cancel();
     _persistTimer = null;
@@ -151,7 +124,7 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     );
   }
 
-  /// Clears all areas without persisting (programmatic use, same as the old clearActiveAreas).
+  /// Clears the areas and discards pending writes.
   void clearAreas() {
     _persistTimer?.cancel();
     _persistTimer = null;
@@ -159,15 +132,11 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     state = state.copyWith(areas: const [], selectedAreaId: null, selectedPointIndex: null);
   }
 
-  /// User-facing "start over" button: removes every area and persists immediately.
+  /// Clears the areas and persists immediately.
   void resetAreas() {
     state = state.copyWith(areas: const [], selectedAreaId: null, selectedPointIndex: null);
     _persistNow();
   }
-
-  // ---------------------------------------------------------------------------
-  // Selection
-  // ---------------------------------------------------------------------------
 
   void selectArea(int? areaId) {
     if (areaId == null) {
@@ -195,10 +164,6 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
   void clearSelection() {
     state = state.copyWith(selectedAreaId: null, selectedPointIndex: null);
   }
-
-  // ---------------------------------------------------------------------------
-  // Mutations (every one of these goes live immediately and schedules a persist)
-  // ---------------------------------------------------------------------------
 
   void addArea(core_domain.InterestArea area) {
     if (state.areas.length >= maxEditingAreas) {
@@ -296,7 +261,6 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     updateAreaName(selectedId, newName);
   }
 
-  /// Updates the name of an area regardless of selection, used by the inline label editor.
   void updateAreaName(int areaId, String newName) {
     if (!state.isEditing) return;
     final index = state.areas.indexWhere((area) => area.id == areaId);
@@ -335,17 +299,9 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
       _screenToVisionPoint(core_domain.PointData.fromOffset(rect.bottomRight), videoWidth, videoHeight),
       _screenToVisionPoint(core_domain.PointData.fromOffset(rect.bottomLeft), videoWidth, videoHeight),
     ];
-    final context = appkit.navigatorKey.currentContext;
-    String areaName = '';
-    if (context != null) {
-      //areaName = '${context.l.area_short} $id';
-      areaName = 'Area $id'; // todo: replace with localized name if context is available
-    } else {
-      areaName = 'Area $id';
-    }
     final area = core_domain.InterestArea(
       id: id,
-      name: areaName,
+      name: 'Area $id',
       savedColor: _nextAreaColorForIndex(id).toARGB32(),
       points: points,
       enabled: true,

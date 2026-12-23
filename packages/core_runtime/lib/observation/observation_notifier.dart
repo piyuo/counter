@@ -1,10 +1,3 @@
-// TOC
-// 1. Imports
-// 2. ObservationNotifier — Riverpod notifier orchestrating all counting logic
-// 3. Lifecycle (build, disposal, start/stop)
-// 4. Frame processing with occupancy/event tracking
-// 5. Live accessors and diagnostics
-
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
@@ -30,39 +23,8 @@ part 'observation_notifier.g.dart';
 const Duration _maxVisitContinuityGap = Duration(seconds: 5);
 const Duration _observationEstimateResetAfter = Duration(minutes: 5);
 
-/// Riverpod notifier that orchestrates all counting and area-metric tracking.
-///
-/// **Responsibilities:**
-/// - Manages a [ObservationScheduler] aligned to local 5-minute wall-clock boundaries
-/// - Maintains per-area [AreaTracker] instances for spatial containment and event counting
-/// - Aggregates per-window occupancy/presence/dwell/flow metrics via [ObservationAggregator]
-/// - Emits live [Observation] snapshots (throttled to 1/sec) on every frame
-/// - Emits finalized window snapshots on [fiveMinuteObservations] when windows close
-///
-/// **Data Flow:**
-/// 1. [processFrame] receives tracked objects
-/// 2. Frame timing is computed; missing gaps are tracked via [FrameGapTracker]
-/// 3. Rotation is applied to normalize object centers to screen coordinates
-/// 4. Global and per-area [AreaTracker]s process events (enter/exit/passBy)
-/// 5. Occupancy/presence/dwell samples are accumulated in [ObservationAggregator]
-/// 6. Live state is broadcast (throttled to 1/sec)
-/// 7. On window close, [ObservationAggregator.snapshot] is emitted on [fiveMinuteObservations]
-///
-/// **Occupancy Averaging:**
-/// - [AreaTracker.processFrame] submits one occupancy sample per processed frame
-/// - [StateMetrics] maintains occupancy and presence aggregates
-/// - Missing gaps still affect coverage via [FrameGapTracker]
-///
-/// **Rotation Handling:**
-/// - AI models report tracked object centers in the *rotated image* space
-/// - [core_domain.InterestArea]s are defined in *screen* coordinates (un-rotated)
-/// - `areaContains` inverse-rotates points before testing containment
-@Riverpod(keepAlive: true) // do not autoDispose , there are services that depend on, e.g. NativeAppLinkService
+@Riverpod(keepAlive: true)
 class ObservationNotifier extends _$ObservationNotifier implements core_domain.ObservationService {
-  /// Optional constructor overrides used only in tests to inject fake clocks
-  /// and thresholds. Application configuration supplies nonzero detection
-  /// thresholds before observation starts; zero defaults make stagnant count
-  /// on the first in-area frame for direct or test construction.
   ObservationNotifier({
     this._nowProvider,
     this._monotonicNowProvider,
@@ -95,40 +57,22 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
   Duration _disappearThreshold;
   core_domain.Target _target = core_domain.Target.people;
 
-  /// Keep-alive link to prevent the notifier from being disposed while the camera is active.
   // ignore: strict_top_level_inference, prefer_typing_uninitialized_variables
   var _keepAliveLink; // KeepAliveLink — not exported from flutter_riverpod barrel
 
-  /// Manages local wall-clock 5-minute windows and their start/end events.
   late final ObservationScheduler _scheduler;
-
-  /// Tracks missing durations (e.g., frame drops, throttling) for coverage.
   final FrameGapTracker _frameGapTracker = FrameGapTracker();
-
-  /// Timestamp of the latest actual frame, used to determine visit continuity.
   DateTime? _lastActualFrameAtUtc;
-
-  /// Global area tracker (area ID = 0) for cross-area event aggregation.
   final AreaTracker _globalTracker;
-
-  /// Per-area trackers indexed by area ID; created on demand and reset when
-  /// interest areas change.
   final Map<int, AreaTracker> _areaTrackers = {};
 
-  /// Current window aggregator object.
-  ///
-  /// Holds metrics for the active scheduler window, or a fresh empty snapshot
-  /// before the scheduler opens its first window.
   late ObservationAggregator _currentAggregator;
 
-  /// Emits finalized [Observation] snapshots when 5-minute windows close.
   final StreamController<core_domain.Observation> _fiveMinuteObservationController = StreamController.broadcast();
 
-  /// Stream that emits a [Observation] every time a 5-minute window closes.
   @override
   Stream<core_domain.Observation> get fiveMinuteObservations => _fiveMinuteObservationController.stream;
 
-  /// Last time a live state snapshot was broadcast; used to throttle updates to 1/sec.
   DateTime? _lastStateEmittedAtUtc;
 
   bool _isPaused = false;
@@ -138,19 +82,11 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
   DateTime? _pausedAtUtc;
   Duration? _pausedAtMonotonic;
 
-  /// Flag to prevent state updates after disposal.
   bool _isDisposed = false;
 
   /// Periodic timer used to advance missing coverage while the source is stalled.
   Timer? _sourceIssueTimer;
 
-  // ============================================================================
-  // Riverpod lifecycle (build, disposal, start/stop)
-  // ============================================================================
-
-  /// Creates the scheduler and sets up disposal and interest-area hooks.
-  ///
-  /// Called once when the provider is first accessed.
   @override
   core_domain.ObservationState build() {
     _target = ref.read(core_domain.appProvider).asData?.value.target ?? core_domain.Target.people;
@@ -165,7 +101,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
       _interestAreaSubscription = null;
     });
 
-    // subscribe to interest area
     _activeAreasCache = ref.read(interestAreaProvider).areas;
     _interestAreaSubscription ??= ref.container.listen<core_domain.InterestAreaState>(interestAreaProvider, (_, next) {
       if (!_areasHaveChanged(next.areas)) return;
@@ -175,10 +110,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     return core_domain.ObservationState(liveObservation: _snapshotCurrentWindow());
   }
 
-  /// Builds the scheduler and wires its callbacks:
-  /// - `onWindowStart` creates a new [ObservationAggregator]
-  /// - `onWindowEnd` finalizes it and emits on [fiveMinuteObservations]
-  /// - `onClockJump` discards open visits before the window rolls
   ObservationScheduler _createScheduler() => ObservationScheduler(
     nowProvider: _nowProvider,
     monotonicNowProvider: _monotonicNowProvider,
@@ -203,7 +134,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
         target: _target,
       );
 
-      // currently configured local areas, even before any frame arrives.
       _currentAggregator.ensureStateSample(core_domain.kGlobalAreaId);
       for (final areaId in _areaTrackers.keys) {
         _currentAggregator.ensureStateSample(areaId);
@@ -275,10 +205,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     _keepAliveLink = null;
   }
 
-  /// Updates stagnant/disappear thresholds at runtime without recreating provider.
-  ///
-  /// New values are applied to global and local trackers immediately and affect
-  /// subsequent [processFrame] calls.
   @override
   void setThresholdSeconds({int? stagnantThresholdSeconds, int? disappearThresholdSeconds}) {
     if (stagnantThresholdSeconds != null && stagnantThresholdSeconds < 0) {
@@ -343,20 +269,16 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     if (!_isDisposed) state = state.copyWith(liveObservation: _snapshotCurrentWindow());
   }
 
-  /// Updates only the stagnant threshold at runtime.
   void setStagnantThresholdSeconds(int stagnantThresholdSeconds) {
     setThresholdSeconds(stagnantThresholdSeconds: stagnantThresholdSeconds);
   }
 
-  /// Updates only the disappear threshold at runtime.
   void setDisappearThresholdSeconds(int disappearThresholdSeconds) {
     setThresholdSeconds(disappearThresholdSeconds: disappearThresholdSeconds);
   }
 
-  /// Recreates local trackers when the configured interest areas change.
-  ///
-  /// Open visits and bounded per-track histories are discarded, so a still
-  /// visible track may be counted as a new pass-by in the updated area.
+  /// Open visits and per-track histories are discarded when areas change.
+  /// A track still in view may count as a new pass-by in the updated area.
   void onAreasChanged(List<core_domain.InterestArea> areas) {
     _areaTrackers.clear();
     for (final area in areas) {
@@ -372,8 +294,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     state = state.copyWith(liveObservation: _snapshotCurrentWindow());
   }
 
-  /// Compares two lists of [InterestArea] objects for equality.
-  /// Returns true if areas have changed, false if they're the same.
   bool _areasHaveChanged(List<core_domain.InterestArea> newAreas) {
     if (newAreas.length != _activeAreasCache.length) return true;
     for (int i = 0; i < newAreas.length; i++) {
@@ -382,10 +302,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     return false;
   }
 
-  /// Debug helper that forces the current window to end immediately.
-  ///
-  /// This triggers the scheduler's [onWindowEnd] callback and then immediately
-  /// reopens a fresh active window for continued frame processing.
   void debugForceWindowEnd() {
     if (!_scheduler.isRunning) return;
     _scheduler.debugForceWindowEnd();
@@ -393,7 +309,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     _broadcastLiveSnapshot(checkOneSecondThrottle: false);
   }
 
-  /// Pauses frame processing and accounts missing time while the source is stalled.
   @override
   void pause() {
     if (!_scheduler.isRunning || _isPaused) return;
@@ -425,58 +340,17 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     _forceNextFrameBroadcast = true;
   }
 
-  // ============================================================================
-  // Frame processing
-  // ============================================================================
-
-  /// Processes a single frame of confirmed tracked objects.
-  ///
-  /// **Algorithm:**
-  /// 1. Computes elapsed time since last frame (accounting for gaps/throttling)
-  /// 2. Routes tracked objects through global and per-area trackers
-  /// 3. Updates occupancy/presence/dwell/flow metrics in the aggregator
-  /// 4. Broadcasts a live [Observation] snapshot (throttled to 1/sec)
-  ///
-  /// **Rotation Handling:**
-  /// - AI models report centers in *rotated image* coordinates
-  /// - [InterestArea]s are defined in *screen* coordinates (un-rotated)
-  /// - Points are inverse-rotated before containment checks (see [areaContains])
-  ///
-  /// **Parameters:**
-  /// - [tracks]: Confirmed tracked objects with center and confidence
-  /// - [rotationDegrees]: Inverse rotation to apply (negative = counter-clockwise)
-  ///
-  /// **Lifecycle:** Ignored unless the notifier is started. Opens the active
-  /// window lazily through [ObservationScheduler.ensureWindowActive].
   @override
   void processFrame<T>(List<T> tracks, double rotationDegrees) {
     if (!_scheduler.isRunning || _isPaused) return;
 
-    // Helper to test whether a point (typically the center of a detected
-    // bounding box) lies inside an `InterestArea`.
-    //
-    // Explanation:
-    // - The camera image is often rotated to match the device orientation
-    //   before being fed to the AI model. The model therefore reports boxes
-    //   and centers in the *rotated image* coordinate space.
-    // - `InterestArea`s, however, are defined in un-rotated screen coordinates
-    //   (they do not rotate with the device). To test containment correctly
-    //   we must map the model-provided point back into the screen coordinate
-    //   space (i.e. apply the inverse rotation).
-    // - We perform the inverse rotation by rotating the point by
-    //   `-rotationDegrees` using `_rotatePoint`, then call `area.contains`.
-    // - If `rotationDegrees` is zero we skip the rotation for performance.
-    // - On iOS landscape (e.g. iPad forced-rotation), the preview instead swaps
-    //   the image center reference for display (see TrackedObjectOverlay /
-    //   interest_area_utils) rather than truly rotating points, so tracked
-    //   object centers and area points are already directly comparable there.
+    // The iOS landscape preview swaps the center reference, so its points already match area coordinates.
     bool areaContains(core_domain.InterestArea area, core_domain.PointData point) {
       final isSwappedRenderMode = UniversalPlatform.isIOS && _isLandscapeOrientation();
       if (rotationDegrees == 0.0 || isSwappedRenderMode) {
         final result = area.contains(point);
         return result;
       }
-      // Inverse-rotate the point back to screen coordinates.
       final result = area.contains(_rotatePoint(point, -rotationDegrees));
       return result;
     }
@@ -488,7 +362,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
 
     _closeOpenVisitsIfActualFrameGapExceeded(actualFrameAtUtc);
 
-    // Ensure an active window exists before reading the aggregator.
     _scheduler.ensureWindowActive();
 
     final aggregator = _currentAggregator;
@@ -504,9 +377,7 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     var elapsedSinceLastFrameMs = frameTiming.validDuration.inMilliseconds;
     final windowStartUtc = _scheduler.windowStartUtc;
     if (frameTiming.previousFrameAt == null && windowStartUtc != null) {
-      // Startup policy: for a short initial delay, estimate that the first
-      // frame's presence applies from the window start; this is inferred, not
-      // directly observed presence.
+      // For a short startup delay, estimate presence from the window start using the first frame.
       final startDelay = now.difference(windowStartUtc);
       if (startDelay > Duration.zero && startDelay < kFrameGapJitterThreshold) {
         elapsedSinceLastFrameMs = startDelay.inMilliseconds;
@@ -531,7 +402,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     }
     aggregator.addConfidenceAggregate(confidenceRatioSum: confidenceRatioSum, sampleCount: confidenceSampleCount);
 
-    // Process global area (all tracks, no spatial filtering).
     _globalTracker.processFrame(
       tracks,
       aggregator,
@@ -541,7 +411,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
       checkInitialContains: (_) => true,
     );
 
-    // Process each interest area (spatial filtering via areaContains).
     final areas = _activeAreasCache;
     for (final area in areas) {
       final tracker = _areaTrackers.putIfAbsent(
@@ -611,7 +480,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     return true;
   }
 
-  /// Accounts the coverage tail through the earlier of the window end and now.
   void _accountFrameTailAtWindowBoundary() {
     final windowEnd = _scheduler.windowEndUtc;
     if (windowEnd == null) return;
@@ -633,23 +501,17 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     }
   }
 
-  /// Broadcasts a live [Observation] snapshot (throttled to 1/sec).
-  ///
-  /// Called after every frame processing to update listeners with live metrics.
-  /// Throttling prevents excessive state updates on high-framerate sources.
   void _broadcastLiveSnapshot({required bool checkOneSecondThrottle, core_domain.ObservationStatus? status}) {
     if (_isDisposed) return;
 
     final now = _nowProvider?.call() ?? DateTime.now().toUtc();
     final last = _lastStateEmittedAtUtc;
-    // Only update the state and notify listeners once per second
     if (!checkOneSecondThrottle || (last == null || now.difference(last) >= const Duration(seconds: 1))) {
       _lastStateEmittedAtUtc = now;
       state = state.copyWith(liveObservation: _snapshotCurrentWindow(), status: status ?? state.status);
     }
   }
 
-  /// return current live observation. if service is stop or paused, it will still return empty observation of current window
   @override
   core_domain.Observation liveObservation() {
     final now = _nowProvider?.call() ?? DateTime.now();
@@ -680,10 +542,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     return _currentAggregator.snapshot(elapsedSeconds: elapsedSeconds);
   }
 
-  /// Advances missing duration while the source is known to be stalled.
-  ///
-  /// Unlike frame-driven gap tracking, this path must count every elapsed
-  /// second, so it bypasses the jitter threshold.
   void _advanceMissingWhileSourceStalled() {
     if (_isDisposed || !_isPaused) return;
 
@@ -709,10 +567,6 @@ class ObservationNotifier extends _$ObservationNotifier implements core_domain.O
     return result;
   }
 
-  /// Rotates a point by the given degrees around the origin.
-  ///
-  /// Used to inverse-rotate tracked object centers from image coordinates
-  /// back to screen coordinates for proper containment testing.
   core_domain.PointData _rotatePoint(core_domain.PointData point, double degrees) {
     if (degrees == 0) return point;
     final radians = degrees * (math.pi / 180);

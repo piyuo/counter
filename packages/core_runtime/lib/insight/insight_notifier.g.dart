@@ -41,7 +41,7 @@ final class InsightNotifierProvider
   }
 }
 
-String _$insightNotifierHash() => r'9ce123e679a15c1cb703cd942ddd8073efb8e173';
+String _$insightNotifierHash() => r'f451f9daf333a039efac9a1e7089606239cade43';
 
 abstract class _$InsightNotifier extends $Notifier<core_domain.InsightState> {
   core_domain.InsightState build();

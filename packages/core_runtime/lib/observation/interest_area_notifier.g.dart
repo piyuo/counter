@@ -45,7 +45,7 @@ final class InterestAreaNotifierProvider
 }
 
 String _$interestAreaNotifierHash() =>
-    r'4347cd207b39d35e2cb89655db2bb0041cece4c8';
+    r'4bf30dd23c32b7eb20124d44f508b13160ad8cda';
 
 abstract class _$InterestAreaNotifier
     extends $Notifier<core_domain.InterestAreaState> {

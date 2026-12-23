@@ -161,10 +161,6 @@ class AnalyticsNotifier extends _$AnalyticsNotifier implements core_domain.Analy
     return observations;
   }
 
-  /// Retrieves a day summary for the specified business date components.
-  ///
-  /// Returns the day summary if it exists, or `null` if no summary is available
-  /// for the given business date.
   @override
   Future<core_domain.DaySummary?> getDaySummary(int year, int month, int day, core_domain.Target target) async {
     _validateYear(year);
@@ -308,7 +304,6 @@ class AnalyticsNotifier extends _$AnalyticsNotifier implements core_domain.Analy
               ),
             );
       } else {
-        /// Update existing month file with new data, the exists one may have format issues
         await (db.update(db.monthFile)
               ..where((row) => row.year.equals(year))
               ..where((row) => row.month.equals(month))

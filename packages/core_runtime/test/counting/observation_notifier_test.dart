@@ -148,6 +148,26 @@ void main() {
     });
   });
 
+  test('switching target before starting leaves earlier time uncovered', () {
+    fakeAsync((async) {
+      final container = makeContainer(async, DateTime(2026, 1, 1, 10, 2));
+      addTearDown(container.dispose);
+      final n = container.read(observationProvider.notifier);
+      n.setTarget(core_domain.Target.vehicle);
+      n.start();
+      n.processFrame(const [], 0);
+
+      final observation = n.liveObservation();
+      expect(observation.target, core_domain.Target.vehicle);
+      expect(observation.frameCount, 1);
+      expect(observation.coveredSeconds, 0);
+
+      async.elapse(const Duration(seconds: 1));
+      n.processFrame(const [], 0);
+      expect(n.liveObservation().coveredSeconds, 1);
+    });
+  });
+
   test('ignores frames before counting starts', () {
     fakeAsync((async) {
       final base = DateTime.utc(2026, 1, 1, 10, 0, 0);
@@ -1330,6 +1350,36 @@ void main() {
     });
   });
 
+  test('inverse rotates both the current and initial track centers into area coordinates', () {
+    fakeAsync((async) {
+      final container = makeContainer(async, DateTime(2026, 1, 1, 10));
+      addTearDown(container.dispose);
+      final n = notifier(container);
+      const area = core_domain.InterestArea(
+        id: 42,
+        name: 'Entrance',
+        points: [
+          core_domain.PointData(dx: 10),
+          core_domain.PointData(dx: 30),
+          core_domain.PointData(dx: 30, dy: 10),
+          core_domain.PointData(dx: 10, dy: 10),
+        ],
+      );
+      const inside = Offset(-5, 20);
+      const outside = Offset(-5, 40);
+      final entering = buildTrack(trackId: 1, center: inside, initialCenter: outside);
+      final exiting = buildTrack(trackId: 2, center: outside, initialCenter: inside);
+
+      processTestFrame(container, n, [entering, exiting], [area], 90);
+
+      final metrics = _area(n.liveObservation(), area.id);
+      expect(metrics.entry, 1);
+      expect(metrics.exit, 1);
+      expect(n.getCurrentCount(area.id), 1);
+      expect(n.getCurrentCount(core_domain.kGlobalAreaId), 2);
+    });
+  });
+
   test('presence uses valid frame intervals and resets at window boundaries', () {
     fakeAsync((async) {
       final base = DateTime.utc(2026, 1, 1, 10, 4, 50);
@@ -1434,6 +1484,29 @@ void main() {
       async.elapse(const Duration(seconds: 2));
       processTestFrame(container, n, const [], [area], 0.0);
       expect(_area(state(container)!, area.id).disappear, 1);
+    });
+  });
+
+  test('rejects negative threshold updates before applying either value', () {
+    fakeAsync((async) {
+      final container = makeContainer(async, DateTime(2026, 1, 1, 10), stayThresholdSeconds: 10);
+      addTearDown(container.dispose);
+      final n = notifier(container);
+      final track = buildTrack(trackId: 1, center: Offset.zero, initialCenter: Offset.zero);
+
+      expect(() => n.setStagnantThresholdSeconds(-1), throwsArgumentError);
+      expect(
+        () => n.setThresholdSeconds(stagnantThresholdSeconds: 0, disappearThresholdSeconds: -1),
+        throwsArgumentError,
+      );
+      n.processFrame([track], 0);
+      expect(_area(n.liveObservation(), core_domain.kGlobalAreaId).stagnant, 0);
+
+      n.setStagnantThresholdSeconds(0);
+      n.setDisappearThresholdSeconds(1);
+      async.elapse(const Duration(seconds: 1));
+      n.processFrame([track], 0);
+      expect(_area(n.liveObservation(), core_domain.kGlobalAreaId).stagnant, 1);
     });
   });
 

@@ -20,30 +20,19 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
   int _liveUpdateGeneration = 0;
   ObservationSeries? _todaySeries;
 
-  /// current comparison period
   core_domain.TrafficPeriod _comparisonPeriod = core_domain.TrafficPeriod.yesterday;
   String? _currentBusinessDate;
 
-  /// Summary caches (one entry each, see [SingleEntryFutureCache]).
-  ///
-  /// Day, month and year summaries are immutable history: a finished period
-  /// never changes, and the current unfinished month/year is never summarized
-  /// on the fly. Keys are therefore just the period, and entries are not
-  /// invalidated on business-date rollover; a new period simply replaces the
-  /// entry. Used by both refresh() and the getObservationsFrom*() methods.
   final SingleEntryFutureCache<core_domain.DaySummary> _daySummaryCache = SingleEntryFutureCache();
   final SingleEntryFutureCache<core_domain.MonthSummary> _monthSummaryCache = SingleEntryFutureCache();
   final SingleEntryFutureCache<core_domain.YearSummary> _yearSummaryCache = SingleEntryFutureCache();
 
-  /// Summaries for a period can be incomplete until its final uploads land, so
-  /// all summary caches are dropped once a day, [_cacheResetOffset] after
-  /// midnight. Between resets, cached history is reused.
+  // Expire historical summaries after a grace period for late uploads.
   static const _cacheResetOffset = Duration(minutes: 15);
   DateTime? _cacheEpoch;
 
   core_domain.TrafficPeriod get comparisonPeriod => _comparisonPeriod;
 
-  /// invalidates the summary caches one time per day, to avoid if payload comes late and we have a stale cache.
   void _resetCachesIfNewEpoch() {
     final shifted = _nowProvider().subtract(_cacheResetOffset);
     final epoch = DateTime(shifted.year, shifted.month, shifted.day);
@@ -165,8 +154,6 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
       case core_domain.TrafficPeriod.liveToday:
       case core_domain.TrafficPeriod.today:
       case core_domain.TrafficPeriod.customDay:
-
-        /// these don't have meaning in refresh , it only use for search and filter
         throw UnsupportedError('TrafficPeriod $period is not supported in refresh.');
     }
 
@@ -232,20 +219,9 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
       '${date.month.toString().padLeft(2, '0')}-'
       '${date.day.toString().padLeft(2, '0')}';
 
-  // ---------------------------------------------------------------------------
-  // Recent-hour helpers
-  //
-  // Pipeline: _savedToday -> _overlayLive -> _sliceRecentHour -> _totalOf
-  // Each step does one thing, and the window is defined in exactly one place.
-  // ---------------------------------------------------------------------------
-
-  /// Today's saved observations, or null if the cached series belongs to
-  /// another business date.
   ObservationSeries? _savedToday(DateTime now) =>
       _currentBusinessDate == _formatBusinessDate(now) ? _todaySeries : null;
 
-  /// Saved observations with the live observation replacing the saved one for
-  /// the same slot. Returns an empty series when both are null.
   ObservationSeries _overlayLive(ObservationSeries? saved, core_domain.Observation? live) {
     final observationsBySlot = <int, core_domain.Observation>{
       for (final observation in saved ?? ObservationSeries.empty) observation.slotKey: observation,
@@ -256,12 +232,9 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
     return ObservationSeries.fromObservations(observationsBySlot.values);
   }
 
-  /// Aggregates a series into a single observation, or null if it is empty.
   core_domain.Observation? _totalOf(ObservationSeries series) =>
       series.isEmpty ? null : core_domain.aggregateRecentHourObservations(series.toList());
 
-  /// Today's saved observations with the live slot overlaid, limited to the
-  /// recent-hour window ending after the current 5-minute slot.
   ObservationSeries _recentHourSeries(DateTime now) {
     final target = _activeTarget();
     final saved = _savedToday(now)?.where((observation) => observation.target == target);
@@ -279,12 +252,6 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
   @override
   ObservationSeries getObservationsFromRecentHour() => _recentHourSeries(_nowProvider());
 
-  /// Aggregates the current day's saved observations and, when available, the
-  /// live observation for the active 5-minute slot, over the recent-hour window.
-  ///
-  /// The window stops at midnight and never includes observations from the
-  /// previous day. If no valid live observation is available, saved
-  /// observations from the current day are still used.
   core_domain.Observation? recentHourTotal() => _totalOf(_recentHourSeries(_nowProvider()));
 
   /// Aggregates an arbitrary series (e.g. a comparison series) over the
@@ -292,11 +259,6 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
   core_domain.Observation? getRecentHourTotalAt(int hour, int minute, ObservationSeries series) =>
       _totalOf(sliceRecentHour(series, hour, minute));
 
-  // ---------------------------------------------------------------------------
-  // Observation queries
-  // ---------------------------------------------------------------------------
-
-  /// Returns today's saved observations with the current live slot overlaid.
   @override
   Future<ObservationSeries?> getObservationsFromLiveToday() async {
     final now = _nowProvider();
@@ -314,7 +276,6 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
     return overlaid;
   }
 
-  /// Returns today's saved observations without adding the live observation.
   @override
   Future<ObservationSeries?> getObservationsFromToday() async {
     final now = _nowProvider();
@@ -325,7 +286,6 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
     return summary?.fiveMinuteObservations;
   }
 
-  /// Returns observations from the previous business date.
   @override
   Future<ObservationSeries?> getObservationsFromYesterday() async {
     final now = _nowProvider();
@@ -335,7 +295,6 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
     return summary.fiveMinuteObservations;
   }
 
-  /// Returns observations from the same business date one week ago.
   @override
   Future<ObservationSeries?> getObservationsFromSameDayLastWeek() async {
     final now = _nowProvider();
@@ -345,10 +304,6 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
     return summary.fiveMinuteObservations;
   }
 
-  /// Returns the last completed month's historical average profile for
-  /// today's weekday/weekend type.
-  ///
-  /// The current, incomplete month is not summarized on the fly.
   @override
   Future<ObservationSeries?> getObservationsFromLastMonth() async {
     final now = _nowProvider();
@@ -359,10 +314,6 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
     return isWeekend ? summary.weekendFiveMinuteObservation : summary.weekdayFiveMinuteObservation;
   }
 
-  /// Returns the last completed year's historical average profile for
-  /// today's weekday/weekend type.
-  ///
-  /// The current, incomplete year is not summarized on the fly.
   @override
   Future<ObservationSeries?> getObservationsFromLastYear() async {
     final now = _nowProvider();
@@ -386,10 +337,6 @@ class InsightNotifier extends _$InsightNotifier implements core_domain.InsightSe
         .getDaySummary(date.year, date.month, date.day, target);
     return summary?.fiveMinuteObservations;
   }
-
-  // ---------------------------------------------------------------------------
-  // Live observation
-  // ---------------------------------------------------------------------------
 
   core_domain.Observation _getCurrentLiveObservation(DateTime now) {
     final live = ref.read(live_observation.observationProvider.notifier).liveObservation();

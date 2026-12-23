@@ -1,16 +1,18 @@
-// TOC
-// 1. AnalyticsNotifier persistence tests
-
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+import 'dart:ui';
 
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_runtime/analytics/analytics_notifier.dart';
 import 'package:core_runtime/database/app_database.dart';
+import 'package:core_runtime/insight/insight_notifier.dart';
+import 'package:core_runtime/observation/interest_area_notifier.dart';
+import 'package:core_runtime/observation/observation_notifier.dart' as runtime;
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_vision/flutter_vision.dart' as vision;
 
 core_domain.Observation _observation({
   required int hour,
@@ -93,6 +95,102 @@ void main() {
   }
 
   group('AnalyticsNotifier', () {
+    test('reports unavailable storage and can save after the database becomes available', () async {
+      const target = core_domain.Target.people;
+      final observation = _observation(hour: 10, minute: 0);
+      final date = DateTime(2026, 10, 16);
+      activeDatabaseFactory = () => null;
+
+      await expectLater(notifier.add(observation), throwsStateError);
+      await expectLater(notifier.getObservationsForDateRange(from: date, to: date), throwsStateError);
+      expect(await notifier.getDaySummary(2026, 10, 16, target), isNull);
+      expect(await notifier.getMonthSummary(2026, 10, target), isNull);
+      expect(await notifier.getYearSummary(2026, target), isNull);
+      expect(container.read(analyticsProvider).lastUpdatedUtc, isNull);
+
+      activeDatabaseFactory = () => database;
+      await notifier.add(observation);
+      expect((await notifier.getDaySummary(2026, 10, 16, target))?.fiveMinuteObservations.single, observation);
+      expect(container.read(analyticsProvider).lastUpdatedUtc?.millisecondsSinceEpoch, nowMs);
+    });
+
+    test('a completed observation becomes saved history while Insight shows the new live window', () async {
+      final start = DateTime(2026, 10, 16, 10);
+      var now = start;
+      final engines = ProviderContainer(
+        overrides: [
+          core_domain.appProvider.overrideWith(_TestAppNotifier.new),
+          core_domain.observationServiceProvider.overrideWith((ref) => ref.read(runtime.observationProvider.notifier)),
+          core_domain.analyticsServiceProvider.overrideWith((ref) => ref.read(analyticsProvider.notifier)),
+          core_domain.insightServiceProvider.overrideWith((ref) => ref.read(insightProvider.notifier)),
+          core_domain.insightStateProvider.overrideWith((ref) => ref.watch(insightProvider)),
+          runtime.observationProvider.overrideWith(
+            () =>
+                runtime.ObservationNotifier(nowProvider: () => now, monotonicNowProvider: () => now.difference(start)),
+          ),
+          analyticsProvider.overrideWith(
+            () => AnalyticsNotifier(databaseFactory: () => database, nowProvider: () => now),
+          ),
+          insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        ],
+      );
+      addTearDown(engines.dispose);
+      await engines.read(core_domain.appProvider.future);
+
+      final observation = engines.read(core_domain.observationServiceProvider);
+      final analytics = engines.read(core_domain.analyticsServiceProvider);
+      final insight = engines.read(core_domain.insightServiceProvider);
+      final areas = engines.read(interestAreaProvider.notifier);
+      const area = core_domain.InterestArea(
+        id: 1,
+        name: 'Entrance',
+        points: [
+          core_domain.PointData(dx: -10, dy: -10),
+          core_domain.PointData(dx: 10, dy: -10),
+          core_domain.PointData(dx: 10, dy: 10),
+          core_domain.PointData(dx: -10, dy: 10),
+        ],
+      );
+      final track = vision.TrackedObject.create(
+        trackId: 1,
+        box: const Rect.fromLTWH(0, 0, 0, 0),
+        confidenceRatio: 0.9,
+        classId: 0,
+        embeddingColor: const Color(0xFF000000),
+        activated: true,
+        hitStreak: 1,
+        trackletId: 1,
+        initialCenterX: 0,
+        initialCenterY: 0,
+        startTime: start.millisecondsSinceEpoch,
+      );
+      observation.start();
+      areas.start([area]);
+      areas.startEditing(videoWidth: 640, videoHeight: 480);
+      areas.updateSelectedAreaName('Main entrance');
+      observation.processFrame([track], 0);
+      await insight.onObservationChanged();
+      expect(engines.read(core_domain.insightStateProvider).recentHourTotal?.frameCount, 1);
+      expect(await insight.getObservationsFromToday(), isNull);
+
+      final completedWindow = observation.fiveMinuteObservations.first;
+      now = start.add(const Duration(minutes: 5));
+      observation.processFrame(<vision.TrackedObject>[], 0);
+      final completed = await completedWindow;
+      await analytics.add(completed);
+      await insight.onFiveMinuteObservationCompleted(completed);
+
+      expect(completed.minute, 0);
+      expect(completed.frameCount, 1);
+      final entrance = completed.areas.singleWhere((activity) => activity.areaId == area.id);
+      expect(entrance.areaName, 'Main entrance');
+      expect((await insight.getObservationsFromToday())?.single, completed);
+      final dashboard = engines.read(core_domain.insightStateProvider);
+      expect(dashboard.todaySeries?.single, completed);
+      expect(dashboard.recentHourObservations?.map((item) => item.minute), [0, 5]);
+      expect(dashboard.recentHourTotal?.frameCount, 2);
+    });
+
     test('reads original five-minute observations from both targets across an inclusive date range', () async {
       final first = _observation(day: 13, hour: 23, minute: 55, frameCount: 29);
       final vehicle = _observation(day: 15, hour: 0, minute: 0, target: core_domain.Target.vehicle);
@@ -747,4 +845,9 @@ void main() {
       expect(summary.fiveMinuteObservations.map((item) => item.minute), [5]);
     });
   });
+}
+
+class _TestAppNotifier extends core_domain.AppNotifier {
+  @override
+  Future<core_domain.AppState> build() async => const core_domain.AppState();
 }

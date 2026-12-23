@@ -1,6 +1,3 @@
-// TOC
-// 1. InsightNotifier refresh tests
-
 import 'dart:async';
 
 import 'package:core_domain/core_domain.dart' as core_domain;
@@ -97,6 +94,82 @@ void main() {
     expect(state.todaySeries, isNull);
     expect(state.comparisonSeries, isNull);
     expect(state.comparisonTotal, isNull);
+  });
+
+  test('changing the app target refreshes history and excludes the previous target live slot', () async {
+    final now = DateTime(2026, 10, 26, 11);
+    final today = _daySummary(now, 10);
+    final yesterday = _daySummary(DateTime(2026, 10, 25), 20);
+    final analytics = _FakeAnalyticsService(
+      daySummaries: const {},
+      monthSummary: null,
+      yearSummary: null,
+      daySummaryLoader: (date, target) => target == core_domain.Target.people
+          ? {today.businessDate: today, yesterday.businessDate: yesterday}[date]
+          : null,
+    );
+    final app = _TestAppNotifier();
+    final container = ProviderContainer(
+      overrides: [
+        core_domain.appProvider.overrideWith(() => app),
+        core_domain.analyticsServiceProvider.overrideWith((ref) => analytics),
+        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now)),
+        observation.observationProvider.overrideWith(
+          () => _FakeObservationNotifier(_observation(now, hour: 11, minute: 0, frameCount: 100)),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    await container.read(core_domain.appProvider.future);
+    await container.read(insightProvider.notifier).refresh();
+    expect(container.read(insightProvider).todaySeries, today.fiveMinuteObservations);
+    expect(container.read(insightProvider).comparisonTotal, yesterday.dailyTotal);
+    expect(container.read(insightProvider).recentHourTotal?.frameCount, 110);
+
+    final refreshed = Completer<core_domain.InsightState>();
+    final subscription = container.listen(insightProvider, (_, next) => refreshed.complete(next));
+    addTearDown(subscription.close);
+    app.changeTarget(core_domain.Target.vehicle);
+
+    final next = await refreshed.future;
+    expect(next.todaySeries, isNull);
+    expect(next.comparisonTotal, isNull);
+    expect(next.recentHourTotal, isNull);
+    expect(analytics.dayRequests, [
+      today.businessDate,
+      yesterday.businessDate,
+      today.businessDate,
+      yesterday.businessDate,
+    ]);
+  });
+
+  test('historical cache reloads on the first lookup at 00:15', () async {
+    var now = DateTime(2026, 10, 26, 23, 59);
+    final date = DateTime(2026, 10, 25);
+    const target = core_domain.Target.people;
+    final original = _daySummary(date, 10);
+    final updated = _daySummary(date, 20);
+    final days = {original.businessDate: original};
+    final analytics = _FakeAnalyticsService(daySummaries: days, monthSummary: null, yearSummary: null);
+    final container = ProviderContainer(
+      overrides: [
+        core_domain.analyticsServiceProvider.overrideWith((ref) => analytics),
+        insightProvider.overrideWith(() => InsightNotifier(nowProvider: () => now, targetProvider: () => target)),
+      ],
+    );
+    addTearDown(container.dispose);
+    final notifier = container.read(insightProvider.notifier);
+
+    expect(await notifier.getCachedDaySummary(date, target), original);
+    days[original.businessDate] = updated;
+    now = DateTime(2026, 10, 27, 0, 14, 59);
+    expect(await notifier.getCachedDaySummary(date, target), original);
+    expect(analytics.dayRequests, [original.businessDate]);
+
+    now = DateTime(2026, 10, 27, 0, 15);
+    expect(await notifier.getCachedDaySummary(date, target), updated);
+    expect(await notifier.getCachedDaySummary(date, target), updated);
+    expect(analytics.dayRequests, [original.businessDate, original.businessDate]);
   });
 
   test('refresh builds and publishes dashboard data for each comparison period', () async {
@@ -1062,6 +1135,15 @@ void main() {
   });
 }
 
+class _TestAppNotifier extends core_domain.AppNotifier {
+  @override
+  Future<core_domain.AppState> build() async => const core_domain.AppState();
+
+  void changeTarget(core_domain.Target target) {
+    state = AsyncData(state.requireValue.copyWith(target: target));
+  }
+}
+
 class _FakeObservationNotifier extends observation.ObservationNotifier {
   _FakeObservationNotifier(this._observation);
 
@@ -1084,6 +1166,7 @@ class _FakeAnalyticsService implements core_domain.AnalyticsService {
     required this.monthSummary,
     required this.yearSummary,
     this.pendingDaySummaries = const {},
+    this.daySummaryLoader,
     this.monthSummaryLoader,
   });
 
@@ -1091,6 +1174,7 @@ class _FakeAnalyticsService implements core_domain.AnalyticsService {
   final core_domain.MonthSummary? monthSummary;
   final core_domain.YearSummary? yearSummary;
   final Map<String, Completer<core_domain.DaySummary?>> pendingDaySummaries;
+  final core_domain.DaySummary? Function(String date, core_domain.Target target)? daySummaryLoader;
   final Future<core_domain.MonthSummary?> Function(int year, int month, core_domain.Target target)? monthSummaryLoader;
   final dayRequests = <String>[];
   final monthRequests = <String>[];
@@ -1104,18 +1188,14 @@ class _FakeAnalyticsService implements core_domain.AnalyticsService {
       throw UnimplementedError();
 
   @override
-  Future<core_domain.DaySummary?> getDaySummary(
-    int year,
-    int month,
-    int day,
-    core_domain.Target target,
-  ) async {
+  Future<core_domain.DaySummary?> getDaySummary(int year, int month, int day, core_domain.Target target) async {
     final key =
         '${year.toString().padLeft(4, '0')}-${month.toString().padLeft(2, '0')}-${day.toString().padLeft(2, '0')}';
     dayRequests.add(key);
     final pending = pendingDaySummaries[key];
     if (pending != null) return pending.future;
-    return daySummaries[key];
+    final loader = daySummaryLoader;
+    return loader == null ? daySummaries[key] : loader(key, target);
   }
 
   @override
