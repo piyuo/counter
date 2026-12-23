@@ -57,12 +57,9 @@ class ObservationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double? observedSubtotal = core_domain.aggregateObservationSubtotal(
-      observations: observations,
-      areaId: areaId,
-      metric: metric,
-    );
-    int coveredSeconds = core_domain.getCoveredSeconds(observations);
+    final breakdown = getDashboardMetricBreakdown(observations, areaId, metric);
+    final observedSubtotal = breakdown.amount;
+    final coveredSeconds = breakdown.coveredSeconds;
     final timeText = observations.isEmpty ? '' : _formatHourRange(observations.first.hour, timeFormat);
     String trailingText = observedSubtotal == null
         ? '-'
@@ -184,13 +181,7 @@ class ObservationTile extends StatelessWidget {
           value: coveredSeconds > 0 ? formatCompactSeconds(context, coveredSeconds) : '-',
         ),
         const SizedBox(height: 8),
-        // Equation showing the hourly rate calculation
-        Equation(
-          amount: observedSubtotal,
-          coveredSeconds: coveredSeconds,
-          metric: metric,
-          detectionType: detectionType,
-        ),
+        Equation(breakdown: breakdown, metric: metric, detectionType: detectionType),
       ],
     );
   }

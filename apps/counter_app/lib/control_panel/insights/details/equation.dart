@@ -1,4 +1,5 @@
 import 'package:core_domain/core_domain.dart' as core_domain;
+import 'package:counter_app/control_panel/utils/dashboard_utils.dart';
 import 'package:counter_app/control_panel/utils/format_compact_duration.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_l10n/shared_l10n.dart';
@@ -6,63 +7,59 @@ import 'package:shared_l10n/shared_l10n.dart';
 import '../dashboard_formatter.dart';
 
 class Equation extends StatelessWidget {
-  const Equation({
-    required this.amount,
-    required this.coveredSeconds,
-    required this.metric,
-    required this.detectionType,
-    super.key,
-  });
+  const Equation({required this.breakdown, required this.metric, required this.detectionType, super.key});
 
-  final double? amount;
-  final int coveredSeconds;
+  final DashboardMetricBreakdown breakdown;
   final core_domain.DashboardMetric metric;
   final core_domain.Target? detectionType;
 
   @override
   Widget build(BuildContext context) {
-    buildContainer(Widget child) {
-      return Container(
-        margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        padding: const EdgeInsets.fromLTRB(5, 5, 5, 5),
-        decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(8)),
-        child: child,
-      );
+    final isRate = core_domain.isHourlyRate(metric);
+    final amount = breakdown.amount;
+    final average = breakdown.average;
+    final String text;
+    if (amount == null) {
+      text = breakdown.coveredSeconds == 0
+          ? context.l.observation_screen_no_observations
+          : context.l.observation_screen_no_data;
+    } else if (isRate) {
+      final count = formatDashboardValue(context, amount);
+      final observed = formatCompactSeconds(context, breakdown.coveredSeconds);
+      final hour = formatCompactSeconds(context, 3600);
+      final rate = hourlyRate(amount, breakdown.coveredSeconds);
+      final result = formatDashboardMetricValueUnit(context, metric, rate, detectionType);
+      text = '$count ÷ $observed × $hour = $result';
+    } else {
+      final result = formatDashboardMetricValueUnit(context, metric, amount, detectionType);
+      if (average == null) {
+        text = result;
+      } else {
+        final sum = metric == core_domain.DashboardMetric.dwellTimeMean
+            ? formatCompactSeconds(context, average.sum)
+            : formatDashboardValue(context, average.sum.toDouble());
+        final samples = formatDashboardValue(context, average.sampleCount.toDouble());
+        text = '$sum ÷ $samples = $result';
+      }
     }
 
-    if (amount == null || coveredSeconds == 0) {
-      return buildContainer(
-        Column(
-          children: [
-            Text(
-              context.l.observation_screen_no_observations,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-            ),
-            Text(context.l.observation_screen_rate_calculation, style: TextStyle(fontSize: 11)),
-          ],
-        ),
-      );
-    }
-
-    final result = coveredSeconds <= 0 || amount == 0 ? 0.0 : amount! / coveredSeconds * 3600;
-    final coveredSecondsText = formatCompactSeconds(context, coveredSeconds);
-    final expectedSecondsText = formatCompactSeconds(context, 3600);
-
-    final amountText = formatDashboardValue(context, amount!);
-    return buildContainer(
-      Column(
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(8)),
+      child: Column(
         children: [
           Text(
-            '$amountText ÷ $coveredSecondsText × $expectedSecondsText = ${formatDashboardMetricValueUnit(context, metric, result, detectionType)}',
+            text,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontWeight: FontWeight.w700,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
-          Text(context.l.observation_screen_rate_calculation, style: TextStyle(fontSize: 11)),
+          Text(
+            isRate ? context.l.observation_screen_rate_calculation : formatMetricLabel(context, metric),
+            style: const TextStyle(fontSize: 11),
+          ),
         ],
       ),
     );

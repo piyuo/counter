@@ -4,6 +4,90 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test(
+    'detail totals preserve seconds, sampled zero and unavailable values',
+    () {
+      final observation = Observation(
+        target: Target.people,
+        year: 2026,
+        month: 1,
+        day: 1,
+        hour: 10,
+        minute: 0,
+        coveredSeconds: 300,
+        frameCount: 1,
+        areas: const [
+          AreaActivity(
+            areaId: 0,
+            areaName: 'Global',
+            dwellSampleCount: 2,
+            dwellSumSeconds: 150,
+            dwellMaxSeconds: 120,
+            occupancySampleCount: 1,
+          ),
+          AreaActivity(areaId: 1, areaName: 'Entrance'),
+        ],
+      );
+
+      expect(
+        getDashboardMetricBreakdown(
+          [observation],
+          0,
+          DashboardMetric.dwellTimeMean,
+        ).amount,
+        75,
+      );
+      expect(
+        getDashboardMetricBreakdown(
+          [observation],
+          0,
+          DashboardMetric.dwellTimeMax,
+        ).amount,
+        120,
+      );
+      expect(
+        getDashboardMetricBreakdown(
+          [observation],
+          0,
+          DashboardMetric.occupancyMax,
+        ).amount,
+        0,
+      );
+      expect(
+        getDashboardMetricBreakdown(
+          [observation],
+          0,
+          DashboardMetric.passBy,
+        ).amount,
+        0,
+      );
+      expect(
+        getDashboardMetricBreakdown(
+          [observation],
+          1,
+          DashboardMetric.dwellTimeMax,
+        ).amount,
+        isNull,
+      );
+      expect(
+        getDashboardMetricBreakdown(
+          [observation],
+          2,
+          DashboardMetric.passBy,
+        ).amount,
+        isNull,
+      );
+      expect(
+        getDashboardMetricBreakdown(
+          [observation.copyWith(coveredSeconds: 0)],
+          0,
+          DashboardMetric.passBy,
+        ).amount,
+        isNull,
+      );
+    },
+  );
+
+  test(
     'getDashboardCoveredSeconds sums observation coverage regardless of area data',
     () {
       final observations = [

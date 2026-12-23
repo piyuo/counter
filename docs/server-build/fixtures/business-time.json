@@ -1,0 +1,347 @@
+{
+  "fallBack": {
+    "requestsInOrder": [
+      {
+        "schema": 2,
+        "deviceId": "041bfec6-8923-4b09-be5f-0fd11d3df7f5",
+        "observations": [
+          {
+            "target": "people",
+            "granularity": "minutes5",
+            "year": 2026,
+            "month": 11,
+            "day": 1,
+            "hour": 1,
+            "minute": 30,
+            "confidenceSum": 1.87,
+            "confidenceSampleCount": 2,
+            "coveredSeconds": 300,
+            "areas": [
+              {
+                "areaId": 0,
+                "areaName": "Global",
+                "passBy": 2,
+                "stagnant": 1,
+                "entry": 0,
+                "exit": 0,
+                "appear": 2,
+                "disappear": 0,
+                "occupancySampleCount": 1,
+                "occupancySum": 1,
+                "occupancySumSquares": 1,
+                "occupancyMax": 1,
+                "occupancyLast": 1,
+                "dwellSampleCount": 0,
+                "dwellSumSeconds": 0,
+                "dwellMaxSeconds": 0,
+                "dwellHistogram": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "presenceSampleCount": 1,
+                "presenceSumSeconds": 10
+              }
+            ],
+            "frameCount": 1
+          }
+        ]
+      },
+      {
+        "schema": 2,
+        "deviceId": "041bfec6-8923-4b09-be5f-0fd11d3df7f5",
+        "observations": [
+          {
+            "target": "people",
+            "granularity": "minutes5",
+            "year": 2026,
+            "month": 11,
+            "day": 1,
+            "hour": 1,
+            "minute": 30,
+            "confidenceSum": 1.87,
+            "confidenceSampleCount": 2,
+            "coveredSeconds": 300,
+            "areas": [
+              {
+                "areaId": 0,
+                "areaName": "Global",
+                "passBy": 9,
+                "stagnant": 1,
+                "entry": 0,
+                "exit": 0,
+                "appear": 9,
+                "disappear": 0,
+                "occupancySampleCount": 1,
+                "occupancySum": 1,
+                "occupancySumSquares": 1,
+                "occupancyMax": 1,
+                "occupancyLast": 1,
+                "dwellSampleCount": 0,
+                "dwellSumSeconds": 0,
+                "dwellMaxSeconds": 0,
+                "dwellHistogram": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "presenceSampleCount": 1,
+                "presenceSumSeconds": 10
+              }
+            ],
+            "frameCount": 1
+          }
+        ]
+      }
+    ],
+    "expectedRetained": [
+      {
+        "target": "people",
+        "granularity": "minutes5",
+        "year": 2026,
+        "month": 11,
+        "day": 1,
+        "hour": 1,
+        "minute": 30,
+        "confidenceSum": 1.87,
+        "confidenceSampleCount": 2,
+        "coveredSeconds": 300,
+        "areas": [
+          {
+            "areaId": 0,
+            "areaName": "Global",
+            "passBy": 2,
+            "stagnant": 1,
+            "entry": 0,
+            "exit": 0,
+            "appear": 2,
+            "disappear": 0,
+            "occupancySampleCount": 1,
+            "occupancySum": 1,
+            "occupancySumSquares": 1,
+            "occupancyMax": 1,
+            "occupancyLast": 1,
+            "dwellSampleCount": 0,
+            "dwellSumSeconds": 0,
+            "dwellMaxSeconds": 0,
+            "dwellHistogram": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "presenceSampleCount": 1,
+            "presenceSumSeconds": 10
+          }
+        ],
+        "frameCount": 1
+      }
+    ]
+  },
+  "springForward": {
+    "request": {
+      "schema": 2,
+      "deviceId": "041bfec6-8923-4b09-be5f-0fd11d3df7f5",
+      "observations": [
+        {
+          "target": "people",
+          "granularity": "minutes5",
+          "year": 2026,
+          "month": 3,
+          "day": 8,
+          "hour": 1,
+          "minute": 55,
+          "confidenceSum": 1.87,
+          "confidenceSampleCount": 2,
+          "coveredSeconds": 300,
+          "areas": [
+            {
+              "areaId": 0,
+              "areaName": "Global",
+              "passBy": 1,
+              "stagnant": 1,
+              "entry": 0,
+              "exit": 0,
+              "appear": 1,
+              "disappear": 0,
+              "occupancySampleCount": 1,
+              "occupancySum": 1,
+              "occupancySumSquares": 1,
+              "occupancyMax": 1,
+              "occupancyLast": 1,
+              "dwellSampleCount": 0,
+              "dwellSumSeconds": 0,
+              "dwellMaxSeconds": 0,
+              "dwellHistogram": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "presenceSampleCount": 1,
+              "presenceSumSeconds": 10
+            }
+          ],
+          "frameCount": 1
+        },
+        {
+          "target": "people",
+          "granularity": "minutes5",
+          "year": 2026,
+          "month": 3,
+          "day": 8,
+          "hour": 3,
+          "minute": 0,
+          "confidenceSum": 1.87,
+          "confidenceSampleCount": 2,
+          "coveredSeconds": 300,
+          "areas": [
+            {
+              "areaId": 0,
+              "areaName": "Global",
+              "passBy": 3,
+              "stagnant": 1,
+              "entry": 0,
+              "exit": 0,
+              "appear": 3,
+              "disappear": 0,
+              "occupancySampleCount": 1,
+              "occupancySum": 1,
+              "occupancySumSquares": 1,
+              "occupancyMax": 1,
+              "occupancyLast": 1,
+              "dwellSampleCount": 0,
+              "dwellSumSeconds": 0,
+              "dwellMaxSeconds": 0,
+              "dwellHistogram": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "presenceSampleCount": 1,
+              "presenceSumSeconds": 10
+            }
+          ],
+          "frameCount": 1
+        }
+      ]
+    },
+    "expectedHourlyTotals": [
+      {
+        "target": "people",
+        "granularity": "hour",
+        "year": 2026,
+        "month": 3,
+        "day": 8,
+        "hour": 1,
+        "minute": -1,
+        "confidenceSum": 1.87,
+        "confidenceSampleCount": 2,
+        "coveredSeconds": 300,
+        "areas": [
+          {
+            "areaId": 0,
+            "areaName": "Global",
+            "passBy": 1,
+            "stagnant": 1,
+            "entry": 0,
+            "exit": 0,
+            "appear": 1,
+            "disappear": 0,
+            "occupancySampleCount": 1,
+            "occupancySum": 1,
+            "occupancySumSquares": 1,
+            "occupancyMax": 1,
+            "occupancyLast": 1,
+            "dwellSampleCount": 0,
+            "dwellSumSeconds": 0,
+            "dwellMaxSeconds": 0,
+            "dwellHistogram": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "presenceSampleCount": 1,
+            "presenceSumSeconds": 10
+          }
+        ],
+        "frameCount": 1
+      },
+      {
+        "target": "people",
+        "granularity": "hour",
+        "year": 2026,
+        "month": 3,
+        "day": 8,
+        "hour": 3,
+        "minute": -1,
+        "confidenceSum": 1.87,
+        "confidenceSampleCount": 2,
+        "coveredSeconds": 300,
+        "areas": [
+          {
+            "areaId": 0,
+            "areaName": "Global",
+            "passBy": 3,
+            "stagnant": 1,
+            "entry": 0,
+            "exit": 0,
+            "appear": 3,
+            "disappear": 0,
+            "occupancySampleCount": 1,
+            "occupancySum": 1,
+            "occupancySumSquares": 1,
+            "occupancyMax": 1,
+            "occupancyLast": 1,
+            "dwellSampleCount": 0,
+            "dwellSumSeconds": 0,
+            "dwellMaxSeconds": 0,
+            "dwellHistogram": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "presenceSampleCount": 1,
+            "presenceSumSeconds": 10
+          }
+        ],
+        "frameCount": 1
+      }
+    ],
+    "expectedDailyCoverageSeconds": 600,
+    "expectedNominalDaySeconds": 86400
+  }
+}

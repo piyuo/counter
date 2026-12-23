@@ -261,8 +261,7 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
               (_trafficPeriod == core_domain.TrafficPeriod.customDay && DateUtils.isSameDay(_customDate, now));
 
           final items = observations?.items ?? const <core_domain.Observation>[];
-          final total = getDashboardMetricAggregateValue(items, widget.areaId, widget.metric) ?? 0;
-          final totalCoveredSeconds = getDashboardCoveredSeconds(items);
+          final breakdown = getDashboardMetricBreakdown(items, widget.areaId, widget.metric);
 
           return SingleChildScrollView(
             controller: scrollController,
@@ -293,24 +292,21 @@ class _MetricDetailScreenState extends ConsumerState<MetricDetailScreen> {
                       children: [
                         BreakdownRow(
                           label: context.l.observation_screen_total,
-                          value: formatDashboardMetricValue(context, widget.metric, total),
+                          value: formatDashboardMetricValue(context, widget.metric, breakdown.amount),
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                         ),
                         BreakdownRow(
                           label: context.l.observation_screen_observed_time,
-                          value: totalCoveredSeconds > 0 ? formatCompactSeconds(context, totalCoveredSeconds) : '-',
+                          value: breakdown.coveredSeconds > 0
+                              ? formatCompactSeconds(context, breakdown.coveredSeconds)
+                              : '-',
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                         ),
                       ],
                     ),
                   ),
                 if (observations != null && observations.isNotEmpty)
-                  Equation(
-                    amount: total,
-                    coveredSeconds: totalCoveredSeconds,
-                    metric: widget.metric,
-                    detectionType: appState.target,
-                  ),
+                  Equation(breakdown: breakdown, metric: widget.metric, detectionType: appState.target),
               ],
             ),
           );

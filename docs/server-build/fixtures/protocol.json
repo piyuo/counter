@@ -1,0 +1,66 @@
+[
+  {
+    "id": "committed",
+    "status": 200,
+    "body": "{\"v\":1,\"ok\":true,\"data\":null}",
+    "clientOk": true,
+    "clientErrorCode": null,
+    "clientError": null
+  },
+  {
+    "id": "empty-204",
+    "status": 204,
+    "body": "",
+    "clientOk": true,
+    "clientErrorCode": null,
+    "clientError": null
+  },
+  {
+    "id": "unwrapped-error",
+    "status": 200,
+    "body": "{\"ok\":false}",
+    "clientOk": true,
+    "clientErrorCode": null,
+    "clientError": null
+  },
+  {
+    "id": "malformed-version",
+    "status": 200,
+    "body": "{\"v\":\"bad\",\"ok\":false}",
+    "clientOk": true,
+    "clientErrorCode": null,
+    "clientError": null
+  },
+  {
+    "id": "wrapped-error",
+    "status": 200,
+    "body": "{\"v\":1,\"ok\":false,\"data\":null}",
+    "clientOk": false,
+    "clientErrorCode": null,
+    "clientError": null
+  },
+  {
+    "id": "invalid-request",
+    "status": 400,
+    "body": "{\"v\":1,\"ok\":false,\"error\":\"Invalid payload\",\"data\":null}",
+    "clientOk": false,
+    "clientErrorCode": "httpErrorStatus",
+    "clientError": "http_non_success"
+  },
+  {
+    "id": "rate-limited",
+    "status": 429,
+    "body": "{\"v\":1,\"ok\":false,\"data\":null}",
+    "clientOk": false,
+    "clientErrorCode": "httpErrorStatus",
+    "clientError": "http_non_success"
+  },
+  {
+    "id": "storage-unavailable",
+    "status": 503,
+    "body": "{\"v\":1,\"ok\":false,\"data\":null}",
+    "clientOk": false,
+    "clientErrorCode": "httpErrorStatus",
+    "clientError": "http_non_success"
+  }
+]

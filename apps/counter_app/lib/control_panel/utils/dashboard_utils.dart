@@ -11,7 +11,10 @@ bool dashboardMetricUsesHourlyRate(core_domain.DashboardMetric metric) => core_d
 
 double? getDashboardMetricValue(core_domain.Observation observation, int areaId, core_domain.DashboardMetric metric) {
   final activity = observation.areas.where((area) => area.areaId == areaId).firstOrNull;
-  if (activity == null) return null;
+  return activity == null ? null : _getAreaMetricValue(activity, metric);
+}
+
+double? _getAreaMetricValue(core_domain.AreaActivity activity, core_domain.DashboardMetric metric) {
   return switch (metric) {
     core_domain.DashboardMetric.passBy => activity.passBy,
     core_domain.DashboardMetric.stagnant => activity.stagnant,
@@ -30,46 +33,47 @@ double? getDashboardMetricValue(core_domain.Observation observation, int areaId,
   };
 }
 
-double? getDashboardMetricAggregateValue(
+typedef DashboardMetricBreakdown = ({double? amount, int coveredSeconds, ({int sum, int sampleCount})? average});
+
+DashboardMetricBreakdown getDashboardMetricBreakdown(
   Iterable<core_domain.Observation> observations,
   int areaId,
   core_domain.DashboardMetric metric,
 ) {
+  final coveredSeconds = getDashboardCoveredSeconds(observations);
   final activities = [
     for (final observation in observations)
       for (final activity in observation.areas)
         if (activity.areaId == areaId) activity,
   ];
-  if (activities.isEmpty) return null;
-  return switch (metric) {
-    core_domain.DashboardMetric.passBy => activities.fold<double>(0.0, (total, activity) => total + activity.passBy),
-    core_domain.DashboardMetric.stagnant => activities.fold<double>(
-      0.0,
-      (total, activity) => total + activity.stagnant,
+  if (coveredSeconds == 0 || activities.isEmpty) {
+    return (amount: null, coveredSeconds: coveredSeconds, average: null);
+  }
+
+  final average = switch (metric) {
+    core_domain.DashboardMetric.occupancyMean => (
+      sum: activities.fold(0, (sum, activity) => sum + activity.occupancySum),
+      sampleCount: activities.fold(0, (sum, activity) => sum + activity.occupancySampleCount),
     ),
-    core_domain.DashboardMetric.entry => activities.fold<double>(0.0, (total, activity) => total + activity.entry),
-    core_domain.DashboardMetric.exit => activities.fold<double>(0.0, (total, activity) => total + activity.exit),
-    core_domain.DashboardMetric.appear => activities.fold<double>(0.0, (total, activity) => total + activity.appear),
-    core_domain.DashboardMetric.disappear => activities.fold<double>(
-      0.0,
-      (total, activity) => total + activity.disappear,
+    core_domain.DashboardMetric.dwellTimeMean => (
+      sum: activities.fold(0, (sum, activity) => sum + activity.dwellSumSeconds),
+      sampleCount: activities.fold(0, (sum, activity) => sum + activity.dwellSampleCount),
     ),
-    core_domain.DashboardMetric.occupancyMean => _mean(
-      activities.fold(0, (total, activity) => total + activity.occupancySum),
-      activities.fold(0, (total, activity) => total + activity.occupancySampleCount),
-    ),
-    core_domain.DashboardMetric.occupancyMax =>
-      activities
-          .where((activity) => activity.occupancySampleCount > 0)
-          .map((activity) => activity.occupancyMax.toDouble())
-          .fold<double?>(null, (maximum, value) => maximum == null || value > maximum ? value : maximum),
-    core_domain.DashboardMetric.dwellTimeMean => _meanDwellMinutes(activities),
-    core_domain.DashboardMetric.dwellTimeMax =>
-      activities
-          .where((activity) => activity.dwellSampleCount > 0)
-          .map((activity) => activity.dwellMaxSeconds.toDouble() / 60)
-          .fold<double?>(null, (maximum, value) => maximum == null || value > maximum ? value : maximum),
+    _ => null,
   };
+  if (average != null) {
+    return (
+      amount: average.sampleCount == 0 ? null : average.sum / average.sampleCount,
+      coveredSeconds: coveredSeconds,
+      average: average,
+    );
+  }
+
+  final values = activities.map((activity) => _getAreaMetricValue(activity, metric)).nonNulls;
+  final amount = core_domain.isHourlyRate(metric)
+      ? values.fold<double>(0, (sum, value) => sum + value)
+      : values.fold<double?>(null, (maximum, value) => maximum == null || value > maximum ? value : maximum);
+  return (amount: amount, coveredSeconds: coveredSeconds, average: null);
 }
 
 int getDashboardCoveredSeconds(Iterable<core_domain.Observation> observations) =>
@@ -90,14 +94,4 @@ List<DashboardBusinessPeriodGroup> groupDashboardObservationsByBusinessPeriod(
     groups.add(DashboardBusinessPeriodGroup(period: period, observations: periodObservations));
   }
   return groups;
-}
-
-double? _mean(num sum, int count) => count == 0 ? null : sum / count;
-
-double? _meanDwellMinutes(List<core_domain.AreaActivity> activities) {
-  final meanSeconds = _mean(
-    activities.fold(0, (total, activity) => total + activity.dwellSumSeconds),
-    activities.fold(0, (total, activity) => total + activity.dwellSampleCount),
-  );
-  return meanSeconds == null ? null : meanSeconds / 60;
 }
