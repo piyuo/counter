@@ -1,70 +1,33 @@
-// TOC:
-//  - UploadWorker: drains the persistent queue in batches
-//
-// Behaviour:
-//  - Calls configResolver on every run(); returns early when null (no backend).
-//  - Prunes expired items before the upload loop.
-
 import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:core_domain/core_domain.dart';
 import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 
-/// Prune queued payloads older than this many days.
 const int kPayloadRetentionDays = 7;
-
-/// Maximum records bundled into a single upload request.
-/// 1008 ≈ 3.5 days per batch — since we only keep 7 days of data, so two batches would cover the retention period.
 const int kMaxBatchSize = 1008;
-
-/// Current version for the public measurement schema.
 const int kSchemaVersion = 2;
 
-/// Drains the persistent queue by sending batches to the backend.
-///
-/// Each call to [run] loops until either:
-/// - the queue is empty (all payloads uploaded), or
-/// - a network/server error occurs (upload stops for this run).
 class UploadWorker {
   UploadWorker({
     required this.queue,
     required this.transport,
     this.responseWorker = const ResponseWorker(),
-
-    /// Returns the current [UploadConfig], or null when no backend is
-    /// configured (e.g. first-run, unspecified backend).  Run is a no-op when
-    /// null is returned.
     required this._sessionResolver,
   });
 
-  /// Persistent queue of payloads awaiting upload.
   final TelemetryQueue queue;
-
-  /// Delivers encoded JSON bytes to the backend endpoint.
   final TelemetryTransport transport;
-
-  /// Parses the raw [TelemetryResponse] from the backend into a normalised
-  /// result (ok / error code / client-error flag).
   final ResponseWorker responseWorker;
   final Future<UploadSession?> Function() _sessionResolver;
 
-  /// UTC timestamp for the most recent upload attempt (success or failure).
   DateTime? lastUploadTimeUtc;
 
-  /// Outcome of the most recent upload attempt.
-  ///
-  /// - `true`: last attempt succeeded
-  /// - `false`: last attempt failed
-  /// - `null`: no attempt has happened yet
+  /// Null until the worker records an outcome.
   bool? isLastUploadSuccess;
 
-  /// Machine-readable error code from the last failed attempt.
   TelemetryErrorCode? lastErrorCode;
-
-  /// Last human-readable upload error message.
   String? lastError;
-
   String? lastUrl;
 
   /// Groups [items] by integer business date, preserving order within each group.
@@ -123,7 +86,6 @@ class UploadWorker {
   }
 
   Future<bool> _run() async {
-    // check for a configured backend; if none, return early (no-op).
     final session = await _sessionResolver();
     if (session == null) {
       isLastUploadSuccess = false;
@@ -135,7 +97,7 @@ class UploadWorker {
       final batch = await queue.fetchReady(limit: kMaxBatchSize);
       if (batch.isEmpty) break;
 
-      // Split by business date — server requires all payloads in a batch share the same date.
+      // The server accepts only one business date per request.
       final dateGroups = splitByDate(batch);
       for (final group in dateGroups) {
         appkit.logInfo(
@@ -152,7 +114,6 @@ class UploadWorker {
           },
         );
         if (!uploaded) {
-          // no further attempts this run; next run will retry the same batch.
           return false;
         }
       }
@@ -160,12 +121,7 @@ class UploadWorker {
     return true;
   }
 
-  /// Sends [observations] directly to backend in date-homogeneous batches.
-  ///
-  /// This bypasses queue persistence and is intended for user-triggered resend
-  /// flows where payloads are explicitly selected from history.
-  ///
-  /// Returns true when all batches are uploaded successfully.
+  /// Resends selected [observations] from history without modifying the upload queue.
   Future<bool> sendObservationDirect(List<Observation> observations) async {
     if (observations.isEmpty) return true;
 
@@ -253,10 +209,6 @@ class UploadWorker {
     return JsonUtf8Encoder().convert(json);
   }
 
-  /// Records an upload attempt outcome by updating worker status and persisting to database.
-  ///
-  /// This combines updating internal state fields with logging the attempt to the queue,
-  /// ensuring status and persistence are always kept in sync.
   Future<void> recordUploadOutcome({
     required DateTime attemptedAt,
     required bool success,
@@ -265,7 +217,6 @@ class UploadWorker {
     TelemetryErrorCode? errorCode,
     String? error,
   }) async {
-    // Update worker-level status so UI/callers can inspect the most recent outcome.
     lastUploadTimeUtc = attemptedAt;
     isLastUploadSuccess = success;
     lastErrorCode = errorCode;
@@ -278,7 +229,6 @@ class UploadWorker {
       retryCount = latestLogForHour.retryCount + 1;
     }
 
-    // Persist the outcome to the queue for diagnostics/UI history.
     // Store the specific code when the transport supplies only a generic reason.
     final loggedError = switch (error?.trim()) {
       null || '' || 'http_non_success' || 'transport_exception' => errorCode?.name ?? error,
@@ -297,8 +247,7 @@ class UploadWorker {
         ),
       );
     } catch (error) {
-      // it it not critical error, sometime database locked by os, when backup or other operations are happening.
-      // just print the warning and continue
+      // A history write failure does not change the delivery outcome.
       appkit.logWarning('[UploadWorker] appendUploadLog failed: $error');
     }
   }

@@ -1,35 +1,18 @@
-// TOC:
-//  - DriftPayloadQueueRepository — enqueue: inserts with correct fields
-//  - DriftPayloadQueueRepository — enqueue: ignores duplicates and preserves the first row
-//  - DriftPayloadQueueRepository — fetchReady: returns pending items only
-//  - DriftPayloadQueueRepository — fetchReady: respects limit
-//  - DriftPayloadQueueRepository — fetchReady: orders by createdAt ascending
-//  - DriftPayloadQueueRepository — TelemetryQueue helpers: predicate coverage
-//  - DriftPayloadQueueRepository — TelemetryQueue helpers: retention predicates
-//  - DriftPayloadQueueRepository — markUploadedBatch: marks batch as uploaded
-//  - DriftPayloadQueueRepository — pruneExpired: removes old rows by createdAt only
-//  - DriftPayloadQueueRepository — pendingCount: returns correct count
-//  - DriftPayloadQueueRepository — fetchRecent: returns rows created within daysBack
-//  - DriftPayloadQueueRepository — upload logs: append/fetch/prune lifecycle
-
 import 'dart:async';
 import 'dart:io';
 
 import 'package:core_domain/core_domain.dart' as core_domain;
 import 'package:core_runtime/database/app_database.dart';
+import 'package:core_runtime/database/telemetry_queue.dart' show kTelemetryQueueSchemaVersion;
 import 'package:core_runtime/telemetry/drift_telemetry_queue.dart';
 import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:flutter_test/flutter_test.dart';
-
-// ---------------------------------------------------------------------------
-// Test helpers
-// ---------------------------------------------------------------------------
 
 final _timesByKey = <String, int>{};
 var _nextTimeIndex = 0;
 
 int _timeFor(String key) => _timesByKey.putIfAbsent(key, () {
-  final minuteOfDay = _nextTimeIndex++;
+  final minuteOfDay = _nextTimeIndex++ * 5;
   return minuteOfDay ~/ 60 * 100 + minuteOfDay % 60;
 });
 
@@ -55,10 +38,6 @@ core_domain.Observation _observation(
 
 int _id(String key, {core_domain.Target target = core_domain.Target.people}) => _observation(key, target: target).id;
 
-// ---------------------------------------------------------------------------
-// Tests
-// ---------------------------------------------------------------------------
-
 void main() {
   late AppDatabaseFun db;
   late DriftTelemetryQueue repo;
@@ -66,7 +45,7 @@ void main() {
   late String dbPath;
 
   setUp(() async {
-    tempDir = await Directory.systemTemp.createTemp('drift_payload_queue_repository_test_');
+    tempDir = await Directory.systemTemp.createTemp('drift_telemetry_queue_test_');
     dbPath = '${tempDir.path}${Platform.pathSeparator}telemetry_test.db';
     db = await AppDatabase.open(filePath: dbPath);
     repo = DriftTelemetryQueue(db);
@@ -80,11 +59,7 @@ void main() {
     }
   });
 
-  group('DriftPayloadQueueRepository', () {
-    // -----------------------------------------------------------------------
-    // enqueue
-    // -----------------------------------------------------------------------
-
+  group('DriftTelemetryQueue', () {
     test('enqueue inserts a row retrievable by fetchReady', () async {
       await repo.add(_observation('p1'));
       final rows = await repo.fetchReady();
@@ -93,10 +68,19 @@ void main() {
     });
 
     test('enqueue round-trips the payload JSON correctly', () async {
-      final original = _observation('p1');
+      final original = _observation('p1', target: core_domain.Target.vehicle).copyWith(
+        frameCount: 8,
+        coveredSeconds: 15,
+        confidenceSum: 3.75,
+        confidenceSampleCount: 4,
+        weekendOverride: false,
+        areas: const [core_domain.AreaActivity(areaId: 0, areaName: 'Global', passBy: 2)],
+      );
       await repo.add(original);
-      final row = (await repo.fetchReady()).first;
-      expect(row.observation.id, original.id);
+      final row = (await repo.fetchReady()).single;
+      expect(row.observation, original);
+      expect(row.createdAtUtc.isUtc, isTrue);
+      expect(row.uploadedAtUtc, isNull);
     });
 
     test('enqueue keeps same-slot observations for each target', () async {
@@ -137,9 +121,36 @@ void main() {
       expect(rows.single.observation.frameCount, original.frameCount);
     });
 
-    // -----------------------------------------------------------------------
-    // fetchReady
-    // -----------------------------------------------------------------------
+    test('enqueue preserves the original payload and timestamps for a duplicate uploaded observation', () async {
+      final original = _observation('uploaded');
+      await repo.add(original);
+      await repo.markUploadedBatch([original.id]);
+      final before = (await repo.fetchRecent()).single;
+      expect(before.uploadedAtUtc?.isUtc, isTrue);
+
+      await repo.add(original.copyWith(frameCount: 99));
+
+      final after = (await repo.fetchRecent()).single;
+      expect(after.observation, original);
+      expect(after.createdAtUtc, before.createdAtUtc);
+      expect(after.uploadedAtUtc, before.uploadedAtUtc);
+      expect(await repo.fetchReady(), isEmpty);
+    });
+
+    test('fetchReady rejects a stored observation with an unsupported schema version', () async {
+      final observation = _observation('unsupported');
+      await repo.add(observation);
+      final database = db()!;
+      final version = kTelemetryQueueSchemaVersion + 1;
+      await (database.update(
+        database.telemetryQueue,
+      )..where((t) => t.id.equals(observation.id))).write(TelemetryQueueCompanion(schemaVersion: Value(version)));
+
+      await expectLater(
+        repo.fetchReady(),
+        throwsA(isA<FormatException>().having((error) => error.message, 'message', contains('$version'))),
+      );
+    });
 
     test('fetchReady excludes rows that are delivered', () async {
       await repo.add(_observation('pending'));
@@ -159,15 +170,19 @@ void main() {
       expect(rows.length, 3);
     });
 
-    test('fetchReady returns items in createdAt ascending order', () async {
-      // Enqueue with explicit timing by using separate enqueue calls.
-      await repo.add(_observation('first'));
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-      await repo.add(_observation('second'));
+    test('fetchReady sorts oldest first and fetchRecent sorts newest first by enqueue time', () async {
+      final newer = _observation('newer');
+      final older = _observation('older');
+      await repo.add(newer);
+      await repo.add(older);
+      final database = db()!;
+      final yesterday = DateTime.now().toUtc().subtract(const Duration(days: 1));
+      await (database.update(database.telemetryQueue)..where((t) => t.id.equals(older.id))).write(
+        TelemetryQueueCompanion(createdAtMs: Value(yesterday.millisecondsSinceEpoch)),
+      );
 
-      final rows = await repo.fetchReady();
-      expect(rows.first.observation.id, _id('first'));
-      expect(rows.last.observation.id, _id('second'));
+      expect((await repo.fetchReady()).map((row) => row.observation), [older, newer]);
+      expect((await repo.fetchRecent()).map((row) => row.observation), [newer, older]);
     });
 
     test('TelemetryQueue helper predicates match delivered state', () async {
@@ -220,10 +235,6 @@ void main() {
       expect(deliveredAfterRows.map((row) => row.id), isNot(contains(_id('pending'))));
     });
 
-    // -----------------------------------------------------------------------
-    // markUploadedBatch
-    // -----------------------------------------------------------------------
-
     test('markUploadedBatch handles empty list gracefully', () async {
       await repo.markUploadedBatch([]);
       expect(await repo.pendingCount(), 0);
@@ -253,26 +264,28 @@ void main() {
       expect(await repo.pendingCount(), 1);
     });
 
-    // -----------------------------------------------------------------------
-    // pruneExpired
-    // -----------------------------------------------------------------------
+    test('pruneExpired keeps the row at the cutoff and removes the row one millisecond earlier', () async {
+      final old = _observation('old');
+      final atCutoff = _observation('at-cutoff');
+      await repo.add(old);
+      await repo.add(atCutoff);
+      final database = db()!;
+      final cutoff = DateTime.now().toUtc().subtract(const Duration(days: 1));
+      final cutoffMs = cutoff.millisecondsSinceEpoch;
+      await (database.update(
+        database.telemetryQueue,
+      )..where((t) => t.id.equals(old.id))).write(TelemetryQueueCompanion(createdAtMs: Value(cutoffMs - 1)));
+      await (database.update(
+        database.telemetryQueue,
+      )..where((t) => t.id.equals(atCutoff.id))).write(TelemetryQueueCompanion(createdAtMs: Value(cutoffMs)));
 
-    test('pruneExpired removes items created before the cutoff', () async {
-      await repo.add(_observation('old'));
-      await repo.add(_observation('new'));
+      await repo.pruneExpired(cutoff);
 
-      // Mark 'old' as created far in the past by checking it is in the queue,
-      // then prune with a cutoff that is after the 'old' item but we can only
-      // test this by relying on insertion timestamps being close to now.
-      // Instead: prune everything up to 1 ms in the future to remove all.
-      await repo.pruneExpired(DateTime.now().toUtc().add(const Duration(milliseconds: 1)));
-
-      expect(await repo.pendingCount(), 0);
+      expect((await repo.fetchReady()).map((row) => row.observation), [atCutoff]);
     });
 
     test('pruneExpired keeps items created after the cutoff', () async {
       await repo.add(_observation('p1'));
-      // Cutoff in the distant past — nothing should be removed.
       await repo.pruneExpired(DateTime.utc(2000));
       expect(await repo.pendingCount(), 1);
     });
@@ -296,10 +309,6 @@ void main() {
       expect(available.any((r) => r.observation.id == _id('old-delivered')), isFalse);
       expect(await repo.pendingCount(), 0);
     });
-
-    // -----------------------------------------------------------------------
-    // pendingCount
-    // -----------------------------------------------------------------------
 
     test('pendingCount returns 0 for an empty queue', () async {
       expect(await repo.pendingCount(), 0);
@@ -367,6 +376,7 @@ void main() {
           attemptedAtUtc: now,
           success: false,
           payloadSizeKb: 42,
+          payloadCount: 8,
           error: 'transport_exception',
         ),
       );
@@ -377,6 +387,9 @@ void main() {
       expect(logs.first.id, greaterThan(logs.last.id));
       expect(logs.first.success, isFalse);
       expect(logs.first.error, 'transport_exception');
+      expect(logs.first.payloadCount, 8);
+      expect(logs.first.payloadSizeKb, 42);
+      expect((await repo.fetchRecentUploadLogs(limit: 1)).single.id, logs.first.id);
     });
 
     test('watchLatestUploadLog emits existing history and newer attempts until pruned', () async {
@@ -487,6 +500,7 @@ void main() {
         attemptedAtUtc: attempt,
         success: false,
         payloadSizeKb: 12,
+        payloadCount: 6,
         retryCount: 1,
         error: 'transport_exception',
       );
@@ -496,7 +510,11 @@ void main() {
 
       expect(fetched, isNotNull);
       expect(fetched!.id, log.id);
+      expect(fetched.attemptedAtUtc, attempt);
+      expect(fetched.attemptedAtUtc.isUtc, isTrue);
       expect(fetched.success, isFalse);
+      expect(fetched.payloadSizeKb, 12);
+      expect(fetched.payloadCount, 6);
       expect(fetched.retryCount, 1);
       expect(fetched.error, 'transport_exception');
     });
@@ -580,6 +598,65 @@ void main() {
 
       expect(await repo.fetchRecentUploadLogs(), isEmpty);
       expect(await repo.pendingCount(), 1);
+    });
+
+    test('operations return empty results or leave stored data untouched while the database is unavailable', () async {
+      final now = DateTime.now().toUtc();
+      final observation = _observation('pending');
+      final log = core_domain.UploadLog(
+        id: core_domain.UploadLog.generateIdFromUtcTime(now, success: true),
+        attemptedAtUtc: now,
+        success: true,
+        payloadSizeKb: 1,
+      );
+      await repo.add(observation);
+      await repo.appendUploadLog(log);
+      final unavailable = DriftTelemetryQueue(() => null);
+
+      expect(await unavailable.fetchReady(), isEmpty);
+      expect(await unavailable.fetchRecent(), isEmpty);
+      expect(await unavailable.pendingCount(), 0);
+      expect(await unavailable.fetchRecentUploadLogs(), isEmpty);
+      expect(await unavailable.fetchUploadLogById(log.id), isNull);
+      expect(await unavailable.watchLatestUploadLog().toList(), [null]);
+
+      await unavailable.add(_observation('ignored'));
+      await unavailable.markUploadedBatch([observation.id]);
+      await unavailable.pruneExpired(now.add(const Duration(days: 1)));
+      await unavailable.appendUploadLog(
+        core_domain.UploadLog(id: log.id, attemptedAtUtc: now, success: true, payloadSizeKb: 10),
+      );
+      await unavailable.pruneUploadLogs(now.add(const Duration(days: 1)));
+      await unavailable.deleteAllUploadLogs();
+      await unavailable.reset();
+
+      expect((await repo.fetchReady()).map((row) => row.observation), [observation]);
+      expect((await repo.fetchUploadLogById(log.id))?.payloadSizeKb, 1);
+    });
+
+    test('reset clears observations and logs and allows the same queue to accept new data', () async {
+      final uploaded = _observation('uploaded');
+      final pending = _observation('pending');
+      final attempt = DateTime.now().toUtc();
+      final log = core_domain.UploadLog(
+        id: core_domain.UploadLog.generateIdFromUtcTime(attempt, success: true),
+        attemptedAtUtc: attempt,
+        success: true,
+        payloadSizeKb: 1,
+      );
+      await repo.add(uploaded);
+      await repo.markUploadedBatch([uploaded.id]);
+      await repo.add(pending);
+      await repo.appendUploadLog(log);
+
+      await repo.reset();
+
+      expect(await repo.fetchRecent(), isEmpty);
+      expect(await repo.fetchUploadLogById(log.id), isNull);
+      await repo.add(uploaded);
+      await repo.appendUploadLog(log);
+      expect((await repo.fetchReady()).map((row) => row.observation), [uploaded]);
+      expect((await repo.fetchRecentUploadLogs()).single.id, log.id);
     });
   });
 }
