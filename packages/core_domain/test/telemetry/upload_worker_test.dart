@@ -208,6 +208,17 @@ Map<String, dynamic> _decodeBody(List<int> body) {
   return jsonDecode(utf8.decode(body)) as Map<String, dynamic>;
 }
 
+Observation _labeledObservation(String label, {int date = 20260101, int time = 0, Target target = Target.people}) =>
+    _observation(
+      date: date,
+      time: time,
+      target: target,
+      areas: [
+        const AreaActivity(areaId: 0, areaName: 'Global'),
+        AreaActivity(areaId: 1, areaName: label),
+      ],
+    );
+
 void main() {
   group('UploadWorker.splitByDate', () {
     final worker = _worker(_StubQueue(), _StubTransport());
@@ -821,6 +832,112 @@ void main() {
         expect(worker.lastError!.isNotEmpty, true);
         expect(worker.lastErrorCode, TelemetryErrorCode.unknownError);
       });
+    });
+  });
+
+  group('custom server byte limit', () {
+    test('manual resend counts exact UTF-8 bytes, JSON escapes and business metadata', () async {
+      const server = DataServer.businessCustom(
+        url: 'https://example.com/api',
+        projectId: '店"\\',
+        projectName: 'Sample',
+        assignedId: '観測',
+        assignedName: 'Counter',
+      );
+      const label = '入口🚶"\n';
+      final queue = _StubQueue();
+      final transport = _StubTransport();
+      final worker = _worker(queue, transport, config: _config(dataServer: server));
+      final first = _labeledObservation(label);
+      final second = _labeledObservation(label, time: 5, target: Target.vehicle);
+      await queue.add(first);
+      await queue.add(second);
+
+      expect(await worker.sendObservationDirect([first, second]), isTrue);
+      final padding = kCustomUploadMaxBytes - transport.receivedBodies.single.length;
+      final exact = _labeledObservation(label + 'x' * padding, time: 5, target: Target.vehicle);
+      expect(await worker.sendObservationDirect([first, exact]), isTrue);
+      expect(transport.receivedBodies.last.length, kCustomUploadMaxBytes);
+      expect(_decodeBody(transport.receivedBodies.last)['projectId'], getProjectIdFromDataServer(server));
+      expect(_decodeBody(transport.receivedBodies.last)['assignId'], getAssignedIdFromDataServer(server));
+
+      final over = _labeledObservation(label + 'x' * (padding + 1), time: 5, target: Target.vehicle);
+      expect(await worker.sendObservationDirect([first, over]), isTrue);
+      final split = transport.receivedBodies.skip(2).toList();
+      expect(split, hasLength(2));
+      expect(split.every((body) => body.length <= kCustomUploadMaxBytes), isTrue);
+      expect(split.expand((body) => _decodeBody(body)['observations'] as List), jsonDecode(jsonEncode([first, over])));
+      expect(await queue.pendingCount(), 2);
+      expect(queue._successfulIds, isEmpty);
+    });
+
+    test('acknowledges only the successful chunk and retries the failed chunk before later dates', () async {
+      final label = '界' * (kCustomUploadMaxBytes ~/ 6);
+      final first = _labeledObservation(label);
+      final second = _labeledObservation(label, time: 5, target: Target.vehicle);
+      final later = _observation(date: 20260102);
+      final queue = _StubQueue();
+      for (final row in [first, second, later]) {
+        await queue.add(row);
+      }
+      final transport = _StubTransport()
+        ..failOnCallNumber = 2
+        ..errorCode = TelemetryErrorCode.connectionTimeout;
+      final worker = _worker(queue, transport);
+
+      expect(await worker.run(), isFalse);
+      expect(queue._successfulIds, {first.id});
+      expect((await queue.fetchRecent()).map((item) => item.observation), [second, later]);
+      expect(transport.callCount, 2);
+      expect(worker.lastErrorCode, TelemetryErrorCode.connectionTimeout);
+
+      expect(await worker.run(), isTrue);
+      expect(queue._successfulIds, {first.id, second.id, later.id});
+      expect(await queue.pendingCount(), 0);
+      expect(transport.receivedBodies.every((body) => body.length <= kCustomUploadMaxBytes), isTrue);
+      expect(
+        transport.receivedBodies.map((body) => (_decodeBody(body)['observations'] as List).single),
+        jsonDecode(jsonEncode([first, second, second, later])),
+      );
+    });
+
+    test('reports an oversized singleton after the accepted prefix and leaves later rows pending', () async {
+      final prior = _observation();
+      final oversized = _labeledObservation('界' * (kCustomUploadMaxBytes ~/ 3), time: 5);
+      final later = _observation(date: 20260102);
+      final queue = _StubQueue();
+      for (final row in [prior, oversized, later]) {
+        await queue.add(row);
+      }
+      final transport = _StubTransport();
+      final worker = _worker(queue, transport);
+
+      expect(await worker.run(), isFalse);
+      expect(transport.callCount, 1);
+      expect(queue._successfulIds, {prior.id});
+      expect((await queue.fetchRecent()).map((item) => item.observation), [oversized, later]);
+      expect(worker.lastError, kUploadTooLargeError);
+      final logs = await queue.fetchRecentUploadLogs();
+      expect(logs.singleWhere((log) => !log.success).error, kUploadTooLargeError);
+
+      expect(await worker.sendObservationDirect([oversized, later]), isFalse);
+      expect(transport.callCount, 1);
+      expect(queue._successfulIds, {prior.id});
+      expect(await queue.pendingCount(), 2);
+      expect(worker.lastError, kUploadTooLargeError);
+    });
+
+    test('keeps the existing hosted request policy', () async {
+      final observation = _labeledObservation('x' * kCustomUploadMaxBytes);
+      final transport = _StubTransport();
+      final worker = _worker(
+        _StubQueue(),
+        transport,
+        config: _config(dataServer: const DataServer.personalPiyuo(url: 'https://example.com/api')),
+      );
+
+      expect(await worker.sendObservationDirect([observation]), isTrue);
+      expect(transport.receivedBodies.single.length, greaterThan(kCustomUploadMaxBytes));
     });
   });
 

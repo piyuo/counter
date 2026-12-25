@@ -28,7 +28,10 @@ Future<bool> resendQueuedObservations({
 
     if (!success) {
       final errorCode = telemetryService.lastErrorCode ?? core_domain.TelemetryErrorCode.transportException;
-      appkit.showMessage(message: errorCode.localizedMessage(context), title: telemetryService.url);
+      final message = telemetryService.lastError == core_domain.kUploadTooLargeError
+          ? core_domain.kUploadTooLargeError
+          : errorCode.localizedMessage(context);
+      appkit.showMessage(message: message, title: telemetryService.url);
       return false;
     }
 

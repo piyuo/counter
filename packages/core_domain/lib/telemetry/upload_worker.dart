@@ -6,6 +6,8 @@ import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
 
 const int kPayloadRetentionDays = 7;
 const int kMaxBatchSize = 1008;
+const int kCustomUploadMaxBytes = 2 * 1024 * 1024;
+const String kUploadTooLargeError = 'An observation exceeds the 2 MiB upload limit.';
 const int kSchemaVersion = 2;
 
 class UploadWorker {
@@ -106,12 +108,12 @@ class UploadWorker {
         lastError = null;
         lastErrorCode = null;
         lastUrl = null;
-        final uploaded = await deliverBatch(
+        final uploaded = await _deliverDateGroup(
           session: session,
-          observations: group.map((p) => p.observation).toList(growable: false),
-          onSuccess: () async {
-            await queue.markUploadedBatch(group.map((item) => item.observation.id).toList(growable: false));
-          },
+          observations: group.map((item) => item.observation).toList(growable: false),
+          onSuccess: (start, end) => queue.markUploadedBatch(
+            group.getRange(start, end).map((item) => item.observation.id).toList(growable: false),
+          ),
         );
         if (!uploaded) {
           return false;
@@ -136,15 +138,49 @@ class UploadWorker {
 
     final dateGroups = _groupByDate(observations, (observation) => observation.dateKey);
     for (final group in dateGroups) {
-      for (var cursor = 0; cursor < group.length; cursor += kMaxBatchSize) {
-        final end = math.min(cursor + kMaxBatchSize, group.length);
-        final chunk = group.sublist(cursor, end);
-        final uploaded = await deliverBatch(session: session, observations: chunk);
-        if (!uploaded) return false;
-      }
+      if (!await _deliverDateGroup(session: session, observations: group)) return false;
     }
 
     return true;
+  }
+
+  Future<bool> _deliverDateGroup({
+    required UploadSession session,
+    required List<Observation> observations,
+    Future<void> Function(int start, int end)? onSuccess,
+  }) async {
+    final envelopeBytes = _usesCustomServer(session) ? _encodeBatch(const [], session).length : null;
+    var start = 0;
+    while (start < observations.length) {
+      final end = _chunkEnd(observations, start, envelopeBytes);
+      final uploaded = await deliverBatch(
+        session: session,
+        observations: observations.sublist(start, end),
+        onSuccess: onSuccess == null ? null : () => onSuccess(start, end),
+      );
+      if (!uploaded) return false;
+      start = end;
+    }
+    return true;
+  }
+
+  bool _usesCustomServer(UploadSession session) =>
+      session.dataServer is PersonalCustomServer || session.dataServer is BusinessCustomServer;
+
+  int _chunkEnd(List<Observation> observations, int start, int? envelopeBytes) {
+    final limit = math.min(start + kMaxBatchSize, observations.length);
+    if (envelopeBytes == null) return limit;
+
+    var bytes = envelopeBytes;
+    for (var index = start; index < limit; index++) {
+      // The empty envelope already includes the brackets. Add each encoded row and separator.
+      bytes += _encoder.convert(observations[index].toJson()).length + (index == start ? 0 : 1);
+      if (bytes > kCustomUploadMaxBytes) {
+        // Route an oversized singleton through the normal failure reporting path.
+        return index == start ? start + 1 : index;
+      }
+    }
+    return limit;
   }
 
   Future<bool> deliverBatch({
@@ -168,6 +204,17 @@ class UploadWorker {
     }
     final body = _encodeBatch(observations, session);
     final sizeKb = (body.length / 1024).round();
+    if (_usesCustomServer(session) && body.length > kCustomUploadMaxBytes) {
+      await recordUploadOutcome(
+        success: false,
+        attemptedAt: DateTime.now().toUtc(),
+        payloadSizeKb: sizeKb,
+        payloadCount: observations.length,
+        errorCode: TelemetryErrorCode.httpErrorStatus,
+        error: kUploadTooLargeError,
+      );
+      return false;
+    }
     final response = await transport.send(
       url: lastUrl!,
       bearerToken: session.bearerToken,
@@ -198,6 +245,8 @@ class UploadWorker {
     return true;
   }
 
+  static final _encoder = JsonUtf8Encoder();
+
   List<int> _encodeBatch(List<Observation> observations, UploadSession session) {
     final json = {
       'schema': kSchemaVersion,
@@ -206,7 +255,7 @@ class UploadWorker {
       'assignId': ?getAssignedIdFromDataServer(session.dataServer),
       'observations': observations.map((observation) => observation.toJson()).toList(growable: false),
     };
-    return JsonUtf8Encoder().convert(json);
+    return _encoder.convert(json);
   }
 
   Future<void> recordUploadOutcome({
