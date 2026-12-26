@@ -119,6 +119,36 @@ void main() {
     });
   });
 
+  test('caps labels before persisting an area rename without splitting a character', () {
+    run((async) {
+      final label = '界' * (core_domain.InterestArea.maxNameLength - 1);
+      edit();
+      notifier.updateSelectedAreaName('${label}e\u0301');
+
+      expect(notifier.finishEditing().first.name, label);
+      expect(writes.single.first.name, label);
+    });
+  });
+
+  test('caps labels when loading, replacing, or adding configured areas', () {
+    run((async) {
+      final label = '🚶' * (core_domain.InterestArea.maxNameLength ~/ 2);
+      final longEntry = _entry.copyWith(name: '${label}x');
+      notifier.stop();
+      notifier.start([longEntry], onPersist: writes.add);
+      expect(state().areas.single.name, label);
+      expect(writes, isEmpty);
+
+      notifier.setAreas([longEntry]);
+      expect(state().areas.single.name, label);
+
+      notifier.addArea(_exit.copyWith(name: '${label}y'));
+      expect(state().areas.last.name, label);
+      notifier.flushPersist();
+      expect(writes.single.map((area) => area.name), [label, label]);
+    });
+  });
+
   test('replacing or clearing areas cancels pending edits', () {
     run((async) {
       edit();

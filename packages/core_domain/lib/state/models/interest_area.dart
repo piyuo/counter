@@ -32,6 +32,21 @@ abstract class InterestArea with _$InterestArea {
 
   factory InterestArea.fromJson(Map<String, dynamic> json) => _$InterestAreaFromJson(json);
 
+  /// Maximum label length in UTF-16 code units, which also bounds its JSON size.
+  static const int maxNameLength = 64;
+
+  /// Shortens a label at a complete character boundary.
+  static String limitNameLength(String name) {
+    if (name.length <= maxNameLength) return name;
+
+    var end = 0;
+    for (final character in name.characters) {
+      if (end + character.length > maxNameLength) break;
+      end += character.length;
+    }
+    return name.substring(0, end);
+  }
+
   static int _nextId = 1;
 
   static int get nextId => _nextId++;
