@@ -4,6 +4,8 @@
 // needs the Future.microtask dispose workarounds. Losing focus (tapping
 // elsewhere) or submitting commits exactly once.
 
+import 'package:core_domain/core_domain.dart' as core_domain;
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 class InlineLabelEditor extends StatefulWidget {
@@ -20,7 +22,9 @@ class InlineLabelEditor extends StatefulWidget {
 }
 
 class _InlineLabelEditorState extends State<InlineLabelEditor> {
-  late final TextEditingController _controller = TextEditingController(text: widget.initialText);
+  late final TextEditingController _controller = TextEditingController(
+    text: core_domain.InterestArea.limitNameLength(widget.initialText),
+  );
   late final FocusNode _focusNode = FocusNode()..addListener(_onFocusChange);
   bool _committed = false;
 
@@ -43,7 +47,7 @@ class _InlineLabelEditorState extends State<InlineLabelEditor> {
     _committed = true;
     // The parent removes this widget in response, so disposal happens on the
     // next build, never inside the FocusNode's own notifyListeners.
-    widget.onCommit(_controller.text.trim());
+    widget.onCommit(core_domain.InterestArea.limitNameLength(_controller.text.trim()));
   }
 
   @override
@@ -60,6 +64,20 @@ class _InlineLabelEditorState extends State<InlineLabelEditor> {
           autofocus: true,
           textAlign: TextAlign.center,
           textInputAction: TextInputAction.done,
+          inputFormatters: [
+            TextInputFormatter.withFunction((_, value) {
+              if (value.isComposingRangeValid && !value.composing.isCollapsed) return value;
+              final text = core_domain.InterestArea.limitNameLength(value.text);
+              if (text == value.text) return value;
+              return TextEditingValue(
+                text: text,
+                selection: value.selection.copyWith(
+                  baseOffset: value.selection.baseOffset.clamp(0, text.length),
+                  extentOffset: value.selection.extentOffset.clamp(0, text.length),
+                ),
+              );
+            }),
+          ],
           onSubmitted: (_) => _commit(),
           style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
           decoration: const InputDecoration(border: InputBorder.none, isDense: true, contentPadding: EdgeInsets.zero),

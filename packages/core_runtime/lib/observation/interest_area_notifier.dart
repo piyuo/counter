@@ -49,7 +49,7 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     _onPersist = onPersist;
     core_domain.InterestArea.resetNextId();
     state = const core_domain.InterestAreaState.initial();
-    state = state.copyWith(areas: areas);
+    state = state.copyWith(areas: areas.map(_limitAreaName).toList());
     _keepAliveLink = ref.keepAlive();
   }
 
@@ -117,11 +117,7 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     _persistTimer?.cancel();
     _persistTimer = null;
     _pendingPersist = null;
-    state = state.copyWith(
-      areas: List<core_domain.InterestArea>.from(areas),
-      selectedAreaId: null,
-      selectedPointIndex: null,
-    );
+    state = state.copyWith(areas: areas.map(_limitAreaName).toList(), selectedAreaId: null, selectedPointIndex: null);
   }
 
   /// Clears the areas and discards pending writes.
@@ -170,7 +166,9 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
       return;
     }
     final color = area.color == const Color(0x00000000) ? _nextAreaColorForIndex(area.id) : area.color;
-    final normalized = area.copyWith(savedColor: color.toARGB32(), points: _randomizeAreaPoints(area.points));
+    final normalized = _limitAreaName(
+      area.copyWith(savedColor: color.toARGB32(), points: _randomizeAreaPoints(area.points)),
+    );
     state = state.copyWith(areas: [...state.areas, normalized], selectedPointIndex: null);
     _schedulePersist();
   }
@@ -266,8 +264,13 @@ class InterestAreaNotifier extends _$InterestAreaNotifier implements InterestAre
     final index = state.areas.indexWhere((area) => area.id == areaId);
     if (index == -1) return;
     final area = state.areas[index];
-    final updated = area.copyWith(name: newName);
+    final updated = area.copyWith(name: core_domain.InterestArea.limitNameLength(newName));
     _replaceArea(updated);
+  }
+
+  core_domain.InterestArea _limitAreaName(core_domain.InterestArea area) {
+    final name = core_domain.InterestArea.limitNameLength(area.name);
+    return name == area.name ? area : area.copyWith(name: name);
   }
 
   void removeArea(int areaId) {
