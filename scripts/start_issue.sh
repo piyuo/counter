@@ -1,125 +1,150 @@
 #!/bin/bash
-# scripts/start_issue.sh
-# version 1.0.1
-# This script uses GitHub CLI to create and check out a branch linked to an issue.
-# Usage: ./start_issue.sh <issue-number>
+# Usage: start_issue.sh <issue-number> [worktree-path]
+set -euo pipefail
+source "$(dirname -- "${BASH_SOURCE[0]}")/review-worktree.sh"
 
-set -e
-
-RED='\033[0;31m'
-GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
-NC='\033[0m' # No Color
-
-if [ -z "$1" ]; then
-    echo -e "${RED}❌ Error: Issue number is required.${NC}"
-    echo "Usage: $0 <issue-number>"
-    exit 1
-fi
-
-ISSUE="$1"
-
-# Ensure user is logged in to GitHub CLI
-if ! gh auth status &>/dev/null; then
-    echo -e "${RED}❌ Error: You are not logged in to GitHub CLI. Run 'gh auth login' first.${NC}"
-    exit 1
-fi
-
-# Check that issue exists
-if ! gh issue view "$ISSUE" &>/dev/null; then
-    echo -e "${RED}❌ Error: Issue #$ISSUE not found.${NC}"
-    exit 1
-fi
-
-# Check for uncommitted changes before switching branches
-echo "🔍 Checking for uncommitted changes..."
-if ! git diff-index --quiet HEAD --; then
-    echo -e "${RED}❌ Error: You have uncommitted changes. Please commit or stash them before proceeding.${NC}"
-    git status -s
-    exit 1
-fi
-echo -e "${GREEN}✅ No uncommitted changes found.${NC}"
-
-# Pull the latest changes from the remote main branch
-CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
-if [ "$CURRENT_BRANCH" != "main" ]; then
-    echo "🔄 Switching to main branch and pulling latest changes..."
-    git checkout main
-fi
-git pull origin main
-
-# Use GitHub CLI to create and link the branch
-echo -e "🚀 Creating a branch for issue #$ISSUE using 'gh issue develop'..."
-gh issue develop "$ISSUE" --checkout --base main
-
-# Print branch creation status
-NEW_BRANCH=$(git rev-parse --abbrev-ref HEAD)
-echo -e "${GREEN}✅ Branch '$NEW_BRANCH' created and linked to issue #$ISSUE.${NC}"
-
-# Get current GitHub username
-CURRENT_USER=$(gh api user --jq '.login' 2>/dev/null)
-if [ -z "$CURRENT_USER" ]; then
-    echo -e "${YELLOW}⚠️ Warning: Could not determine current GitHub username.${NC}"
-else
-    echo "👤 Current user: $CURRENT_USER"
-    # Assign current user to the issue
-    echo "📝 Assigning issue #$ISSUE to $CURRENT_USER..."
-    if gh issue edit "$ISSUE" --add-assignee "$CURRENT_USER" 2>/dev/null; then
-        echo -e "${GREEN}✅ Successfully assigned issue #$ISSUE to $CURRENT_USER.${NC}"
-    else
-        echo -e "${YELLOW}⚠️ Warning: Could not assign issue to $CURRENT_USER. You may not have permission or already be assigned.${NC}"
-    fi
-fi
-
-# Remove "needs-triage" label if it exists
-echo "🏷️ Checking for 'needs-triage' label..."
-CURRENT_LABELS=$(gh issue view "$ISSUE" --json labels --jq '.labels[].name' 2>/dev/null)
-if echo "$CURRENT_LABELS" | grep -q "needs-triage"; then
-    echo "🗑️ Removing 'needs-triage' label from issue #$ISSUE..."
-    if gh issue edit "$ISSUE" --remove-label "needs-triage" 2>/dev/null; then
-        echo -e "${GREEN}✅ Successfully removed 'needs-triage' label.${NC}"
-    else
-        echo -e "${YELLOW}⚠️ Warning: Could not remove 'needs-triage' label. You may not have permission.${NC}"
-    fi
-else
-    echo -e "${GREEN}✅ No 'needs-triage' label found on issue #$ISSUE.${NC}"
-fi
-
-# Call cleanup script to remove old branches (cross-platform path handling)
-if [[ -n "${BASH_SOURCE[0]}" ]]; then
-  SCRIPT_PATH="${BASH_SOURCE[0]}"
-else
-  SCRIPT_PATH="$0"
-fi
-
-# More robust cross-platform path resolution
-SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd -W 2>/dev/null || pwd)"
-# Alternative approach: use realpath if available, fallback to readlink/dirname
-# SCRIPT_DIR="$(dirname "$(realpath "${SCRIPT_PATH}" 2>/dev/null || readlink -f "${SCRIPT_PATH}" 2>/dev/null || echo "${SCRIPT_PATH}")")"
-
-CLEANUP_SCRIPT="$SCRIPT_DIR/cleanup_branches.sh"
-
-if [ -f "$CLEANUP_SCRIPT" ]; then
-    if [ -x "$CLEANUP_SCRIPT" ]; then
-        echo -e "🧹 Running branch cleanup script..."
-        if bash "$CLEANUP_SCRIPT"; then
-            echo -e "${GREEN}✅ Branch cleanup completed successfully.${NC}"
+find_issue_branch() {
+    local issue="$1"
+    local project=${repo#github.com/}
+    gh api graphql --hostname github.com -f owner="${project%/*}" \
+        -f name="${project#*/}" -F issue="$issue" -f query='
+        query($owner: String!, $name: String!, $issue: Int!) {
+          repository(owner: $owner, name: $name) {
+            nameWithOwner
+            issue(number: $issue) {
+              state
+              linkedBranches(first: 50) {
+                nodes { ref { name repository { nameWithOwner } } }
+                pageInfo { hasNextPage }
+              }
+              closedByPullRequestsReferences(first: 50, includeClosedPrs: false) {
+                nodes { headRefName isCrossRepository state baseRefName }
+                pageInfo { hasNextPage }
+              }
+            }
+          }
+        }' --jq '
+        .data.repository as $repo |
+        $repo.issue as $issue |
+        [$issue.linkedBranches.nodes[]? | .ref | select(. != null)] as $refs |
+        [$issue.closedByPullRequestsReferences.nodes[]? | select(.state == "OPEN")] as $prs |
+        if $issue.state != "OPEN" then
+          error("Issue must exist and be open.")
+        elif $issue.linkedBranches.pageInfo.hasNextPage or $issue.closedByPullRequestsReferences.pageInfo.hasNextPage then
+          error("Too many linked branches or PRs. Identify the issue branch before continuing.")
+        elif any($refs[]; .repository.nameWithOwner != $repo.nameWithOwner) or
+             any($prs[]; .isCrossRepository or .baseRefName != "main") then
+          error("A linked branch or open PR uses a fork or another base. Identify the issue branch before continuing.")
         else
-            echo -e "${YELLOW}⚠️ Warning: Branch cleanup script executed but returned an error.${NC}"
+          ([$refs[].name] + [$prs[].headRefName] | unique) as $branches |
+          if ($branches | length) > 1 then
+            error("Issue has multiple candidate branches: " + ($branches | join(", ")))
+          else
+            $branches[]
+          end
+        end'
+}
+
+# Stops if the maintainer's (main) worktree is already on the issue branch.
+# Without a resolved branch, any "<issue>-*" branch counts.
+check_maintainer_checkout() {
+    local issue="$1" branch="$2" primary current
+    IFS= read -r -d '' primary < <(git worktree list --porcelain -z) || return 1
+    primary=${primary#worktree }
+    current=$(git -C "$primary" symbolic-ref --quiet HEAD || true)
+    current=${current#refs/heads/}
+    if [[ -n "$branch" ]]; then
+        [[ "$current" == "$branch" ]] || return 0
+    else
+        [[ "$current" == "$issue"-* ]] || return 0
+    fi
+    printf "Issue branch %s is checked out in the maintainer's checkout. Work there: %s\n" \
+        "$current" "$primary" >&2
+    return 1
+}
+
+main() {
+    local issue="${1:-}"
+    if [[ ! "$issue" =~ ^[1-9][0-9]*$ || $# -gt 2 ]]; then
+        echo 'Usage: start_issue.sh <issue-number> [worktree-path]' >&2
+        return 1
+    fi
+
+    local branch repo
+    repo=$(origin_repository)
+    branch=$(find_issue_branch "$issue")
+    # Must run before any fetch or GitHub edit.
+    check_maintainer_checkout "$issue" "$branch"
+    if [[ -z "$branch" ]]; then
+        local title slug
+        title=$(gh issue view "$issue" --repo "$repo" --json title --jq '.title')
+        title=${title%" #$issue"}
+        slug=$(printf '%s\n' "$title" |
+            LC_ALL=C tr '[:upper:]' '[:lower:]' |
+            LC_ALL=C sed -E 's/[^a-z0-9]+/-/g; s/^-//; s/-$//')
+        if [[ -z "$slug" ]]; then
+            printf 'Could not derive a branch name from the title of issue #%s.\n' "$issue" >&2
+            return 1
         fi
-    else
-        echo -e "${YELLOW}⚠️ Warning: cleanup_branches.sh found but not executable. Making it executable...${NC}"
-        chmod +x "$CLEANUP_SCRIPT"
-        echo -e "🧹 Running branch cleanup script..."
-        if bash "$CLEANUP_SCRIPT"; then
-            echo -e "${GREEN}✅ Branch cleanup completed successfully.${NC}"
-        else
-            echo -e "${YELLOW}⚠️ Warning: Branch cleanup script executed but returned an error.${NC}"
+        gh issue develop "$issue" --repo "$repo" --base main --name "$issue-$slug" >/dev/null
+        branch=$(find_issue_branch "$issue")
+        if [[ -z "$branch" ]]; then
+            printf 'Could not find the new branch for issue #%s.\n' "$issue" >&2
+            return 1
         fi
     fi
-else
-    echo -e "${YELLOW}⚠️ Info: cleanup_branches.sh not found. Skipping branch cleanup.${NC}"
-    echo -e "${YELLOW}💡 Tip: Create a cleanup_branches.sh script in the same directory to automatically clean up old branches.${NC}"
-fi
+    git check-ref-format "refs/heads/$branch"
+    git fetch origin "+refs/heads/$branch:refs/remotes/origin/$branch"
 
-echo -e "${GREEN}🎉 Issue #$ISSUE is ready for development!${NC}"
+    local root='' path='' worktree='' field
+    while IFS= read -r -d '' field; do
+        case "$field" in
+            'worktree '*)
+                path="${field#worktree }"
+                root="${root:-$path}"
+                ;;
+            "branch refs/heads/$branch")
+                worktree="$path"
+                ;;
+        esac
+    done < <(git worktree list --porcelain -z)
+    [[ -n "$root" ]] || return 1
+
+    if [[ -n "$worktree" ]]; then
+        if [[ $# == 2 && ! "$2" -ef "$worktree" ]]; then
+            printf 'Issue branch already has a worktree: %s\n' "$worktree" >&2
+            return 1
+        fi
+        if [[ ! -d "$worktree" ]] ||
+           [[ "$(git -C "$worktree" symbolic-ref --quiet HEAD)" != "refs/heads/$branch" ]]; then
+            printf 'The existing worktree is unavailable: %s\n' "$worktree" >&2
+            return 1
+        fi
+    else
+        worktree="${2:-${root}-issue-$issue}"
+        if git show-ref --verify --quiet "refs/heads/$branch"; then
+            git worktree add -- "$worktree" "$branch"
+        else
+            git worktree add --track -b "$branch" -- "$worktree" "origin/$branch"
+        fi
+    fi
+
+    worktree=$(cd -- "$worktree" && pwd -P)
+
+    gh issue edit "$issue" --repo "$repo" --add-assignee @me >/dev/null ||
+        printf 'Warning: could not assign issue #%s.\n' "$issue" >&2
+
+    local labels
+    if labels=$(gh issue view "$issue" --repo "$repo" --json labels --jq '.labels[].name'); then
+        if grep -qx 'needs-triage' <<< "$labels"; then
+            gh issue edit "$issue" --repo "$repo" --remove-label needs-triage >/dev/null ||
+                printf 'Warning: could not remove needs-triage from issue #%s.\n' "$issue" >&2
+        fi
+    else
+        printf 'Warning: could not check labels for issue #%s.\n' "$issue" >&2
+    fi
+
+    printf 'Branch: %s\nWorktree: %s\n' "$branch" "$worktree"
+}
+
+main "$@"

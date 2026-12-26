@@ -31,7 +31,7 @@ Always use the script:
 ./scripts/start_issue.sh <issue-number>
 ```
 
-It creates a branch named `<issue-number>-<slugified-title>`, assigns the issue to you, and checks out the branch.
+The script finds or creates the linked issue branch, assigns the issue to you, and prints the path to its worktree. By default, new worktrees are siblings of the maintainer checkout, so they share the existing sibling `flutter_vision` dependency. Run `cd` with the printed path to work there. If you pass a custom path, keep the same sibling dependency layout.
 
 ---
 
@@ -43,8 +43,14 @@ Define expected behavior in tests, then implement. Writing tests first is the pr
 
 - **Unit tests:** ≥80% coverage for new code
 - **Integration tests:** required for APIs and complex workflows
-- **E2E tests:** required for critical user journeys
-- **Location:** put test files next to their targets (e.g. `Button.js` and `Button.test.js`)
+- **Location:** put Dart and Flutter tests under the owning package's `test/` directory.
+- **Workflow scripts:** run `./scripts/test-review-workflow.sh` to exercise the Git and GitHub CLI flow against local fixtures.
+
+### Application checks
+
+From the workspace root, make sure `../flutter_vision`, `../flutter_vision_camera_camerax`, and `../flutter_vision_camera_avfoundation` are checked out and `apps/counter_app/.env` exists. The camera checkout paths are defined in `apps/counter_app/pubspec_overrides.yaml`. For tests, the app asset can be empty. Run `flutter pub get --enforce-lockfile`, then `./scripts/check.sh` for workspace analysis and tests. Use `dart format` on changed Dart files and `melos run build` when you need to regenerate sources.
+
+GitHub Actions checks out pinned revisions of `flutter_vision` and the upstream camera plugin sources alongside Counter. Configure the `FLUTTER_VISION_TOKEN` Actions secret with read-only access to that private repository's contents. The application check requires a PR from a branch in the Counter repository because it uses this private dependency. Update the pinned revision in `.github/workflows/application-checks.yml` when Counter needs a newer version.
 
 ### Code standards
 
@@ -86,7 +92,7 @@ Your first commit message must match the PR title: `<issue-title> #<issue-number
 ✅ feat(auth): implement OAuth login system #123
 ✅ fix(payment): resolve gateway timeout issue #789
 ✅ docs(readme): update installation guide #321
-✅ chore(deps): upgrade React to v18.2.0 #987
+✅ chore(deps): upgrade Flutter tooling #987
 ✅ refactor(utils): simplify date formatting functions #246
 
 ❌ feat(AUTH): implement login #123    (scope must be lowercase)
@@ -135,10 +141,18 @@ For long bodies, use `--body-file <path>` with a temporary file and delete it af
 ### Pre-submission checklist
 
 - [ ] Commits cleaned up, each with an issue number and an approved type
-- [ ] Tests pass locally and the build succeeds
+- [ ] Workspace analysis and tests pass locally
 - [ ] Code is formatted and lint-clean
 - [ ] You have read and understood every line of the diff
 - [ ] PR title and body are complete
+
+### Review handoff
+
+Run `./scripts/handoff.sh <pr-number> [task-owned-worktree]` for a ready, same-repository PR. The script waits for CI, verifies the PR head, and updates the clean maintainer checkout to that revision. Pass the task worktree path if the issue branch is checked out separately. A task worktree with ignored local files is retained at a detached HEAD. Share the PR link and full head SHA printed by the script with the maintainer.
+
+### Review fixes
+
+After pushing review fixes, repeat the handoff for the new head. If an authorized history rewrite requires a force-push, record the previously reviewed remote SHA and use an explicit `--force-with-lease=refs/heads/$branch:$previous_head` on that branch. If the lease fails, inspect the new remote state before pushing again.
 
 ### Review and merge
 
@@ -146,7 +160,7 @@ For long bodies, use `--body-file <path>` with a temporary file and delete it af
 2. Address feedback promptly.
 3. All CI checks must pass and at least one approval is required.
 4. Only **"Rebase and merge"** is allowed, and a maintainer performs the merge.
-5. The branch is auto-deleted after merge, and commits land on `main` exactly as they exist on your branch.
+5. Follow the [merge and cleanup guide](docs/merging.md) for cleanup. Rebase merges can assign new commit IDs.
 
 ---
 
