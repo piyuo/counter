@@ -57,3 +57,5 @@ Tests live beside each package under its `test/` directory. Add or update focuse
 ## Workflow
 
 Follow [CONTRIBUTING.md](CONTRIBUTING.md) for issue-to-branch-to-PR steps. Use `scripts/start_issue.sh` to start issue branches and include the issue number in commit messages using the documented format.
+
+Use [the review handoff](CONTRIBUTING.md#review-handoff) to report the PR and full reviewed head SHA. Agents need explicit maintainer authorization to merge that SHA. Follow [merge and cleanup](docs/merging.md) and obtain fresh authorization if the reviewed head changes. Follow [independent agent review](docs/agent-review.md) for any delegation.

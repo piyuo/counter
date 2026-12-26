@@ -39,10 +39,15 @@ melos:
       run: melos exec --depends-on="build_runner" -- "dart run build_runner watch --delete-conflicting-outputs"
 
     analyze:
-      run: melos exec -- flutter analyze
+      exec: flutter analyze
 
     test:
-      run: melos exec -c 1 --dir-exists=test --fail-fast -- flutter test
+      exec:
+        command: flutter test
+        concurrency: 1
+        failFast: true
+      packageFilters:
+        dirExists: test
       description: Run tests one package at a time to avoid the Flutter startup lock.
 
     upgrade:

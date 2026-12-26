@@ -15,7 +15,6 @@ class SettingsScreen extends ConsumerWidget {
     if (appState == null) {
       return const SizedBox.shrink();
     }
-    final telemetry = ref.watch(core_domain.telemetryServiceProvider);
     final localization = appkit.Localization.of(context);
     final currentLocalDisplayLabel = localization.language;
 
@@ -198,35 +197,6 @@ class SettingsScreen extends ConsumerWidget {
   Widget _selectionCheckbox(BuildContext context, {required bool selected}) {
     return IgnorePointer(
       child: SelectionCheckbox(value: selected, onChanged: (_) {}),
-    );
-  }
-
-  String _formatVeryShortLocalTime(BuildContext context, DateTime? value) {
-    if (value == null) return '--';
-    final local = value.toLocal();
-    final alwaysUse24HourFormat = MediaQuery.maybeOf(context)?.alwaysUse24HourFormat ?? false;
-    return MaterialLocalizations.of(
-      context,
-    ).formatTimeOfDay(TimeOfDay.fromDateTime(local), alwaysUse24HourFormat: alwaysUse24HourFormat);
-  }
-}
-
-class _StatusIconWithTime extends StatelessWidget {
-  const _StatusIconWithTime({required this.icon, required this.color, required this.timeLabel});
-
-  final IconData icon;
-  final Color color;
-  final String timeLabel;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, color: color, size: 14),
-        const SizedBox(width: 4),
-        Text(timeLabel),
-      ],
     );
   }
 }
