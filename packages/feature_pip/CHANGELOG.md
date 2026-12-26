@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/piyuo/counter/compare/feature_pip-v1.6.1...feature_pip-v2.0.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* prototype insight and analytics engines #344
+
+### Features
+
+* prototype insight and analytics engines [#344](https://github.com/piyuo/counter/issues/344) ([97e7204](https://github.com/piyuo/counter/commit/97e7204399c3d30076ef4b9eaff4ba14a8ceb69a))
+
 ## [1.6.1](https://github.com/piyuo/counter/compare/feature_pip-v1.6.0...feature_pip-v1.6.1) (2026-10-05)
 
 

@@ -1,6 +1,6 @@
 name: shared_l10n
 description: "Centralize localization for package in the project."
-version: 1.6.1
+version: 2.0.0
 resolution: workspace
 
 environment:
